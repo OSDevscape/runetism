@@ -1,3 +1,4 @@
+
 # Secrets and env
 .env
 *.secret
@@ -16,6 +17,9 @@ obj/
 
 # Builds
 */Builds/
+
+# Archive (past builds and archived files)
+13-Archive/
 
 # Firebase service account keys (secret)
 firebase-service-account*.json
