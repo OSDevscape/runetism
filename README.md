@@ -1,26 +1,27 @@
 <p align="center"><img src="10-Marketing/logo/runetism-logo.png" width="420" alt="Runetism"></p>
 
-# OSDevscape Games — MMORPG (game name: *Runetism*)
+# OSDevscape Games Presents 
+## *Runetism*
 
-Original persistent fantasy MMORPG. Windows PC client (Unreal Engine 5), Linux dedicated servers,
-ASP.NET Core backend, PostgreSQL + Redis, C# launcher, Steam + standalone distribution.
+Original persistent fantasy MMORPG. Windows PC client, Linux dedicated servers,
+ASP.NET Core backend, PostgreSQL + Redis, C# launcher, standalone distribution.
 
-**Current status: Phase 0 (Pre-production). No gameplay code exists yet.**
-Phase 0 exit requires your review/approval of the documents below.
-
-## Phase 0 package
-| Document | Path |
-|---|---|
-| Game Design Document | `01-Documentation/GDD.md` |
-| Technical Design Document | `01-Documentation/TDD.md` |
-| Architecture Decision Records | `01-Documentation/ADR/` |
-| Project conventions | `01-Documentation/CONVENTIONS.md` |
-| Implementation backlog | `00-Project_Management/BACKLOG.md` |
-| Risks & open questions | `00-Project_Management/RISKS_AND_OPEN_QUESTIONS.md` |
 
 ## Repository layout
-`00-Project_Management` · `01-Documentation` · `02-Game_Client` · `03-Game_Servers` · `04-Backend` ·
-`05-Launcher` · `06-Game_Data` · `07-Infrastructure` · `08-Quality_Assurance` · `09-Steam_Distribution` ·
-`10-Marketing` · `11-Legal_and_Compliance` · `12-Tools_and_Automation` · `13-Archive`
+· `00-Project_Management`  
+· `01-Documentation`  
+· `02-Game_Client`  
+· `03-Game_Servers`  
+· `04-Backend`  
+· `05-Launcher`  
+· `06-Game_Data`  
+· `07-Infrastructure`  
+· `08-Quality_Assurance`  
+· `09-Steam_Distribution`  
+· `10-Marketing`  
+· `11-Legal_and_Compliance`  
+· `12-Tools_and_Automation`  
+· `13-Archive`  
+· `14-Website`  
 
 Git LFS rules are in `.gitattributes`; secrets and build output are excluded by `.gitignore`.
