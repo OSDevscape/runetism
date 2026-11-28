@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "484867347461",
+    "project_id": "runetism-2caf2",
+    "storage_bucket": "runetism-2caf2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:484867347461:android:603dee0b86f5061756386c",
+        "android_client_info": {
+          "package_name": "com.osdevscape.runetism"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYPgwit9v13cvjfV1MuDhyP5q-5_nMNPw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

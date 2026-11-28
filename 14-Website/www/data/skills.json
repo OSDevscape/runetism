@@ -1,0 +1,92 @@
+[
+ {
+  "id": "blade",
+  "name": "Blade",
+  "group": "combat"
+ },
+ {
+  "id": "might",
+  "name": "Might",
+  "group": "combat"
+ },
+ {
+  "id": "guard",
+  "name": "Guard",
+  "group": "combat"
+ },
+ {
+  "id": "ranged",
+  "name": "Ranged",
+  "group": "combat"
+ },
+ {
+  "id": "magic",
+  "name": "Magic",
+  "group": "combat"
+ },
+ {
+  "id": "vigor",
+  "name": "Vigor",
+  "group": "combat"
+ },
+ {
+  "id": "prayer",
+  "name": "Prayer",
+  "group": "combat"
+ },
+ {
+  "id": "mining",
+  "name": "Mining",
+  "group": "gathering"
+ },
+ {
+  "id": "woodcutting",
+  "name": "Woodcutting",
+  "group": "gathering"
+ },
+ {
+  "id": "fishing",
+  "name": "Fishing",
+  "group": "gathering"
+ },
+ {
+  "id": "smithing",
+  "name": "Smithing",
+  "group": "production"
+ },
+ {
+  "id": "cooking",
+  "name": "Cooking",
+  "group": "production"
+ },
+ {
+  "id": "firemaking",
+  "name": "Firemaking",
+  "group": "gathering"
+ },
+ {
+  "id": "farming",
+  "name": "Farming",
+  "group": "gathering"
+ },
+ {
+  "id": "slayer",
+  "name": "Slayer",
+  "group": "combat"
+ },
+ {
+  "id": "fletching",
+  "name": "Fletching",
+  "group": "production"
+ },
+ {
+  "id": "crafting",
+  "name": "Crafting",
+  "group": "production"
+ },
+ {
+  "id": "runecrafting",
+  "name": "Runecrafting",
+  "group": "production"
+ }
+]

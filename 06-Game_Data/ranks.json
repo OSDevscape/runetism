@@ -1,0 +1,580 @@
+{
+ "tiers": [
+  {
+   "id": "initiation",
+   "name": "Initiation",
+   "blurb": "The beginning. Every adventurer starts here. Insignia are plain silver, like enlisted chevrons.",
+   "from": 1,
+   "to": 10,
+   "badge": "badge_initiation"
+  },
+  {
+   "id": "recognition",
+   "name": "Recognition",
+   "blurb": "You start to earn a name. Insignia get fancier, with crossed weapons, stars and rockers.",
+   "from": 11,
+   "to": 20,
+   "badge": "badge_recognition"
+  },
+  {
+   "id": "mastery",
+   "name": "Mastery",
+   "blurb": "An exceptional adventurer. Insignia turn to bars and oak leaves, like officer ranks.",
+   "from": 21,
+   "to": 30,
+   "badge": "badge_mastery"
+  },
+  {
+   "id": "ascendancy",
+   "name": "Ascendancy",
+   "blurb": "A figure of great renown. Eagles, stars and gold and silver heraldry.",
+   "from": 31,
+   "to": 40,
+   "badge": "badge_ascendancy"
+  },
+  {
+   "id": "transcendence",
+   "name": "Transcendence",
+   "blurb": "The highest level of adventuring. Very rare. Crowns, sun and moon, golden eagles and gems.",
+   "from": 41,
+   "to": 50,
+   "badge": "badge_transcendence"
+  }
+ ],
+ "ranks": [
+  {
+   "n": 1,
+   "title": "Recruit",
+   "tier": "initiation",
+   "design": "Plain silver shield",
+   "reward": {
+    "marks": 140
+   }
+  },
+  {
+   "n": 2,
+   "title": "Initiate",
+   "tier": "initiation",
+   "design": "One silver chevron",
+   "reward": {
+    "marks": 180
+   }
+  },
+  {
+   "n": 3,
+   "title": "Novice",
+   "tier": "initiation",
+   "design": "Two silver chevrons",
+   "reward": {
+    "marks": 220
+   }
+  },
+  {
+   "n": 4,
+   "title": "Apprentice",
+   "tier": "initiation",
+   "design": "Three silver chevrons",
+   "reward": {
+    "marks": 260
+   }
+  },
+  {
+   "n": 5,
+   "title": "Aspirant",
+   "tier": "initiation",
+   "design": "Three chevrons with a lower bar",
+   "reward": {
+    "marks": 300,
+    "items": [
+     {
+      "id": "guild_ration",
+      "qty": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "title": "Wayfarer",
+   "tier": "initiation",
+   "design": "Three chevrons with one rocker",
+   "reward": {
+    "marks": 340
+   }
+  },
+  {
+   "n": 7,
+   "title": "Pathfinder",
+   "tier": "initiation",
+   "design": "Three chevrons with crossed miniature trails",
+   "reward": {
+    "marks": 380
+   }
+  },
+  {
+   "n": 8,
+   "title": "Explorer",
+   "tier": "initiation",
+   "design": "Three chevrons with a compass emblem",
+   "reward": {
+    "marks": 420
+   }
+  },
+  {
+   "n": 9,
+   "title": "Delver",
+   "tier": "initiation",
+   "design": "Three chevrons with a silver gemstone",
+   "reward": {
+    "marks": 460
+   }
+  },
+  {
+   "n": 10,
+   "title": "Adventurer",
+   "tier": "initiation",
+   "design": "Three chevrons, two rockers and a central star",
+   "reward": {
+    "marks": 1200,
+    "items": [
+     {
+      "id": "badge_initiation",
+      "qty": 1
+     },
+     {
+      "id": "guild_ration",
+      "qty": 10
+     }
+    ],
+    "fame": 150
+   }
+  },
+  {
+   "n": 11,
+   "title": "Journeyman",
+   "tier": "recognition",
+   "design": "Silver chevrons with crossed swords",
+   "reward": {
+    "marks": 740
+   }
+  },
+  {
+   "n": 12,
+   "title": "Trailblazer",
+   "tier": "recognition",
+   "design": "Silver chevrons with a winged emblem",
+   "reward": {
+    "marks": 780
+   }
+  },
+  {
+   "n": 13,
+   "title": "Scout",
+   "tier": "recognition",
+   "design": "Silver chevrons with a crescent",
+   "reward": {
+    "marks": 820
+   }
+  },
+  {
+   "n": 14,
+   "title": "Outrider",
+   "tier": "recognition",
+   "design": "Silver chevrons with two stars",
+   "reward": {
+    "marks": 860
+   }
+  },
+  {
+   "n": 15,
+   "title": "Veteran",
+   "tier": "recognition",
+   "design": "Silver chevrons with a central shield",
+   "reward": {
+    "marks": 900,
+    "items": [
+     {
+      "id": "guild_ration",
+      "qty": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "title": "Seasoned Veteran",
+   "tier": "recognition",
+   "design": "Shield, crossed swords and rocker",
+   "reward": {
+    "marks": 940
+   }
+  },
+  {
+   "n": 17,
+   "title": "Renowned",
+   "tier": "recognition",
+   "design": "Silver star surrounded by chevrons",
+   "reward": {
+    "marks": 980
+   }
+  },
+  {
+   "n": 18,
+   "title": "Champion",
+   "tier": "recognition",
+   "design": "Silver star and laurel branches",
+   "reward": {
+    "marks": 1020
+   }
+  },
+  {
+   "n": 19,
+   "title": "Hero",
+   "tier": "recognition",
+   "design": "Silver star, crossed swords and wreath",
+   "reward": {
+    "marks": 1060
+   }
+  },
+  {
+   "n": 20,
+   "title": "Paragon",
+   "tier": "recognition",
+   "design": "Large silver star, ornate shield and full wreath",
+   "reward": {
+    "marks": 2300,
+    "items": [
+     {
+      "id": "badge_recognition",
+      "qty": 1
+     },
+     {
+      "id": "guild_ration",
+      "qty": 15
+     }
+    ],
+    "fame": 500
+   }
+  },
+  {
+   "n": 21,
+   "title": "Adept",
+   "tier": "mastery",
+   "design": "One bronze bar",
+   "reward": {
+    "marks": 1340
+   }
+  },
+  {
+   "n": 22,
+   "title": "Proven",
+   "tier": "mastery",
+   "design": "Two bronze bars",
+   "reward": {
+    "marks": 1380
+   }
+  },
+  {
+   "n": 23,
+   "title": "Expert",
+   "tier": "mastery",
+   "design": "Three bronze bars",
+   "reward": {
+    "marks": 1420
+   }
+  },
+  {
+   "n": 24,
+   "title": "Elite",
+   "tier": "mastery",
+   "design": "One silver bar with border",
+   "reward": {
+    "marks": 1460
+   }
+  },
+  {
+   "n": 25,
+   "title": "Valiant",
+   "tier": "mastery",
+   "design": "Two silver bars with border",
+   "reward": {
+    "marks": 1500,
+    "items": [
+     {
+      "id": "guild_ration",
+      "qty": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": 26,
+   "title": "Exemplar",
+   "tier": "mastery",
+   "design": "Silver bar with crossed swords",
+   "reward": {
+    "marks": 1540
+   }
+  },
+  {
+   "n": 27,
+   "title": "Master Adventurer",
+   "tier": "mastery",
+   "design": "Silver oak leaf",
+   "reward": {
+    "marks": 1580
+   }
+  },
+  {
+   "n": 28,
+   "title": "Grand Adventurer",
+   "tier": "mastery",
+   "design": "Gold oak leaf",
+   "reward": {
+    "marks": 1620
+   }
+  },
+  {
+   "n": 29,
+   "title": "Ascendant",
+   "tier": "mastery",
+   "design": "Gold oak leaf with star",
+   "reward": {
+    "marks": 1660
+   }
+  },
+  {
+   "n": 30,
+   "title": "Transcendent",
+   "tier": "mastery",
+   "design": "Gold oak leaf, crossed swords and three stars",
+   "reward": {
+    "marks": 3400,
+    "items": [
+     {
+      "id": "badge_mastery",
+      "qty": 1
+     },
+     {
+      "id": "guild_ration",
+      "qty": 20
+     }
+    ],
+    "fame": 1200
+   }
+  },
+  {
+   "n": 31,
+   "title": "Knight",
+   "tier": "ascendancy",
+   "design": "One silver star",
+   "reward": {
+    "marks": 1940
+   }
+  },
+  {
+   "n": 32,
+   "title": "High Knight",
+   "tier": "ascendancy",
+   "design": "Two silver stars",
+   "reward": {
+    "marks": 1980
+   }
+  },
+  {
+   "n": 33,
+   "title": "Warden",
+   "tier": "ascendancy",
+   "design": "Three silver stars",
+   "reward": {
+    "marks": 2020
+   }
+  },
+  {
+   "n": 34,
+   "title": "Sentinel",
+   "tier": "ascendancy",
+   "design": "Silver eagle",
+   "reward": {
+    "marks": 2060
+   }
+  },
+  {
+   "n": 35,
+   "title": "Guardian",
+   "tier": "ascendancy",
+   "design": "Silver eagle with star",
+   "reward": {
+    "marks": 2100,
+    "items": [
+     {
+      "id": "guild_ration",
+      "qty": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": 36,
+   "title": "Luminary",
+   "tier": "ascendancy",
+   "design": "Silver eagle with three stars",
+   "reward": {
+    "marks": 2140
+   }
+  },
+  {
+   "n": 37,
+   "title": "Sovereign",
+   "tier": "ascendancy",
+   "design": "Gold eagle with one star",
+   "reward": {
+    "marks": 2180
+   }
+  },
+  {
+   "n": 38,
+   "title": "High Sovereign",
+   "tier": "ascendancy",
+   "design": "Gold eagle with two stars",
+   "reward": {
+    "marks": 2220
+   }
+  },
+  {
+   "n": 39,
+   "title": "Fabled",
+   "tier": "ascendancy",
+   "design": "Gold eagle with three stars and wreath",
+   "reward": {
+    "marks": 2260
+   }
+  },
+  {
+   "n": 40,
+   "title": "Legendary",
+   "tier": "ascendancy",
+   "design": "Gold eagle with five stars and ornate shield",
+   "reward": {
+    "marks": 4500,
+    "items": [
+     {
+      "id": "badge_ascendancy",
+      "qty": 1
+     },
+     {
+      "id": "guild_ration",
+      "qty": 25
+     }
+    ],
+    "fame": 2500
+   }
+  },
+  {
+   "n": 41,
+   "title": "Mythic",
+   "tier": "transcendence",
+   "design": "Gold crown with one star",
+   "reward": {
+    "marks": 2540
+   }
+  },
+  {
+   "n": 42,
+   "title": "Mythborn",
+   "tier": "transcendence",
+   "design": "Gold crown with two stars",
+   "reward": {
+    "marks": 2580
+   }
+  },
+  {
+   "n": 43,
+   "title": "Celestial",
+   "tier": "transcendence",
+   "design": "Crown with celestial gemstone",
+   "reward": {
+    "marks": 2620
+   }
+  },
+  {
+   "n": 44,
+   "title": "Astral",
+   "tier": "transcendence",
+   "design": "Crown with moon and sun",
+   "reward": {
+    "marks": 2660
+   }
+  },
+  {
+   "n": 45,
+   "title": "Divine",
+   "tier": "transcendence",
+   "design": "Golden eagle with crown",
+   "reward": {
+    "marks": 2700,
+    "items": [
+     {
+      "id": "guild_ration",
+      "qty": 14
+     }
+    ]
+   }
+  },
+  {
+   "n": 46,
+   "title": "Exalted",
+   "tier": "transcendence",
+   "design": "Crowned eagle with laurel wreath",
+   "reward": {
+    "marks": 2740
+   }
+  },
+  {
+   "n": 47,
+   "title": "Immortal",
+   "tier": "transcendence",
+   "design": "Crowned eagle with five stars",
+   "reward": {
+    "marks": 2780
+   }
+  },
+  {
+   "n": 48,
+   "title": "Empyrean",
+   "tier": "transcendence",
+   "design": "Ornate crown, celestial wings and gemstones",
+   "reward": {
+    "marks": 2820
+   }
+  },
+  {
+   "n": 49,
+   "title": "Worldshaper",
+   "tier": "transcendence",
+   "design": "Crowned golden eagle, runes and celestial wreath",
+   "reward": {
+    "marks": 2860
+   }
+  },
+  {
+   "n": 50,
+   "title": "Eternal",
+   "tier": "transcendence",
+   "design": "Grand golden crown, eagle, five stars, full wreath and central gemstone",
+   "reward": {
+    "marks": 5600,
+    "items": [
+     {
+      "id": "badge_transcendence",
+      "qty": 1
+     },
+     {
+      "id": "guild_ration",
+      "qty": 30
+     }
+    ]
+   }
+  }
+ ]
+}

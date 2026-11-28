@@ -1,0 +1,1609 @@
+{
+ "tickMs": 600,
+ "mapSize": 512,
+ "inventorySlots": 28,
+ "maxLevel": 99,
+ "xpCurve": {
+  "a": 1,
+  "b": 300,
+  "r": 2,
+  "c": 7,
+  "d": 4
+ },
+ "startingSkills": {
+  "vigor": 10
+ },
+ "startKit": [
+  "bronze_pickaxe",
+  "bronze_hatchet",
+  "small_net",
+  "hammer",
+  "tinderbox",
+  "bronze_dagger",
+  "raw_shrimp",
+  "raw_shrimp",
+  "knife",
+  "needle",
+  "chisel"
+ ],
+ "spawn": {
+  "x": 128,
+  "y": 128
+ },
+ "run": {
+  "energyMax": 100,
+  "drainPerStep": 1,
+  "regenEveryTicks": 3,
+  "levelsPerDouble": 40
+ },
+ "combat": {
+  "xpPerDamage": 4,
+  "vigorXpPerDamage": 1.33,
+  "protectedItemsOnDeath": 3,
+  "aggroRange": 4,
+  "leash": 12,
+  "hpRegenEveryTicks": 10,
+  "playerBaseSpeed": 4,
+  "maxHitDivisor": 320,
+  "safeRegenEveryTicks": 2,
+  "stanceBonus": 3,
+  "magicSpeed": 5,
+  "magicRange": 7,
+  "rangedBaseSpeed": 4,
+  "prayerMagicBase": 0.6,
+  "prayerMagicPerLevel": 0.012
+ },
+ "loot": {
+  "ownerOnlyTicks": 100,
+  "despawnTicks": 300
+ },
+ "shop": {
+  "sellRate": 0.6,
+  "stock": [],
+  "npcName": "Marla Quillfeather",
+  "x": 124,
+  "y": 130
+ },
+ "autosaveSeconds": 10,
+ "storage": {
+  "baseSlots": 40,
+  "slotsPerUpgrade": 8,
+  "maxSlots": 160,
+  "upgradeBaseCost": 500,
+  "upgradeCostStep": 250,
+  "communitySlots": 250,
+  "pinAttempts": 3,
+  "pinLockTicks": 100,
+  "useRange": 3
+ },
+ "farming": {
+  "startPlots": 6,
+  "maxPlots": 12,
+  "plotBaseCost": 400,
+  "plotCostStep": 300,
+  "wateringSpeedup": 0.25,
+  "wateringXp": 4,
+  "useRange": 2
+ },
+ "fire": {
+  "maxPerPlayer": 3,
+  "lightTicks": 3
+ },
+ "npcs": [
+  {
+   "id": "farmer",
+   "name": "Fergus the Farming Leprechaun",
+   "role": "supply",
+   "x": 368,
+   "y": 61,
+   "look": {
+    "skin": 15780000,
+    "hair": 14250012,
+    "shirt": 3115578,
+    "pants": 2054698,
+    "hat": 3115578,
+    "beard": 14250012,
+    "scale": 0.78
+   },
+   "greeting": "Hello, friend! I keep your farm tools and seeds. I buy and sell farm things.",
+   "sells": [
+    "trowel",
+    "watering_can",
+    "seed_potato",
+    "seed_onion",
+    "seed_wheat",
+    "seed_tomato",
+    "seed_mint",
+    "seed_cabbage",
+    "seed_pumpkin",
+    "seed_beet",
+    "seed_squash",
+    "seed_pepper",
+    "seed_berry",
+    "seed_melon",
+    "seed_lotus",
+    "seed_bloom",
+    "harvester_boots",
+    "harvester_legs",
+    "harvester_body",
+    "harvester_gauntlets",
+    "harvester_helm"
+   ],
+   "buys": [
+    "trowel",
+    "watering_can",
+    "seed_potato",
+    "seed_onion",
+    "seed_wheat",
+    "seed_tomato",
+    "seed_mint",
+    "mirepotato",
+    "bog_onion",
+    "hearthwheat",
+    "sunberry",
+    "marshmint",
+    "seed_cabbage",
+    "seed_pumpkin",
+    "seed_beet",
+    "seed_squash",
+    "seed_pepper",
+    "seed_berry",
+    "seed_melon",
+    "seed_lotus",
+    "seed_bloom",
+    "marshcabbage",
+    "gloompumpkin",
+    "emberbeet",
+    "moonsquash",
+    "firepepper",
+    "starberry",
+    "sunmelon",
+    "voidlotus",
+    "dawnbloom",
+    "harvester_boots",
+    "harvester_legs",
+    "harvester_body",
+    "harvester_gauntlets",
+    "harvester_helm"
+   ],
+   "stores": [
+    "trowel",
+    "watering_can",
+    "seed_potato",
+    "seed_onion",
+    "seed_wheat",
+    "seed_tomato",
+    "seed_mint",
+    "seed_cabbage",
+    "seed_pumpkin",
+    "seed_beet",
+    "seed_squash",
+    "seed_pepper",
+    "seed_berry",
+    "seed_melon",
+    "seed_lotus",
+    "seed_bloom"
+   ],
+   "storesTools": [
+    "trowel",
+    "watering_can"
+   ],
+   "race": "leprechaun"
+  },
+  {
+   "id": "fisher",
+   "name": "Cletus the Fishing Hillbilly",
+   "role": "supply",
+   "x": 328,
+   "y": 77,
+   "look": {
+    "skin": 14595210,
+    "hair": 7029795,
+    "shirt": 10498096,
+    "pants": 3824266,
+    "hat": 14729818,
+    "beard": 7029795,
+    "scale": 1.0
+   },
+   "greeting": "Howdy! I keep your nets and rods. I buy fish.",
+   "sells": [
+    "small_net",
+    "fine_net",
+    "fishing_rod",
+    "harpoon",
+    "angler_boots",
+    "angler_legs",
+    "angler_body",
+    "angler_gauntlets",
+    "angler_helm"
+   ],
+   "buys": [
+    "small_net",
+    "fine_net",
+    "fishing_rod",
+    "raw_shrimp",
+    "raw_sardine",
+    "raw_trout",
+    "raw_pike",
+    "harpoon",
+    "raw_carp",
+    "raw_eel",
+    "raw_bass",
+    "raw_lobster",
+    "raw_swordfish",
+    "raw_shark",
+    "raw_manta",
+    "raw_lanternfish",
+    "angler_boots",
+    "angler_legs",
+    "angler_body",
+    "angler_gauntlets",
+    "angler_helm"
+   ],
+   "stores": [
+    "small_net",
+    "fine_net",
+    "fishing_rod",
+    "harpoon"
+   ],
+   "storesTools": [
+    "small_net",
+    "fine_net",
+    "fishing_rod",
+    "harpoon"
+   ],
+   "race": "hillbilly"
+  },
+  {
+   "id": "miner",
+   "name": "Brokk the Mining Dwarf",
+   "role": "supply",
+   "x": 328,
+   "y": 45,
+   "look": {
+    "skin": 13145194,
+    "hair": 10506797,
+    "shirt": 6965802,
+    "pants": 3813414,
+    "hat": 9410211,
+    "beard": 10506797,
+    "scale": [
+     1.22,
+     0.82,
+     1.22
+    ]
+   },
+   "greeting": "Hello! I keep your pickaxe. I buy ore.",
+   "sells": [
+    "bronze_pickaxe",
+    "prospector_boots",
+    "prospector_legs",
+    "prospector_body",
+    "prospector_gauntlets",
+    "prospector_helm"
+   ],
+   "buys": [
+    "bronze_pickaxe",
+    "iron_pickaxe",
+    "copper_ore",
+    "tin_ore",
+    "iron_ore",
+    "steel_ore",
+    "cinder_ore",
+    "gloom_ore",
+    "emberite_ore",
+    "voidsteel_ore",
+    "starsteel_ore",
+    "dawnsteel_ore",
+    "aether_ore",
+    "steel_pickaxe",
+    "cinder_pickaxe",
+    "gloom_pickaxe",
+    "emberite_pickaxe",
+    "voidsteel_pickaxe",
+    "starsteel_pickaxe",
+    "dawnsteel_pickaxe",
+    "aether_pickaxe",
+    "prospector_boots",
+    "prospector_legs",
+    "prospector_body",
+    "prospector_gauntlets",
+    "prospector_helm"
+   ],
+   "stores": [
+    "bronze_pickaxe",
+    "iron_pickaxe",
+    "steel_pickaxe",
+    "cinder_pickaxe",
+    "gloom_pickaxe",
+    "emberite_pickaxe",
+    "voidsteel_pickaxe",
+    "starsteel_pickaxe",
+    "dawnsteel_pickaxe",
+    "aether_pickaxe"
+   ],
+   "storesTools": [
+    "bronze_pickaxe",
+    "iron_pickaxe",
+    "steel_pickaxe",
+    "cinder_pickaxe",
+    "gloom_pickaxe",
+    "emberite_pickaxe",
+    "voidsteel_pickaxe",
+    "starsteel_pickaxe",
+    "dawnsteel_pickaxe",
+    "aether_pickaxe"
+   ],
+   "race": "dwarf"
+  },
+  {
+   "id": "woodcutter",
+   "name": "Elowen the Woodcutting Elf",
+   "role": "supply",
+   "race": "elf",
+   "x": 328,
+   "y": 61,
+   "look": {
+    "skin": 15784120,
+    "hair": 15261872,
+    "shirt": 3832394,
+    "pants": 5917232,
+    "hat": 14922561,
+    "beard": 15261872,
+    "scale": [
+     0.86,
+     1.14,
+     0.86
+    ]
+   },
+   "greeting": "Hello! I keep your axe. I buy logs.",
+   "sells": [
+    "bronze_hatchet",
+    "lumberjack_boots",
+    "lumberjack_legs",
+    "lumberjack_body",
+    "lumberjack_gauntlets",
+    "lumberjack_helm"
+   ],
+   "buys": [
+    "bronze_hatchet",
+    "iron_hatchet",
+    "logs",
+    "oak_logs",
+    "steel_hatchet",
+    "cinder_hatchet",
+    "gloom_hatchet",
+    "emberite_hatchet",
+    "voidsteel_hatchet",
+    "starsteel_hatchet",
+    "dawnsteel_hatchet",
+    "aether_hatchet",
+    "bogwillow_logs",
+    "emberbark_logs",
+    "gloomyew_logs",
+    "starelm_logs",
+    "dawnbirch_logs",
+    "lumberjack_boots",
+    "lumberjack_legs",
+    "lumberjack_body",
+    "lumberjack_gauntlets",
+    "lumberjack_helm"
+   ],
+   "stores": [
+    "bronze_hatchet",
+    "iron_hatchet",
+    "steel_hatchet",
+    "cinder_hatchet",
+    "gloom_hatchet",
+    "emberite_hatchet",
+    "voidsteel_hatchet",
+    "starsteel_hatchet",
+    "dawnsteel_hatchet",
+    "aether_hatchet"
+   ],
+   "storesTools": [
+    "bronze_hatchet",
+    "iron_hatchet",
+    "steel_hatchet",
+    "cinder_hatchet",
+    "gloom_hatchet",
+    "emberite_hatchet",
+    "voidsteel_hatchet",
+    "starsteel_hatchet",
+    "dawnsteel_hatchet",
+    "aether_hatchet"
+   ]
+  },
+  {
+   "id": "mage",
+   "name": "Zephyr the Rune Mage",
+   "role": "supply",
+   "race": "mage",
+   "x": 130,
+   "y": 109,
+   "look": {
+    "skin": 15780000,
+    "hair": 14211288,
+    "shirt": 5062000,
+    "pants": 3355494,
+    "hat": 4529312,
+    "beard": 14211288,
+    "scale": 1.0
+   },
+   "greeting": "Hello! I am Zephyr. I sell staffs and runes. My portal leads to the Rune Realm.",
+   "sells": [
+    "staff_air",
+    "staff_water",
+    "staff_earth",
+    "staff_fire",
+    "air_rune",
+    "water_rune",
+    "earth_rune",
+    "fire_rune",
+    "mist_rune",
+    "dust_rune",
+    "mud_rune",
+    "smoke_rune",
+    "steam_rune",
+    "lava_rune",
+    "battlestaff_air",
+    "battlestaff_water",
+    "battlestaff_earth",
+    "battlestaff_fire",
+    "archstaff_air",
+    "archstaff_water",
+    "archstaff_earth",
+    "archstaff_fire",
+    "stormstaff_air",
+    "stormstaff_water",
+    "stormstaff_earth",
+    "stormstaff_fire",
+    "starstaff_air",
+    "starstaff_water",
+    "starstaff_earth",
+    "starstaff_fire",
+    "staff_mist",
+    "staff_dust",
+    "staff_mud",
+    "staff_smoke",
+    "staff_steam",
+    "staff_lava",
+    "nature_rune",
+    "chaos_rune",
+    "wrath_rune",
+    "staff_chaos",
+    "staff_wrath"
+   ],
+   "buys": [
+    "rune_essence",
+    "staff_air",
+    "staff_water",
+    "staff_earth",
+    "staff_fire",
+    "air_rune",
+    "water_rune",
+    "earth_rune",
+    "fire_rune",
+    "cosmic_rune",
+    "mist_rune",
+    "dust_rune",
+    "mud_rune",
+    "smoke_rune",
+    "steam_rune",
+    "lava_rune",
+    "battlestaff_air",
+    "battlestaff_water",
+    "battlestaff_earth",
+    "battlestaff_fire",
+    "archstaff_air",
+    "archstaff_water",
+    "archstaff_earth",
+    "archstaff_fire",
+    "stormstaff_air",
+    "stormstaff_water",
+    "stormstaff_earth",
+    "stormstaff_fire",
+    "starstaff_air",
+    "starstaff_water",
+    "starstaff_earth",
+    "starstaff_fire",
+    "staff_mist",
+    "staff_dust",
+    "staff_mud",
+    "staff_smoke",
+    "staff_steam",
+    "staff_lava",
+    "nature_rune",
+    "chaos_rune",
+    "wrath_rune",
+    "staff_chaos",
+    "staff_wrath"
+   ],
+   "stores": [
+    "rune_essence",
+    "staff_air",
+    "staff_water",
+    "staff_earth",
+    "staff_fire",
+    "air_rune",
+    "water_rune",
+    "earth_rune",
+    "fire_rune",
+    "cosmic_rune",
+    "mist_rune",
+    "dust_rune",
+    "mud_rune",
+    "smoke_rune",
+    "steam_rune",
+    "lava_rune",
+    "battlestaff_air",
+    "battlestaff_water",
+    "battlestaff_earth",
+    "battlestaff_fire",
+    "archstaff_air",
+    "archstaff_water",
+    "archstaff_earth",
+    "archstaff_fire",
+    "stormstaff_air",
+    "stormstaff_water",
+    "stormstaff_earth",
+    "stormstaff_fire",
+    "starstaff_air",
+    "starstaff_water",
+    "starstaff_earth",
+    "starstaff_fire",
+    "staff_mist",
+    "staff_dust",
+    "staff_mud",
+    "staff_smoke",
+    "staff_steam",
+    "staff_lava",
+    "nature_rune",
+    "chaos_rune",
+    "wrath_rune",
+    "staff_chaos",
+    "staff_wrath"
+   ],
+   "storesTools": []
+  },
+  {
+   "id": "slayer",
+   "name": "Vex the Slayer Master",
+   "role": "slayer",
+   "x": 388,
+   "y": 45,
+   "look": {
+    "skin": 10119750,
+    "hair": 1842204,
+    "shirt": 5904930,
+    "pants": 2759194,
+    "hat": 3804948,
+    "scale": 1.05
+   },
+   "greeting": "Hello! I give you monster jobs. You win Gold and points.",
+   "race": "slayer"
+  },
+  {
+   "id": "stylist",
+   "name": "Poppy the Stylist",
+   "role": "stylist",
+   "race": "human",
+   "x": 390,
+   "y": 77,
+   "greeting": "Hello! I can change how you look.",
+   "look": {
+    "skin": 15780000,
+    "hair": 15233192,
+    "shirt": 9063128,
+    "pants": 2964050,
+    "scale": 1
+   }
+  },
+  {
+   "id": "capemaster",
+   "name": "Quill the Cape Keeper",
+   "role": "supply",
+   "race": "human",
+   "x": 386,
+   "y": 77,
+   "look": {
+    "skin": 15780000,
+    "hair": 14211288,
+    "shirt": 8132672,
+    "pants": 3355494,
+    "hat": 14729818,
+    "beard": 14211288,
+    "scale": 1.0
+   },
+   "greeting": "Hello! I am Quill. I sell skill capes. You need level 99.",
+   "sells": [
+    "blade_cape",
+    "might_cape",
+    "guard_cape",
+    "ranged_cape",
+    "magic_cape",
+    "vigor_cape",
+    "prayer_cape",
+    "mining_cape",
+    "woodcutting_cape",
+    "fishing_cape",
+    "smithing_cape",
+    "cooking_cape",
+    "firemaking_cape",
+    "farming_cape",
+    "slayer_cape",
+    "fletching_cape",
+    "crafting_cape",
+    "runecrafting_cape",
+    "maxed_cape"
+   ],
+   "buys": [
+    "blade_cape",
+    "might_cape",
+    "guard_cape",
+    "ranged_cape",
+    "magic_cape",
+    "vigor_cape",
+    "prayer_cape",
+    "mining_cape",
+    "woodcutting_cape",
+    "fishing_cape",
+    "smithing_cape",
+    "cooking_cape",
+    "firemaking_cape",
+    "farming_cape",
+    "slayer_cape",
+    "fletching_cape",
+    "crafting_cape",
+    "runecrafting_cape",
+    "maxed_cape"
+   ],
+   "stores": [],
+   "storesTools": []
+  },
+  {
+   "id": "guildmaster",
+   "name": "Bram the Guildmaster",
+   "role": "guild",
+   "race": "human",
+   "x": 388,
+   "y": 61,
+   "look": {
+    "skin": 14595210,
+    "hair": 9136404,
+    "shirt": 3113936,
+    "pants": 3355494,
+    "hat": 12154120,
+    "beard": 9136404,
+    "scale": 1.08
+   },
+   "greeting": "Hello, hero! I post jobs on the board. Do them to earn Marks and fame."
+  },
+  {
+   "id": "smith",
+   "name": "Magnus the Master Smith",
+   "role": "supply",
+   "race": "human",
+   "x": 348,
+   "y": 61,
+   "look": {
+    "skin": 14595210,
+    "hair": 4402206,
+    "shirt": 7360576,
+    "pants": 3355494,
+    "hat": 6974066,
+    "beard": 4402206,
+    "scale": [
+     1.1,
+     1.0,
+     1.1
+    ]
+   },
+   "greeting": "Hello! I am Magnus. I keep your hammer. I buy bars.",
+   "sells": [
+    "hammer",
+    "blacksmith_boots",
+    "blacksmith_legs",
+    "blacksmith_body",
+    "blacksmith_gauntlets",
+    "blacksmith_helm"
+   ],
+   "buys": [
+    "hammer",
+    "aether_bar",
+    "bronze_bar",
+    "cinder_bar",
+    "dawnsteel_bar",
+    "emberite_bar",
+    "gloom_bar",
+    "gold_bar",
+    "iron_bar",
+    "starsteel_bar",
+    "steel_bar",
+    "voidsteel_bar",
+    "blacksmith_boots",
+    "blacksmith_legs",
+    "blacksmith_body",
+    "blacksmith_gauntlets",
+    "blacksmith_helm"
+   ],
+   "stores": [
+    "hammer",
+    "aether_bar",
+    "bronze_bar",
+    "cinder_bar",
+    "dawnsteel_bar",
+    "emberite_bar",
+    "gloom_bar",
+    "gold_bar",
+    "iron_bar",
+    "starsteel_bar",
+    "steel_bar",
+    "voidsteel_bar"
+   ],
+   "storesTools": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "cook",
+   "name": "Pip the Cooking Chef",
+   "role": "supply",
+   "race": "human",
+   "x": 348,
+   "y": 45,
+   "look": {
+    "skin": 15780000,
+    "hair": 14250012,
+    "shirt": 15921906,
+    "pants": 4868696,
+    "hat": 16185078,
+    "scale": 0.92
+   },
+   "greeting": "Hello! I am Pip. I cook! I buy cooked food.",
+   "sells": [
+    "chef_boots",
+    "chef_legs",
+    "chef_body",
+    "chef_gauntlets",
+    "chef_helm"
+   ],
+   "buys": [
+    "burnt_food",
+    "cooked_bass",
+    "cooked_boar",
+    "cooked_carp",
+    "cooked_eel",
+    "cooked_lanternfish",
+    "cooked_lobster",
+    "cooked_manta",
+    "cooked_pike",
+    "cooked_sardine",
+    "cooked_shark",
+    "cooked_shrimp",
+    "cooked_swordfish",
+    "cooked_trout",
+    "chef_boots",
+    "chef_legs",
+    "chef_body",
+    "chef_gauntlets",
+    "chef_helm"
+   ],
+   "stores": [
+    "burnt_food",
+    "cooked_bass",
+    "cooked_boar",
+    "cooked_carp",
+    "cooked_eel",
+    "cooked_lanternfish",
+    "cooked_lobster",
+    "cooked_manta",
+    "cooked_pike",
+    "cooked_sardine",
+    "cooked_shark",
+    "cooked_shrimp",
+    "cooked_swordfish",
+    "cooked_trout"
+   ],
+   "storesTools": []
+  },
+  {
+   "id": "firetender",
+   "name": "Ember the Fire Keeper",
+   "role": "supply",
+   "race": "human",
+   "x": 348,
+   "y": 77,
+   "look": {
+    "skin": 14595210,
+    "hair": 12600362,
+    "shirt": 14180394,
+    "pants": 3811876,
+    "hat": 8006170,
+    "scale": 1.0
+   },
+   "greeting": "Hello! I am Ember. I keep your tinderbox. Fire is fun!",
+   "sells": [
+    "tinderbox",
+    "pyro_boots",
+    "pyro_legs",
+    "pyro_body",
+    "pyro_gauntlets",
+    "pyro_helm"
+   ],
+   "buys": [
+    "tinderbox",
+    "pyro_boots",
+    "pyro_legs",
+    "pyro_body",
+    "pyro_gauntlets",
+    "pyro_helm"
+   ],
+   "stores": [
+    "tinderbox"
+   ],
+   "storesTools": [
+    "tinderbox"
+   ]
+  },
+  {
+   "id": "fletcher",
+   "name": "Robin the Fletching Ranger",
+   "role": "supply",
+   "race": "human",
+   "x": 368,
+   "y": 45,
+   "look": {
+    "skin": 15780000,
+    "hair": 8016432,
+    "shirt": 3832378,
+    "pants": 5917232,
+    "hat": 3107380,
+    "scale": 1.0
+   },
+   "greeting": "Hello! I am Robin. I keep your knife, bows and arrows.",
+   "sells": [
+    "knife",
+    "bronze_arrow",
+    "thorn_shortbow",
+    "archer_boots",
+    "archer_legs",
+    "archer_body",
+    "archer_gauntlets",
+    "archer_helm"
+   ],
+   "buys": [
+    "knife",
+    "bronze_arrow",
+    "thorn_shortbow",
+    "bogwillow_shortbow",
+    "bogwillow_longbow",
+    "emberbark_shortbow",
+    "emberbark_longbow",
+    "gloomyew_shortbow",
+    "gloomyew_longbow",
+    "starelm_shortbow",
+    "starelm_longbow",
+    "dawnbirch_shortbow",
+    "dawnbirch_longbow",
+    "steel_arrow",
+    "cinder_arrow",
+    "gloom_arrow",
+    "emberite_arrow",
+    "voidsteel_arrow",
+    "starsteel_arrow",
+    "dawnsteel_arrow",
+    "aether_arrow",
+    "archer_boots",
+    "archer_legs",
+    "archer_body",
+    "archer_gauntlets",
+    "archer_helm"
+   ],
+   "stores": [
+    "knife",
+    "bronze_arrow",
+    "thorn_shortbow",
+    "bogwillow_shortbow",
+    "bogwillow_longbow",
+    "emberbark_shortbow",
+    "emberbark_longbow",
+    "gloomyew_shortbow",
+    "gloomyew_longbow",
+    "starelm_shortbow",
+    "starelm_longbow",
+    "dawnbirch_shortbow",
+    "dawnbirch_longbow",
+    "steel_arrow",
+    "cinder_arrow",
+    "gloom_arrow",
+    "emberite_arrow",
+    "voidsteel_arrow",
+    "starsteel_arrow",
+    "dawnsteel_arrow",
+    "aether_arrow"
+   ],
+   "storesTools": [
+    "knife"
+   ]
+  },
+  {
+   "id": "crafter",
+   "name": "Tilda the Crafting Seamstress",
+   "role": "supply",
+   "race": "human",
+   "x": 368,
+   "y": 77,
+   "look": {
+    "skin": 15780000,
+    "hair": 10115722,
+    "shirt": 9067176,
+    "pants": 3811914,
+    "hat": 13209919,
+    "scale": 0.95
+   },
+   "greeting": "Hello! I am Tilda. I keep needles, cloth and gems.",
+   "sells": [
+    "needle",
+    "ring_mould",
+    "amulet_mould",
+    "chisel",
+    "linen_cloth",
+    "tailor_boots",
+    "tailor_legs",
+    "tailor_body",
+    "tailor_gauntlets",
+    "tailor_helm"
+   ],
+   "buys": [
+    "needle",
+    "ring_mould",
+    "amulet_mould",
+    "wolf_hide",
+    "ogre_hide",
+    "stalker_hide",
+    "drake_hide",
+    "hound_hide",
+    "harpy_hide",
+    "magma_hide",
+    "serpent_hide",
+    "hide",
+    "linen_cloth",
+    "wool_cloth",
+    "cotton_cloth",
+    "spidersilk_cloth",
+    "wraithcloth_cloth",
+    "emberweave_cloth",
+    "frostsilk_cloth",
+    "stormsilk_cloth",
+    "duskweave_cloth",
+    "starweave_cloth",
+    "chisel",
+    "uncut_moonstone",
+    "uncut_sunstone",
+    "uncut_starstone",
+    "uncut_voidstone",
+    "uncut_dawnstone",
+    "linen_hat",
+    "linen_gloves",
+    "linen_slippers",
+    "linen_robe_bottom",
+    "linen_robe_top",
+    "wool_hat",
+    "wool_gloves",
+    "wool_slippers",
+    "wool_robe_bottom",
+    "wool_robe_top",
+    "cotton_hat",
+    "cotton_gloves",
+    "cotton_slippers",
+    "cotton_robe_bottom",
+    "cotton_robe_top",
+    "spidersilk_hat",
+    "spidersilk_gloves",
+    "spidersilk_slippers",
+    "spidersilk_robe_bottom",
+    "spidersilk_robe_top",
+    "wraithcloth_hat",
+    "wraithcloth_gloves",
+    "wraithcloth_slippers",
+    "wraithcloth_robe_bottom",
+    "wraithcloth_robe_top",
+    "emberweave_hat",
+    "emberweave_gloves",
+    "emberweave_slippers",
+    "emberweave_robe_bottom",
+    "emberweave_robe_top",
+    "frostsilk_hat",
+    "frostsilk_gloves",
+    "frostsilk_slippers",
+    "frostsilk_robe_bottom",
+    "frostsilk_robe_top",
+    "stormsilk_hat",
+    "stormsilk_gloves",
+    "stormsilk_slippers",
+    "stormsilk_robe_bottom",
+    "stormsilk_robe_top",
+    "duskweave_hat",
+    "duskweave_gloves",
+    "duskweave_slippers",
+    "duskweave_robe_bottom",
+    "duskweave_robe_top",
+    "starweave_hat",
+    "starweave_gloves",
+    "starweave_slippers",
+    "starweave_robe_bottom",
+    "starweave_robe_top",
+    "tailor_boots",
+    "tailor_legs",
+    "tailor_body",
+    "tailor_gauntlets",
+    "tailor_helm"
+   ],
+   "stores": [
+    "needle",
+    "ring_mould",
+    "amulet_mould",
+    "wolf_hide",
+    "ogre_hide",
+    "stalker_hide",
+    "drake_hide",
+    "hound_hide",
+    "harpy_hide",
+    "magma_hide",
+    "serpent_hide",
+    "chisel",
+    "linen_cloth",
+    "wool_cloth",
+    "cotton_cloth",
+    "spidersilk_cloth",
+    "wraithcloth_cloth",
+    "emberweave_cloth",
+    "frostsilk_cloth",
+    "stormsilk_cloth",
+    "duskweave_cloth",
+    "starweave_cloth",
+    "linen_hat",
+    "linen_gloves",
+    "linen_slippers",
+    "linen_robe_bottom",
+    "linen_robe_top",
+    "wool_hat",
+    "wool_gloves",
+    "wool_slippers",
+    "wool_robe_bottom",
+    "wool_robe_top",
+    "cotton_hat",
+    "cotton_gloves",
+    "cotton_slippers",
+    "cotton_robe_bottom",
+    "cotton_robe_top",
+    "spidersilk_hat",
+    "spidersilk_gloves",
+    "spidersilk_slippers",
+    "spidersilk_robe_bottom",
+    "spidersilk_robe_top",
+    "wraithcloth_hat",
+    "wraithcloth_gloves",
+    "wraithcloth_slippers",
+    "wraithcloth_robe_bottom",
+    "wraithcloth_robe_top",
+    "emberweave_hat",
+    "emberweave_gloves",
+    "emberweave_slippers",
+    "emberweave_robe_bottom",
+    "emberweave_robe_top",
+    "frostsilk_hat",
+    "frostsilk_gloves",
+    "frostsilk_slippers",
+    "frostsilk_robe_bottom",
+    "frostsilk_robe_top",
+    "stormsilk_hat",
+    "stormsilk_gloves",
+    "stormsilk_slippers",
+    "stormsilk_robe_bottom",
+    "stormsilk_robe_top",
+    "duskweave_hat",
+    "duskweave_gloves",
+    "duskweave_slippers",
+    "duskweave_robe_bottom",
+    "duskweave_robe_top",
+    "starweave_hat",
+    "starweave_gloves",
+    "starweave_slippers",
+    "starweave_robe_bottom",
+    "starweave_robe_top"
+   ],
+   "storesTools": [
+    "needle",
+    "ring_mould",
+    "amulet_mould",
+    "chisel"
+   ]
+  }
+ ],
+ "runecrafting": {
+  "extraEveryLevels": 11
+ },
+ "altars": [
+  {
+   "id": "air",
+   "name": "Air altar",
+   "rune": "air_rune",
+   "reqLevel": 1,
+   "xp": 5,
+   "x": 28,
+   "y": 10,
+   "col": 12577023,
+   "floor": "A"
+  },
+  {
+   "id": "water",
+   "name": "Water altar",
+   "rune": "water_rune",
+   "reqLevel": 5,
+   "xp": 6,
+   "x": 31,
+   "y": 10,
+   "col": 3837920,
+   "floor": "W"
+  },
+  {
+   "id": "earth",
+   "name": "Earth altar",
+   "rune": "earth_rune",
+   "reqLevel": 9,
+   "xp": 6.5,
+   "x": 34,
+   "y": 10,
+   "col": 9071164,
+   "floor": "E"
+  },
+  {
+   "id": "fire",
+   "name": "Fire altar",
+   "rune": "fire_rune",
+   "reqLevel": 14,
+   "xp": 7,
+   "x": 37,
+   "y": 10,
+   "col": 16738842,
+   "floor": "F"
+  },
+  {
+   "id": "nature",
+   "name": "Nature altar",
+   "rune": "nature_rune",
+   "reqLevel": 20,
+   "xp": 7.5,
+   "x": 0,
+   "y": 0,
+   "col": 5230426,
+   "floor": "N"
+  },
+  {
+   "id": "cosmic",
+   "name": "Cosmic altar",
+   "rune": "cosmic_rune",
+   "reqLevel": 27,
+   "xp": 8,
+   "x": 40,
+   "y": 10,
+   "col": 10120432,
+   "floor": "C"
+  },
+  {
+   "id": "chaos",
+   "name": "Chaos altar",
+   "rune": "chaos_rune",
+   "reqLevel": 45,
+   "xp": 9,
+   "x": 0,
+   "y": 0,
+   "col": 15910929,
+   "floor": "X"
+  },
+  {
+   "id": "wrath",
+   "name": "Wrath altar",
+   "rune": "wrath_rune",
+   "reqLevel": 75,
+   "xp": 11,
+   "x": 0,
+   "y": 0,
+   "col": 15230490,
+   "floor": "Z"
+  }
+ ],
+ "lootbag": {
+  "slots": 24,
+  "historyMax": 60
+ },
+ "rarity": [
+  {
+   "id": "common",
+   "name": "Common",
+   "min": 0,
+   "color": "#c8c8c8"
+  },
+  {
+   "id": "uncommon",
+   "name": "Uncommon",
+   "min": 20,
+   "color": "#5fd45f"
+  },
+  {
+   "id": "rare",
+   "name": "Rare",
+   "min": 80,
+   "color": "#4da6ff"
+  },
+  {
+   "id": "epic",
+   "name": "Epic",
+   "min": 250,
+   "color": "#c26bff"
+  },
+  {
+   "id": "legendary",
+   "name": "Legendary",
+   "min": 800,
+   "color": "#ffb030"
+  }
+ ],
+ "combos": [
+  {
+   "id": "mist",
+   "name": "Mist",
+   "altars": [
+    "air",
+    "water"
+   ],
+   "reqLevel": 20,
+   "xp": 8
+  },
+  {
+   "id": "dust",
+   "name": "Dust",
+   "altars": [
+    "air",
+    "earth"
+   ],
+   "reqLevel": 30,
+   "xp": 9.5
+  },
+  {
+   "id": "mud",
+   "name": "Mud",
+   "altars": [
+    "water",
+    "earth"
+   ],
+   "reqLevel": 40,
+   "xp": 11
+  },
+  {
+   "id": "smoke",
+   "name": "Smoke",
+   "altars": [
+    "air",
+    "fire"
+   ],
+   "reqLevel": 50,
+   "xp": 12.5
+  },
+  {
+   "id": "steam",
+   "name": "Steam",
+   "altars": [
+    "water",
+    "fire"
+   ],
+   "reqLevel": 60,
+   "xp": 14
+  },
+  {
+   "id": "lava",
+   "name": "Lava",
+   "altars": [
+    "earth",
+    "fire"
+   ],
+   "reqLevel": 70,
+   "xp": 16
+  }
+ ],
+ "pets": {
+  "xpPerChance": 6000,
+  "defs": [
+   {
+    "id": "rocky",
+    "name": "Rocky",
+    "skill": "mining",
+    "xp": 6000
+   },
+   {
+    "id": "beaver",
+    "name": "Chip the Beaver",
+    "skill": "woodcutting",
+    "xp": 6000
+   },
+   {
+    "id": "heron",
+    "name": "Wade the Heron",
+    "skill": "fishing",
+    "xp": 6000
+   },
+   {
+    "id": "chick",
+    "name": "Toast the Chick",
+    "skill": "cooking",
+    "xp": 5000
+   },
+   {
+    "id": "ember_sprite",
+    "name": "Cinder Sprite",
+    "skill": "firemaking",
+    "xp": 5000
+   },
+   {
+    "id": "sprout",
+    "name": "Sprout",
+    "skill": "farming",
+    "xp": 4000
+   },
+   {
+    "id": "anvil_imp",
+    "name": "Clink the Imp",
+    "skill": "smithing",
+    "xp": 8000
+   },
+   {
+    "id": "owlet",
+    "name": "Fletch the Owlet",
+    "skill": "fletching",
+    "xp": 5000
+   },
+   {
+    "id": "stitch",
+    "name": "Stitch",
+    "skill": "crafting",
+    "xp": 5000
+   },
+   {
+    "id": "rune_wisp",
+    "name": "Rune Wisp",
+    "skill": "runecrafting",
+    "xp": 8000
+   },
+   {
+    "id": "halo",
+    "name": "Halo",
+    "skill": "prayer",
+    "xp": 8000
+   },
+   {
+    "id": "skullbat",
+    "name": "Boney the Bat",
+    "skill": "slayer",
+    "xp": 10000
+   }
+  ],
+  "monsterDefs": [
+   {
+    "id": "mp_marsh_skitter",
+    "name": "Skitter Pup",
+    "monster": "marsh_skitter",
+    "chance": 40
+   },
+   {
+    "id": "mp_thornhide_boar",
+    "name": "Little Tusk",
+    "monster": "thornhide_boar",
+    "chance": 45
+   },
+   {
+    "id": "mp_reed_hopper",
+    "name": "Hopsy",
+    "monster": "reed_hopper",
+    "chance": 50
+   },
+   {
+    "id": "mp_thorn_wolf",
+    "name": "Wolf Cub",
+    "monster": "thorn_wolf",
+    "chance": 55
+   },
+   {
+    "id": "mp_cellar_gnawer",
+    "name": "Nibbles",
+    "monster": "cellar_gnawer",
+    "chance": 60
+   },
+   {
+    "id": "mp_tunnel_rat",
+    "name": "Tunnel Tot",
+    "monster": "tunnel_rat",
+    "chance": 50
+   },
+   {
+    "id": "mp_gloom_bat",
+    "name": "Gloomlet",
+    "monster": "gloom_bat",
+    "chance": 70
+   },
+   {
+    "id": "mp_cinder_imp",
+    "name": "Cinder Cub",
+    "monster": "cinder_imp",
+    "chance": 80
+   },
+   {
+    "id": "mp_cave_slime",
+    "name": "Gloop",
+    "monster": "cave_slime",
+    "chance": 75
+   },
+   {
+    "id": "mp_stone_beetle",
+    "name": "Pebble Beetle",
+    "monster": "stone_beetle",
+    "chance": 90
+   },
+   {
+    "id": "mp_crypt_spider",
+    "name": "Crypt Mite",
+    "monster": "crypt_spider",
+    "chance": 100
+   },
+   {
+    "id": "mp_mossback_troll",
+    "name": "Mossy Mini",
+    "monster": "mossback_troll",
+    "chance": 110
+   },
+   {
+    "id": "mp_ember_knight",
+    "name": "Ember Squire",
+    "monster": "ember_knight",
+    "chance": 130
+   },
+   {
+    "id": "mp_void_stalker",
+    "name": "Void Kitten",
+    "monster": "void_stalker",
+    "chance": 140
+   },
+   {
+    "id": "mp_cinder_drake",
+    "name": "Baby Drake",
+    "monster": "cinder_drake",
+    "chance": 150
+   },
+   {
+    "id": "mp_frost_banshee",
+    "name": "Wee Banshee",
+    "monster": "frost_banshee",
+    "chance": 160
+   },
+   {
+    "id": "mp_smoke_wisp",
+    "name": "Puff",
+    "monster": "smoke_wisp",
+    "chance": 120
+   },
+   {
+    "id": "mp_obsidian_guard",
+    "name": "Mini Guard",
+    "monster": "obsidian_guard",
+    "chance": 180
+   },
+   {
+    "id": "mp_storm_harpy",
+    "name": "Gale Chick",
+    "monster": "storm_harpy",
+    "chance": 190
+   },
+   {
+    "id": "mp_magma_beast",
+    "name": "Magma Pup",
+    "monster": "magma_beast",
+    "chance": 200
+   },
+   {
+    "id": "mp_bone_colossus",
+    "name": "Bonelet",
+    "monster": "bone_colossus",
+    "chance": 220
+   },
+   {
+    "id": "mp_dread_knight",
+    "name": "Squire Dread",
+    "monster": "dread_knight",
+    "chance": 250
+   },
+   {
+    "id": "mp_abyss_serpent",
+    "name": "Abyss Hatchling",
+    "monster": "abyss_serpent",
+    "chance": 260
+   },
+   {
+    "id": "mp_hollow_king",
+    "name": "Little Hollow King",
+    "monster": "hollow_king",
+    "chance": 300
+   }
+  ]
+ },
+ "alchemy": {
+  "payRate": 0.75,
+  "cooldownTicks": 3
+ },
+ "layout": 2,
+ "skillBags": {
+  "slots": 28,
+  "list": [
+   {
+    "id": "ore_sack",
+    "skill": "mining",
+    "odds": 5000,
+    "price": 25000000,
+    "kind": "ore"
+   },
+   {
+    "id": "gem_sack",
+    "skill": "mining",
+    "kind": "gem",
+    "odds": 2500,
+    "price": 25000000
+   },
+   {
+    "id": "log_bag",
+    "skill": "woodcutting",
+    "odds": 5000,
+    "price": 25000000,
+    "kind": "log"
+   },
+   {
+    "id": "fish_barrel",
+    "skill": "fishing",
+    "odds": 5000,
+    "price": 25000000,
+    "kind": "fish"
+   }
+  ]
+ },
+ "essenceBags": {
+  "cloth": "runic_cloth",
+  "minLevel": 19,
+  "odds": 25,
+  "tiers": [
+   {
+    "id": "essence_bag_small",
+    "cap": 8,
+    "level": 20
+   },
+   {
+    "id": "essence_bag_medium",
+    "cap": 12,
+    "level": 35
+   },
+   {
+    "id": "essence_bag_large",
+    "cap": 17,
+    "level": 50
+   },
+   {
+    "id": "essence_bag_huge",
+    "cap": 22,
+    "level": 65
+   },
+   {
+    "id": "essence_bag_colossal",
+    "cap": 28,
+    "level": 80
+   }
+  ]
+ }
+}

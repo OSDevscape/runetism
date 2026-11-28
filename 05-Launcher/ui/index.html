@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runetism Launcher</title>
+<style>
+:root{--bg:#18130e;--card:#241e14;--line:#4a3d28;--gold:#e3b341;--txt:#eee4d0;--mut:#a89a80;--ok:#6fcf6f;--bad:#f27a6a}
+@media (prefers-color-scheme:light){:root{--bg:#f3ead8;--card:#fff8ea;--line:#cdbb94;--gold:#9a6b00;--txt:#2b2113;--mut:#6f5f43;--ok:#2a8a2a;--bad:#b3261e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,Segoe UI,sans-serif;display:flex;justify-content:center;padding:20px 16px}
+main{width:100%;max-width:640px}h1{margin:0;font-size:28px;color:var(--gold)}.sub{color:var(--mut);margin:2px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:8px 14px}button:hover{border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}
+button.play{background:var(--gold);color:#201a0e;border-color:var(--gold);font-weight:700;font-size:20px;padding:14px 34px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut);margin-right:6px}.dot.on{background:var(--ok)}
+.muted{color:var(--mut)}.bad{color:var(--bad)}.ok{color:var(--ok)}h2{margin:0 0 8px;font-size:16px;color:var(--gold)}
+pre{margin:8px 0 0;max-height:190px;overflow:auto;background:#0006;border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+details summary{cursor:pointer;color:var(--gold)}small{color:var(--mut)}
+</style></head><body><main>
+<h1>Runetism</h1><div class="sub">Launcher · <span id="ver">…</span></div>
+<div class="card"><div class="row"><button class="play" id="play">▶ Play</button><div class="grow"><div><span class="dot" id="dot"></span><span id="state">…</span></div><small id="url"></small></div><button id="stop" hidden>Stop server</button></div></div>
+<div class="card"><h2>Updates</h2><div id="upmsg" class="muted">Checking…</div>
+<div class="row" style="margin-top:10px"><button id="check">Check for updates</button><button id="upd" hidden>Update now</button><button id="rb" hidden>Go back to the previous version</button></div>
+<details style="margin-top:12px"><summary>Install an update from a zip file</summary><p class="muted" style="margin:8px 0">Pick a <b>Runetism-…zip</b> you downloaded. Your saves and passwords file are never touched.</p>
+<input type="file" id="zip" accept=".zip"> <button id="zipgo" disabled>Install it</button></details>
+<pre id="jobl" hidden></pre></div>
+<div class="card"><div class="row"><div class="grow"><h2 style="margin:0">Your saves</h2><small id="saves"></small></div><button id="folder">Open folder</button></div></div>
+<div class="card"><details><summary>Server log</summary><pre id="log"></pre></details></div>
+<div class="row"><button id="quit">Quit launcher</button><small>Closing this tab does not stop the game. Use Quit when you are done.</small></div>
+</main><script>
+const $=(i)=>document.getElementById(i);const api=async(p,o={})=>{const r=await fetch('/api/'+p,{method:o.m||'GET',headers:{'x-launcher':'1'},body:o.body});return r.json()};
+let busy=false;
+const draw=(s)=>{$('ver').textContent='version '+s.version+(s.installed?'':' (source folder)');
+ const on=s.server!=='stopped';$('dot').className='dot'+(on?' on':'');$('state').textContent=s.server==='running'?'Game server is running':s.server==='external'?'A game server is already running':'Game server is stopped';$('url').textContent=on?s.url:'';
+ $('stop').hidden=s.server!=='running';$('play').disabled=busy||s.job.busy;
+ const u=s.update;let m='';$('upd').hidden=!u.available;
+ if(s.job.busy)m='Working… please wait.';else if(!u.configured)m='No update address is set. You can still install an update from a zip file below.';else if(u.error)m='Could not check: '+u.error;else if(!u.checked)m='Checking…';else if(u.available)m='New version <b class="ok">'+u.latest+'</b> is ready.'+(u.notes?'<br><small>'+u.notes.replace(/</g,'&lt;')+'</small>':'');else m='You have the newest version.';
+ $('upmsg').innerHTML=m;$('upd').disabled=s.job.busy;$('rb').hidden=!s.canRollback;$('rb').disabled=s.job.busy;$('zipgo').disabled=s.job.busy||!$('zip').files.length;
+ const jl=$('jobl');jl.hidden=!s.job.lines.length;jl.textContent=s.job.lines.join('\n')+(s.job.error?'\n'+s.job.error:'');$('saves').textContent=s.savesDir;
+ const lg=$('log');const stick=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-20;lg.textContent=s.log.join('\n');if(stick)lg.scrollTop=lg.scrollHeight;};
+const poll=async()=>{try{draw(await api('status'))}catch{$('state').textContent='Launcher is not running'}};
+$('play').onclick=async()=>{busy=true;$('state').textContent='Starting…';try{draw(await api('play',{m:'POST'}))}finally{busy=false}};
+$('stop').onclick=async()=>draw(await api('stop',{m:'POST'}));
+$('check').onclick=async()=>{$('upmsg').textContent='Checking…';draw(await api('check',{m:'POST'}))};
+$('upd').onclick=async()=>{await api('update',{m:'POST'});poll()};
+$('rb').onclick=async()=>{if(confirm('Go back to the previous game version? Your saves stay as they are.'))draw(await api('rollback',{m:'POST'}))};
+$('zip').onchange=()=>{$('zipgo').disabled=!$('zip').files.length};
+$('zipgo').onclick=async()=>{const f=$('zip').files[0];if(!f)return;await api('update-file',{m:'POST',body:f});poll()};
+$('folder').onclick=()=>api('open-saves',{m:'POST'});
+$('quit').onclick=async()=>{if(confirm('Stop the game server and close the launcher?')){await api('quit',{m:'POST'});document.body.innerHTML='<p style="padding:30px">Launcher closed. You can close this tab.</p>'}};
+poll();setInterval(poll,1500);
+</script></body></html>

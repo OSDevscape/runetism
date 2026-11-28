@@ -1,0 +1,3211 @@
+[
+ {
+  "id": "marsh_skitter",
+  "name": "Marsh Skitter",
+  "level": 2,
+  "hp": 6,
+  "attack": 2,
+  "strength": 2,
+  "defence": 1,
+  "atkBonus": 0,
+  "strBonus": 0,
+  "defBonus": 0,
+  "speed": 4,
+  "aggressive": false,
+  "respawnTicks": 25,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 2,
+    "max": 8,
+    "chance": 0.8
+   },
+   {
+    "item": "bone",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 1
+ },
+ {
+  "id": "thornhide_boar",
+  "name": "Thornhide Boar",
+  "level": 6,
+  "hp": 18,
+  "attack": 5,
+  "strength": 6,
+  "defence": 4,
+  "atkBonus": 0,
+  "strBonus": 2,
+  "defBonus": 0,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 30,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 5,
+    "max": 20,
+    "chance": 0.9
+   },
+   {
+    "item": "boar_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 1,
+    "chance": 0.6
+   },
+   {
+    "item": "raw_boar_meat",
+    "min": 1,
+    "max": 2,
+    "chance": 0.9
+   }
+  ],
+  "maxHit": 3
+ },
+ {
+  "id": "cellar_gnawer",
+  "name": "Cellar Gnawer",
+  "level": 10,
+  "hp": 28,
+  "attack": 9,
+  "strength": 10,
+  "defence": 8,
+  "atkBonus": 4,
+  "strBonus": 4,
+  "defBonus": 4,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 35,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 12,
+    "max": 40,
+    "chance": 0.9
+   },
+   {
+    "item": "gnawer_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "iron_ore",
+    "min": 1,
+    "max": 1,
+    "chance": 0.2
+   },
+   {
+    "item": "wool_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 5
+ },
+ {
+  "id": "ashbone_walker",
+  "name": "Ashbone Walker",
+  "level": 18,
+  "hp": 55,
+  "attack": 18,
+  "strength": 18,
+  "defence": 16,
+  "atkBonus": 10,
+  "strBonus": 10,
+  "defBonus": 12,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 50,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 30,
+    "max": 90,
+    "chance": 1.0
+   },
+   {
+    "item": "ashbone",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "iron_bar",
+    "min": 1,
+    "max": 1,
+    "chance": 0.12
+   }
+  ],
+  "maxHit": 8
+ },
+ {
+  "id": "hollow_warden",
+  "name": "Hollow Warden",
+  "level": 30,
+  "hp": 130,
+  "attack": 26,
+  "strength": 32,
+  "defence": 22,
+  "atkBonus": 12,
+  "strBonus": 14,
+  "defBonus": 12,
+  "speed": 6,
+  "aggressive": true,
+  "respawnTicks": 200,
+  "xpMult": 1.5,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 200,
+    "max": 500,
+    "chance": 1.0
+   },
+   {
+    "item": "warden_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "iron_bar",
+    "min": 2,
+    "max": 4,
+    "chance": 1.0
+   },
+   {
+    "item": "wardens_edge",
+    "min": 1,
+    "max": 1,
+    "chance": 0.12
+   }
+  ],
+  "maxHit": 9
+ },
+ {
+  "id": "mire_leech",
+  "name": "Mire Leech",
+  "level": 12,
+  "hp": 34,
+  "attack": 11,
+  "strength": 11,
+  "defence": 9,
+  "atkBonus": 4,
+  "strBonus": 4,
+  "defBonus": 4,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 40,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 8,
+    "max": 18,
+    "chance": 0.9
+   },
+   {
+    "item": "leech_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 5
+ },
+ {
+  "id": "gloom_bat",
+  "name": "Gloom Bat",
+  "level": 16,
+  "hp": 40,
+  "attack": 16,
+  "strength": 15,
+  "defence": 12,
+  "atkBonus": 8,
+  "strBonus": 8,
+  "defBonus": 8,
+  "speed": 3,
+  "aggressive": true,
+  "respawnTicks": 45,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 12,
+    "max": 26,
+    "chance": 0.9
+   },
+   {
+    "item": "bat_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 6
+ },
+ {
+  "id": "crypt_spider",
+  "name": "Crypt Spider",
+  "level": 22,
+  "hp": 70,
+  "attack": 22,
+  "strength": 22,
+  "defence": 20,
+  "atkBonus": 14,
+  "strBonus": 14,
+  "defBonus": 14,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 55,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 20,
+    "max": 40,
+    "chance": 0.9
+   },
+   {
+    "item": "spider_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   },
+   {
+    "item": "spidersilk_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 10
+ },
+ {
+  "id": "rust_golem",
+  "name": "Rust Golem",
+  "level": 26,
+  "hp": 100,
+  "attack": 24,
+  "strength": 28,
+  "defence": 30,
+  "atkBonus": 12,
+  "strBonus": 16,
+  "defBonus": 22,
+  "speed": 6,
+  "aggressive": true,
+  "respawnTicks": 60,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 28,
+    "max": 54,
+    "chance": 0.9
+   },
+   {
+    "item": "golem_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "iron_bar",
+    "min": 1,
+    "max": 2,
+    "chance": 0.5
+   }
+  ],
+  "maxHit": 12
+ },
+ {
+  "id": "wraith_acolyte",
+  "name": "Wraith Acolyte",
+  "level": 34,
+  "hp": 95,
+  "attack": 34,
+  "strength": 34,
+  "defence": 28,
+  "atkBonus": 20,
+  "strBonus": 20,
+  "defBonus": 18,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 70,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 40,
+    "max": 80,
+    "chance": 0.9
+   },
+   {
+    "item": "wraith_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "emerald",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   },
+   {
+    "item": "wraithcloth_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 13
+ },
+ {
+  "id": "stone_gargoyle",
+  "name": "Stone Gargoyle",
+  "level": 38,
+  "hp": 140,
+  "attack": 38,
+  "strength": 38,
+  "defence": 40,
+  "atkBonus": 20,
+  "strBonus": 22,
+  "defBonus": 30,
+  "speed": 6,
+  "aggressive": true,
+  "respawnTicks": 80,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 55,
+    "max": 100,
+    "chance": 0.9
+   },
+   {
+    "item": "gargoyle_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.04
+   }
+  ],
+  "maxHit": 15
+ },
+ {
+  "id": "ember_knight",
+  "name": "Ember Knight",
+  "level": 44,
+  "hp": 170,
+  "attack": 44,
+  "strength": 46,
+  "defence": 40,
+  "atkBonus": 28,
+  "strBonus": 30,
+  "defBonus": 28,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 90,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 70,
+    "max": 130,
+    "chance": 0.9
+   },
+   {
+    "item": "ember_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "emberweave_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 18
+ },
+ {
+  "id": "void_stalker",
+  "name": "Void Stalker",
+  "level": 50,
+  "hp": 200,
+  "attack": 52,
+  "strength": 52,
+  "defence": 44,
+  "atkBonus": 34,
+  "strBonus": 36,
+  "defBonus": 30,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 100,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 90,
+    "max": 170,
+    "chance": 0.9
+   },
+   {
+    "item": "void_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.04
+   }
+  ],
+  "maxHit": 20
+ },
+ {
+  "id": "reed_hopper",
+  "name": "Reed Hopper",
+  "level": 4,
+  "hp": 14,
+  "attack": 3,
+  "strength": 3,
+  "defence": 4,
+  "atkBonus": 0,
+  "strBonus": 0,
+  "defBonus": 0,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 34,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 6,
+    "max": 14,
+    "chance": 0.9
+   },
+   {
+    "item": "hopper_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 3
+ },
+ {
+  "id": "thorn_wolf",
+  "name": "Thorn Wolf",
+  "level": 8,
+  "hp": 30,
+  "attack": 7,
+  "strength": 7,
+  "defence": 7,
+  "atkBonus": 0,
+  "strBonus": 0,
+  "defBonus": 0,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 38,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 11,
+    "max": 27,
+    "chance": 0.9
+   },
+   {
+    "item": "wolf_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "wolf_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 4
+ },
+ {
+  "id": "cinder_imp",
+  "name": "Cinder Imp",
+  "level": 14,
+  "hp": 54,
+  "attack": 15,
+  "strength": 15,
+  "defence": 13,
+  "atkBonus": 3,
+  "strBonus": 3,
+  "defBonus": 3,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 44,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 20,
+    "max": 48,
+    "chance": 0.9
+   },
+   {
+    "item": "imp_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 6
+ },
+ {
+  "id": "basin_bandit",
+  "name": "Basin Bandit",
+  "level": 20,
+  "hp": 78,
+  "attack": 21,
+  "strength": 21,
+  "defence": 18,
+  "atkBonus": 8,
+  "strBonus": 8,
+  "defBonus": 7,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 50,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 28,
+    "max": 68,
+    "chance": 0.9
+   },
+   {
+    "item": "bandit_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cotton_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 9
+ },
+ {
+  "id": "hollow_ghoul",
+  "name": "Hollow Ghoul",
+  "level": 24,
+  "hp": 94,
+  "attack": 25,
+  "strength": 25,
+  "defence": 22,
+  "atkBonus": 12,
+  "strBonus": 13,
+  "defBonus": 11,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 54,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 34,
+    "max": 82,
+    "chance": 0.9
+   },
+   {
+    "item": "ghoul_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 10
+ },
+ {
+  "id": "ridge_ogre",
+  "name": "Ridge Ogre",
+  "level": 28,
+  "hp": 110,
+  "attack": 29,
+  "strength": 29,
+  "defence": 25,
+  "atkBonus": 15,
+  "strBonus": 16,
+  "defBonus": 14,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 58,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 39,
+    "max": 95,
+    "chance": 0.9
+   },
+   {
+    "item": "ogre_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "emerald",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "ogre_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 12
+ },
+ {
+  "id": "barrow_wight",
+  "name": "Barrow Wight",
+  "level": 32,
+  "hp": 126,
+  "attack": 33,
+  "strength": 33,
+  "defence": 29,
+  "atkBonus": 19,
+  "strBonus": 20,
+  "defBonus": 17,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 62,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 45,
+    "max": 109,
+    "chance": 0.9
+   },
+   {
+    "item": "wight_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "emerald",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 13
+ },
+ {
+  "id": "iron_revenant",
+  "name": "Iron Revenant",
+  "level": 36,
+  "hp": 142,
+  "attack": 37,
+  "strength": 37,
+  "defence": 32,
+  "atkBonus": 22,
+  "strBonus": 23,
+  "defBonus": 20,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 66,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 50,
+    "max": 122,
+    "chance": 0.9
+   },
+   {
+    "item": "revenant_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 15
+ },
+ {
+  "id": "pale_stalker",
+  "name": "Pale Stalker",
+  "level": 40,
+  "hp": 158,
+  "attack": 42,
+  "strength": 42,
+  "defence": 36,
+  "atkBonus": 26,
+  "strBonus": 27,
+  "defBonus": 23,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 70,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 56,
+    "max": 136,
+    "chance": 0.9
+   },
+   {
+    "item": "stalker_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "stalker_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 16
+ },
+ {
+  "id": "cinder_drake",
+  "name": "Cinder Drake",
+  "level": 47,
+  "hp": 186,
+  "attack": 49,
+  "strength": 49,
+  "defence": 42,
+  "atkBonus": 31,
+  "strBonus": 33,
+  "defBonus": 28,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 77,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 66,
+    "max": 160,
+    "chance": 0.9
+   },
+   {
+    "item": "drake_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "drake_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 19
+ },
+ {
+  "id": "frost_banshee",
+  "name": "Frost Banshee",
+  "level": 53,
+  "hp": 210,
+  "attack": 55,
+  "strength": 55,
+  "defence": 48,
+  "atkBonus": 37,
+  "strBonus": 39,
+  "defBonus": 33,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 83,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 74,
+    "max": 180,
+    "chance": 0.9
+   },
+   {
+    "item": "banshee_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "frostsilk_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 21
+ },
+ {
+  "id": "blight_hound",
+  "name": "Blight Hound",
+  "level": 56,
+  "hp": 222,
+  "attack": 58,
+  "strength": 58,
+  "defence": 50,
+  "atkBonus": 39,
+  "strBonus": 41,
+  "defBonus": 35,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 86,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 78,
+    "max": 190,
+    "chance": 0.9
+   },
+   {
+    "item": "hound_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "hound_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 22
+ },
+ {
+  "id": "obsidian_guard",
+  "name": "Obsidian Guard",
+  "level": 60,
+  "hp": 238,
+  "attack": 62,
+  "strength": 62,
+  "defence": 54,
+  "atkBonus": 42,
+  "strBonus": 44,
+  "defBonus": 38,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 90,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 84,
+    "max": 204,
+    "chance": 0.9
+   },
+   {
+    "item": "obsidian_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 24
+ },
+ {
+  "id": "crypt_lord",
+  "name": "Crypt Lord",
+  "level": 64,
+  "hp": 254,
+  "attack": 67,
+  "strength": 67,
+  "defence": 58,
+  "atkBonus": 46,
+  "strBonus": 48,
+  "defBonus": 41,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 94,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 90,
+    "max": 218,
+    "chance": 0.9
+   },
+   {
+    "item": "cryptlord_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "moonstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 25
+ },
+ {
+  "id": "storm_harpy",
+  "name": "Storm Harpy",
+  "level": 68,
+  "hp": 270,
+  "attack": 71,
+  "strength": 71,
+  "defence": 61,
+  "atkBonus": 49,
+  "strBonus": 51,
+  "defBonus": 44,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 98,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 95,
+    "max": 231,
+    "chance": 0.9
+   },
+   {
+    "item": "harpy_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "moonstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "harpy_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   },
+   {
+    "item": "stormsilk_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 27
+ },
+ {
+  "id": "magma_beast",
+  "name": "Magma Beast",
+  "level": 72,
+  "hp": 286,
+  "attack": 75,
+  "strength": 75,
+  "defence": 65,
+  "atkBonus": 53,
+  "strBonus": 56,
+  "defBonus": 48,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 102,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 101,
+    "max": 245,
+    "chance": 0.9
+   },
+   {
+    "item": "magma_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sunstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "magma_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 28
+ },
+ {
+  "id": "dusk_reaper",
+  "name": "Dusk Reaper",
+  "level": 76,
+  "hp": 302,
+  "attack": 79,
+  "strength": 79,
+  "defence": 68,
+  "atkBonus": 56,
+  "strBonus": 59,
+  "defBonus": 50,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 106,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 106,
+    "max": 258,
+    "chance": 0.9
+   },
+   {
+    "item": "reaper_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sunstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "duskweave_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 30
+ },
+ {
+  "id": "bone_colossus",
+  "name": "Bone Colossus",
+  "level": 80,
+  "hp": 318,
+  "attack": 83,
+  "strength": 83,
+  "defence": 72,
+  "atkBonus": 60,
+  "strBonus": 63,
+  "defBonus": 54,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 110,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 112,
+    "max": 272,
+    "chance": 0.9
+   },
+   {
+    "item": "colossus_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "starstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 31
+ },
+ {
+  "id": "star_phantom",
+  "name": "Star Phantom",
+  "level": 84,
+  "hp": 334,
+  "attack": 87,
+  "strength": 87,
+  "defence": 76,
+  "atkBonus": 63,
+  "strBonus": 66,
+  "defBonus": 57,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 114,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 118,
+    "max": 286,
+    "chance": 0.9
+   },
+   {
+    "item": "phantom_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "starstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "starweave_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 33
+ },
+ {
+  "id": "dread_knight",
+  "name": "Dread Knight",
+  "level": 88,
+  "hp": 350,
+  "attack": 92,
+  "strength": 92,
+  "defence": 79,
+  "atkBonus": 66,
+  "strBonus": 69,
+  "defBonus": 59,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 118,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 123,
+    "max": 299,
+    "chance": 0.9
+   },
+   {
+    "item": "dread_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "voidstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 34
+ },
+ {
+  "id": "abyss_serpent",
+  "name": "Abyss Serpent",
+  "level": 92,
+  "hp": 366,
+  "attack": 96,
+  "strength": 96,
+  "defence": 83,
+  "atkBonus": 70,
+  "strBonus": 74,
+  "defBonus": 63,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 122,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 129,
+    "max": 313,
+    "chance": 0.9
+   },
+   {
+    "item": "serpent_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "voidstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "serpent_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 36
+ },
+ {
+  "id": "elder_wraith",
+  "name": "Elder Wraith",
+  "level": 96,
+  "hp": 382,
+  "attack": 100,
+  "strength": 100,
+  "defence": 86,
+  "atkBonus": 73,
+  "strBonus": 77,
+  "defBonus": 66,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 126,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 134,
+    "max": 326,
+    "chance": 0.9
+   },
+   {
+    "item": "elder_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "dawnstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 37
+ },
+ {
+  "id": "hollow_king",
+  "name": "The Hollow King",
+  "level": 99,
+  "hp": 1182,
+  "attack": 103,
+  "strength": 103,
+  "defence": 89,
+  "atkBonus": 76,
+  "strBonus": 80,
+  "defBonus": 68,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 600,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 139,
+    "max": 337,
+    "chance": 0.9
+   },
+   {
+    "item": "king_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "dawnstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 45
+ },
+ {
+  "id": "mud_crawler",
+  "name": "Mud Crawler",
+  "level": 3,
+  "hp": 10,
+  "attack": 2,
+  "strength": 2,
+  "defence": 2,
+  "atkBonus": 1,
+  "strBonus": 1,
+  "defBonus": 1,
+  "speed": 4,
+  "aggressive": false,
+  "respawnTicks": 30,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 3,
+    "max": 12,
+    "chance": 0.8
+   },
+   {
+    "item": "mud_crawler_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 2
+ },
+ {
+  "id": "dusk_moth",
+  "name": "Dusk Moth",
+  "level": 5,
+  "hp": 16,
+  "attack": 4,
+  "strength": 4,
+  "defence": 4,
+  "atkBonus": 1,
+  "strBonus": 1,
+  "defBonus": 1,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 32,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 8,
+    "max": 18,
+    "chance": 0.9
+   },
+   {
+    "item": "dusk_moth_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 3
+ },
+ {
+  "id": "tunnel_rat",
+  "name": "Tunnel Rat",
+  "level": 7,
+  "hp": 24,
+  "attack": 6,
+  "strength": 6,
+  "defence": 6,
+  "atkBonus": 1,
+  "strBonus": 1,
+  "defBonus": 1,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 34,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 6,
+    "max": 23,
+    "chance": 0.9
+   },
+   {
+    "item": "tunnel_rat_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 1,
+    "chance": 0.6
+   },
+   {
+    "item": "raw_boar_meat",
+    "min": 1,
+    "max": 2,
+    "chance": 0.9
+   }
+  ],
+  "maxHit": 4
+ },
+ {
+  "id": "root_creeper",
+  "name": "Root Creeper",
+  "level": 9,
+  "hp": 29,
+  "attack": 8,
+  "strength": 8,
+  "defence": 8,
+  "atkBonus": 2,
+  "strBonus": 2,
+  "defBonus": 2,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 36,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 12,
+    "max": 30,
+    "chance": 0.9
+   },
+   {
+    "item": "root_creeper_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "wolf_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 4
+ },
+ {
+  "id": "cave_slime",
+  "name": "Cave Slime",
+  "level": 11,
+  "hp": 31,
+  "attack": 10,
+  "strength": 10,
+  "defence": 8,
+  "atkBonus": 4,
+  "strBonus": 4,
+  "defBonus": 4,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 38,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 13,
+    "max": 44,
+    "chance": 0.9
+   },
+   {
+    "item": "cave_slime_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "iron_ore",
+    "min": 1,
+    "max": 1,
+    "chance": 0.2
+   },
+   {
+    "item": "wool_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 5
+ },
+ {
+  "id": "bone_rattler",
+  "name": "Bone Rattler",
+  "level": 13,
+  "hp": 44,
+  "attack": 13,
+  "strength": 13,
+  "defence": 11,
+  "atkBonus": 4,
+  "strBonus": 4,
+  "defBonus": 4,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 42,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 9,
+    "max": 20,
+    "chance": 0.9
+   },
+   {
+    "item": "bone_rattler_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 6
+ },
+ {
+  "id": "gravel_imp",
+  "name": "Gravel Imp",
+  "level": 15,
+  "hp": 47,
+  "attack": 16,
+  "strength": 15,
+  "defence": 12,
+  "atkBonus": 6,
+  "strBonus": 6,
+  "defBonus": 6,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 44,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 21,
+    "max": 51,
+    "chance": 0.9
+   },
+   {
+    "item": "gravel_imp_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 6
+ },
+ {
+  "id": "web_lurker",
+  "name": "Web Lurker",
+  "level": 17,
+  "hp": 48,
+  "attack": 17,
+  "strength": 16,
+  "defence": 14,
+  "atkBonus": 9,
+  "strBonus": 9,
+  "defBonus": 10,
+  "speed": 3,
+  "aggressive": true,
+  "respawnTicks": 48,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 13,
+    "max": 28,
+    "chance": 0.9
+   },
+   {
+    "item": "web_lurker_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "maxHit": 7
+ },
+ {
+  "id": "mine_phantom",
+  "name": "Mine Phantom",
+  "level": 19,
+  "hp": 66,
+  "attack": 20,
+  "strength": 20,
+  "defence": 17,
+  "atkBonus": 9,
+  "strBonus": 9,
+  "defBonus": 10,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 50,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 32,
+    "max": 95,
+    "chance": 1.0
+   },
+   {
+    "item": "mine_phantom_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "iron_bar",
+    "min": 1,
+    "max": 1,
+    "chance": 0.12
+   }
+  ],
+  "maxHit": 8
+ },
+ {
+  "id": "lantern_ghoul",
+  "name": "Lantern Ghoul",
+  "level": 21,
+  "hp": 74,
+  "attack": 22,
+  "strength": 22,
+  "defence": 19,
+  "atkBonus": 11,
+  "strBonus": 11,
+  "defBonus": 10,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 52,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 29,
+    "max": 71,
+    "chance": 0.9
+   },
+   {
+    "item": "lantern_ghoul_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cotton_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 10
+ },
+ {
+  "id": "stone_beetle",
+  "name": "Stone Beetle",
+  "level": 23,
+  "hp": 82,
+  "attack": 24,
+  "strength": 24,
+  "defence": 21,
+  "atkBonus": 13,
+  "strBonus": 14,
+  "defBonus": 12,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 54,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 21,
+    "max": 42,
+    "chance": 0.9
+   },
+   {
+    "item": "stone_beetle_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   },
+   {
+    "item": "spidersilk_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 10
+ },
+ {
+  "id": "ink_stalker",
+  "name": "Ink Stalker",
+  "level": 25,
+  "hp": 97,
+  "attack": 24,
+  "strength": 26,
+  "defence": 26,
+  "atkBonus": 12,
+  "strBonus": 14,
+  "defBonus": 16,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 57,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 35,
+    "max": 85,
+    "chance": 0.9
+   },
+   {
+    "item": "ink_stalker_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sapphire",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 11
+ },
+ {
+  "id": "mossback_troll",
+  "name": "Mossback Troll",
+  "level": 27,
+  "hp": 105,
+  "attack": 26,
+  "strength": 28,
+  "defence": 28,
+  "atkBonus": 14,
+  "strBonus": 16,
+  "defBonus": 18,
+  "speed": 6,
+  "aggressive": true,
+  "respawnTicks": 59,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 29,
+    "max": 56,
+    "chance": 0.9
+   },
+   {
+    "item": "mossback_troll_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "iron_bar",
+    "min": 1,
+    "max": 2,
+    "chance": 0.5
+   }
+  ],
+  "maxHit": 12
+ },
+ {
+  "id": "candle_wraith",
+  "name": "Candle Wraith",
+  "level": 29,
+  "hp": 114,
+  "attack": 30,
+  "strength": 30,
+  "defence": 26,
+  "atkBonus": 16,
+  "strBonus": 17,
+  "defBonus": 15,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 59,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 40,
+    "max": 98,
+    "chance": 0.9
+   },
+   {
+    "item": "candle_wraith_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "emerald",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "ogre_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 12
+ },
+ {
+  "id": "tomb_scarab",
+  "name": "Tomb Scarab",
+  "level": 31,
+  "hp": 122,
+  "attack": 32,
+  "strength": 32,
+  "defence": 28,
+  "atkBonus": 18,
+  "strBonus": 19,
+  "defBonus": 16,
+  "speed": 5,
+  "aggressive": false,
+  "respawnTicks": 61,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 43,
+    "max": 105,
+    "chance": 0.9
+   },
+   {
+    "item": "tomb_scarab_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "emerald",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "ogre_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 13
+ },
+ {
+  "id": "salt_revenant",
+  "name": "Salt Revenant",
+  "level": 33,
+  "hp": 110,
+  "attack": 34,
+  "strength": 34,
+  "defence": 28,
+  "atkBonus": 20,
+  "strBonus": 20,
+  "defBonus": 18,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 66,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 46,
+    "max": 112,
+    "chance": 0.9
+   },
+   {
+    "item": "salt_revenant_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "emerald",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 13
+ },
+ {
+  "id": "pit_howler",
+  "name": "Pit Howler",
+  "level": 35,
+  "hp": 118,
+  "attack": 36,
+  "strength": 36,
+  "defence": 30,
+  "atkBonus": 21,
+  "strBonus": 22,
+  "defBonus": 19,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 68,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 41,
+    "max": 82,
+    "chance": 0.9
+   },
+   {
+    "item": "pit_howler_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "emerald",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   },
+   {
+    "item": "wraithcloth_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 14
+ },
+ {
+  "id": "hollow_mimic",
+  "name": "Hollow Mimic",
+  "level": 37,
+  "hp": 141,
+  "attack": 38,
+  "strength": 38,
+  "defence": 36,
+  "atkBonus": 21,
+  "strBonus": 22,
+  "defBonus": 25,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 73,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 51,
+    "max": 125,
+    "chance": 0.9
+   },
+   {
+    "item": "hollow_mimic_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   }
+  ],
+  "maxHit": 15
+ },
+ {
+  "id": "ash_gorger",
+  "name": "Ash Gorger",
+  "level": 39,
+  "hp": 149,
+  "attack": 40,
+  "strength": 40,
+  "defence": 38,
+  "atkBonus": 23,
+  "strBonus": 24,
+  "defBonus": 26,
+  "speed": 6,
+  "aggressive": true,
+  "respawnTicks": 75,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 56,
+    "max": 103,
+    "chance": 0.9
+   },
+   {
+    "item": "ash_gorger_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.04
+   }
+  ],
+  "maxHit": 16
+ },
+ {
+  "id": "rime_crawler",
+  "name": "Rime Crawler",
+  "level": 42,
+  "hp": 164,
+  "attack": 43,
+  "strength": 44,
+  "defence": 38,
+  "atkBonus": 27,
+  "strBonus": 28,
+  "defBonus": 26,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 80,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 59,
+    "max": 143,
+    "chance": 0.9
+   },
+   {
+    "item": "rime_crawler_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "stalker_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 17
+ },
+ {
+  "id": "smoke_wisp",
+  "name": "Smoke Wisp",
+  "level": 45,
+  "hp": 175,
+  "attack": 46,
+  "strength": 47,
+  "defence": 41,
+  "atkBonus": 29,
+  "strBonus": 31,
+  "defBonus": 28,
+  "speed": 5,
+  "aggressive": true,
+  "respawnTicks": 86,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 72,
+    "max": 133,
+    "chance": 0.9
+   },
+   {
+    "item": "smoke_wisp_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "emberweave_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 18
+ },
+ {
+  "id": "basalt_brute",
+  "name": "Basalt Brute",
+  "level": 48,
+  "hp": 191,
+  "attack": 50,
+  "strength": 50,
+  "defence": 43,
+  "atkBonus": 32,
+  "strBonus": 34,
+  "defBonus": 29,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 85,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 67,
+    "max": 163,
+    "chance": 0.9
+   },
+   {
+    "item": "basalt_brute_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "ruby",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "drake_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 19
+ },
+ {
+  "id": "gale_specter",
+  "name": "Gale Specter",
+  "level": 51,
+  "hp": 203,
+  "attack": 53,
+  "strength": 53,
+  "defence": 45,
+  "atkBonus": 35,
+  "strBonus": 37,
+  "defBonus": 31,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 94,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 92,
+    "max": 173,
+    "chance": 0.9
+   },
+   {
+    "item": "gale_specter_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.04
+   }
+  ],
+  "maxHit": 20
+ },
+ {
+  "id": "crystal_stalker",
+  "name": "Crystal Stalker",
+  "level": 54,
+  "hp": 214,
+  "attack": 56,
+  "strength": 56,
+  "defence": 49,
+  "atkBonus": 38,
+  "strBonus": 40,
+  "defBonus": 34,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 84,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 75,
+    "max": 183,
+    "chance": 0.9
+   },
+   {
+    "item": "crystal_stalker_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "frostsilk_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 21
+ },
+ {
+  "id": "venom_weaver",
+  "name": "Venom Weaver",
+  "level": 58,
+  "hp": 230,
+  "attack": 60,
+  "strength": 60,
+  "defence": 52,
+  "atkBonus": 40,
+  "strBonus": 42,
+  "defBonus": 36,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 88,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 81,
+    "max": 197,
+    "chance": 0.9
+   },
+   {
+    "item": "venom_weaver_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "hound_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 23
+ },
+ {
+  "id": "thunder_hound",
+  "name": "Thunder Hound",
+  "level": 62,
+  "hp": 246,
+  "attack": 64,
+  "strength": 64,
+  "defence": 56,
+  "atkBonus": 44,
+  "strBonus": 46,
+  "defBonus": 40,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 92,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 87,
+    "max": 211,
+    "chance": 0.9
+   },
+   {
+    "item": "thunder_hound_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "diamond",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 24
+ },
+ {
+  "id": "obsidian_wyrm",
+  "name": "Obsidian Wyrm",
+  "level": 66,
+  "hp": 262,
+  "attack": 69,
+  "strength": 69,
+  "defence": 60,
+  "atkBonus": 48,
+  "strBonus": 50,
+  "defBonus": 42,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 96,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 93,
+    "max": 225,
+    "chance": 0.9
+   },
+   {
+    "item": "obsidian_wyrm_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "moonstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 26
+ },
+ {
+  "id": "night_gaunt",
+  "name": "Night Gaunt",
+  "level": 70,
+  "hp": 278,
+  "attack": 73,
+  "strength": 73,
+  "defence": 63,
+  "atkBonus": 51,
+  "strBonus": 54,
+  "defBonus": 46,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 100,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 98,
+    "max": 238,
+    "chance": 0.9
+   },
+   {
+    "item": "night_gaunt_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "moonstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "harpy_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   },
+   {
+    "item": "stormsilk_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 28
+ },
+ {
+  "id": "plague_bearer",
+  "name": "Plague Bearer",
+  "level": 74,
+  "hp": 294,
+  "attack": 77,
+  "strength": 77,
+  "defence": 66,
+  "atkBonus": 54,
+  "strBonus": 58,
+  "defBonus": 49,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 104,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 104,
+    "max": 252,
+    "chance": 0.9
+   },
+   {
+    "item": "plague_bearer_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sunstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "magma_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 29
+ },
+ {
+  "id": "soul_reaver",
+  "name": "Soul Reaver",
+  "level": 78,
+  "hp": 310,
+  "attack": 81,
+  "strength": 81,
+  "defence": 70,
+  "atkBonus": 58,
+  "strBonus": 61,
+  "defBonus": 52,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 108,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 109,
+    "max": 265,
+    "chance": 0.9
+   },
+   {
+    "item": "soul_reaver_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "sunstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "duskweave_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 30
+ },
+ {
+  "id": "ember_tyrant",
+  "name": "Ember Tyrant",
+  "level": 82,
+  "hp": 326,
+  "attack": 85,
+  "strength": 85,
+  "defence": 74,
+  "atkBonus": 62,
+  "strBonus": 64,
+  "defBonus": 56,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 112,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 115,
+    "max": 279,
+    "chance": 0.9
+   },
+   {
+    "item": "ember_tyrant_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "starstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 32
+ },
+ {
+  "id": "void_weaver",
+  "name": "Void Weaver",
+  "level": 86,
+  "hp": 342,
+  "attack": 90,
+  "strength": 90,
+  "defence": 78,
+  "atkBonus": 64,
+  "strBonus": 68,
+  "defBonus": 58,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 116,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 121,
+    "max": 293,
+    "chance": 0.9
+   },
+   {
+    "item": "void_weaver_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "starstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "starweave_cloth",
+    "min": 1,
+    "max": 3,
+    "chance": 0.55
+   }
+  ],
+  "maxHit": 34
+ },
+ {
+  "id": "abyss_hunter",
+  "name": "Abyss Hunter",
+  "level": 90,
+  "hp": 358,
+  "attack": 94,
+  "strength": 94,
+  "defence": 81,
+  "atkBonus": 68,
+  "strBonus": 72,
+  "defBonus": 61,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 120,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 126,
+    "max": 306,
+    "chance": 0.9
+   },
+   {
+    "item": "abyss_hunter_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "voidstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 35
+ },
+ {
+  "id": "dread_seraph",
+  "name": "Dread Seraph",
+  "level": 94,
+  "hp": 374,
+  "attack": 98,
+  "strength": 98,
+  "defence": 84,
+  "atkBonus": 72,
+  "strBonus": 76,
+  "defBonus": 64,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 124,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 132,
+    "max": 320,
+    "chance": 0.9
+   },
+   {
+    "item": "dread_seraph_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "voidstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   },
+   {
+    "item": "serpent_hide",
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   }
+  ],
+  "maxHit": 36
+ },
+ {
+  "id": "eclipse_beast",
+  "name": "Eclipse Beast",
+  "level": 97,
+  "hp": 382,
+  "attack": 100,
+  "strength": 100,
+  "defence": 86,
+  "atkBonus": 73,
+  "strBonus": 77,
+  "defBonus": 66,
+  "speed": 4,
+  "aggressive": true,
+  "respawnTicks": 126,
+  "xpMult": 1,
+  "loot": [
+   {
+    "item": "gold",
+    "min": 135,
+    "max": 329,
+    "chance": 0.9
+   },
+   {
+    "item": "eclipse_beast_bones",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "hide",
+    "min": 1,
+    "max": 2,
+    "chance": 0.35
+   },
+   {
+    "item": "dawnstone",
+    "min": 1,
+    "max": 1,
+    "chance": 0.06
+   },
+   {
+    "item": "cosmic_rune",
+    "min": 2,
+    "max": 6,
+    "chance": 0.15
+   }
+  ],
+  "maxHit": 37
+ }
+]

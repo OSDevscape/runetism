@@ -1,0 +1,875 @@
+{
+ "order": [
+  "mage",
+  "slayer",
+  "miner",
+  "woodcutter",
+  "farmer",
+  "fisher",
+  "stylist",
+  "capemaster",
+  "shop",
+  "guildmaster"
+ ],
+ "npcs": {
+  "mage": {
+   "epithet": "Keeper of the First Portal",
+   "age": "Looks about 60; claims \"somewhat older than the lake\"",
+   "origin": "Born in the Saltglass Reaches; trained in the ruined Veyrani college at Vael-Arun",
+   "faction": "None officially — the Lantern Wardens call him \"the Tolerated Mage\"",
+   "voice": "Warm, absent-minded, trails off mid-sentence when a rune hums. Calls everyone \"my dear apprentice\".",
+   "appearance": "Tall and stooped, with a grey-blue robe that never quite stops moving, as if a small wind lives in the hem. Ink on three fingers. His eyes shift colour with whichever rune he touched last.",
+   "summary": "Zephyr stands beside the first stable portal anyone has made since the Sundering. Everything the town knows about runes, he taught them — and everything he has not taught them is the part that worries him.",
+   "background": [
+    "Zephyr was the youngest student ever admitted to the college at Vael-Arun, one of the last places where the old Veyrani art of rune-binding was still taught in whole sentences rather than half-remembered gestures. The college stood on a seam — a crack in the world where raw magic leaks — and the masters believed the seam made them safe, because a place so full of power could never run out of it. They were wrong. The seam did not run out; it rose. On a night the survivors still call the Second Sundering, the leak became a flood, and the college folded inward on itself. Zephyr was in the lower library, copying a damaged page about air runes, and he was one of nine people who walked out. He does not remember the walk. He remembers only that the page he was copying was still in his hand, and that it was now blank except for a single rune that had not been there before.",
+    "He wandered for years, which he calls his 'listening period'. He learned that runes are not objects but agreements: a rune is a promise between a thing and the world that the thing will behave a certain way when named. Air agrees to move. Water agrees to follow. Earth agrees to stay. Fire agrees to hunger. The cosmic rune, he decided, is the agreement that all other agreements can be kept, which is why it is the rune used to enchant: it asks a plain thing to remember that it was once part of something larger. His first great discovery was that essence — the pale, humming stone the miners dig from the Cinderpick hills — is not a material at all but a blank agreement, a promise waiting to be told what it is promising. Carry it to an altar and the altar writes the rest.",
+    "He came to Hollowmere because the lake hums. The first night he camped on its shore he heard, under the ordinary sounds of frogs and wind, a note he had last heard in the lower library at Vael-Arun. He followed it north of the new town to a flat patch of grass where the air tasted of copper, and he dug. Three feet down he struck a ring of Veyrani stone, the lip of an old portal frame, cold and intact. He spent eleven months coaxing it awake. When it finally opened, it did not open onto anywhere he knew. It opened onto the Rune Hub — a vast round chamber under the world with eight sealed doors set around it in a ring. He has since opened every door he could. Two of them, the doors he calls Chaos and Wrath, he opened only after a long argument with himself, and he will not tell anyone what he said to win it.",
+    "Zephyr is generous to a fault. He sells staffs below what the materials cost him, because he considers a mage with no staff a danger to herself and her neighbours. He stores essence for anyone who asks and has never once been shorted a stone. But he is careful about what he teaches. He will happily explain how to bind an air rune to a staff; he goes quiet and finds something to tidy when asked why the Hub has eight doors, not six or seven. The rune list he teaches to apprentices has gaps, and the gaps are deliberate.",
+    "The townspeople think of him as a kindly eccentric. The Lantern Wardens think of him as a risk that happens to be well-behaved. Vex, who has seen what comes out of the deep halls, thinks of him as the only person in Hollowmere who might understand why the monsters are getting stronger the longer his portal stays open. Zephyr has noticed the same correlation and has not yet decided whether it is a coincidence. He has started keeping a chart."
+   ],
+   "personality": [
+    "Curious to the point of recklessness",
+    "Generous, mildly forgetful, easily delighted",
+    "Secretive about anything that frightens him",
+    "Treats every apprentice as a future colleague"
+   ],
+   "goals": [
+    "Learn what the eight doors of the Hub were built for",
+    "Rebuild enough of the Vael-Arun curriculum that it cannot be lost twice",
+    "Find the other eight survivors of the college"
+   ],
+   "fears": [
+    "That the portal is feeding something below",
+    "That the blank-but-for-one-rune page in his pocket was a message, and he has misread it for years"
+   ],
+   "secrets": [
+    "The page from Vael-Arun is a map of the Hub drawn before the Hub was found. He has never told anyone how it got there.",
+    "He sealed a ninth door in the Hub with his own hands. It is not on any list. He doesn't talk about why.",
+    "Chaos and Wrath runes make his hands shake for a day afterwards."
+   ],
+   "relationships": [
+    {
+     "who": "vex",
+     "text": "Respectful, wary. She asks whether the portal draws monsters; he answers honestly that he cannot rule it out."
+    },
+    {
+     "who": "brokk",
+     "text": "Old friends. Brokk mines essence; Zephyr makes it mean something. They argue about whether the essence rocks are natural."
+    },
+    {
+     "who": "quill",
+     "text": "Quill keeps a cape for every master; Zephyr has been quietly asked to serve as her authority on which magic capes are real."
+    },
+    {
+     "who": "marla",
+     "text": "Marla refuses to buy chaos or wrath runes at any price. He has never asked her why."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Ninth Door",
+     "premise": "A cold draught blows from a wall in the Hub where no door is listed. Zephyr asks for a steady hand and a spare cosmic rune.",
+     "steps": [
+      "Bring Zephyr a hundred essence-made runes of each element to calibrate the seam.",
+      "Escort him into the Hub at night, when the eight doors dim and a faint ninth outline can be seen.",
+      "Choose: open it, or help him seal it for good."
+     ],
+     "rewards": "A staff that channels any rune once per day; unlocks the Ninth Room (future altar)."
+    },
+    {
+     "title": "The Page from Vael-Arun",
+     "premise": "The blank page with one rune is slowly regaining text. Each time Zephyr casts a spell near the lake, another line appears.",
+     "steps": [
+      "Collect rubbings of runes from each of the eight rooms.",
+      "Reunite the other survivors of the college, scattered across the regions.",
+      "Read the finished page aloud in the Hub."
+     ],
+     "rewards": "A new rune type; unlocks the college's hidden archive."
+    },
+    {
+     "title": "Portal Fatigue",
+     "premise": "Monsters on the lower dungeon floors are growing bolder. Vex and Zephyr disagree about the cause.",
+     "steps": [
+      "Record kills on three dungeon floors and report the pattern.",
+      "Close the portal for a full day and compare.",
+      "Decide who is right — or whether both are."
+     ],
+     "rewards": "Slayer points and a permanent portal-stability upgrade."
+    }
+   ]
+  },
+  "slayer": {
+   "epithet": "The Last Lantern",
+   "age": "Mid-forties; counts her years in scars",
+   "origin": "Born at Greywell Watch on the Barrowmoor frontier; raised in the Lantern Wardens' training yard",
+   "faction": "Lantern Wardens (resigned, officially; unofficially still carries the lantern)",
+   "voice": "Short sentences, dry, never raises her voice. Her humour is a flat remark you only understand a minute later.",
+   "appearance": "Broad-shouldered under a dark hooded cloak lined with bone-white plates, a pale bone mask pushed up on her forehead, and a lantern at her belt with a flame that burns no matter the weather. A long scar crosses her left palm.",
+   "summary": "Vex hands out the jobs that keep Hollowmere safe and pays in Gold and slayer points. She tells new hunters it is about the bounty. It is not about the bounty.",
+   "background": [
+    "The Lantern Wardens were founded by the Veyrani to keep the deep halls sealed after the First Sundering. Their lanterns were not for light. Each lantern burned a flame that could not be fooled: it guttered when something hollow stood near. Over centuries the order shrank and its purpose blurred until the Wardens became little more than a roadside militia that remembered a motto — 'Hold the light, hold the line' — without remembering what the line was.",
+    "Vex was one of the last trained in the old way. She was eleven when she entered the yard at Greywell and nineteen when she took her lantern. Her first assignment was to the deep halls themselves, the maze-floors beneath the Drowned Cellars, where a six-person patrol went down every month and counted whatever they found. For eight years the patrols found little. Then, in the ninth year, they found a floor that had not existed before — a new maze, laid out in the same pattern as the ones above it, with doors that did not match the plans. A patrol of six went in. Vex came out alone, with the lantern still burning and her left hand cut to the bone, and she has never told anyone what she carried out with her or what she left behind.",
+    "She resigned her commission the following week and took a house in Hollowmere on the edge of the cellars. For a year she did nothing but watch the cellar door. Then a boy came up from the first floor with a Marsh Skitter on his boot and a story about something large moving behind the walls, and Vex realised that every town in the basin was waiting for a hunter that no longer existed. She began writing down the monsters she killed, then the ones others killed, then the ones nobody had yet. The jobs she hands out today are the ledger of that list: each task is a monster she has personally decided is worth counting.",
+    "Her method is quiet. She does not lecture and does not praise. She hands out a task, notes how long it takes, and adjusts the next one by exactly as much as she thinks you can survive. Hunters who ask for harder tasks than they should get a flat look and a slightly easier one. Hunters who deserve harder ones find them waiting, unmentioned, in the next batch. Her bounty is generous because she wants it understood that killing hollow things is work worth paying for, and because the Wardens' treasury, which she still has the key to, has no one else to spend it on.",
+    "She is not cold. She keeps a cup of tea on her desk for every hunter who returns from a long job, and the cups are never the same. She says it is because she keeps losing them. Anyone who has looked at the shelf behind her desk has noticed there are fifteen cups, each different, each unwashed, and each belonging to someone who did not come back."
+   ],
+   "personality": [
+    "Precise, patient, relentlessly fair",
+    "Dry humour used as armour",
+    "Cannot stand being thanked",
+    "Counts everything"
+   ],
+   "goals": [
+    "Keep the count of hollow things accurate",
+    "Train one hunter good enough to take her lantern",
+    "Find out what she brought out of the ninth-year floor"
+   ],
+   "fears": [
+    "That the new floors are not new, and she has simply stopped being able to see the old ones",
+    "That the lantern is the thing the monsters follow"
+   ],
+   "secrets": [
+    "What she carried out of the new floor is a small iron key. It fits no lock in Hollowmere.",
+    "Her flame is not the Wardens' flame. It is the same colour, but it does not flicker near hollow things — it points at them.",
+    "She has been quietly paying for the upkeep of the Warden barracks out of her own pocket for twelve years."
+   ],
+   "relationships": [
+    {
+     "who": "zephyr",
+     "text": "She asks him every month whether the portal can be proven harmless. He answers honestly every month."
+    },
+    {
+     "who": "brokk",
+     "text": "Brokk is the only person she lets sit in her house without being asked to leave."
+    },
+    {
+     "who": "poppy",
+     "text": "Poppy knows what Vex looked like before the scar. Vex pretends otherwise."
+    },
+    {
+     "who": "quill",
+     "text": "Quill keeps a cape for every hunter who dies in the line; Vex visits it twice a year."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Iron Key",
+     "premise": "Vex finally mentions the key. She needs someone she trusts to find the lock.",
+     "steps": [
+      "Check every locked door in the Drowned Cellars floors and report which ones have a keyhole of the right size.",
+      "Ask each other NPC if they recognise the key's maker's mark.",
+      "Open the door."
+     ],
+     "rewards": "Access to a hidden dungeon floor; a rare warden item."
+    },
+    {
+     "title": "Fifteen Cups",
+     "premise": "Each cup on the shelf belongs to a fallen hunter. Vex asks a recruit to learn what happened to one of them.",
+     "steps": [
+      "Choose a cup; find the hunter's last job on the ledger.",
+      "Travel to where the job ended and recover what remains.",
+      "Bring it home; Vex washes the cup, for the first time."
+     ],
+     "rewards": "A named hunter cape; permanent boon discount at the slayer shop."
+    },
+    {
+     "title": "Count the Lanterns",
+     "premise": "Somewhere there are more Wardens' lanterns than there should be, and all of them are lit.",
+     "steps": [
+      "Locate three lanterns burning in places no Warden should be.",
+      "Follow the flame's direction.",
+      "Confront what the flames point at."
+     ],
+     "rewards": "A lantern that reveals hidden monsters on the map."
+    }
+   ]
+  },
+  "miner": {
+   "epithet": "Brokk Ironvow, Deepwatch Emeritus",
+   "age": "Dwarven 142 — \"middle-aged, and dwarf-middle-aged is not human-middle-aged\"",
+   "origin": "Born in the Ironvow Guild halls of the Stormcrag Highlands",
+   "faction": "Ironvow Guild (exiled by his own choice)",
+   "voice": "A rumble: slow, plain, and fond of the word \"properly\". Says what he means and then says it again, shorter.",
+   "appearance": "Short, wide and iron-grey, with a braided beard threaded with copper wire and an old iron helm dented on the left. Hands like shovels. A small leather pouch at the belt that he touches when worried.",
+   "summary": "Brokk keeps the pickaxes, the hammers and the ore stock, and he is the best smith in the basin. He also refuses, flatly and without explanation, to dig below a certain depth.",
+   "background": [
+    "The Ironvow Guild is the oldest mining guild in the world and keeps its histories in song, so Brokk could recite his own family tree before he could lift a hammer. His grandfather opened the Stormcrag lower galleries; his father ran the deep forges; Brokk himself led a crew of eleven in the Veyrani Deepworks, the half-explored warren of fused stone and humming metal that lies beneath the highlands. He was twenty-nine years from retirement and four days from a promotion to Deepwatch Captain when the lower gallery sang.",
+    "Dwarves say a gallery 'sings' when the stone starts to ring on its own — a sound like a very large bell heard through a wall. It is supposed to be a sign of a rich vein. Brokk's crew treated it as one. They dug toward the sound for three days and on the fourth the floor of the gallery gave way. Brokk was knocked out. When he woke, eleven pickaxes lay in a neat row on the ground beside him, hafts toward him, as though someone had placed them for collection. There were no bodies, no blood, no rubble. The gallery above was intact. The floor beneath him was solid. He never found the hole.",
+    "The Guild called it a collapse, wrote the eleven names into the Book of the Lost, and offered Brokk the captaincy anyway. He turned it down, walked out of the highlands without a word, and kept walking until he reached the Cinderpick Hills outside Hollowmere. He set up a small forge. He mines only what can be reached by daylight, and when the other miners suggest digging deeper for iron or essence he says 'Properly,' meaning, not that way, not any way near it, and changes the subject. No one has yet worked out what the pouch at his belt contains. It clinks.",
+    "He is the most reliable man in Hollowmere. A pickaxe from Brokk will outlast its handle. He buys ore at fair prices and sells tools at fairer ones, and he is quietly furious about cheap metal, which he considers a form of lying. When Zephyr first showed him rune essence, Brokk looked at it for a long time and then said, 'That's what was singing.' He has not said another word about it since.",
+    "He teaches smithing with obvious love: how to read a bar, why you listen to the anvil, why a bronze dagger well made is worth more than an iron one badly. When he is teaching, the grief goes out of his face. Players who stay long enough to hear him describe a good sword will notice that he never once says 'we' or 'my crew'. The sentence he is avoiding is always visible just behind the one he says."
+   ],
+   "personality": [
+    "Stubborn, loyal, quietly proud",
+    "Fiercely honest about craftsmanship",
+    "Allergic to sympathy",
+    "Gentle with apprentices, harsh with shortcuts"
+   ],
+   "goals": [
+    "Teach one apprentice to hear a gallery sing and know it for what it is",
+    "Learn what happened to the eleven",
+    "Never again let anyone dig where he cannot see the sky"
+   ],
+   "fears": [
+    "That the eleven are not dead",
+    "That the singing was not a warning but a welcome"
+   ],
+   "secrets": [
+    "The pouch holds eleven small iron pins, one from each lost miner's pickaxe.",
+    "Rune essence rocks \"sing\" when he stands near them. He has never told Zephyr.",
+    "He has been quietly sending half his earnings to the families of the eleven for twenty years."
+   ],
+   "relationships": [
+    {
+     "who": "zephyr",
+     "text": "Essence is a shared obsession; the two spend long evenings arguing about whether it is dug or grown."
+    },
+    {
+     "who": "vex",
+     "text": "Mutual understanding. Both lost a crew. Neither says so."
+    },
+    {
+     "who": "elowen",
+     "text": "Elowen's trees and Brokk's ore share the same hills; she lets him cut a few lantern-oak branches for hafts."
+    },
+    {
+     "who": "marla",
+     "text": "She sells his tools at a profit he considers theft; he sells to her anyway because she pays on time."
+    }
+   ],
+   "quests": [
+    {
+     "title": "Eleven Pickaxes",
+     "premise": "Brokk finally asks for help — not to dig, but to find eleven specific pickaxes.",
+     "steps": [
+      "Search ruined galleries in the Stormcrag Highlands for pickaxes with Ironvow Guild marks.",
+      "Match each to a name in the Book of the Lost.",
+      "Return them to the Guild hall and ask the Guildmaster what the song meant."
+     ],
+     "rewards": "Ironvow Guild standing; a rare hammer."
+    },
+    {
+     "title": "What the Stone Sang",
+     "premise": "Essence rocks sing when Brokk is near. He asks someone else to listen.",
+     "steps": [
+      "Mine essence at three sites and record the pitch of each.",
+      "Compare to the song of the lost gallery (Brokk hums it).",
+      "Decide whether the two are the same."
+     ],
+     "rewards": "An essence-attuned pickaxe that mines twice as fast."
+    },
+    {
+     "title": "Properly",
+     "premise": "A young miner is about to dig where Brokk won't. He must be stopped — or helped.",
+     "steps": [
+      "Talk the miner down, or find her a safe alternative.",
+      "Visit the dig site with Brokk.",
+      "Choose whether to seal it, or open it."
+     ],
+     "rewards": "Smithing XP lamp; unlocks a deeper mine."
+    }
+   ]
+  },
+  "woodcutter": {
+   "epithet": "Elowen of the Standing Wood",
+   "age": "Elven 340 — she stopped counting after the Second Sundering",
+   "origin": "A garden-city of the Veyrani that stood where Thornwick Wood grows now",
+   "faction": "None; the Lantern Wardens consult her quietly on matters of forest and seam",
+   "voice": "Soft, unhurried, a little formal, with long pauses she fills by looking at the nearest tree.",
+   "appearance": "Slender and tall, with moss-green clothes, a bark-brown sash, and a silver-streaked braid down to her knee. She wears no shoes and the grass seems to approve.",
+   "summary": "Elowen keeps the hatchets and the logs, and she knows exactly which trees in Thornwick Wood are younger than the town and which are older than the lake.",
+   "background": [
+    "Before the Sundering, the place now called Thornwick Wood was a garden-city of the Veyrani, a spiral of terraces planted with trees chosen as much for their songs as their shade. Elowen was a gardener there. Not a famous one — the Veyrani did not have famous gardeners — but one of nine hundred, each of whom tended a small ring of trees and could tell, with her eyes shut, which of her trees had had a bad night. The Sundering did not destroy the city so much as pull its roots up. For three days the terraces floated. On the fourth, they sank back into the earth, and the city was gone, and the trees were still standing, a little further apart than before.",
+    "She has been tending them ever since. The wood that grows there is not an ordinary wood: the oaks are called lantern-oaks because their bark takes a faint glow in winter dusk, and the thornwood trees, which every first-day woodcutter chops, are descendants of a hedge the Veyrani used to keep invaders off the terraces. Elowen sells hatchets because she trusts people who cut trees carefully far more than people who do not cut at all; a wood that is never thinned, she says, sickens. But she knows each tree she has loaned a hatchet to, and she watches who swings it at the right ones.",
+    "She is patient with beginners and merciless about waste. A woodcutter who leaves stumps unburned or logs uncollected will find a note on his door the next morning in handwriting so elegant it hurts. She has been known to adopt entire crops of seedlings abandoned by a careless lumberjack, and to deliver them, unasked, to whichever farmer needed them most. She sells logs to Cletus for his fire and to the town for its winters; she refuses to sell to anyone who will not say what they are for.",
+    "What she does not mention is that the trees remember. Not in the way people remember, with events and faces, but in the way a river remembers a flood — in the shape of its bed. A lantern-oak planted on the site of a Veyrani portal will lean slightly toward where the portal was. A thornwood hedge that grew over a fallen archive grows in the pattern of the shelves. She has spent three hundred years learning to read these shapes. She keeps a map of the wood drawn in a hand no one else can read, marking every leaning oak and every unnatural hedge with a small silver star.",
+    "Recently the stars have started to move. Not the map's — the trees'. In the past few years, a handful of her oldest oaks have shifted their lean by a few degrees. She has not told Zephyr. She is not sure whether it is a good sign or a bad one, and she is afraid of what it means if she cannot tell."
+   ],
+   "personality": [
+    "Patient, precise, quietly formidable",
+    "Cannot abide waste or haste",
+    "Protective of seedlings and apprentices alike",
+    "Believes silence is a form of conversation"
+   ],
+   "goals": [
+    "Finish mapping the wood before the trees change their minds",
+    "Find the Veyrani seed vault she believes is under the wood",
+    "Teach someone to hear the trees without being afraid of them"
+   ],
+   "fears": [
+    "That the oaks are leaning toward something that wants to be found",
+    "That she is the last person who remembers the garden-city"
+   ],
+   "secrets": [
+    "She has a living seedling of the terrace-oak, the oldest living thing in the basin, hidden in a pot she carries everywhere.",
+    "She has never told anyone her original name; \"Elowen\" was given to her by the first woodcutter she trusted.",
+    "She can feel when any tree she has touched is cut, and it hurts."
+   ],
+   "relationships": [
+    {
+     "who": "fergus",
+     "text": "She supplies him with mulch and wood-ash; he gives her bog-flowers and a grumbling kind of friendship."
+    },
+    {
+     "who": "brokk",
+     "text": "Allowed to cut a few lantern-oak branches for hafts, on the condition he plants three seedlings for each."
+    },
+    {
+     "who": "cletus",
+     "text": "Cletus is the only person who makes her laugh."
+    },
+    {
+     "who": "poppy",
+     "text": "Poppy braids her hair on market days and trades her gossip for tree news."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Leaning Oaks",
+     "premise": "Elowen asks for help recording the lean of twenty old oaks over a single week.",
+     "steps": [
+      "Measure each oak at dawn and dusk with her instruments.",
+      "Plot the lines on her map; they should meet at a point.",
+      "Dig where they meet."
+     ],
+     "rewards": "A rare lantern-oak branch; unlocks the buried terrace."
+    },
+    {
+     "title": "Seedlings for the Lost",
+     "premise": "A group of abandoned seedlings need a home before the first frost.",
+     "steps": [
+      "Collect seedlings from three overlogged clearings.",
+      "Deliver each to a farmer, a smith or a fisher who can use it.",
+      "Report which ones thrive."
+     ],
+     "rewards": "A woodcutter pet; the Standing Wood cape trim."
+    },
+    {
+     "title": "The Terrace Oak",
+     "premise": "Elowen's hidden seedling is dying, and she finally asks for outside help.",
+     "steps": [
+      "Collect water from the lake at midnight.",
+      "Find soil from the old terrace site.",
+      "Replant under the oldest lantern-oak."
+     ],
+     "rewards": "Fully-grown terrace oak sapling; first-ever Veyrani garden artifact."
+    }
+   ]
+  },
+  "farmer": {
+   "epithet": "Fergus Bogfoot, Reluctant Landowner",
+   "age": "\"Younger than I look, older than I tell\"",
+   "origin": "Born under a hill in the Mistmarsh; arrived in Hollowmere to pay off a debt that was not his own",
+   "faction": "None; owes favours in the Mistmarsh that he refuses to name",
+   "voice": "Fast, wheedling, constantly changing the subject. Ends half his sentences with \"that's a fact\" and the other half with \"or it isn't\".",
+   "appearance": "Barely knee-high to a farmer, in a green coat that does not quite fit, a battered hat, and a red-gold beard cut to three precise points. Quick eyes. Muddy boots, always.",
+   "summary": "Fergus keeps the farm tools, buys and sells produce, and claims to be the poorest leprechaun in the basin. Nobody has ever seen him pay for anything.",
+   "background": [
+    "Fergus will tell you, if you ask, that he came to Hollowmere because the soil here is good. This is a lie, though a pleasant one. He came because his grandmother, who ran a small and ancient business in the Mistmarsh, was owed a debt by the Hollowmere founders — a debt of three pots of gold and a promise of fair dealing — and the founders were long dead. The debt, in the old leprechaun reckoning, passes to whoever holds the land. Fergus is the legal tenant of an unusually large amount of land and has no money to show for it. He is working the debt off, one potato at a time.",
+    "He is, to be clear, an exceptional farmer. He can tell by the smell of the soil whether a field is hungry or tired. He knows the habits of every crop in the basin: the mirepotato that sulks in dry weather, the bog onion that needs bad company to grow strong, the hearthwheat that sings if you plant it on a warm morning. His seed stock includes some kinds no one else in the town has seen — voidlotus, dawnbloom, starberry — and he will not say where they come from. When asked, he winks and says 'a friend of the family'.",
+    "Fergus loves a bargain more than money. He haggles over everything and never lets a customer leave with the feeling of having been cheated; they leave with the certain feeling of having won a close contest. He has a rule, which he repeats often: 'A deal is two people going home happy.' But a few of his deals have curious clauses. A visitor who agreed to carry a letter to the Mistmarsh found a basket of lanternfish at her door three days later. A smith who sold him a damaged hammer found it returned, repaired, in a pouch of silver. Somewhere, a book is keeping score.",
+    "He keeps a small garden behind his hut where nothing is allowed to be harvested. The plants there are not crops. They are the seedlings of an older garden, the one his grandmother tended, and each one is a living contract with someone in the Mistmarsh. When a contract is fulfilled, the plant flowers. Over the past year, three of them have bloomed. He is not sure whether to be relieved or afraid of how many are left."
+   ],
+   "personality": [
+    "Charming, evasive, deeply sentimental",
+    "Cannot resist a good haggle",
+    "Quietly generous in ways he denies",
+    "Terrified of owing anyone anything"
+   ],
+   "goals": [
+    "Clear the founders' debt before his grandmother's ledger runs out",
+    "Grow a crop that finally makes the Mistmarsh forget him",
+    "Be remembered as an honest man"
+   ],
+   "fears": [
+    "That the debt is not what he was told it was",
+    "That the plants in his hidden garden are counting down to something"
+   ],
+   "secrets": [
+    "The land he rents is not Hollowmere's. It is Mistmarsh land that has been slowly moving north.",
+    "He has a pot of gold, but it is not his — it is held in trust for a child he has never met.",
+    "He once sold the Mire a recipe that was not his to sell."
+   ],
+   "relationships": [
+    {
+     "who": "elowen",
+     "text": "Respects her more than anyone and is afraid to say so."
+    },
+    {
+     "who": "cletus",
+     "text": "Drinking buddies. Cletus claims Fergus cheats at cards; Fergus claims Cletus lies about the cards."
+    },
+    {
+     "who": "marla",
+     "text": "Fergus supplies her cloth and hide; Marla suspects the cloth is worth more than he lets on."
+    },
+    {
+     "who": "poppy",
+     "text": "Poppy is the only person who has ever seen him without his hat."
+    }
+   ],
+   "quests": [
+    {
+     "title": "Three Pots of Gold",
+     "premise": "Fergus shows the founders' contract. It requires three witnesses.",
+     "steps": [
+      "Find three people in Hollowmere who remember the founders.",
+      "Persuade each to sign.",
+      "Deliver the signed contract to the Mistmarsh border."
+     ],
+     "rewards": "A gold-leaf trowel; unlocks the Mistmarsh quest line."
+    },
+    {
+     "title": "The Hidden Garden",
+     "premise": "A plant in his secret garden has bloomed and a figure from the Mistmarsh is waiting at the gate.",
+     "steps": [
+      "Greet the visitor on Fergus's behalf.",
+      "Learn what contract they have come to collect.",
+      "Decide whether to honour or break it."
+     ],
+     "rewards": "Rare seeds; reputation with the Mistmarsh."
+    },
+    {
+     "title": "A Deal Is Two People Going Home Happy",
+     "premise": "A farmer has been cheated by a stranger who says he is Fergus. Fergus is angry — and a little frightened.",
+     "steps": [
+      "Track the impostor through three towns.",
+      "Find who hired him.",
+      "Confront them."
+     ],
+     "rewards": "A leprechaun's luck charm; farming XP lamp."
+    }
+   ]
+  },
+  "fisher": {
+   "epithet": "Cletus Mudwater, Teller of Tall Tales",
+   "age": "Fifties, by his own account; forties by the lake's",
+   "origin": "Born on a flatboat on the Mirrowater Shallows; has never lived on dry land for longer than a month",
+   "faction": "Tidecallers (lay member — \"I pay my dues in fish\")",
+   "voice": "Slow, drawling, relentlessly cheerful. Every story starts with \"Now this is the honest truth\".",
+   "appearance": "A big, shaggy man in a battered hat with three feathers, a wide-brimmed smile and a sunburnt nose. A fishing rod is always in reach, and so is a mug of something that is not water.",
+   "summary": "Cletus keeps the nets, rods and harpoons, buys fish at fair prices, and has told seventeen different stories about how he lost his left boot. Sixteen are lies.",
+   "background": [
+    "The Tidecallers are an old fellowship of fishers, alchemists and the kind of people who go to sea for reasons they would rather not explain. They read tides the way other people read newspapers. Cletus is a lay member, which means he pays his dues and is spared the ceremonies. His real work is the lake. He has fished the Mirrowater Shallows since before the town was built, back when it was a muddy flat with a few reed huts and a rumour. He knows every shoal, every drop-off and every spot where the water is a different colour for no reason anyone has ever explained.",
+    "Cletus is the town's chief storyteller, and his stories are mostly untrue in the most useful way. He tells newcomers that the lake is haunted so they will fish near the shore; he tells fishers that the big catch is always on the other side so they will keep trying; he tells children that the lanternfish is a ghost that guides lost boats home. Only the last is a lie in the wrong direction. The lanternfish is real. It is a deepwater fish with a lit lure on its brow, the colour of a lamp seen through fog. Cletus has caught exactly one in his life, and he let it go.",
+    "The reason is a story he has never told. Five years ago, on a moonless night, Cletus rowed out past the last marker buoy, drew up a net, and found a lantern in it. A real lantern, brass-framed, with a flame burning inside despite having been underwater. He set it on the thwart beside him and watched it for an hour. Then, slowly, it began to drift — not on the water, but across the boat, toward the bow, as if pointing. He followed. Two hundred yards on, the lake floor dropped away into a shaft. He looked down and saw, forty feet below, a ring of pale stone with something moving at the centre of it. He rowed home as fast as he could and has not been out past the buoy since.",
+    "He is loved by the town's children and regarded with suspicion by its Wardens, who suspect that his stories hide something. He has told them nothing. He has told Vex a version with the wrong details. He has told Zephyr a version with all of them, in the middle of a game of cards, and Zephyr stopped playing. Cletus now keeps the lantern in a locked chest under his bed, and every night at midnight he checks that the flame is still burning, and every night it is."
+   ],
+   "personality": [
+    "Warm, generous, endlessly talkative",
+    "Lies for fun, never for harm",
+    "Brave in a boat, terrified on stairs",
+    "Knows exactly when to stop talking"
+   ],
+   "goals": [
+    "Learn what the ring of stone under the lake is",
+    "Keep the lake safe for the children who fish it",
+    "Tell one story that is entirely true"
+   ],
+   "fears": [
+    "The deep shaft",
+    "That the lantern is waiting for him to come back"
+   ],
+   "secrets": [
+    "The lantern is a Warden's lantern, and it is pointing at Hollowmere.",
+    "He has seen the ring of stone move.",
+    "He has told sixteen lies about his boot to avoid telling the seventeenth truth: a giant lanternfish took it."
+   ],
+   "relationships": [
+    {
+     "who": "fergus",
+     "text": "Rivals at cards, brothers in everything else."
+    },
+    {
+     "who": "elowen",
+     "text": "Makes her laugh and brings her fish she does not need."
+    },
+    {
+     "who": "vex",
+     "text": "She knows he is hiding something and has decided to wait."
+    },
+    {
+     "who": "zephyr",
+     "text": "The one person who knows the real lantern story."
+    }
+   ],
+   "quests": [
+    {
+     "title": "Past the Last Buoy",
+     "premise": "Cletus offers to row someone out to the shaft, if they will hold the lantern.",
+     "steps": [
+      "Collect a harpoon, a rope and a charm from Cletus.",
+      "Row to the shaft at midnight.",
+      "Descend, and see what is moving."
+     ],
+     "rewards": "An underwater breathing charm; unlocks a lake dungeon."
+    },
+    {
+     "title": "Seventeen Stories",
+     "premise": "Collect and test each of Cletus's stories about his boot.",
+     "steps": [
+      "Ask townsfolk to retell each story.",
+      "Find the one detail that appears in all seventeen.",
+      "Confront Cletus with it."
+     ],
+     "rewards": "A rare fishing rod; a truly true story."
+    },
+    {
+     "title": "The Lanternfish Run",
+     "premise": "Lanternfish are rising in the shallows, drawn to something. Cletus needs a crew.",
+     "steps": [
+      "Build a small fleet from the town's fishers.",
+      "Follow the lanternfish to their source.",
+      "Decide whether to harvest or protect."
+     ],
+     "rewards": "Big fish pet; Tidecaller standing."
+    }
+   ]
+  },
+  "stylist": {
+   "epithet": "Poppy Vale, Maker of Faces",
+   "age": "Thirty-something; she changes the subject when it matters",
+   "origin": "Travelling performer from the Saltglass Coast; arrived with a cart of mirrors and stayed",
+   "faction": "None; formerly a Tidecaller courier",
+   "voice": "Bright, quick, a little too attentive. Remembers everything you said last time and drops it into conversation at the worst moment.",
+   "appearance": "Small and sharp-eyed, with hair that changes colour every few weeks and a satchel of combs, dyes and mirrors. Her own face is oddly forgettable, which she says is on purpose.",
+   "summary": "Poppy can change how anyone looks. She can also remember how anyone used to look — and that is the skill that makes the Wardens nervous.",
+   "background": [
+    "Poppy arrived in Hollowmere on a cart of mirrors, each a different size and shape, none of them cracked. She said she was a travelling performer who did character work for the theatre in Saltglass. She set up a stall beside the market and began offering haircuts, dyes and the odd pair of boots. Within a month she was the most-visited person in the town. A year later she took over a small house next to the stable and put a sign above the door: 'Faces'.",
+    "The theatre story is true as far as it goes. She did character work — but not for the stage. In her twenties Poppy was a courier for the Tidecallers, which meant carrying messages that could not be written down, and sometimes the messages were people. She learned to turn a fisher into a merchant in an hour, a merchant into a Warden in a day, and a Warden into someone nobody would think to look for in a week. She is, by a wide margin, the best disguiser on the continent. She has not done it professionally in nine years.",
+    "What she does now looks harmless: a trim, a dye, a new hat, a new beard. But every client sits in her chair for twenty minutes and she remembers every word. She is not a spy any more. She is something quieter. She keeps a book of faces in which she sketches each customer, not as they are but as they were when they first sat down, and then a second sketch as they were when they left. It is a record of how Hollowmere's people have changed.",
+    "She knows what Vex looked like before the scar. She knows that Fergus has never once worn the same hat twice in front of a stranger. She knows that Zephyr's eyes changed colour the day he opened the second door. She does not gossip, exactly. She simply cannot stop noticing, and she cannot stop being asked.",
+    "Her greatest secret is that she can no longer remember her own face. Not the way it looked, but the way it felt to wear it. She has tried every mirror in her collection. In each of them she sees a competent stranger. She keeps the oldest mirror in her cart wrapped in cloth, and does not unwrap it."
+   ],
+   "personality": [
+    "Warm, watchful, endlessly curious",
+    "Treats secrets as a private currency she never spends",
+    "Hates being photographed — or sketched",
+    "Believes every face deserves a second chance"
+   ],
+   "goals": [
+    "Remember her own face",
+    "Keep the book of faces for someone worthy",
+    "Protect people who need to become someone else"
+   ],
+   "fears": [
+    "That the old mirror will show her something she has forgotten on purpose",
+    "Being recognised"
+   ],
+   "secrets": [
+    "She was a Tidecaller courier and still holds three unsent messages.",
+    "The wrapped mirror was given to her by a Veyrani survivor and is not a mirror.",
+    "She has already changed one person completely — a hunted girl who now lives in Hollowmere under a new name."
+   ],
+   "relationships": [
+    {
+     "who": "vex",
+     "text": "Knows Vex before the scar. Neither mentions it."
+    },
+    {
+     "who": "marla",
+     "text": "Marla is her best customer and her closest friend; they trade information in glances."
+    },
+    {
+     "who": "quill",
+     "text": "Quill commissions portraits of each cape-wearer; Poppy draws the faces."
+    },
+    {
+     "who": "elowen",
+     "text": "Braids Elowen's hair on market days."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Book of Faces",
+     "premise": "A page has been torn from Poppy's book. The missing face matters.",
+     "steps": [
+      "Find which customer the page showed.",
+      "Track down who took it, and why.",
+      "Return it — or burn it."
+     ],
+     "rewards": "A disguise kit; Poppy's trust."
+    },
+    {
+     "title": "Three Unsent Messages",
+     "premise": "Poppy still holds the three letters she was supposed to deliver nine years ago.",
+     "steps": [
+      "Locate the three recipients.",
+      "Deliver each message in person.",
+      "Hear what each recipient says."
+     ],
+     "rewards": "Tidecaller standing; a rare cosmetic set."
+    },
+    {
+     "title": "The Wrapped Mirror",
+     "premise": "Poppy finally lets someone unwrap it.",
+     "steps": [
+      "Choose a trustworthy witness.",
+      "Unwrap it in the Rune Hub, where the doors are dim.",
+      "Look."
+     ],
+     "rewards": "A new face — and a Veyrani artifact."
+    }
+   ]
+  },
+  "capemaster": {
+   "epithet": "Quill, Keeper of the Hall of Masters",
+   "age": "Seventy-one; has the posture of someone who has been standing very straight for sixty of them",
+   "origin": "Scribe family from the Concourse; trained as an archivist before taking up the Hall",
+   "faction": "The Scribes of the Concourse (retired)",
+   "voice": "Formal, exact, with a dry wit that comes in unexpected places. Uses full sentences even when angry.",
+   "appearance": "Tall, thin and elegant in a long indigo coat, silver-framed spectacles and a quill pen tucked behind one ear. The pen is never dry.",
+   "summary": "Quill sells capes to anyone who has reached level 99 in a skill. Behind the counter is a hall of every cape ever woven, each tied to the person who first earned it.",
+   "background": [
+    "The Hall of Masters is not in Hollowmere. It is in the Concourse, the great market-city to the south, where the Scribes keep the world's records. A single room in that hall is dedicated to the capes: woven of Veyrani thread, one for each of the skills, each a record of the first master who earned it. Quill grew up there. She was the youngest child of a scribe family that had kept the Hall for three hundred years, and by seven she could name every cape's first owner. By twenty she could name every one's last.",
+    "She left the Concourse at fifty. No one knows exactly why. The family story is that she quarrelled with her cousin the Chief Scribe over the future of the Hall. The truth is that she discovered the capes were not just records. Each one remembered. Pick up the Mining Cape and it knew, vaguely, the weight of a particular pickaxe in a particular pair of hands. Pick up the Cooking Cape and you could smell a kitchen that had been dust for a hundred years. She told her family. They did not believe her. She packed a trunk and took the road to Hollowmere, where a Veyrani archive had been found under the Cellars and no one knew how to catalogue it.",
+    "She never did catalogue it. She sold capes instead, and discovered a purpose she had not expected. The skillcapes sold in Hollowmere are copies, woven by Quill from Veyrani thread she imports one reel at a time, and each carries a very small fragment of the first master's memory. A player who earns level 99 and buys a cape is not just paying for cloth: they are being added to a chain. Their own memory, however small, will be woven into the next cape. It is a form of immortality and a form of burden, and Quill takes it very seriously.",
+    "She is strict about the rules. A Mining Cape for a level 99 miner, never earlier. She has refused princes. She has refused her own nephew. But she is warm to those who earn it, and will spend an hour describing the first master of whatever cape they buy: where she was born, what she dreaded, what she loved. She also looks after pets, because pets are the other kind of memory — the kind that stays with you without being asked.",
+    "She keeps a ledger of every cape sold and a second ledger of every cape lost. The second is longer than the first. She is slowly, quietly trying to find where the missing capes have gone, because three times now a lost cape has come back to her counter with an extra fragment woven into it that she did not put there."
+   ],
+   "personality": [
+    "Precise, formal, quietly sentimental",
+    "Judges worth by perseverance, not talent",
+    "Cannot abide forgeries",
+    "Takes the dead very seriously"
+   ],
+   "goals": [
+    "Complete the chain of capemasters",
+    "Learn who has been adding fragments to lost capes",
+    "Reconcile with her cousin before one of them dies"
+   ],
+   "fears": [
+    "That the capes are more than memory — that they are slowly becoming people",
+    "That she will be the last keeper of the Hall"
+   ],
+   "secrets": [
+    "One cape in her cupboard is not a skill cape. It is blank, and it grows warm whenever Vex enters the room.",
+    "She has been writing a second set of records in a cipher no scribe can read.",
+    "The extra fragments in the returned capes are in Elowen's handwriting."
+   ],
+   "relationships": [
+    {
+     "who": "marla",
+     "text": "Distant cousins — Quill belongs to the older, quieter branch of the Quillfeather scribes. They do not discuss family at the counter."
+    },
+    {
+     "who": "vex",
+     "text": "Keeps a cape for every fallen hunter; Vex visits them twice a year."
+    },
+    {
+     "who": "zephyr",
+     "text": "Asks him to authenticate magic capes. He declines the credit."
+    },
+    {
+     "who": "poppy",
+     "text": "Commissions portraits of each cape-wearer."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Blank Cape",
+     "premise": "A cape without a skill, warm in the presence of a Warden.",
+     "steps": [
+      "Find out whose cape it was.",
+      "Bring it to Vex without telling her.",
+      "Watch what happens."
+     ],
+     "rewards": "Unique blank cape that adapts to your highest skill."
+    },
+    {
+     "title": "Lost Capes",
+     "premise": "Three capes have been returned with extra fragments. Quill wants them traced.",
+     "steps": [
+      "Follow each cape's trail through the lost ledger.",
+      "Find who is adding fragments.",
+      "Learn why."
+     ],
+     "rewards": "A rare cape trim; Concourse scribe standing."
+    },
+    {
+     "title": "The Chief Scribe",
+     "premise": "Quill's estranged cousin has written to say he is dying.",
+     "steps": [
+      "Escort Quill to the Concourse.",
+      "Witness the reconciliation.",
+      "Receive the Hall's last unwoven reel."
+     ],
+     "rewards": "Veyrani thread; a Hall of Masters badge."
+    }
+   ]
+  },
+  "shop": {
+   "epithet": "Marla Quillfeather, Proprietor, Hollowmere General Store",
+   "age": "Sixty-ish, and proud of every wrinkle",
+   "origin": "Born into the Quillfeather scribe family; ran away from the Concourse at nineteen to open a shop",
+   "faction": "The Concourse Traders (grudgingly)",
+   "voice": "Brisk, motherly and merciless about prices. Calls everyone \"love\" or \"dear\" and means it.",
+   "appearance": "Round, quick and sharp-eyed, in a green apron over a grey dress, hair in a tight bun, a feather quill stuck through it, and spectacles she never uses.",
+   "summary": "Marla buys almost anything at 60 percent of its worth and sells the rest at a price she calls fair. She keeps every ledger she has ever written, and the early ones record things she has never explained.",
+   "background": [
+    "Marla Quillfeather belongs to the Quillfeather scribes of the Concourse, the oldest family of record-keepers in the continent. She did not take to the work. She was good at it — she could balance a ledger in her head — but she wanted to sell things rather than record them. At nineteen she packed a bag of coins and a stack of recipes and went north. She ended up in the Hollowmere Basin when it was still a campsite, and opened the first shop under a canvas awning. The general store has stood on that spot ever since.",
+    "She buys everything. A fisher's catch, a miner's spare ore, a woodcutter's spare logs, a dead monster's last trophy. She pays sixty percent of what they are worth and sells the rest back at what she considers fair, and for fifty years no one has been able to prove she is cheating. She is not. She keeps a precise ledger of every transaction, and the books balance to the last Mark. What the ledgers do not record is why. The Gold she pays out are not stamped Hollowmere coin. They are older, a flat grey-gold with a faint rune on one side, and she gets them from a locked chest under the counter that has never been seen empty.",
+    "The chest is the great mystery of Hollowmere. Elowen thinks it is a gift from the Veyrani. Cletus thinks it is a trap. Vex thinks it is a reserve fund held by the Lantern Wardens. Marla says it is a loan from her family and that she will repay it when she is dead. Nobody has dared try to open it. Fergus once offered to buy it for three pots of gold, and Marla looked at him until he apologised.",
+    "She loves her regulars. She remembers every child's first purchase. She keeps a jar of boiled sweets under the counter and has been known to slip one into the pocket of anyone who looks particularly tired. She also keeps a second shelf behind the first, the one she calls 'the quiet shelf', where she stores things that do not belong anywhere else: broken Veyrani trinkets, curious stones, a cracked mask. Her rule is that nothing on the quiet shelf is ever sold. It is only ever given away, and only to the right person at the right time.",
+    "Marla will not buy chaos or wrath runes. She has never explained this. When Zephyr asks, she changes the subject to the weather."
+   ],
+   "personality": [
+    "Brisk, shrewd, fiercely kind",
+    "Lives for a fair deal",
+    "Hoards secrets as other people hoard coins",
+    "Never forgets a face, a price, or a favour"
+   ],
+   "goals": [
+    "Keep the shop going until the day she dies",
+    "Find the right person for the quiet shelf",
+    "Keep the chest locked"
+   ],
+   "fears": [
+    "That the chest will open on its own",
+    "That the Concourse will call in the debt"
+   ],
+   "secrets": [
+    "The chest is not a loan. It holds the Quillfeather family's last archive — a record of the Sundering written by a scribe who was there.",
+    "She has read every ledger in the Hollowmere shop twice and knows who has been lying about their taxes.",
+    "She sent the first message to Quill herself, thirty years ago, asking her to come north."
+   ],
+   "relationships": [
+    {
+     "who": "quill",
+     "text": "Cousins, estranged by family politics, reconciled by the counter."
+    },
+    {
+     "who": "poppy",
+     "text": "Best friend; trades confidences like coins."
+    },
+    {
+     "who": "fergus",
+     "text": "Suspects he is richer than he lets on and has never been able to prove it."
+    },
+    {
+     "who": "zephyr",
+     "text": "Refuses to buy his two darkest runes; has never said why."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Quiet Shelf",
+     "premise": "Marla decides someone is ready for the first item she has ever given away.",
+     "steps": [
+      "Complete three small favours across town.",
+      "Return to the shop after closing.",
+      "Choose one item from the shelf."
+     ],
+     "rewards": "A unique Veyrani trinket that grows with your level."
+    },
+    {
+     "title": "The Locked Chest",
+     "premise": "Marla asks a stranger to guard the shop for one night — and not to touch the chest.",
+     "steps": [
+      "Stay the night.",
+      "Resist the three temptations that arrive after dark.",
+      "Report what you saw."
+     ],
+     "rewards": "Marla's trust; first clue to the Sundering archive."
+    },
+    {
+     "title": "Chaos and Wrath",
+     "premise": "Marla finally tells Zephyr why she will not buy them.",
+     "steps": [
+      "Collect a chaos rune and a wrath rune.",
+      "Bring both to her counter.",
+      "Listen."
+     ],
+     "rewards": "Unlocks the Sundering quest line."
+    }
+   ]
+  },
+  "guildmaster": {
+   "epithet": "Bram, Guildmaster of the Adventurers' Hall",
+   "age": "Fifty-four; knees that remember every staircase he ever climbed",
+   "origin": "Born in a ferry town on the Saltglass coast; walked inland at sixteen with a borrowed spear",
+   "faction": "The Free Companies of the Basin (founder)",
+   "voice": "Warm, booming and a little hoarse. Calls everyone \"hero\" until he learns their name, and then never uses it again out of superstition.",
+   "appearance": "Broad and weathered, with a grey-brown beard braided in three places and a red guild sash worn over an old leather coat. A scarred hand always rests near a pen he does not need.",
+   "summary": "Bram keeps the job board of the Adventurers' Hall. Every day, week and month he posts new work, and every job done adds to a hero's Fame — which, quietly, makes the shopkeepers of Hollowmere warmer.",
+   "background": [
+    "Bram was a sellsword for twenty years, and a poor one by his own account: he took the jobs nobody else wanted because he could not bear to see them go undone. Rat-catching in a flooded cellar. Walking a widow's goats home through wolf country. Delivering a letter to a man who had moved, and then another, and then three more, because each one told him the next. He says it was the work of an idiot. The villages he passed through remember him as the only one who came back.",
+    "The Free Companies were an accident. When Bram began posting the little jobs he had no time for on a board outside the Hollowmere tavern, other wanderers started taking them, and they started reporting back to him, and within a season there was a ledger. Within a year there was a hall. The four big houses around the plaza were built by the first guilds of the Basin, and when the gatherers and makers and growers moved in, the last house was empty, and the town council begged someone to put it to use. Bram had a board. He took the house.",
+    "He is not interested in glory, and it makes him an excellent judge of it. He knows exactly how many wolves a job is worth, exactly how long a trip to the cellars takes a beginner, and exactly how much a favour for a neighbour should pay. He counts Fame the way another man counts coin, but he gives it away more freely: the shopkeepers know his ledger, and they know that a hero with a long record is a hero who pays on time. That is the secret of the perk. It was never magic. It is just that Hollowmere trusts a name Bram has signed.",
+    "The jobs change on their own clock, because Bram does not trust himself to choose. He draws the day's work out of a worn leather bag at dawn, the week's work on the first morning of the week, the month's work on the first of the month. Nobody has ever seen him cheat. Nobody has ever seen the bag empty either, and Vex has pointed out, with a face like a closed door, that the jobs it holds are always exactly the jobs the Basin needs next.",
+    "He lives in a room above the Adventurers' Hall, under the Slayers' Lounge, with a window that faces the plaza. He keeps a second board there that nobody else has seen, with jobs in a hand that is not his. He does not post them. He is waiting for someone who has done every job on the first board, and then he will take down the second."
+   ],
+   "personality": [
+    "Warm, practical, superstitious about names",
+    "Gives credit to the nearest person and blame to himself",
+    "Cannot leave a job half done",
+    "Quietly proud of the Hall"
+   ],
+   "goals": [
+    "See every hero in the Basin earn a name that shopkeepers trust",
+    "Find out who writes the jobs in the leather bag",
+    "Retire to the ferry town with a boat of his own"
+   ],
+   "fears": [
+    "That the board will one day be empty",
+    "That a hero will die on a job he posted",
+    "That he is only a middleman for something older"
+   ],
+   "secrets": [
+    "The leather bag was left on his doorstep the night he opened the Hall. There was no note.",
+    "The second board in his room lists jobs for the whole Basin, written in Zephyr's hand.",
+    "He has never told anyone his surname, and the guild ledger holds only one blank line: his."
+   ],
+   "relationships": [
+    {
+     "who": "vex",
+     "text": "Old rivals. Bram posts the jobs Vex thinks heroes are too soft for, and Vex takes the best of them herself in the dark."
+    },
+    {
+     "who": "quill",
+     "text": "Quill keeps a cape for every hero who finishes the big board. Bram has asked her to keep a place for the blank one."
+    },
+    {
+     "who": "poppy",
+     "text": "Poppy styles every new Adventurer who comes through the Hall. Bram says it is bad luck to fight in the wrong hat."
+    },
+    {
+     "who": "elowen",
+     "text": "She and Bram swap woodcutting jobs and wolf jobs; neither will admit who got the better end."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Leather Bag",
+     "premise": "Jobs keep appearing in the bag that nobody wrote. Bram wants to know who is hiring.",
+     "steps": [
+      "Watch the Hall through one night.",
+      "Follow the first job to its source.",
+      "Learn who is on the other end of the board."
+     ],
+     "rewards": "A job of your own; a guild sash."
+    },
+    {
+     "title": "The Second Board",
+     "premise": "Bram finally lets someone see the board in his room.",
+     "steps": [
+      "Finish every job on the first board for a month.",
+      "Climb to Bram's room.",
+      "Read the first line."
+     ],
+     "rewards": "A new rank in the Adventurers' Guild; a secret job chain."
+    },
+    {
+     "title": "A Name for the Ledger",
+     "premise": "The blank line in the ledger bothers Bram more than he admits.",
+     "steps": [
+      "Find where Bram's surname was written down.",
+      "Bring it to him without being asked.",
+      "Decide whether to write it."
+     ],
+     "rewards": "Fame; a friend in every shop in the Basin."
+    }
+   ]
+  }
+ }
+}

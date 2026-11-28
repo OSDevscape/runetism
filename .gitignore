@@ -1,0 +1,22 @@
+# Secrets and env
+.env
+*.secret
+appsettings.Production.json
+
+# Unreal
+02-Game_Client/**/Binaries/
+02-Game_Client/**/Intermediate/
+02-Game_Client/**/Saved/
+02-Game_Client/**/DerivedDataCache/
+.vs/
+
+# .NET
+bin/
+obj/
+
+# Builds
+*/Builds/
+
+# Firebase service account keys (secret)
+firebase-service-account*.json
+*-firebase-adminsdk-*.json

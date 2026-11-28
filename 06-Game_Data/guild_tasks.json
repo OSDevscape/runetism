@@ -1,0 +1,212 @@
+{
+ "slots": {
+  "daily": [
+   [
+    "kill",
+    1
+   ],
+   [
+    "bring",
+    1
+   ],
+   [
+    "kill",
+    2
+   ]
+  ],
+  "weekly": [
+   [
+    "kill",
+    2
+   ],
+   [
+    "bring",
+    2
+   ],
+   [
+    "kill",
+    3
+   ]
+  ],
+  "monthly": [
+   [
+    "kill",
+    2
+   ],
+   [
+    "bring",
+    3
+   ]
+  ]
+ },
+ "kill": {
+  "1": [
+   "marsh_skitter",
+   "thornhide_boar",
+   "reed_hopper",
+   "thorn_wolf",
+   "cellar_gnawer",
+   "mud_crawler",
+   "dusk_moth",
+   "tunnel_rat",
+   "cinder_imp"
+  ],
+  "2": [
+   "basin_bandit",
+   "hollow_ghoul",
+   "ridge_ogre",
+   "barrow_wight",
+   "crypt_spider",
+   "rust_golem",
+   "gloom_bat",
+   "stone_gargoyle",
+   "ember_knight",
+   "mossback_troll"
+  ],
+  "3": [
+   "cinder_drake",
+   "frost_banshee",
+   "blight_hound",
+   "obsidian_guard",
+   "storm_harpy",
+   "magma_beast",
+   "dusk_reaper"
+  ]
+ },
+ "bring": {
+  "1": [
+   "logs",
+   "copper_ore",
+   "tin_ore",
+   "raw_shrimp",
+   "raw_sardine",
+   "bone",
+   "cooked_shrimp"
+  ],
+  "2": [
+   "oak_logs",
+   "iron_ore",
+   "raw_trout",
+   "bronze_bar",
+   "cooked_trout",
+   "iron_bar",
+   "cooked_sardine"
+  ],
+  "3": [
+   "steel_bar",
+   "raw_pike",
+   "raw_lobster",
+   "gold_ore",
+   "bogwillow_logs",
+   "cooked_pike",
+   "steel_ore"
+  ]
+ },
+ "count": {
+  "daily": {
+   "kill": {
+    "1": [
+     10,
+     18
+    ],
+    "2": [
+     8,
+     14
+    ],
+    "3": [
+     5,
+     8
+    ]
+   },
+   "bring": {
+    "1": [
+     15,
+     30
+    ],
+    "2": [
+     10,
+     20
+    ],
+    "3": [
+     6,
+     12
+    ]
+   }
+  },
+  "weekly": {
+   "kill": {
+    "1": [
+     40,
+     60
+    ],
+    "2": [
+     30,
+     45
+    ],
+    "3": [
+     15,
+     25
+    ]
+   },
+   "bring": {
+    "1": [
+     60,
+     100
+    ],
+    "2": [
+     40,
+     70
+    ],
+    "3": [
+     20,
+     40
+    ]
+   }
+  },
+  "monthly": {
+   "kill": {
+    "1": [
+     120,
+     200
+    ],
+    "2": [
+     100,
+     160
+    ],
+    "3": [
+     60,
+     100
+    ]
+   },
+   "bring": {
+    "1": [
+     200,
+     300
+    ],
+    "2": [
+     150,
+     250
+    ],
+    "3": [
+     80,
+     140
+    ]
+   }
+  }
+ },
+ "marksBase": {
+  "daily": 100,
+  "weekly": 350,
+  "monthly": 1200
+ },
+ "repBase": {
+  "daily": 15,
+  "weekly": 60,
+  "monthly": 220
+ },
+ "rep": {
+  "maxLevel": 50,
+  "xpCoef": 25,
+  "perLevel": 0.004
+ }
+}

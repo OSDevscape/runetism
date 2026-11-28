@@ -1,0 +1,704 @@
+{
+ "cancelCost": 20,
+ "streakEvery": 10,
+ "streakMult": 5,
+ "tasks": [
+  {
+   "monster": "marsh_skitter",
+   "min": 8,
+   "max": 15,
+   "minCombat": 1,
+   "points": 4,
+   "goldPerKill": 6,
+   "xpPerKill": 12,
+   "weight": 4
+  },
+  {
+   "monster": "thornhide_boar",
+   "min": 8,
+   "max": 15,
+   "minCombat": 5,
+   "points": 8,
+   "goldPerKill": 14,
+   "xpPerKill": 28,
+   "weight": 4
+  },
+  {
+   "monster": "cellar_gnawer",
+   "min": 10,
+   "max": 20,
+   "minCombat": 10,
+   "points": 12,
+   "goldPerKill": 28,
+   "xpPerKill": 50,
+   "weight": 3
+  },
+  {
+   "monster": "ashbone_walker",
+   "min": 8,
+   "max": 14,
+   "minCombat": 18,
+   "points": 20,
+   "goldPerKill": 55,
+   "xpPerKill": 110,
+   "weight": 2
+  },
+  {
+   "monster": "mire_leech",
+   "min": 10,
+   "max": 20,
+   "minCombat": 12,
+   "points": 14,
+   "goldPerKill": 32,
+   "xpPerKill": 58,
+   "weight": 3
+  },
+  {
+   "monster": "gloom_bat",
+   "min": 10,
+   "max": 18,
+   "minCombat": 15,
+   "points": 16,
+   "goldPerKill": 38,
+   "xpPerKill": 70,
+   "weight": 3
+  },
+  {
+   "monster": "crypt_spider",
+   "min": 8,
+   "max": 16,
+   "minCombat": 22,
+   "points": 26,
+   "goldPerKill": 70,
+   "xpPerKill": 140,
+   "weight": 2
+  },
+  {
+   "monster": "rust_golem",
+   "min": 8,
+   "max": 14,
+   "minCombat": 28,
+   "points": 32,
+   "goldPerKill": 90,
+   "xpPerKill": 180,
+   "weight": 2
+  },
+  {
+   "monster": "wraith_acolyte",
+   "min": 7,
+   "max": 13,
+   "minCombat": 34,
+   "points": 40,
+   "goldPerKill": 120,
+   "xpPerKill": 240,
+   "weight": 2
+  },
+  {
+   "monster": "stone_gargoyle",
+   "min": 6,
+   "max": 12,
+   "minCombat": 40,
+   "points": 50,
+   "goldPerKill": 160,
+   "xpPerKill": 320,
+   "weight": 2
+  },
+  {
+   "monster": "ember_knight",
+   "min": 6,
+   "max": 10,
+   "minCombat": 46,
+   "points": 62,
+   "goldPerKill": 210,
+   "xpPerKill": 420,
+   "weight": 1
+  },
+  {
+   "monster": "void_stalker",
+   "min": 5,
+   "max": 9,
+   "minCombat": 52,
+   "points": 80,
+   "goldPerKill": 280,
+   "xpPerKill": 560,
+   "weight": 1
+  },
+  {
+   "monster": "reed_hopper",
+   "min": 8,
+   "max": 15,
+   "minCombat": 4,
+   "points": 6,
+   "goldPerKill": 2,
+   "xpPerKill": 21,
+   "weight": 4
+  },
+  {
+   "monster": "thorn_wolf",
+   "min": 8,
+   "max": 15,
+   "minCombat": 8,
+   "points": 8,
+   "goldPerKill": 5,
+   "xpPerKill": 30,
+   "weight": 4
+  },
+  {
+   "monster": "cinder_imp",
+   "min": 8,
+   "max": 15,
+   "minCombat": 14,
+   "points": 11,
+   "goldPerKill": 8,
+   "xpPerKill": 43,
+   "weight": 4
+  },
+  {
+   "monster": "basin_bandit",
+   "min": 8,
+   "max": 15,
+   "minCombat": 20,
+   "points": 14,
+   "goldPerKill": 12,
+   "xpPerKill": 56,
+   "weight": 4
+  },
+  {
+   "monster": "hollow_ghoul",
+   "min": 8,
+   "max": 15,
+   "minCombat": 24,
+   "points": 16,
+   "goldPerKill": 14,
+   "xpPerKill": 65,
+   "weight": 4
+  },
+  {
+   "monster": "ridge_ogre",
+   "min": 8,
+   "max": 15,
+   "minCombat": 28,
+   "points": 18,
+   "goldPerKill": 17,
+   "xpPerKill": 74,
+   "weight": 4
+  },
+  {
+   "monster": "barrow_wight",
+   "min": 8,
+   "max": 15,
+   "minCombat": 32,
+   "points": 20,
+   "goldPerKill": 19,
+   "xpPerKill": 82,
+   "weight": 3
+  },
+  {
+   "monster": "iron_revenant",
+   "min": 8,
+   "max": 15,
+   "minCombat": 36,
+   "points": 22,
+   "goldPerKill": 22,
+   "xpPerKill": 91,
+   "weight": 3
+  },
+  {
+   "monster": "pale_stalker",
+   "min": 8,
+   "max": 15,
+   "minCombat": 40,
+   "points": 24,
+   "goldPerKill": 24,
+   "xpPerKill": 100,
+   "weight": 3
+  },
+  {
+   "monster": "cinder_drake",
+   "min": 8,
+   "max": 15,
+   "minCombat": 47,
+   "points": 28,
+   "goldPerKill": 28,
+   "xpPerKill": 115,
+   "weight": 3
+  },
+  {
+   "monster": "frost_banshee",
+   "min": 8,
+   "max": 15,
+   "minCombat": 53,
+   "points": 30,
+   "goldPerKill": 32,
+   "xpPerKill": 129,
+   "weight": 3
+  },
+  {
+   "monster": "blight_hound",
+   "min": 8,
+   "max": 15,
+   "minCombat": 56,
+   "points": 32,
+   "goldPerKill": 34,
+   "xpPerKill": 135,
+   "weight": 3
+  },
+  {
+   "monster": "obsidian_guard",
+   "min": 8,
+   "max": 15,
+   "minCombat": 60,
+   "points": 34,
+   "goldPerKill": 36,
+   "xpPerKill": 144,
+   "weight": 2
+  },
+  {
+   "monster": "crypt_lord",
+   "min": 8,
+   "max": 15,
+   "minCombat": 64,
+   "points": 36,
+   "goldPerKill": 38,
+   "xpPerKill": 153,
+   "weight": 2
+  },
+  {
+   "monster": "storm_harpy",
+   "min": 8,
+   "max": 15,
+   "minCombat": 68,
+   "points": 38,
+   "goldPerKill": 41,
+   "xpPerKill": 162,
+   "weight": 2
+  },
+  {
+   "monster": "magma_beast",
+   "min": 8,
+   "max": 15,
+   "minCombat": 72,
+   "points": 40,
+   "goldPerKill": 43,
+   "xpPerKill": 170,
+   "weight": 2
+  },
+  {
+   "monster": "dusk_reaper",
+   "min": 8,
+   "max": 15,
+   "minCombat": 76,
+   "points": 42,
+   "goldPerKill": 46,
+   "xpPerKill": 179,
+   "weight": 2
+  },
+  {
+   "monster": "bone_colossus",
+   "min": 8,
+   "max": 15,
+   "minCombat": 80,
+   "points": 44,
+   "goldPerKill": 48,
+   "xpPerKill": 188,
+   "weight": 2
+  },
+  {
+   "monster": "star_phantom",
+   "min": 8,
+   "max": 15,
+   "minCombat": 84,
+   "points": 46,
+   "goldPerKill": 50,
+   "xpPerKill": 197,
+   "weight": 2
+  },
+  {
+   "monster": "dread_knight",
+   "min": 8,
+   "max": 15,
+   "minCombat": 88,
+   "points": 48,
+   "goldPerKill": 53,
+   "xpPerKill": 206,
+   "weight": 2
+  },
+  {
+   "monster": "abyss_serpent",
+   "min": 8,
+   "max": 15,
+   "minCombat": 92,
+   "points": 50,
+   "goldPerKill": 55,
+   "xpPerKill": 214,
+   "weight": 1
+  },
+  {
+   "monster": "elder_wraith",
+   "min": 8,
+   "max": 15,
+   "minCombat": 96,
+   "points": 52,
+   "goldPerKill": 58,
+   "xpPerKill": 223,
+   "weight": 1
+  },
+  {
+   "monster": "mud_crawler",
+   "min": 8,
+   "max": 15,
+   "minCombat": 5,
+   "points": 5,
+   "goldPerKill": 4,
+   "xpPerKill": 16,
+   "weight": 4
+  },
+  {
+   "monster": "dusk_moth",
+   "min": 8,
+   "max": 15,
+   "minCombat": 7,
+   "points": 7,
+   "goldPerKill": 8,
+   "xpPerKill": 24,
+   "weight": 4
+  },
+  {
+   "monster": "tunnel_rat",
+   "min": 8,
+   "max": 15,
+   "minCombat": 9,
+   "points": 8,
+   "goldPerKill": 10,
+   "xpPerKill": 29,
+   "weight": 4
+  },
+  {
+   "monster": "root_creeper",
+   "min": 8,
+   "max": 15,
+   "minCombat": 11,
+   "points": 10,
+   "goldPerKill": 16,
+   "xpPerKill": 40,
+   "weight": 4
+  },
+  {
+   "monster": "cave_slime",
+   "min": 10,
+   "max": 20,
+   "minCombat": 13,
+   "points": 13,
+   "goldPerKill": 30,
+   "xpPerKill": 54,
+   "weight": 3
+  },
+  {
+   "monster": "bone_rattler",
+   "min": 10,
+   "max": 20,
+   "minCombat": 15,
+   "points": 12,
+   "goldPerKill": 20,
+   "xpPerKill": 50,
+   "weight": 3
+  },
+  {
+   "monster": "gravel_imp",
+   "min": 8,
+   "max": 15,
+   "minCombat": 17,
+   "points": 14,
+   "goldPerKill": 23,
+   "xpPerKill": 56,
+   "weight": 4
+  },
+  {
+   "monster": "web_lurker",
+   "min": 10,
+   "max": 18,
+   "minCombat": 19,
+   "points": 18,
+   "goldPerKill": 46,
+   "xpPerKill": 90,
+   "weight": 3
+  },
+  {
+   "monster": "mine_phantom",
+   "min": 8,
+   "max": 14,
+   "minCombat": 21,
+   "points": 17,
+   "goldPerKill": 34,
+   "xpPerKill": 83,
+   "weight": 2
+  },
+  {
+   "monster": "lantern_ghoul",
+   "min": 8,
+   "max": 15,
+   "minCombat": 23,
+   "points": 20,
+   "goldPerKill": 41,
+   "xpPerKill": 98,
+   "weight": 4
+  },
+  {
+   "monster": "stone_beetle",
+   "min": 8,
+   "max": 16,
+   "minCombat": 25,
+   "points": 21,
+   "goldPerKill": 42,
+   "xpPerKill": 102,
+   "weight": 2
+  },
+  {
+   "monster": "ink_stalker",
+   "min": 8,
+   "max": 15,
+   "minCombat": 27,
+   "points": 24,
+   "goldPerKill": 52,
+   "xpPerKill": 122,
+   "weight": 4
+  },
+  {
+   "monster": "mossback_troll",
+   "min": 8,
+   "max": 14,
+   "minCombat": 29,
+   "points": 25,
+   "goldPerKill": 54,
+   "xpPerKill": 127,
+   "weight": 2
+  },
+  {
+   "monster": "candle_wraith",
+   "min": 8,
+   "max": 15,
+   "minCombat": 31,
+   "points": 18,
+   "goldPerKill": 18,
+   "xpPerKill": 76,
+   "weight": 4
+  },
+  {
+   "monster": "tomb_scarab",
+   "min": 8,
+   "max": 15,
+   "minCombat": 33,
+   "points": 20,
+   "goldPerKill": 18,
+   "xpPerKill": 80,
+   "weight": 4
+  },
+  {
+   "monster": "salt_revenant",
+   "min": 8,
+   "max": 15,
+   "minCombat": 35,
+   "points": 30,
+   "goldPerKill": 70,
+   "xpPerKill": 161,
+   "weight": 3
+  },
+  {
+   "monster": "pit_howler",
+   "min": 7,
+   "max": 13,
+   "minCombat": 37,
+   "points": 31,
+   "goldPerKill": 71,
+   "xpPerKill": 166,
+   "weight": 2
+  },
+  {
+   "monster": "hollow_mimic",
+   "min": 8,
+   "max": 15,
+   "minCombat": 39,
+   "points": 36,
+   "goldPerKill": 91,
+   "xpPerKill": 206,
+   "weight": 3
+  },
+  {
+   "monster": "ash_gorger",
+   "min": 6,
+   "max": 12,
+   "minCombat": 41,
+   "points": 37,
+   "goldPerKill": 92,
+   "xpPerKill": 210,
+   "weight": 2
+  },
+  {
+   "monster": "rime_crawler",
+   "min": 8,
+   "max": 15,
+   "minCombat": 44,
+   "points": 43,
+   "goldPerKill": 117,
+   "xpPerKill": 260,
+   "weight": 3
+  },
+  {
+   "monster": "smoke_wisp",
+   "min": 6,
+   "max": 10,
+   "minCombat": 47,
+   "points": 51,
+   "goldPerKill": 149,
+   "xpPerKill": 318,
+   "weight": 1
+  },
+  {
+   "monster": "basalt_brute",
+   "min": 8,
+   "max": 15,
+   "minCombat": 50,
+   "points": 45,
+   "goldPerKill": 112,
+   "xpPerKill": 263,
+   "weight": 3
+  },
+  {
+   "monster": "gale_specter",
+   "min": 5,
+   "max": 9,
+   "minCombat": 53,
+   "points": 63,
+   "goldPerKill": 197,
+   "xpPerKill": 416,
+   "weight": 1
+  },
+  {
+   "monster": "crystal_stalker",
+   "min": 8,
+   "max": 15,
+   "minCombat": 56,
+   "points": 31,
+   "goldPerKill": 33,
+   "xpPerKill": 131,
+   "weight": 3
+  },
+  {
+   "monster": "venom_weaver",
+   "min": 8,
+   "max": 15,
+   "minCombat": 60,
+   "points": 33,
+   "goldPerKill": 35,
+   "xpPerKill": 140,
+   "weight": 3
+  },
+  {
+   "monster": "thunder_hound",
+   "min": 8,
+   "max": 15,
+   "minCombat": 64,
+   "points": 35,
+   "goldPerKill": 37,
+   "xpPerKill": 148,
+   "weight": 2
+  },
+  {
+   "monster": "obsidian_wyrm",
+   "min": 8,
+   "max": 15,
+   "minCombat": 68,
+   "points": 37,
+   "goldPerKill": 40,
+   "xpPerKill": 158,
+   "weight": 2
+  },
+  {
+   "monster": "night_gaunt",
+   "min": 8,
+   "max": 15,
+   "minCombat": 72,
+   "points": 39,
+   "goldPerKill": 42,
+   "xpPerKill": 166,
+   "weight": 2
+  },
+  {
+   "monster": "plague_bearer",
+   "min": 8,
+   "max": 15,
+   "minCombat": 76,
+   "points": 41,
+   "goldPerKill": 44,
+   "xpPerKill": 174,
+   "weight": 2
+  },
+  {
+   "monster": "soul_reaver",
+   "min": 8,
+   "max": 15,
+   "minCombat": 80,
+   "points": 43,
+   "goldPerKill": 47,
+   "xpPerKill": 184,
+   "weight": 2
+  },
+  {
+   "monster": "ember_tyrant",
+   "min": 8,
+   "max": 15,
+   "minCombat": 84,
+   "points": 45,
+   "goldPerKill": 49,
+   "xpPerKill": 192,
+   "weight": 2
+  },
+  {
+   "monster": "void_weaver",
+   "min": 8,
+   "max": 15,
+   "minCombat": 88,
+   "points": 47,
+   "goldPerKill": 52,
+   "xpPerKill": 202,
+   "weight": 2
+  },
+  {
+   "monster": "abyss_hunter",
+   "min": 8,
+   "max": 15,
+   "minCombat": 92,
+   "points": 49,
+   "goldPerKill": 54,
+   "xpPerKill": 210,
+   "weight": 2
+  },
+  {
+   "monster": "dread_seraph",
+   "min": 8,
+   "max": 15,
+   "minCombat": 96,
+   "points": 51,
+   "goldPerKill": 56,
+   "xpPerKill": 218,
+   "weight": 1
+  },
+  {
+   "monster": "eclipse_beast",
+   "min": 8,
+   "max": 15,
+   "minCombat": 99,
+   "points": 52,
+   "goldPerKill": 58,
+   "xpPerKill": 223,
+   "weight": 1
+  }
+ ],
+ "rewards": [
+  {
+   "id": "slayer_ration",
+   "points": 10,
+   "qty": 1
+  }
+ ]
+}

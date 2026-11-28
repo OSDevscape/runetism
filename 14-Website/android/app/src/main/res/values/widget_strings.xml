@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Runetism Skills</string>
+    <string name="widget_description">Your top skill levels at a glance</string>
+    <string name="widget_title">Runetism Skills</string>
+    <string name="widget_empty">Open the app, then set your character on the Account page.</string>
+</resources>

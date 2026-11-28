@@ -1,0 +1,443 @@
+{
+ "hairStyles": [
+  "Short",
+  "Buzz cut",
+  "Long",
+  "Ponytail",
+  "Spiky",
+  "Bun",
+  "Mohawk",
+  "Bald",
+  "Pigtails",
+  "Curly",
+  "Bob"
+ ],
+ "hairColors": [
+  {
+   "name": "Black",
+   "hex": "#1c1c1c"
+  },
+  {
+   "name": "Dark brown",
+   "hex": "#3a2412"
+  },
+  {
+   "name": "Brown",
+   "hex": "#6b4423"
+  },
+  {
+   "name": "Light brown",
+   "hex": "#8a6a44"
+  },
+  {
+   "name": "Auburn",
+   "hex": "#a0522d"
+  },
+  {
+   "name": "Red",
+   "hex": "#b8341c"
+  },
+  {
+   "name": "Ginger",
+   "hex": "#d9732a"
+  },
+  {
+   "name": "Blonde",
+   "hex": "#c9a14a"
+  },
+  {
+   "name": "Light blonde",
+   "hex": "#e8d48a"
+  },
+  {
+   "name": "Silver",
+   "hex": "#b0b0b0"
+  },
+  {
+   "name": "White",
+   "hex": "#f0f0f0"
+  },
+  {
+   "name": "Blue",
+   "hex": "#3a6ad8"
+  },
+  {
+   "name": "Green",
+   "hex": "#2fa85a"
+  },
+  {
+   "name": "Pink",
+   "hex": "#e870a8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#8a4ad8"
+  },
+  {
+   "name": "Teal",
+   "hex": "#2fb8b0"
+  },
+  {
+   "name": "Orange",
+   "hex": "#f08a1c"
+  },
+  {
+   "name": "Mint",
+   "hex": "#8fe8b8"
+  },
+  {
+   "name": "Lavender",
+   "hex": "#b89af0"
+  },
+  {
+   "name": "Rose gold",
+   "hex": "#d8957a"
+  }
+ ],
+ "eyes": [
+  {
+   "name": "Dark brown",
+   "hex": "#2a1608"
+  },
+  {
+   "name": "Brown",
+   "hex": "#6b4423"
+  },
+  {
+   "name": "Hazel",
+   "hex": "#8a6a2a"
+  },
+  {
+   "name": "Amber",
+   "hex": "#d8a02a"
+  },
+  {
+   "name": "Green",
+   "hex": "#2f9a48"
+  },
+  {
+   "name": "Light green",
+   "hex": "#8fd18f"
+  },
+  {
+   "name": "Blue",
+   "hex": "#3a6ad8"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#7ab8f0"
+  },
+  {
+   "name": "Grey",
+   "hex": "#8a929c"
+  },
+  {
+   "name": "Violet",
+   "hex": "#8a4ad8"
+  },
+  {
+   "name": "Red",
+   "hex": "#d03030"
+  },
+  {
+   "name": "Gold",
+   "hex": "#f0c830"
+  }
+ ],
+ "skin": [
+  {
+   "name": "Porcelain",
+   "hex": "#f8dcc4"
+  },
+  {
+   "name": "Fair",
+   "hex": "#f0c8a0"
+  },
+  {
+   "name": "Light",
+   "hex": "#e8b890"
+  },
+  {
+   "name": "Peach",
+   "hex": "#deb48a"
+  },
+  {
+   "name": "Tan",
+   "hex": "#c8946a"
+  },
+  {
+   "name": "Golden",
+   "hex": "#b8844a"
+  },
+  {
+   "name": "Olive",
+   "hex": "#a8825a"
+  },
+  {
+   "name": "Brown",
+   "hex": "#9a6a46"
+  },
+  {
+   "name": "Deep brown",
+   "hex": "#6e4a32"
+  },
+  {
+   "name": "Dark",
+   "hex": "#4a3020"
+  },
+  {
+   "name": "Mint",
+   "hex": "#9ad8b0"
+  },
+  {
+   "name": "Blue",
+   "hex": "#8ab4e8"
+  },
+  {
+   "name": "Lilac",
+   "hex": "#c8a8e8"
+  },
+  {
+   "name": "Rosy",
+   "hex": "#f0a8a8"
+  }
+ ],
+ "shirt": [
+  {
+   "name": "Blue",
+   "hex": "#3a6ea5"
+  },
+  {
+   "name": "Red",
+   "hex": "#9a3b32"
+  },
+  {
+   "name": "Green",
+   "hex": "#4c8a3a"
+  },
+  {
+   "name": "Purple",
+   "hex": "#8a5aa8"
+  },
+  {
+   "name": "Gold",
+   "hex": "#c9a14a"
+  },
+  {
+   "name": "Teal",
+   "hex": "#2f7a7a"
+  },
+  {
+   "name": "White",
+   "hex": "#e8e8e8"
+  },
+  {
+   "name": "Black",
+   "hex": "#2a2a2a"
+  },
+  {
+   "name": "Grey",
+   "hex": "#7a7a7a"
+  },
+  {
+   "name": "Orange",
+   "hex": "#e8821c"
+  },
+  {
+   "name": "Pink",
+   "hex": "#e870a8"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#e8d030"
+  },
+  {
+   "name": "Sky blue",
+   "hex": "#6ab0e8"
+  },
+  {
+   "name": "Navy",
+   "hex": "#1c2a5a"
+  },
+  {
+   "name": "Brown",
+   "hex": "#6b4423"
+  },
+  {
+   "name": "Maroon",
+   "hex": "#6a1a2a"
+  },
+  {
+   "name": "Lime",
+   "hex": "#8ad030"
+  },
+  {
+   "name": "Mint",
+   "hex": "#8fe8b8"
+  },
+  {
+   "name": "Lavender",
+   "hex": "#b89af0"
+  },
+  {
+   "name": "Coral",
+   "hex": "#f07a6a"
+  },
+  {
+   "name": "Olive",
+   "hex": "#6a7a2a"
+  },
+  {
+   "name": "Cream",
+   "hex": "#f0e4c0"
+  },
+  {
+   "name": "Magenta",
+   "hex": "#c8309a"
+  },
+  {
+   "name": "Turquoise",
+   "hex": "#20c8c8"
+  }
+ ],
+ "pants": [
+  {
+   "name": "Brown",
+   "hex": "#4a3a2a"
+  },
+  {
+   "name": "Navy",
+   "hex": "#2d3a52"
+  },
+  {
+   "name": "Charcoal",
+   "hex": "#3a3a3a"
+  },
+  {
+   "name": "Tan",
+   "hex": "#8a7a52"
+  },
+  {
+   "name": "Black",
+   "hex": "#1c1c1c"
+  },
+  {
+   "name": "Blue",
+   "hex": "#3a6ad8"
+  },
+  {
+   "name": "Green",
+   "hex": "#2f6a34"
+  },
+  {
+   "name": "Red",
+   "hex": "#9a2a2a"
+  },
+  {
+   "name": "Grey",
+   "hex": "#7a7a7a"
+  },
+  {
+   "name": "White",
+   "hex": "#e8e8e8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#5a3a8a"
+  },
+  {
+   "name": "Orange",
+   "hex": "#c8641c"
+  },
+  {
+   "name": "Khaki",
+   "hex": "#b8a86a"
+  },
+  {
+   "name": "Pink",
+   "hex": "#d870a0"
+  },
+  {
+   "name": "Teal",
+   "hex": "#2f7a7a"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#d8c030"
+  },
+  {
+   "name": "Maroon",
+   "hex": "#5a1a2a"
+  },
+  {
+   "name": "Sky blue",
+   "hex": "#7ab0d8"
+  }
+ ],
+ "shoes": [
+  {
+   "name": "Brown",
+   "hex": "#3a2a1c"
+  },
+  {
+   "name": "Black",
+   "hex": "#1c1c1c"
+  },
+  {
+   "name": "White",
+   "hex": "#e8e8e8"
+  },
+  {
+   "name": "Red",
+   "hex": "#b8341c"
+  },
+  {
+   "name": "Blue",
+   "hex": "#3a6ad8"
+  },
+  {
+   "name": "Green",
+   "hex": "#2f8a44"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#e8c830"
+  },
+  {
+   "name": "Purple",
+   "hex": "#7a3ab8"
+  },
+  {
+   "name": "Pink",
+   "hex": "#e870a8"
+  },
+  {
+   "name": "Grey",
+   "hex": "#7a7a7a"
+  },
+  {
+   "name": "Orange",
+   "hex": "#e8821c"
+  },
+  {
+   "name": "Gold",
+   "hex": "#d8b030"
+  },
+  {
+   "name": "Teal",
+   "hex": "#20a8a8"
+  },
+  {
+   "name": "Tan",
+   "hex": "#b8946a"
+  },
+  {
+   "name": "Navy",
+   "hex": "#1c2a5a"
+  },
+  {
+   "name": "Lime",
+   "hex": "#8ad030"
+  }
+ ]
+}

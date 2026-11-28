@@ -1,0 +1,6413 @@
+[
+ {
+  "id": "gold",
+  "name": "Gold",
+  "value": 1,
+  "stack": true,
+  "examine": "Stamped coin of the Hollowmere Wardens."
+ },
+ {
+  "id": "marks",
+  "name": "Marks",
+  "value": 1,
+  "stack": true,
+  "examine": "Blue guild tokens. The Adventurers' Guild pays them for good work."
+ },
+ {
+  "id": "bronze_pickaxe",
+  "name": "Bronze pickaxe",
+  "value": 20,
+  "tool": "pickaxe",
+  "examine": "Breaks rock, mostly.",
+  "tier": 1
+ },
+ {
+  "id": "bronze_hatchet",
+  "name": "Bronze hatchet",
+  "value": 20,
+  "tool": "hatchet",
+  "examine": "Good for trees. Fair for arguments.",
+  "tier": 1
+ },
+ {
+  "id": "small_net",
+  "name": "Small net",
+  "value": 12,
+  "tool": "net",
+  "examine": "Catches fish and the occasional boot.",
+  "tier": 1
+ },
+ {
+  "id": "hammer",
+  "name": "Smith's hammer",
+  "value": 15,
+  "tool": "hammer",
+  "examine": "Needed at the anvil."
+ },
+ {
+  "id": "copper_ore",
+  "name": "Copper ore",
+  "value": 6,
+  "examine": "Reddish rock with a metal sheen."
+ },
+ {
+  "id": "tin_ore",
+  "name": "Tin ore",
+  "value": 6,
+  "examine": "Soft, pale ore."
+ },
+ {
+  "id": "iron_ore",
+  "name": "Iron ore",
+  "value": 16,
+  "examine": "Heavy, rust-flecked ore."
+ },
+ {
+  "id": "logs",
+  "name": "Thornwood logs",
+  "value": 4,
+  "examine": "Dense and knotty.",
+  "burn": {
+   "level": 1,
+   "xp": 40,
+   "ticks": 120
+  }
+ },
+ {
+  "id": "oak_logs",
+  "name": "Greyoak logs",
+  "value": 12,
+  "examine": "Fine grain, good burn.",
+  "burn": {
+   "level": 15,
+   "xp": 60,
+   "ticks": 220
+  }
+ },
+ {
+  "id": "raw_shrimp",
+  "name": "Raw mere-shrimp",
+  "value": 5,
+  "heal": 3,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "raw_trout",
+  "name": "Raw lakefin trout",
+  "value": 18,
+  "heal": 7,
+  "examine": "Plump and silvery. Cook it."
+ },
+ {
+  "id": "bone",
+  "name": "Old bone",
+  "value": 2,
+  "examine": "Brittle. Bury it for Prayer XP.",
+  "bury": 4.5
+ },
+ {
+  "id": "boar_bones",
+  "name": "Boar bones",
+  "value": 4,
+  "examine": "Thick and tusky.",
+  "bury": 7
+ },
+ {
+  "id": "gnawer_bones",
+  "name": "Gnawer bones",
+  "value": 5,
+  "examine": "Chewed on both ends.",
+  "bury": 10
+ },
+ {
+  "id": "leech_bones",
+  "name": "Leech bones",
+  "value": 6,
+  "examine": "Slimy little bones.",
+  "bury": 12
+ },
+ {
+  "id": "bat_bones",
+  "name": "Bat bones",
+  "value": 8,
+  "examine": "Light as a feather.",
+  "bury": 15
+ },
+ {
+  "id": "ashbone",
+  "name": "Ashbone",
+  "value": 10,
+  "examine": "Still warm. It smells like smoke.",
+  "bury": 20
+ },
+ {
+  "id": "spider_bones",
+  "name": "Spider bones",
+  "value": 13,
+  "examine": "Many tiny legs.",
+  "bury": 26
+ },
+ {
+  "id": "golem_bones",
+  "name": "Golem bones",
+  "value": 16,
+  "examine": "Rusty and heavy.",
+  "bury": 32
+ },
+ {
+  "id": "wraith_bones",
+  "name": "Wraith bones",
+  "value": 22,
+  "examine": "Cold to the touch.",
+  "bury": 45
+ },
+ {
+  "id": "gargoyle_bones",
+  "name": "Gargoyle bones",
+  "value": 28,
+  "examine": "Hard as stone.",
+  "bury": 55
+ },
+ {
+  "id": "ember_bones",
+  "name": "Ember bones",
+  "value": 35,
+  "examine": "Glows a little.",
+  "bury": 70
+ },
+ {
+  "id": "warden_bones",
+  "name": "Warden bones",
+  "value": 40,
+  "examine": "Huge and ancient. Great Prayer XP!",
+  "bury": 80
+ },
+ {
+  "id": "void_bones",
+  "name": "Void bones",
+  "value": 45,
+  "examine": "Dark and humming.",
+  "bury": 90
+ },
+ {
+  "id": "hide",
+  "name": "Rough hide",
+  "value": 9,
+  "examine": "Stiff and smelly."
+ },
+ {
+  "id": "bronze_bar",
+  "name": "Bronze bar",
+  "value": 14,
+  "examine": "Copper and tin, alloyed."
+ },
+ {
+  "id": "iron_bar",
+  "name": "Iron bar",
+  "value": 36,
+  "examine": "Dull grey, reliable."
+ },
+ {
+  "id": "bronze_dagger",
+  "name": "Bronze dagger",
+  "value": 22,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 1,
+  "atk": 4,
+  "str": 3,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and cheap."
+ },
+ {
+  "id": "bronze_sword",
+  "name": "Bronze sword",
+  "value": 40,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 1,
+  "atk": 9,
+  "str": 8,
+  "def": 0,
+  "speed": 5,
+  "examine": "A soldier's first blade."
+ },
+ {
+  "id": "iron_sword",
+  "name": "Iron sword",
+  "value": 90,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 10,
+  "atk": 20,
+  "str": 18,
+  "def": 0,
+  "speed": 5,
+  "examine": "Heavier and truer."
+ },
+ {
+  "id": "bronze_helm",
+  "name": "Bronze helm",
+  "value": 24,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 5,
+  "examine": "Dents tell stories."
+ },
+ {
+  "id": "bronze_shield",
+  "name": "Bronze shield",
+  "value": 36,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 8,
+  "examine": "Round and scratched."
+ },
+ {
+  "id": "bronze_legs",
+  "name": "Bronze greaves",
+  "value": 52,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 3,
+  "atk": 0,
+  "str": 0,
+  "def": 9,
+  "examine": "Clanks when you run."
+ },
+ {
+  "id": "bronze_body",
+  "name": "Bronze cuirass",
+  "value": 60,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 5,
+  "atk": 0,
+  "str": 0,
+  "def": 14,
+  "examine": "Heavy but honest."
+ },
+ {
+  "id": "iron_helm",
+  "name": "Iron helm",
+  "value": 60,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 11,
+  "examine": "Solid iron."
+ },
+ {
+  "id": "iron_body",
+  "name": "Iron cuirass",
+  "value": 150,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 30,
+  "examine": "Serious protection."
+ },
+ {
+  "id": "wardens_edge",
+  "name": "Warden's Edge",
+  "value": 1200,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 15,
+  "atk": 38,
+  "str": 34,
+  "def": 2,
+  "speed": 4,
+  "examine": "Rare. Pulled from the Hollow Warden's grip."
+ },
+ {
+  "id": "tinderbox",
+  "name": "Tinderbox",
+  "value": 8,
+  "tool": "tinderbox",
+  "examine": "Strikes a spark. Mostly."
+ },
+ {
+  "id": "iron_pickaxe",
+  "name": "Iron pickaxe",
+  "value": 60,
+  "tool": "pickaxe",
+  "tier": 2,
+  "examine": "Bites rock faster than bronze."
+ },
+ {
+  "id": "iron_hatchet",
+  "name": "Iron hatchet",
+  "value": 60,
+  "tool": "hatchet",
+  "tier": 2,
+  "examine": "Keen enough to shave with. Don't."
+ },
+ {
+  "id": "fine_net",
+  "name": "Fine-mesh net",
+  "value": 40,
+  "tool": "net",
+  "tier": 2,
+  "examine": "Fewer fish escape this one."
+ },
+ {
+  "id": "fishing_rod",
+  "name": "Fishing rod",
+  "value": 30,
+  "tool": "rod",
+  "tier": 1,
+  "examine": "For the bigger lake fish. Patience included."
+ },
+ {
+  "id": "trowel",
+  "name": "Farmer's trowel",
+  "value": 25,
+  "tool": "trowel",
+  "examine": "Needed to plant seeds."
+ },
+ {
+  "id": "watering_can",
+  "name": "Watering can",
+  "value": 30,
+  "tool": "wcan",
+  "examine": "Water a crop to speed its growth."
+ },
+ {
+  "id": "iron_dagger",
+  "name": "Iron dagger",
+  "value": 55,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 10,
+  "atk": 10,
+  "str": 7,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharper."
+ },
+ {
+  "id": "iron_legs",
+  "name": "Iron greaves",
+  "value": 110,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 20,
+  "examine": "Heavy, hardy."
+ },
+ {
+  "id": "iron_shield",
+  "name": "Iron shield",
+  "value": 80,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 17,
+  "examine": "Takes a beating."
+ },
+ {
+  "id": "raw_sardine",
+  "name": "Raw silverscale sardine",
+  "value": 8,
+  "heal": 2,
+  "examine": "Small, oily, plentiful."
+ },
+ {
+  "id": "raw_pike",
+  "name": "Raw gloomwater pike",
+  "value": 40,
+  "heal": 9,
+  "examine": "Mean teeth, good eating."
+ },
+ {
+  "id": "raw_boar_meat",
+  "name": "Raw boar meat",
+  "value": 10,
+  "heal": 1,
+  "examine": "Gamey. Cook it."
+ },
+ {
+  "id": "cooked_shrimp",
+  "name": "Cooked mere-shrimp",
+  "value": 9,
+  "heal": 6,
+  "examine": "Pink and tender."
+ },
+ {
+  "id": "cooked_sardine",
+  "name": "Grilled sardine",
+  "value": 14,
+  "heal": 8,
+  "examine": "Crisp skin, salty."
+ },
+ {
+  "id": "cooked_trout",
+  "name": "Cooked lakefin trout",
+  "value": 34,
+  "heal": 13,
+  "examine": "Flaky and rich."
+ },
+ {
+  "id": "cooked_pike",
+  "name": "Cooked gloomwater pike",
+  "value": 65,
+  "heal": 18,
+  "examine": "Firm white flesh."
+ },
+ {
+  "id": "cooked_boar",
+  "name": "Roast boar meat",
+  "value": 22,
+  "heal": 11,
+  "examine": "Smoky and filling."
+ },
+ {
+  "id": "burnt_food",
+  "name": "Burnt food",
+  "value": 1,
+  "examine": "Charcoal with regrets."
+ },
+ {
+  "id": "seed_potato",
+  "name": "Mirepotato seed",
+  "value": 5,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "seed_onion",
+  "name": "Bog onion seed",
+  "value": 9,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "seed_wheat",
+  "name": "Hearthwheat seed",
+  "value": 13,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "seed_tomato",
+  "name": "Sunberry seed",
+  "value": 20,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "seed_mint",
+  "name": "Marshmint seed",
+  "value": 28,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "mirepotato",
+  "name": "Mirepotato",
+  "value": 6,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "bog_onion",
+  "name": "Bog onion",
+  "value": 9,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "hearthwheat",
+  "name": "Hearthwheat",
+  "value": 8,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "sunberry",
+  "name": "Sunberry",
+  "value": 14,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "marshmint",
+  "name": "Marshmint",
+  "value": 20,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "hearth_loaf",
+  "name": "Hearth loaf",
+  "value": 20,
+  "heal": 6,
+  "examine": "Warm bread."
+ },
+ {
+  "id": "mirepotato_mash",
+  "name": "Mirepotato mash",
+  "value": 26,
+  "heal": 8,
+  "examine": "Soft and comforting."
+ },
+ {
+  "id": "fish_soup",
+  "name": "Fish soup",
+  "value": 40,
+  "heal": 10,
+  "examine": "Sardine, onion and potato in a hot broth."
+ },
+ {
+  "id": "boar_sammich",
+  "name": "Boar meat sammich",
+  "value": 70,
+  "heal": 15,
+  "examine": "Roast boar between two slabs of loaf."
+ },
+ {
+  "id": "trout_plate",
+  "name": "Trout & onion plate",
+  "value": 95,
+  "heal": 18,
+  "examine": "Trout over sweet onion with mint."
+ },
+ {
+  "id": "pike_pie",
+  "name": "Pike & mint pie",
+  "value": 150,
+  "heal": 24,
+  "examine": "A proper pie."
+ },
+ {
+  "id": "warden_stew",
+  "name": "Hearty warden stew",
+  "value": 240,
+  "heal": 30,
+  "examine": "Fit for a Warden."
+ },
+ {
+  "id": "slayer_ration",
+  "name": "Slayer ration",
+  "value": 40,
+  "heal": 25,
+  "examine": "Dense travel-food from the Slayer Master. Bought with Slayer Points."
+ },
+ {
+  "id": "guild_ration",
+  "name": "Guild ration",
+  "value": 40,
+  "heal": 25,
+  "examine": "Hearty trail food from the Adventurers' Guild. Bought with Marks."
+ },
+ {
+  "id": "knife",
+  "name": "Knife",
+  "value": 10,
+  "tool": "knife",
+  "tier": 1,
+  "examine": "Sharp enough to shape wood."
+ },
+ {
+  "id": "needle",
+  "name": "Needle",
+  "value": 8,
+  "tool": "needle",
+  "tier": 1,
+  "examine": "For stitching hide."
+ },
+ {
+  "id": "chisel",
+  "name": "Chisel",
+  "value": 12,
+  "tool": "chisel",
+  "tier": 1,
+  "examine": "Cuts gems along their grain."
+ },
+ {
+  "id": "ring_mould",
+  "name": "Ring mould",
+  "value": 25,
+  "tool": "ring_mould",
+  "tier": 1,
+  "examine": "Molten gold takes a ring shape in this."
+ },
+ {
+  "id": "amulet_mould",
+  "name": "Amulet mould",
+  "value": 25,
+  "tool": "amulet_mould",
+  "tier": 1,
+  "examine": "Molten gold takes an amulet shape in this."
+ },
+ {
+  "id": "rune_essence",
+  "name": "Rune essence",
+  "value": 4,
+  "examine": "A pale stone humming with raw power. Carry it to an altar."
+ },
+ {
+  "id": "air_rune",
+  "name": "Air rune",
+  "value": 4,
+  "stack": true,
+  "rune": "air",
+  "examine": "Light as a held breath."
+ },
+ {
+  "id": "water_rune",
+  "name": "Water rune",
+  "value": 4,
+  "stack": true,
+  "rune": "water",
+  "examine": "Cool and faintly damp."
+ },
+ {
+  "id": "earth_rune",
+  "name": "Earth rune",
+  "value": 4,
+  "stack": true,
+  "rune": "earth",
+  "examine": "Heavy, warm and gritty."
+ },
+ {
+  "id": "fire_rune",
+  "name": "Fire rune",
+  "value": 4,
+  "stack": true,
+  "rune": "fire",
+  "examine": "Hot to the touch."
+ },
+ {
+  "id": "cosmic_rune",
+  "name": "Cosmic rune",
+  "value": 12,
+  "stack": true,
+  "rune": "cosmic",
+  "examine": "The binding rune of enchantment."
+ },
+ {
+  "id": "gold_ore",
+  "name": "Gold ore",
+  "value": 30,
+  "examine": "Soft, heavy and very yellow."
+ },
+ {
+  "id": "gold_bar",
+  "name": "Gold bar",
+  "value": 60,
+  "examine": "A bar of fine gold."
+ },
+ {
+  "id": "uncut_sapphire",
+  "name": "Uncut sapphire",
+  "value": 40,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "sapphire",
+  "name": "Sapphire",
+  "value": 100,
+  "examine": "A cut and polished sapphire."
+ },
+ {
+  "id": "uncut_emerald",
+  "name": "Uncut emerald",
+  "value": 40,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "emerald",
+  "name": "Emerald",
+  "value": 100,
+  "examine": "A cut and polished emerald."
+ },
+ {
+  "id": "uncut_ruby",
+  "name": "Uncut ruby",
+  "value": 40,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "ruby",
+  "name": "Ruby",
+  "value": 100,
+  "examine": "A cut and polished ruby."
+ },
+ {
+  "id": "uncut_diamond",
+  "name": "Uncut diamond",
+  "value": 40,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "diamond",
+  "name": "Diamond",
+  "value": 100,
+  "examine": "A cut and polished diamond."
+ },
+ {
+  "id": "arrow_shaft",
+  "name": "Arrow shafts",
+  "value": 1,
+  "stack": true,
+  "examine": "Straight sticks, ready for heads."
+ },
+ {
+  "id": "bronze_arrowhead",
+  "name": "Bronze arrowheads",
+  "value": 1,
+  "stack": true,
+  "examine": "Small and pointy."
+ },
+ {
+  "id": "iron_arrowhead",
+  "name": "Iron arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Small, pointy, and iron."
+ },
+ {
+  "id": "bowstring",
+  "name": "Bowstring",
+  "value": 6,
+  "examine": "Twisted sinew. Strong enough for a bow."
+ },
+ {
+  "id": "bronze_arrow",
+  "name": "Bronze arrows",
+  "value": 2,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 7,
+  "reqSkill": "ranged",
+  "reqLevel": 1,
+  "examine": "Bronze-tipped arrows."
+ },
+ {
+  "id": "iron_arrow",
+  "name": "Iron arrows",
+  "value": 4,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 10,
+  "reqSkill": "ranged",
+  "reqLevel": 10,
+  "examine": "Iron-tipped arrows."
+ },
+ {
+  "id": "thorn_shortbow_u",
+  "name": "Thornwood shortbow (unstrung)",
+  "value": 20,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "thorn_shortbow",
+  "name": "Thornwood shortbow",
+  "value": 40,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 8,
+  "rstr": 0,
+  "speed": 4,
+  "range": 7,
+  "ranged": true
+ },
+ {
+  "id": "thorn_longbow_u",
+  "name": "Thornwood longbow (unstrung)",
+  "value": 27,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "thorn_longbow",
+  "name": "Thornwood longbow",
+  "value": 55,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 5,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 12,
+  "rstr": 1,
+  "speed": 6,
+  "range": 9,
+  "ranged": true
+ },
+ {
+  "id": "oak_shortbow_u",
+  "name": "Greyoak shortbow (unstrung)",
+  "value": 60,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "oak_shortbow",
+  "name": "Greyoak shortbow",
+  "value": 120,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 15,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 20,
+  "rstr": 0,
+  "speed": 4,
+  "range": 7,
+  "ranged": true
+ },
+ {
+  "id": "oak_longbow_u",
+  "name": "Greyoak longbow (unstrung)",
+  "value": 80,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "oak_longbow",
+  "name": "Greyoak longbow",
+  "value": 160,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 28,
+  "rstr": 2,
+  "speed": 6,
+  "range": 9,
+  "ranged": true
+ },
+ {
+  "id": "leather_coif",
+  "name": "Leather coif",
+  "value": 15,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "examine": "Light armour for archers.",
+  "ratk": 1
+ },
+ {
+  "id": "leather_body",
+  "name": "Leather body",
+  "value": 15,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 8,
+  "examine": "Light armour for archers.",
+  "ratk": 4
+ },
+ {
+  "id": "leather_legs",
+  "name": "Leather chaps",
+  "value": 15,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 6,
+  "examine": "Light armour for archers.",
+  "ratk": 3
+ },
+ {
+  "id": "leather_vambraces",
+  "name": "Leather vambraces",
+  "value": 15,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "examine": "Light armour for archers.",
+  "ratk": 2
+ },
+ {
+  "id": "leather_boots",
+  "name": "Leather boots",
+  "value": 15,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "examine": "Light armour for archers.",
+  "ratk": 1
+ },
+ {
+  "id": "studded_coif",
+  "name": "Studded leather coif",
+  "value": 45,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "examine": "Light armour for archers.",
+  "ratk": 2
+ },
+ {
+  "id": "studded_body",
+  "name": "Studded leather body",
+  "value": 45,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 13,
+  "examine": "Light armour for archers.",
+  "ratk": 6
+ },
+ {
+  "id": "studded_legs",
+  "name": "Studded leather chaps",
+  "value": 45,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 10,
+  "examine": "Light armour for archers.",
+  "ratk": 5
+ },
+ {
+  "id": "studded_vambraces",
+  "name": "Studded leather vambraces",
+  "value": 45,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "examine": "Light armour for archers.",
+  "ratk": 3
+ },
+ {
+  "id": "studded_boots",
+  "name": "Studded leather boots",
+  "value": 45,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "examine": "Light armour for archers.",
+  "ratk": 2
+ },
+ {
+  "id": "staff_air",
+  "name": "Gale staff",
+  "value": 80,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Channels air magic and never runs out of air runes.",
+  "matk": 8,
+  "speed": 5,
+  "infinite": "air"
+ },
+ {
+  "id": "staff_water",
+  "name": "Tide staff",
+  "value": 80,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Channels water magic and never runs out of water runes.",
+  "matk": 8,
+  "speed": 5,
+  "infinite": "water"
+ },
+ {
+  "id": "staff_earth",
+  "name": "Stone staff",
+  "value": 80,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Channels earth magic and never runs out of earth runes.",
+  "matk": 8,
+  "speed": 5,
+  "infinite": "earth"
+ },
+ {
+  "id": "staff_fire",
+  "name": "Ember staff",
+  "value": 80,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Channels fire magic and never runs out of fire runes.",
+  "matk": 8,
+  "speed": 5,
+  "infinite": "fire"
+ },
+ {
+  "id": "sapphire_ring",
+  "name": "Sapphire ring",
+  "value": 160,
+  "gem": "sapphire",
+  "enchantsTo": "ring_of_tides",
+  "examine": "A gold ring set with a sapphire. Plain until enchanted."
+ },
+ {
+  "id": "sapphire_amulet",
+  "name": "Sapphire amulet",
+  "value": 180,
+  "gem": "sapphire",
+  "enchantsTo": "amulet_of_tides",
+  "examine": "A gold amulet set with a sapphire. Plain until enchanted."
+ },
+ {
+  "id": "emerald_ring",
+  "name": "Emerald ring",
+  "value": 160,
+  "gem": "emerald",
+  "enchantsTo": "ring_of_gales",
+  "examine": "A gold ring set with a emerald. Plain until enchanted."
+ },
+ {
+  "id": "emerald_amulet",
+  "name": "Emerald amulet",
+  "value": 180,
+  "gem": "emerald",
+  "enchantsTo": "amulet_of_gales",
+  "examine": "A gold amulet set with a emerald. Plain until enchanted."
+ },
+ {
+  "id": "ruby_ring",
+  "name": "Ruby ring",
+  "value": 160,
+  "gem": "ruby",
+  "enchantsTo": "ring_of_embers",
+  "examine": "A gold ring set with a ruby. Plain until enchanted."
+ },
+ {
+  "id": "ruby_amulet",
+  "name": "Ruby amulet",
+  "value": 180,
+  "gem": "ruby",
+  "enchantsTo": "amulet_of_embers",
+  "examine": "A gold amulet set with a ruby. Plain until enchanted."
+ },
+ {
+  "id": "diamond_ring",
+  "name": "Diamond ring",
+  "value": 160,
+  "gem": "diamond",
+  "enchantsTo": "ring_of_bedrock",
+  "examine": "A gold ring set with a diamond. Plain until enchanted."
+ },
+ {
+  "id": "diamond_amulet",
+  "name": "Diamond amulet",
+  "value": 180,
+  "gem": "diamond",
+  "enchantsTo": "amulet_of_bedrock",
+  "examine": "A gold amulet set with a diamond. Plain until enchanted."
+ },
+ {
+  "id": "gold_ring",
+  "name": "Gold ring",
+  "value": 70,
+  "examine": "A plain gold ring."
+ },
+ {
+  "id": "gold_amulet",
+  "name": "Gold amulet",
+  "value": 80,
+  "examine": "A plain gold amulet."
+ },
+ {
+  "id": "ring_of_tides",
+  "name": "Ring of Tides",
+  "value": 400,
+  "slot": "ring",
+  "atk": 0,
+  "str": 0,
+  "examine": "An enchanted ring. The sapphire glows from within.",
+  "def": 0,
+  "matk": 6
+ },
+ {
+  "id": "amulet_of_tides",
+  "name": "Amulet of Tides",
+  "value": 450,
+  "slot": "neck",
+  "atk": 0,
+  "str": 0,
+  "examine": "An enchanted amulet. The sapphire glows from within.",
+  "def": 0,
+  "matk": 10
+ },
+ {
+  "id": "ring_of_gales",
+  "name": "Ring of Gales",
+  "value": 400,
+  "slot": "ring",
+  "atk": 0,
+  "str": 0,
+  "examine": "An enchanted ring. The emerald glows from within.",
+  "def": 0,
+  "ratk": 6,
+  "rstr": 2
+ },
+ {
+  "id": "amulet_of_gales",
+  "name": "Amulet of Gales",
+  "value": 450,
+  "slot": "neck",
+  "atk": 0,
+  "str": 0,
+  "examine": "An enchanted amulet. The emerald glows from within.",
+  "def": 0,
+  "ratk": 10,
+  "rstr": 4
+ },
+ {
+  "id": "ring_of_embers",
+  "name": "Ring of Embers",
+  "value": 400,
+  "slot": "ring",
+  "atk": 4,
+  "str": 4,
+  "examine": "An enchanted ring. The ruby glows from within.",
+  "def": 0
+ },
+ {
+  "id": "amulet_of_embers",
+  "name": "Amulet of Embers",
+  "value": 450,
+  "slot": "neck",
+  "atk": 7,
+  "str": 7,
+  "examine": "An enchanted amulet. The ruby glows from within.",
+  "def": 0
+ },
+ {
+  "id": "ring_of_bedrock",
+  "name": "Ring of Bedrock",
+  "value": 400,
+  "slot": "ring",
+  "atk": 0,
+  "str": 0,
+  "examine": "An enchanted ring. The diamond glows from within.",
+  "def": 8
+ },
+ {
+  "id": "amulet_of_bedrock",
+  "name": "Amulet of Bedrock",
+  "value": 450,
+  "slot": "neck",
+  "atk": 0,
+  "str": 0,
+  "examine": "An enchanted amulet. The diamond glows from within.",
+  "def": 14
+ },
+ {
+  "id": "steel_ore",
+  "name": "Steel ore",
+  "value": 31,
+  "examine": "Cold and sharp."
+ },
+ {
+  "id": "steel_bar",
+  "name": "Steel bar",
+  "value": 70,
+  "examine": "Cold and sharp."
+ },
+ {
+  "id": "steel_pickaxe",
+  "name": "Steel pickaxe",
+  "value": 117,
+  "tool": "pickaxe",
+  "tier": 3,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "steel_hatchet",
+  "name": "Steel hatchet",
+  "value": 117,
+  "tool": "hatchet",
+  "tier": 3,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "steel_dagger",
+  "name": "Steel dagger",
+  "value": 99,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 20,
+  "atk": 16,
+  "str": 13,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "steel_sword",
+  "name": "Steel sword",
+  "value": 180,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 20,
+  "atk": 33,
+  "str": 30,
+  "def": 0,
+  "speed": 5,
+  "examine": "Cold and sharp."
+ },
+ {
+  "id": "steel_helm",
+  "name": "Steel helm",
+  "value": 108,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 17,
+  "examine": "Cold and sharp."
+ },
+ {
+  "id": "steel_legs",
+  "name": "Steel greaves",
+  "value": 234,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 31,
+  "examine": "Cold and sharp."
+ },
+ {
+  "id": "steel_body",
+  "name": "Steel cuirass",
+  "value": 270,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 48,
+  "examine": "Cold and sharp."
+ },
+ {
+  "id": "steel_shield",
+  "name": "Steel shield",
+  "value": 162,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 27,
+  "examine": "Cold and sharp."
+ },
+ {
+  "id": "steel_arrowhead",
+  "name": "Steel arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "steel_arrow",
+  "name": "Steel arrows",
+  "value": 6,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 14,
+  "reqSkill": "ranged",
+  "reqLevel": 20,
+  "examine": "Steel-tipped arrows."
+ },
+ {
+  "id": "steel_hide_coif",
+  "name": "Steel hide coif",
+  "value": 81,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 6,
+  "examine": "Light armour for archers.",
+  "ratk": 3
+ },
+ {
+  "id": "steel_hide_vambraces",
+  "name": "Steel hide vambraces",
+  "value": 81,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 9,
+  "examine": "Light armour for archers.",
+  "ratk": 6
+ },
+ {
+  "id": "steel_hide_boots",
+  "name": "Steel hide boots",
+  "value": 81,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 9,
+  "examine": "Light armour for archers.",
+  "ratk": 6
+ },
+ {
+  "id": "steel_hide_legs",
+  "name": "Steel hide chaps",
+  "value": 243,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 31,
+  "examine": "Light armour for archers.",
+  "ratk": 15
+ },
+ {
+  "id": "steel_hide_body",
+  "name": "Steel hide body",
+  "value": 243,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 40,
+  "examine": "Light armour for archers.",
+  "ratk": 18
+ },
+ {
+  "id": "cinder_ore",
+  "name": "Cinder ore",
+  "value": 56,
+  "examine": "Still warm from the forge."
+ },
+ {
+  "id": "cinder_bar",
+  "name": "Cinder bar",
+  "value": 125,
+  "examine": "Still warm from the forge."
+ },
+ {
+  "id": "cinder_pickaxe",
+  "name": "Cinder pickaxe",
+  "value": 209,
+  "tool": "pickaxe",
+  "tier": 4,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "cinder_hatchet",
+  "name": "Cinder hatchet",
+  "value": 209,
+  "tool": "hatchet",
+  "tier": 4,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "cinder_dagger",
+  "name": "Cinder dagger",
+  "value": 176,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 30,
+  "atk": 24,
+  "str": 19,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "cinder_sword",
+  "name": "Cinder sword",
+  "value": 320,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 30,
+  "atk": 47,
+  "str": 42,
+  "def": 0,
+  "speed": 5,
+  "examine": "Still warm from the forge."
+ },
+ {
+  "id": "cinder_helm",
+  "name": "Cinder helm",
+  "value": 192,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 24,
+  "examine": "Still warm from the forge."
+ },
+ {
+  "id": "cinder_legs",
+  "name": "Cinder greaves",
+  "value": 416,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 44,
+  "examine": "Still warm from the forge."
+ },
+ {
+  "id": "cinder_body",
+  "name": "Cinder cuirass",
+  "value": 480,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 69,
+  "examine": "Still warm from the forge."
+ },
+ {
+  "id": "cinder_shield",
+  "name": "Cinder shield",
+  "value": 288,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 39,
+  "examine": "Still warm from the forge."
+ },
+ {
+  "id": "cinder_arrowhead",
+  "name": "Cinder arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "cinder_arrow",
+  "name": "Cinder arrows",
+  "value": 11,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 19,
+  "reqSkill": "ranged",
+  "reqLevel": 30,
+  "examine": "Cinder-tipped arrows."
+ },
+ {
+  "id": "cinder_hide_coif",
+  "name": "Cinder hide coif",
+  "value": 144,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 9,
+  "examine": "Light armour for archers.",
+  "ratk": 4
+ },
+ {
+  "id": "cinder_hide_vambraces",
+  "name": "Cinder hide vambraces",
+  "value": 144,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 13,
+  "examine": "Light armour for archers.",
+  "ratk": 9
+ },
+ {
+  "id": "cinder_hide_boots",
+  "name": "Cinder hide boots",
+  "value": 144,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 13,
+  "examine": "Light armour for archers.",
+  "ratk": 9
+ },
+ {
+  "id": "cinder_hide_legs",
+  "name": "Cinder hide chaps",
+  "value": 432,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 44,
+  "examine": "Light armour for archers.",
+  "ratk": 22
+ },
+ {
+  "id": "cinder_hide_body",
+  "name": "Cinder hide body",
+  "value": 432,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 57,
+  "examine": "Light armour for archers.",
+  "ratk": 26
+ },
+ {
+  "id": "gloom_ore",
+  "name": "Gloom ore",
+  "value": 90,
+  "examine": "Drinks the light."
+ },
+ {
+  "id": "gloom_bar",
+  "name": "Gloom bar",
+  "value": 203,
+  "examine": "Drinks the light."
+ },
+ {
+  "id": "gloom_pickaxe",
+  "name": "Gloom pickaxe",
+  "value": 339,
+  "tool": "pickaxe",
+  "tier": 5,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "gloom_hatchet",
+  "name": "Gloom hatchet",
+  "value": 339,
+  "tool": "hatchet",
+  "tier": 5,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "gloom_dagger",
+  "name": "Gloom dagger",
+  "value": 286,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 40,
+  "atk": 31,
+  "str": 25,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "gloom_sword",
+  "name": "Gloom sword",
+  "value": 520,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 40,
+  "atk": 62,
+  "str": 56,
+  "def": 0,
+  "speed": 5,
+  "examine": "Drinks the light."
+ },
+ {
+  "id": "gloom_helm",
+  "name": "Gloom helm",
+  "value": 312,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 32,
+  "examine": "Drinks the light."
+ },
+ {
+  "id": "gloom_legs",
+  "name": "Gloom greaves",
+  "value": 676,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 58,
+  "examine": "Drinks the light."
+ },
+ {
+  "id": "gloom_body",
+  "name": "Gloom cuirass",
+  "value": 780,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 91,
+  "examine": "Drinks the light."
+ },
+ {
+  "id": "gloom_shield",
+  "name": "Gloom shield",
+  "value": 468,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 52,
+  "examine": "Drinks the light."
+ },
+ {
+  "id": "gloom_arrowhead",
+  "name": "Gloom arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "gloom_arrow",
+  "name": "Gloom arrows",
+  "value": 17,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 25,
+  "reqSkill": "ranged",
+  "reqLevel": 40,
+  "examine": "Gloom-tipped arrows."
+ },
+ {
+  "id": "gloom_hide_coif",
+  "name": "Gloom hide coif",
+  "value": 234,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 12,
+  "examine": "Light armour for archers.",
+  "ratk": 6
+ },
+ {
+  "id": "gloom_hide_vambraces",
+  "name": "Gloom hide vambraces",
+  "value": 234,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 18,
+  "examine": "Light armour for archers.",
+  "ratk": 12
+ },
+ {
+  "id": "gloom_hide_boots",
+  "name": "Gloom hide boots",
+  "value": 234,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 18,
+  "examine": "Light armour for archers.",
+  "ratk": 12
+ },
+ {
+  "id": "gloom_hide_legs",
+  "name": "Gloom hide chaps",
+  "value": 702,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 58,
+  "examine": "Light armour for archers.",
+  "ratk": 29
+ },
+ {
+  "id": "gloom_hide_body",
+  "name": "Gloom hide body",
+  "value": 702,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 76,
+  "examine": "Light armour for archers.",
+  "ratk": 35
+ },
+ {
+  "id": "emberite_ore",
+  "name": "Emberite ore",
+  "value": 139,
+  "examine": "Glows like a coal."
+ },
+ {
+  "id": "emberite_bar",
+  "name": "Emberite bar",
+  "value": 313,
+  "examine": "Glows like a coal."
+ },
+ {
+  "id": "emberite_pickaxe",
+  "name": "Emberite pickaxe",
+  "value": 522,
+  "tool": "pickaxe",
+  "tier": 6,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "emberite_hatchet",
+  "name": "Emberite hatchet",
+  "value": 522,
+  "tool": "hatchet",
+  "tier": 6,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "emberite_dagger",
+  "name": "Emberite dagger",
+  "value": 440,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 50,
+  "atk": 39,
+  "str": 31,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "emberite_sword",
+  "name": "Emberite sword",
+  "value": 800,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 50,
+  "atk": 78,
+  "str": 70,
+  "def": 0,
+  "speed": 5,
+  "examine": "Glows like a coal."
+ },
+ {
+  "id": "emberite_helm",
+  "name": "Emberite helm",
+  "value": 480,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 41,
+  "examine": "Glows like a coal."
+ },
+ {
+  "id": "emberite_legs",
+  "name": "Emberite greaves",
+  "value": 1040,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 74,
+  "examine": "Glows like a coal."
+ },
+ {
+  "id": "emberite_body",
+  "name": "Emberite cuirass",
+  "value": 1200,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 115,
+  "examine": "Glows like a coal."
+ },
+ {
+  "id": "emberite_shield",
+  "name": "Emberite shield",
+  "value": 720,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 66,
+  "examine": "Glows like a coal."
+ },
+ {
+  "id": "emberite_arrowhead",
+  "name": "Emberite arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "emberite_arrow",
+  "name": "Emberite arrows",
+  "value": 27,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 32,
+  "reqSkill": "ranged",
+  "reqLevel": 50,
+  "examine": "Emberite-tipped arrows."
+ },
+ {
+  "id": "emberite_hide_coif",
+  "name": "Emberite hide coif",
+  "value": 360,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 15,
+  "examine": "Light armour for archers.",
+  "ratk": 7
+ },
+ {
+  "id": "emberite_hide_vambraces",
+  "name": "Emberite hide vambraces",
+  "value": 360,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 22,
+  "examine": "Light armour for archers.",
+  "ratk": 15
+ },
+ {
+  "id": "emberite_hide_boots",
+  "name": "Emberite hide boots",
+  "value": 360,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 22,
+  "examine": "Light armour for archers.",
+  "ratk": 15
+ },
+ {
+  "id": "emberite_hide_legs",
+  "name": "Emberite hide chaps",
+  "value": 1080,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 74,
+  "examine": "Light armour for archers.",
+  "ratk": 37
+ },
+ {
+  "id": "emberite_hide_body",
+  "name": "Emberite hide body",
+  "value": 1080,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 96,
+  "examine": "Light armour for archers.",
+  "ratk": 44
+ },
+ {
+  "id": "voidsteel_ore",
+  "name": "Voidsteel ore",
+  "value": 209,
+  "examine": "Hums in the dark."
+ },
+ {
+  "id": "voidsteel_bar",
+  "name": "Voidsteel bar",
+  "value": 470,
+  "examine": "Hums in the dark."
+ },
+ {
+  "id": "voidsteel_pickaxe",
+  "name": "Voidsteel pickaxe",
+  "value": 783,
+  "tool": "pickaxe",
+  "tier": 7,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "voidsteel_hatchet",
+  "name": "Voidsteel hatchet",
+  "value": 783,
+  "tool": "hatchet",
+  "tier": 7,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "voidsteel_dagger",
+  "name": "Voidsteel dagger",
+  "value": 660,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 60,
+  "atk": 48,
+  "str": 38,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "voidsteel_sword",
+  "name": "Voidsteel sword",
+  "value": 1200,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 60,
+  "atk": 95,
+  "str": 86,
+  "def": 0,
+  "speed": 5,
+  "examine": "Hums in the dark."
+ },
+ {
+  "id": "voidsteel_helm",
+  "name": "Voidsteel helm",
+  "value": 720,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 50,
+  "examine": "Hums in the dark."
+ },
+ {
+  "id": "voidsteel_legs",
+  "name": "Voidsteel greaves",
+  "value": 1560,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 90,
+  "examine": "Hums in the dark."
+ },
+ {
+  "id": "voidsteel_body",
+  "name": "Voidsteel cuirass",
+  "value": 1800,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 140,
+  "examine": "Hums in the dark."
+ },
+ {
+  "id": "voidsteel_shield",
+  "name": "Voidsteel shield",
+  "value": 1080,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 80,
+  "examine": "Hums in the dark."
+ },
+ {
+  "id": "voidsteel_arrowhead",
+  "name": "Voidsteel arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "voidsteel_arrow",
+  "name": "Voidsteel arrows",
+  "value": 40,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 40,
+  "reqSkill": "ranged",
+  "reqLevel": 60,
+  "examine": "Voidsteel-tipped arrows."
+ },
+ {
+  "id": "voidsteel_hide_coif",
+  "name": "Voidsteel hide coif",
+  "value": 540,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 18,
+  "examine": "Light armour for archers.",
+  "ratk": 9
+ },
+ {
+  "id": "voidsteel_hide_vambraces",
+  "name": "Voidsteel hide vambraces",
+  "value": 540,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 27,
+  "examine": "Light armour for archers.",
+  "ratk": 18
+ },
+ {
+  "id": "voidsteel_hide_boots",
+  "name": "Voidsteel hide boots",
+  "value": 540,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 27,
+  "examine": "Light armour for archers.",
+  "ratk": 18
+ },
+ {
+  "id": "voidsteel_hide_legs",
+  "name": "Voidsteel hide chaps",
+  "value": 1620,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 90,
+  "examine": "Light armour for archers.",
+  "ratk": 45
+ },
+ {
+  "id": "voidsteel_hide_body",
+  "name": "Voidsteel hide body",
+  "value": 1620,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 117,
+  "examine": "Light armour for archers.",
+  "ratk": 54
+ },
+ {
+  "id": "starsteel_ore",
+  "name": "Starsteel ore",
+  "value": 313,
+  "examine": "Flecked with tiny stars."
+ },
+ {
+  "id": "starsteel_bar",
+  "name": "Starsteel bar",
+  "value": 704,
+  "examine": "Flecked with tiny stars."
+ },
+ {
+  "id": "starsteel_pickaxe",
+  "name": "Starsteel pickaxe",
+  "value": 1174,
+  "tool": "pickaxe",
+  "tier": 8,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "starsteel_hatchet",
+  "name": "Starsteel hatchet",
+  "value": 1174,
+  "tool": "hatchet",
+  "tier": 8,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "starsteel_dagger",
+  "name": "Starsteel dagger",
+  "value": 990,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 70,
+  "atk": 56,
+  "str": 45,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "starsteel_sword",
+  "name": "Starsteel sword",
+  "value": 1800,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 70,
+  "atk": 113,
+  "str": 102,
+  "def": 0,
+  "speed": 5,
+  "examine": "Flecked with tiny stars."
+ },
+ {
+  "id": "starsteel_helm",
+  "name": "Starsteel helm",
+  "value": 1080,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 60,
+  "examine": "Flecked with tiny stars."
+ },
+ {
+  "id": "starsteel_legs",
+  "name": "Starsteel greaves",
+  "value": 2340,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 108,
+  "examine": "Flecked with tiny stars."
+ },
+ {
+  "id": "starsteel_body",
+  "name": "Starsteel cuirass",
+  "value": 2700,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 168,
+  "examine": "Flecked with tiny stars."
+ },
+ {
+  "id": "starsteel_shield",
+  "name": "Starsteel shield",
+  "value": 1620,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 96,
+  "examine": "Flecked with tiny stars."
+ },
+ {
+  "id": "starsteel_arrowhead",
+  "name": "Starsteel arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "starsteel_arrow",
+  "name": "Starsteel arrows",
+  "value": 60,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 49,
+  "reqSkill": "ranged",
+  "reqLevel": 70,
+  "examine": "Starsteel-tipped arrows."
+ },
+ {
+  "id": "starsteel_hide_coif",
+  "name": "Starsteel hide coif",
+  "value": 810,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 22,
+  "examine": "Light armour for archers.",
+  "ratk": 11
+ },
+ {
+  "id": "starsteel_hide_vambraces",
+  "name": "Starsteel hide vambraces",
+  "value": 810,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 32,
+  "examine": "Light armour for archers.",
+  "ratk": 22
+ },
+ {
+  "id": "starsteel_hide_boots",
+  "name": "Starsteel hide boots",
+  "value": 810,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 32,
+  "examine": "Light armour for archers.",
+  "ratk": 22
+ },
+ {
+  "id": "starsteel_hide_legs",
+  "name": "Starsteel hide chaps",
+  "value": 2430,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 108,
+  "examine": "Light armour for archers.",
+  "ratk": 54
+ },
+ {
+  "id": "starsteel_hide_body",
+  "name": "Starsteel hide body",
+  "value": 2430,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 140,
+  "examine": "Light armour for archers.",
+  "ratk": 65
+ },
+ {
+  "id": "dawnsteel_ore",
+  "name": "Dawnsteel ore",
+  "value": 452,
+  "examine": "Shines like morning."
+ },
+ {
+  "id": "dawnsteel_bar",
+  "name": "Dawnsteel bar",
+  "value": 1017,
+  "examine": "Shines like morning."
+ },
+ {
+  "id": "dawnsteel_pickaxe",
+  "name": "Dawnsteel pickaxe",
+  "value": 1696,
+  "tool": "pickaxe",
+  "tier": 9,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "dawnsteel_hatchet",
+  "name": "Dawnsteel hatchet",
+  "value": 1696,
+  "tool": "hatchet",
+  "tier": 9,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "dawnsteel_dagger",
+  "name": "Dawnsteel dagger",
+  "value": 1430,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 80,
+  "atk": 66,
+  "str": 53,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "dawnsteel_sword",
+  "name": "Dawnsteel sword",
+  "value": 2600,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 80,
+  "atk": 132,
+  "str": 119,
+  "def": 0,
+  "speed": 5,
+  "examine": "Shines like morning."
+ },
+ {
+  "id": "dawnsteel_helm",
+  "name": "Dawnsteel helm",
+  "value": 1560,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 71,
+  "examine": "Shines like morning."
+ },
+ {
+  "id": "dawnsteel_legs",
+  "name": "Dawnsteel greaves",
+  "value": 3380,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 128,
+  "examine": "Shines like morning."
+ },
+ {
+  "id": "dawnsteel_body",
+  "name": "Dawnsteel cuirass",
+  "value": 3900,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 199,
+  "examine": "Shines like morning."
+ },
+ {
+  "id": "dawnsteel_shield",
+  "name": "Dawnsteel shield",
+  "value": 2340,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 114,
+  "examine": "Shines like morning."
+ },
+ {
+  "id": "dawnsteel_arrowhead",
+  "name": "Dawnsteel arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "dawnsteel_arrow",
+  "name": "Dawnsteel arrows",
+  "value": 87,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 59,
+  "reqSkill": "ranged",
+  "reqLevel": 80,
+  "examine": "Dawnsteel-tipped arrows."
+ },
+ {
+  "id": "dawnsteel_hide_coif",
+  "name": "Dawnsteel hide coif",
+  "value": 1170,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 26,
+  "examine": "Light armour for archers.",
+  "ratk": 13
+ },
+ {
+  "id": "dawnsteel_hide_vambraces",
+  "name": "Dawnsteel hide vambraces",
+  "value": 1170,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 38,
+  "examine": "Light armour for archers.",
+  "ratk": 26
+ },
+ {
+  "id": "dawnsteel_hide_boots",
+  "name": "Dawnsteel hide boots",
+  "value": 1170,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 38,
+  "examine": "Light armour for archers.",
+  "ratk": 26
+ },
+ {
+  "id": "dawnsteel_hide_legs",
+  "name": "Dawnsteel hide chaps",
+  "value": 3510,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 128,
+  "examine": "Light armour for archers.",
+  "ratk": 64
+ },
+ {
+  "id": "dawnsteel_hide_body",
+  "name": "Dawnsteel hide body",
+  "value": 3510,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 166,
+  "examine": "Light armour for archers.",
+  "ratk": 77
+ },
+ {
+  "id": "aether_ore",
+  "name": "Aether ore",
+  "value": 626,
+  "examine": "Light as air, hard as stone."
+ },
+ {
+  "id": "aether_bar",
+  "name": "Aether bar",
+  "value": 1409,
+  "examine": "Light as air, hard as stone."
+ },
+ {
+  "id": "aether_pickaxe",
+  "name": "Aether pickaxe",
+  "value": 2348,
+  "tool": "pickaxe",
+  "tier": 10,
+  "examine": "Bites rock faster."
+ },
+ {
+  "id": "aether_hatchet",
+  "name": "Aether hatchet",
+  "value": 2348,
+  "tool": "hatchet",
+  "tier": 10,
+  "examine": "Bites wood faster."
+ },
+ {
+  "id": "aether_dagger",
+  "name": "Aether dagger",
+  "value": 1980,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 90,
+  "atk": 76,
+  "str": 61,
+  "def": 0,
+  "speed": 4,
+  "examine": "Quick and sharp."
+ },
+ {
+  "id": "aether_sword",
+  "name": "Aether sword",
+  "value": 3600,
+  "slot": "mainhand",
+  "reqSkill": "blade",
+  "reqLevel": 90,
+  "atk": 152,
+  "str": 137,
+  "def": 0,
+  "speed": 5,
+  "examine": "Light as air, hard as stone."
+ },
+ {
+  "id": "aether_helm",
+  "name": "Aether helm",
+  "value": 2160,
+  "slot": "head",
+  "reqSkill": "guard",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 82,
+  "examine": "Light as air, hard as stone."
+ },
+ {
+  "id": "aether_legs",
+  "name": "Aether greaves",
+  "value": 4680,
+  "slot": "legs",
+  "reqSkill": "guard",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 148,
+  "examine": "Light as air, hard as stone."
+ },
+ {
+  "id": "aether_body",
+  "name": "Aether cuirass",
+  "value": 5400,
+  "slot": "body",
+  "reqSkill": "guard",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 231,
+  "examine": "Light as air, hard as stone."
+ },
+ {
+  "id": "aether_shield",
+  "name": "Aether shield",
+  "value": 3240,
+  "slot": "offhand",
+  "reqSkill": "guard",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 132,
+  "examine": "Light as air, hard as stone."
+ },
+ {
+  "id": "aether_arrowhead",
+  "name": "Aether arrowheads",
+  "value": 2,
+  "stack": true,
+  "examine": "Sharp little tips."
+ },
+ {
+  "id": "aether_arrow",
+  "name": "Aether arrows",
+  "value": 120,
+  "stack": true,
+  "ammo": "arrow",
+  "rstr": 70,
+  "reqSkill": "ranged",
+  "reqLevel": 90,
+  "examine": "Aether-tipped arrows."
+ },
+ {
+  "id": "aether_hide_coif",
+  "name": "Aether hide coif",
+  "value": 1620,
+  "slot": "head",
+  "reqSkill": "ranged",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 30,
+  "examine": "Light armour for archers.",
+  "ratk": 15
+ },
+ {
+  "id": "aether_hide_vambraces",
+  "name": "Aether hide vambraces",
+  "value": 1620,
+  "slot": "hands",
+  "reqSkill": "ranged",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 45,
+  "examine": "Light armour for archers.",
+  "ratk": 30
+ },
+ {
+  "id": "aether_hide_boots",
+  "name": "Aether hide boots",
+  "value": 1620,
+  "slot": "feet",
+  "reqSkill": "ranged",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 45,
+  "examine": "Light armour for archers.",
+  "ratk": 30
+ },
+ {
+  "id": "aether_hide_legs",
+  "name": "Aether hide chaps",
+  "value": 4860,
+  "slot": "legs",
+  "reqSkill": "ranged",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 148,
+  "examine": "Light armour for archers.",
+  "ratk": 74
+ },
+ {
+  "id": "aether_hide_body",
+  "name": "Aether hide body",
+  "value": 4860,
+  "slot": "body",
+  "reqSkill": "ranged",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 193,
+  "examine": "Light armour for archers.",
+  "ratk": 89
+ },
+ {
+  "id": "bogwillow_logs",
+  "name": "Bogwillow logs",
+  "value": 48,
+  "examine": "Good wood.",
+  "burn": {
+   "level": 30,
+   "xp": 111,
+   "ticks": 220
+  }
+ },
+ {
+  "id": "bogwillow_shortbow_u",
+  "name": "Bogwillow shortbow (unstrung)",
+  "value": 60,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "bogwillow_shortbow",
+  "name": "Bogwillow shortbow",
+  "value": 180,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 27,
+  "rstr": 2,
+  "speed": 4,
+  "range": 7,
+  "ranged": true
+ },
+ {
+  "id": "bogwillow_longbow_u",
+  "name": "Bogwillow longbow (unstrung)",
+  "value": 120,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "bogwillow_longbow",
+  "name": "Bogwillow longbow",
+  "value": 360,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 35,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 38,
+  "rstr": 3,
+  "speed": 6,
+  "range": 9,
+  "ranged": true
+ },
+ {
+  "id": "emberbark_logs",
+  "name": "Emberbark logs",
+  "value": 67,
+  "examine": "Good wood.",
+  "burn": {
+   "level": 45,
+   "xp": 162,
+   "ticks": 250
+  }
+ },
+ {
+  "id": "emberbark_shortbow_u",
+  "name": "Emberbark shortbow (unstrung)",
+  "value": 80,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "emberbark_shortbow",
+  "name": "Emberbark shortbow",
+  "value": 240,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 40,
+  "rstr": 3,
+  "speed": 4,
+  "range": 7,
+  "ranged": true
+ },
+ {
+  "id": "emberbark_longbow_u",
+  "name": "Emberbark longbow (unstrung)",
+  "value": 160,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "emberbark_longbow",
+  "name": "Emberbark longbow",
+  "value": 480,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 56,
+  "rstr": 4,
+  "speed": 6,
+  "range": 9,
+  "ranged": true
+ },
+ {
+  "id": "gloomyew_logs",
+  "name": "Gloomyew logs",
+  "value": 86,
+  "examine": "Good wood.",
+  "burn": {
+   "level": 60,
+   "xp": 213,
+   "ticks": 280
+  }
+ },
+ {
+  "id": "gloomyew_shortbow_u",
+  "name": "Gloomyew shortbow (unstrung)",
+  "value": 100,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "gloomyew_shortbow",
+  "name": "Gloomyew shortbow",
+  "value": 300,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 56,
+  "rstr": 4,
+  "speed": 4,
+  "range": 7,
+  "ranged": true
+ },
+ {
+  "id": "gloomyew_longbow_u",
+  "name": "Gloomyew longbow (unstrung)",
+  "value": 200,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "gloomyew_longbow",
+  "name": "Gloomyew longbow",
+  "value": 600,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 65,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 78,
+  "rstr": 6,
+  "speed": 6,
+  "range": 9,
+  "ranged": true
+ },
+ {
+  "id": "starelm_logs",
+  "name": "Starelm logs",
+  "value": 106,
+  "examine": "Good wood.",
+  "burn": {
+   "level": 75,
+   "xp": 264,
+   "ticks": 310
+  }
+ },
+ {
+  "id": "starelm_shortbow_u",
+  "name": "Starelm shortbow (unstrung)",
+  "value": 120,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "starelm_shortbow",
+  "name": "Starelm shortbow",
+  "value": 360,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 75,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 74,
+  "rstr": 5,
+  "speed": 4,
+  "range": 7,
+  "ranged": true
+ },
+ {
+  "id": "starelm_longbow_u",
+  "name": "Starelm longbow (unstrung)",
+  "value": 240,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "starelm_longbow",
+  "name": "Starelm longbow",
+  "value": 720,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 104,
+  "rstr": 7,
+  "speed": 6,
+  "range": 9,
+  "ranged": true
+ },
+ {
+  "id": "dawnbirch_logs",
+  "name": "Dawnbirch logs",
+  "value": 125,
+  "examine": "Good wood.",
+  "burn": {
+   "level": 90,
+   "xp": 315,
+   "ticks": 340
+  }
+ },
+ {
+  "id": "dawnbirch_shortbow_u",
+  "name": "Dawnbirch shortbow (unstrung)",
+  "value": 140,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "dawnbirch_shortbow",
+  "name": "Dawnbirch shortbow",
+  "value": 420,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 94,
+  "rstr": 7,
+  "speed": 4,
+  "range": 7,
+  "ranged": true
+ },
+ {
+  "id": "dawnbirch_longbow_u",
+  "name": "Dawnbirch longbow (unstrung)",
+  "value": 280,
+  "examine": "It needs a string."
+ },
+ {
+  "id": "dawnbirch_longbow",
+  "name": "Dawnbirch longbow",
+  "value": 840,
+  "slot": "mainhand",
+  "reqSkill": "ranged",
+  "reqLevel": 95,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "examine": "Fires arrows from a distance.",
+  "ratk": 132,
+  "rstr": 9,
+  "speed": 6,
+  "range": 9,
+  "ranged": true
+ },
+ {
+  "id": "uncut_moonstone",
+  "name": "Uncut moonstone",
+  "value": 60,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "moonstone",
+  "name": "Moonstone",
+  "value": 200,
+  "examine": "A cut and polished moonstone."
+ },
+ {
+  "id": "moonstone_ring",
+  "name": "Moonstone ring",
+  "value": 300,
+  "gem": "moonstone",
+  "enchantsTo": "ring_of_moon",
+  "examine": "A gold ring set with a moonstone. Plain until enchanted."
+ },
+ {
+  "id": "ring_of_moon",
+  "name": "Ring of Moon",
+  "value": 900,
+  "slot": "ring",
+  "examine": "An enchanted ring. The moonstone glows from within.",
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "matk": 8
+ },
+ {
+  "id": "moonstone_amulet",
+  "name": "Moonstone amulet",
+  "value": 330,
+  "gem": "moonstone",
+  "enchantsTo": "amulet_of_moon",
+  "examine": "A gold amulet set with a moonstone. Plain until enchanted."
+ },
+ {
+  "id": "amulet_of_moon",
+  "name": "Amulet of Moon",
+  "value": 990,
+  "slot": "neck",
+  "examine": "An enchanted amulet. The moonstone glows from within.",
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "matk": 13
+ },
+ {
+  "id": "uncut_sunstone",
+  "name": "Uncut sunstone",
+  "value": 100,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "sunstone",
+  "name": "Sunstone",
+  "value": 350,
+  "examine": "A cut and polished sunstone."
+ },
+ {
+  "id": "sunstone_ring",
+  "name": "Sunstone ring",
+  "value": 450,
+  "gem": "sunstone",
+  "enchantsTo": "ring_of_sun",
+  "examine": "A gold ring set with a sunstone. Plain until enchanted."
+ },
+ {
+  "id": "ring_of_sun",
+  "name": "Ring of Suns",
+  "value": 1300,
+  "slot": "ring",
+  "examine": "An enchanted ring. The sunstone glows from within.",
+  "atk": 7,
+  "str": 7,
+  "def": 0
+ },
+ {
+  "id": "sunstone_amulet",
+  "name": "Sunstone amulet",
+  "value": 495,
+  "gem": "sunstone",
+  "enchantsTo": "amulet_of_sun",
+  "examine": "A gold amulet set with a sunstone. Plain until enchanted."
+ },
+ {
+  "id": "amulet_of_sun",
+  "name": "Amulet of Suns",
+  "value": 1430,
+  "slot": "neck",
+  "examine": "An enchanted amulet. The sunstone glows from within.",
+  "atk": 11,
+  "str": 11,
+  "def": 0
+ },
+ {
+  "id": "uncut_starstone",
+  "name": "Uncut starstone",
+  "value": 140,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "starstone",
+  "name": "Starstone",
+  "value": 500,
+  "examine": "A cut and polished starstone."
+ },
+ {
+  "id": "starstone_ring",
+  "name": "Starstone ring",
+  "value": 600,
+  "gem": "starstone",
+  "enchantsTo": "ring_of_star",
+  "examine": "A gold ring set with a starstone. Plain until enchanted."
+ },
+ {
+  "id": "ring_of_star",
+  "name": "Ring of Stars",
+  "value": 1700,
+  "slot": "ring",
+  "examine": "An enchanted ring. The starstone glows from within.",
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "ratk": 14,
+  "rstr": 4
+ },
+ {
+  "id": "starstone_amulet",
+  "name": "Starstone amulet",
+  "value": 660,
+  "gem": "starstone",
+  "enchantsTo": "amulet_of_star",
+  "examine": "A gold amulet set with a starstone. Plain until enchanted."
+ },
+ {
+  "id": "amulet_of_star",
+  "name": "Amulet of Stars",
+  "value": 1870,
+  "slot": "neck",
+  "examine": "An enchanted amulet. The starstone glows from within.",
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "ratk": 22,
+  "rstr": 7
+ },
+ {
+  "id": "uncut_voidstone",
+  "name": "Uncut voidstone",
+  "value": 180,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "voidstone",
+  "name": "Voidstone",
+  "value": 650,
+  "examine": "A cut and polished voidstone."
+ },
+ {
+  "id": "voidstone_ring",
+  "name": "Voidstone ring",
+  "value": 750,
+  "gem": "voidstone",
+  "enchantsTo": "ring_of_void",
+  "examine": "A gold ring set with a voidstone. Plain until enchanted."
+ },
+ {
+  "id": "ring_of_void",
+  "name": "Ring of the Void",
+  "value": 2100,
+  "slot": "ring",
+  "examine": "An enchanted ring. The voidstone glows from within.",
+  "atk": 0,
+  "str": 0,
+  "def": 37
+ },
+ {
+  "id": "voidstone_amulet",
+  "name": "Voidstone amulet",
+  "value": 825,
+  "gem": "voidstone",
+  "enchantsTo": "amulet_of_void",
+  "examine": "A gold amulet set with a voidstone. Plain until enchanted."
+ },
+ {
+  "id": "amulet_of_void",
+  "name": "Amulet of the Void",
+  "value": 2310,
+  "slot": "neck",
+  "examine": "An enchanted amulet. The voidstone glows from within.",
+  "atk": 0,
+  "str": 0,
+  "def": 59
+ },
+ {
+  "id": "uncut_dawnstone",
+  "name": "Uncut dawnstone",
+  "value": 220,
+  "examine": "A rough stone. A chisel would reveal it."
+ },
+ {
+  "id": "dawnstone",
+  "name": "Dawnstone",
+  "value": 800,
+  "examine": "A cut and polished dawnstone."
+ },
+ {
+  "id": "dawnstone_ring",
+  "name": "Dawnstone ring",
+  "value": 900,
+  "gem": "dawnstone",
+  "enchantsTo": "ring_of_dawn",
+  "examine": "A gold ring set with a dawnstone. Plain until enchanted."
+ },
+ {
+  "id": "ring_of_dawn",
+  "name": "Ring of Dawn",
+  "value": 2500,
+  "slot": "ring",
+  "examine": "An enchanted ring. The dawnstone glows from within.",
+  "atk": 6,
+  "str": 6,
+  "def": 20,
+  "matk": 10,
+  "ratk": 10
+ },
+ {
+  "id": "dawnstone_amulet",
+  "name": "Dawnstone amulet",
+  "value": 990,
+  "gem": "dawnstone",
+  "enchantsTo": "amulet_of_dawn",
+  "examine": "A gold amulet set with a dawnstone. Plain until enchanted."
+ },
+ {
+  "id": "amulet_of_dawn",
+  "name": "Amulet of Dawn",
+  "value": 2750,
+  "slot": "neck",
+  "examine": "An enchanted amulet. The dawnstone glows from within.",
+  "atk": 10,
+  "str": 10,
+  "def": 32,
+  "matk": 16,
+  "ratk": 16
+ },
+ {
+  "id": "mist_rune",
+  "name": "Mist rune",
+  "value": 19,
+  "stack": true,
+  "rune": "mist",
+  "examine": "A cool grey fog."
+ },
+ {
+  "id": "dust_rune",
+  "name": "Dust rune",
+  "value": 21,
+  "stack": true,
+  "rune": "dust",
+  "examine": "Gritty and dry."
+ },
+ {
+  "id": "mud_rune",
+  "name": "Mud rune",
+  "value": 24,
+  "stack": true,
+  "rune": "mud",
+  "examine": "Wet and sticky."
+ },
+ {
+  "id": "smoke_rune",
+  "name": "Smoke rune",
+  "value": 26,
+  "stack": true,
+  "rune": "smoke",
+  "examine": "Hot, grey and curly."
+ },
+ {
+  "id": "steam_rune",
+  "name": "Steam rune",
+  "value": 29,
+  "stack": true,
+  "rune": "steam",
+  "examine": "Hisses and puffs."
+ },
+ {
+  "id": "lava_rune",
+  "name": "Lava rune",
+  "value": 31,
+  "stack": true,
+  "rune": "lava",
+  "examine": "Slow, red and hot."
+ },
+ {
+  "id": "battlestaff_air",
+  "name": "Battle air staff",
+  "value": 440,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of air runes.",
+  "matk": 22,
+  "speed": 5,
+  "infinite": "air"
+ },
+ {
+  "id": "battlestaff_water",
+  "name": "Battle water staff",
+  "value": 440,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of water runes.",
+  "matk": 22,
+  "speed": 5,
+  "infinite": "water"
+ },
+ {
+  "id": "battlestaff_earth",
+  "name": "Battle earth staff",
+  "value": 440,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of earth runes.",
+  "matk": 22,
+  "speed": 5,
+  "infinite": "earth"
+ },
+ {
+  "id": "battlestaff_fire",
+  "name": "Battle fire staff",
+  "value": 440,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of fire runes.",
+  "matk": 22,
+  "speed": 5,
+  "infinite": "fire"
+ },
+ {
+  "id": "archstaff_air",
+  "name": "Arch air staff",
+  "value": 890,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 45,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of air runes.",
+  "matk": 38,
+  "speed": 5,
+  "infinite": "air"
+ },
+ {
+  "id": "archstaff_water",
+  "name": "Arch water staff",
+  "value": 890,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 45,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of water runes.",
+  "matk": 38,
+  "speed": 5,
+  "infinite": "water"
+ },
+ {
+  "id": "archstaff_earth",
+  "name": "Arch earth staff",
+  "value": 890,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 45,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of earth runes.",
+  "matk": 38,
+  "speed": 5,
+  "infinite": "earth"
+ },
+ {
+  "id": "archstaff_fire",
+  "name": "Arch fire staff",
+  "value": 890,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 45,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of fire runes.",
+  "matk": 38,
+  "speed": 5,
+  "infinite": "fire"
+ },
+ {
+  "id": "stormstaff_air",
+  "name": "Storm air staff",
+  "value": 1340,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of air runes.",
+  "matk": 58,
+  "speed": 5,
+  "infinite": "air"
+ },
+ {
+  "id": "stormstaff_water",
+  "name": "Storm water staff",
+  "value": 1340,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of water runes.",
+  "matk": 58,
+  "speed": 5,
+  "infinite": "water"
+ },
+ {
+  "id": "stormstaff_earth",
+  "name": "Storm earth staff",
+  "value": 1340,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of earth runes.",
+  "matk": 58,
+  "speed": 5,
+  "infinite": "earth"
+ },
+ {
+  "id": "stormstaff_fire",
+  "name": "Storm fire staff",
+  "value": 1340,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of fire runes.",
+  "matk": 58,
+  "speed": 5,
+  "infinite": "fire"
+ },
+ {
+  "id": "starstaff_air",
+  "name": "Star air staff",
+  "value": 1700,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of air runes.",
+  "matk": 80,
+  "speed": 5,
+  "infinite": "air"
+ },
+ {
+  "id": "starstaff_water",
+  "name": "Star water staff",
+  "value": 1700,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of water runes.",
+  "matk": 80,
+  "speed": 5,
+  "infinite": "water"
+ },
+ {
+  "id": "starstaff_earth",
+  "name": "Star earth staff",
+  "value": 1700,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of earth runes.",
+  "matk": 80,
+  "speed": 5,
+  "infinite": "earth"
+ },
+ {
+  "id": "starstaff_fire",
+  "name": "Star fire staff",
+  "value": 1700,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of fire runes.",
+  "matk": 80,
+  "speed": 5,
+  "infinite": "fire"
+ },
+ {
+  "id": "staff_mist",
+  "name": "Mist staff",
+  "value": 560,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of mist runes.",
+  "matk": 28,
+  "speed": 5,
+  "infinite": "mist"
+ },
+ {
+  "id": "staff_dust",
+  "name": "Dust staff",
+  "value": 810,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 30,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of dust runes.",
+  "matk": 33,
+  "speed": 5,
+  "infinite": "dust"
+ },
+ {
+  "id": "staff_mud",
+  "name": "Mud staff",
+  "value": 1060,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 40,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of mud runes.",
+  "matk": 38,
+  "speed": 5,
+  "infinite": "mud"
+ },
+ {
+  "id": "staff_smoke",
+  "name": "Smoke staff",
+  "value": 1310,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 50,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of smoke runes.",
+  "matk": 43,
+  "speed": 5,
+  "infinite": "smoke"
+ },
+ {
+  "id": "staff_steam",
+  "name": "Steam staff",
+  "value": 1560,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 60,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of steam runes.",
+  "matk": 48,
+  "speed": 5,
+  "infinite": "steam"
+ },
+ {
+  "id": "staff_lava",
+  "name": "Lava staff",
+  "value": 1810,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of lava runes.",
+  "matk": 53,
+  "speed": 5,
+  "infinite": "lava"
+ },
+ {
+  "id": "seed_cabbage",
+  "name": "Marshcabbage seed",
+  "value": 8,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "marshcabbage",
+  "name": "Marshcabbage",
+  "value": 10,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_pumpkin",
+  "name": "Gloompumpkin seed",
+  "value": 14,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "gloompumpkin",
+  "name": "Gloompumpkin",
+  "value": 19,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_beet",
+  "name": "Emberbeet seed",
+  "value": 20,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "emberbeet",
+  "name": "Emberbeet",
+  "value": 28,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_squash",
+  "name": "Moonsquash seed",
+  "value": 26,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "moonsquash",
+  "name": "Moonsquash",
+  "value": 37,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_pepper",
+  "name": "Firepepper seed",
+  "value": 32,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "firepepper",
+  "name": "Firepepper",
+  "value": 46,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_berry",
+  "name": "Starberry seed",
+  "value": 38,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "starberry",
+  "name": "Starberry",
+  "value": 55,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_melon",
+  "name": "Sunmelon seed",
+  "value": 44,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "sunmelon",
+  "name": "Sunmelon",
+  "value": 64,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_lotus",
+  "name": "Voidlotus seed",
+  "value": 50,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "voidlotus",
+  "name": "Voidlotus",
+  "value": 73,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "seed_bloom",
+  "name": "Dawnbloom seed",
+  "value": 56,
+  "stack": true,
+  "examine": "Plant it in a farm plot."
+ },
+ {
+  "id": "dawnbloom",
+  "name": "Dawnbloom",
+  "value": 82,
+  "examine": "Fresh from the plot."
+ },
+ {
+  "id": "hopper_bones",
+  "name": "Hopper bones",
+  "value": 5,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 5.8
+ },
+ {
+  "id": "wolf_bones",
+  "name": "Wolf bones",
+  "value": 6,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 8.5
+ },
+ {
+  "id": "imp_bones",
+  "name": "Imp bones",
+  "value": 8,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 13.5
+ },
+ {
+  "id": "bandit_bones",
+  "name": "Bandit bones",
+  "value": 10,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 23.0
+ },
+ {
+  "id": "ghoul_bones",
+  "name": "Ghoul bones",
+  "value": 12,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 29.0
+ },
+ {
+  "id": "ogre_bones",
+  "name": "Ogre bones",
+  "value": 13,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 35.3
+ },
+ {
+  "id": "wight_bones",
+  "name": "Wight bones",
+  "value": 14,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 41.8
+ },
+ {
+  "id": "revenant_bones",
+  "name": "Revenant bones",
+  "value": 16,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 50.0
+ },
+ {
+  "id": "stalker_bones",
+  "name": "Stalker bones",
+  "value": 17,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 60.0
+ },
+ {
+  "id": "drake_bones",
+  "name": "Drake bones",
+  "value": 19,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 80.0
+ },
+ {
+  "id": "banshee_bones",
+  "name": "Banshee bones",
+  "value": 21,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 104.7
+ },
+ {
+  "id": "hound_bones",
+  "name": "Hound bones",
+  "value": 22,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 119.4
+ },
+ {
+  "id": "obsidian_bones",
+  "name": "Obsidian bones",
+  "value": 24,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 139.0
+ },
+ {
+  "id": "cryptlord_bones",
+  "name": "Cryptlord bones",
+  "value": 25,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 158.6
+ },
+ {
+  "id": "harpy_bones",
+  "name": "Harpy bones",
+  "value": 26,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 178.2
+ },
+ {
+  "id": "magma_bones",
+  "name": "Magma bones",
+  "value": 28,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 197.8
+ },
+ {
+  "id": "reaper_bones",
+  "name": "Reaper bones",
+  "value": 29,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 217.4
+ },
+ {
+  "id": "colossus_bones",
+  "name": "Colossus bones",
+  "value": 30,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 237.0
+ },
+ {
+  "id": "phantom_bones",
+  "name": "Phantom bones",
+  "value": 32,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 256.6
+ },
+ {
+  "id": "dread_bones",
+  "name": "Dread bones",
+  "value": 33,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 276.2
+ },
+ {
+  "id": "serpent_bones",
+  "name": "Serpent bones",
+  "value": 34,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 295.8
+ },
+ {
+  "id": "elder_bones",
+  "name": "Elder bones",
+  "value": 36,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 315.4
+ },
+ {
+  "id": "king_bones",
+  "name": "King bones",
+  "value": 37,
+  "examine": "Bury it for Prayer XP.",
+  "bury": 330.1
+ },
+ {
+  "id": "wolf_hide",
+  "name": "Wolf hide",
+  "value": 12,
+  "examine": "Coarse grey fur."
+ },
+ {
+  "id": "ogre_hide",
+  "name": "Ogre hide",
+  "value": 26,
+  "examine": "Thick and warty."
+ },
+ {
+  "id": "stalker_hide",
+  "name": "Stalker hide",
+  "value": 40,
+  "examine": "Pale and soft."
+ },
+ {
+  "id": "drake_hide",
+  "name": "Drake hide",
+  "value": 54,
+  "examine": "Scaly and warm."
+ },
+ {
+  "id": "hound_hide",
+  "name": "Hound hide",
+  "value": 68,
+  "examine": "Smells awful. Wears well."
+ },
+ {
+  "id": "harpy_hide",
+  "name": "Harpy hide",
+  "value": 82,
+  "examine": "Tough, with feathers."
+ },
+ {
+  "id": "magma_hide",
+  "name": "Magma hide",
+  "value": 96,
+  "examine": "Cracked and glowing."
+ },
+ {
+  "id": "serpent_hide",
+  "name": "Serpent hide",
+  "value": 110,
+  "examine": "Wet, dark scales."
+ },
+ {
+  "id": "linen_cloth",
+  "name": "Linen cloth",
+  "value": 4,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "linen_hat",
+  "name": "Linen hat",
+  "value": 28,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 2,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "linen_gloves",
+  "name": "Linen gloves",
+  "value": 22,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 1,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "linen_slippers",
+  "name": "Linen slippers",
+  "value": 22,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 1,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "linen_robe_bottom",
+  "name": "Linen robe bottom",
+  "value": 45,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 2,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "linen_robe_top",
+  "name": "Linen robe top",
+  "value": 56,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 3,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wool_cloth",
+  "name": "Wool cloth",
+  "value": 12,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "wool_hat",
+  "name": "Wool hat",
+  "value": 64,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 3,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wool_gloves",
+  "name": "Wool gloves",
+  "value": 51,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 2,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wool_slippers",
+  "name": "Wool slippers",
+  "value": 51,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 2,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wool_robe_bottom",
+  "name": "Wool robe bottom",
+  "value": 102,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 5,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wool_robe_top",
+  "name": "Wool robe top",
+  "value": 128,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 6,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "cotton_cloth",
+  "name": "Cotton cloth",
+  "value": 20,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "cotton_hat",
+  "name": "Cotton hat",
+  "value": 104,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 5,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "cotton_gloves",
+  "name": "Cotton gloves",
+  "value": 83,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 4,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "cotton_slippers",
+  "name": "Cotton slippers",
+  "value": 83,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 1,
+  "matk": 4,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "cotton_robe_bottom",
+  "name": "Cotton robe bottom",
+  "value": 166,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "matk": 8,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "cotton_robe_top",
+  "name": "Cotton robe top",
+  "value": 208,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "matk": 10,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "spidersilk_cloth",
+  "name": "Spidersilk cloth",
+  "value": 28,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "spidersilk_hat",
+  "name": "Spidersilk hat",
+  "value": 144,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 7,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "spidersilk_gloves",
+  "name": "Spidersilk gloves",
+  "value": 115,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 6,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "spidersilk_slippers",
+  "name": "Spidersilk slippers",
+  "value": 115,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 6,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "spidersilk_robe_bottom",
+  "name": "Spidersilk robe bottom",
+  "value": 230,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 11,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "spidersilk_robe_top",
+  "name": "Spidersilk robe top",
+  "value": 288,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 5,
+  "matk": 14,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wraithcloth_cloth",
+  "name": "Wraithcloth cloth",
+  "value": 36,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "wraithcloth_hat",
+  "name": "Wraithcloth hat",
+  "value": 184,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "matk": 8,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wraithcloth_gloves",
+  "name": "Wraithcloth gloves",
+  "value": 147,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 7,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wraithcloth_slippers",
+  "name": "Wraithcloth slippers",
+  "value": 147,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 2,
+  "matk": 7,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wraithcloth_robe_bottom",
+  "name": "Wraithcloth robe bottom",
+  "value": 294,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 5,
+  "matk": 14,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "wraithcloth_robe_top",
+  "name": "Wraithcloth robe top",
+  "value": 368,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 6,
+  "matk": 17,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "emberweave_cloth",
+  "name": "Emberweave cloth",
+  "value": 44,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "emberweave_hat",
+  "name": "Emberweave hat",
+  "value": 224,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 10,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "emberweave_gloves",
+  "name": "Emberweave gloves",
+  "value": 179,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "matk": 8,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "emberweave_slippers",
+  "name": "Emberweave slippers",
+  "value": 179,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "matk": 8,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "emberweave_robe_bottom",
+  "name": "Emberweave robe bottom",
+  "value": 358,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 6,
+  "matk": 16,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "emberweave_robe_top",
+  "name": "Emberweave robe top",
+  "value": 448,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 7,
+  "matk": 20,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "frostsilk_cloth",
+  "name": "Frostsilk cloth",
+  "value": 52,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "frostsilk_hat",
+  "name": "Frostsilk hat",
+  "value": 264,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 12,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "frostsilk_gloves",
+  "name": "Frostsilk gloves",
+  "value": 211,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "matk": 10,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "frostsilk_slippers",
+  "name": "Frostsilk slippers",
+  "value": 211,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "matk": 10,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "frostsilk_robe_bottom",
+  "name": "Frostsilk robe bottom",
+  "value": 422,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 7,
+  "matk": 19,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "frostsilk_robe_top",
+  "name": "Frostsilk robe top",
+  "value": 528,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 8,
+  "matk": 24,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "stormsilk_cloth",
+  "name": "Stormsilk cloth",
+  "value": 60,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "stormsilk_hat",
+  "name": "Stormsilk hat",
+  "value": 304,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 5,
+  "matk": 14,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "stormsilk_gloves",
+  "name": "Stormsilk gloves",
+  "value": 243,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 11,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "stormsilk_slippers",
+  "name": "Stormsilk slippers",
+  "value": 243,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 11,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "stormsilk_robe_bottom",
+  "name": "Stormsilk robe bottom",
+  "value": 486,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 8,
+  "matk": 22,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "stormsilk_robe_top",
+  "name": "Stormsilk robe top",
+  "value": 608,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 9,
+  "matk": 28,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "duskweave_cloth",
+  "name": "Duskweave cloth",
+  "value": 68,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "duskweave_hat",
+  "name": "Duskweave hat",
+  "value": 344,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 5,
+  "matk": 16,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "duskweave_gloves",
+  "name": "Duskweave gloves",
+  "value": 275,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 12,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "duskweave_slippers",
+  "name": "Duskweave slippers",
+  "value": 275,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 12,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "duskweave_robe_bottom",
+  "name": "Duskweave robe bottom",
+  "value": 550,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 8,
+  "matk": 25,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "duskweave_robe_top",
+  "name": "Duskweave robe top",
+  "value": 688,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 11,
+  "matk": 31,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "starweave_cloth",
+  "name": "Starweave cloth",
+  "value": 76,
+  "examine": "Soft cloth for sewing robes."
+ },
+ {
+  "id": "starweave_hat",
+  "name": "Starweave hat",
+  "value": 384,
+  "slot": "head",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 6,
+  "matk": 17,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "starweave_gloves",
+  "name": "Starweave gloves",
+  "value": 307,
+  "slot": "hands",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 5,
+  "matk": 14,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "starweave_slippers",
+  "name": "Starweave slippers",
+  "value": 307,
+  "slot": "feet",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 5,
+  "matk": 14,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "starweave_robe_bottom",
+  "name": "Starweave robe bottom",
+  "value": 614,
+  "slot": "legs",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 9,
+  "matk": 27,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "starweave_robe_top",
+  "name": "Starweave robe top",
+  "value": 768,
+  "slot": "body",
+  "reqSkill": "magic",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 12,
+  "matk": 34,
+  "examine": "Light robes. They help your spells."
+ },
+ {
+  "id": "harpoon",
+  "name": "Harpoon",
+  "value": 120,
+  "tool": "harpoon",
+  "tier": 1,
+  "examine": "For big fish. Throw with care."
+ },
+ {
+  "id": "raw_carp",
+  "name": "Raw mirecarp",
+  "value": 30,
+  "heal": 2,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_carp",
+  "name": "Cooked mirecarp",
+  "value": 58,
+  "heal": 13,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "raw_eel",
+  "name": "Raw bogeel",
+  "value": 46,
+  "heal": 4,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_eel",
+  "name": "Cooked bogeel",
+  "value": 90,
+  "heal": 24,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "raw_bass",
+  "name": "Raw deepbass",
+  "value": 54,
+  "heal": 5,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_bass",
+  "name": "Cooked deepbass",
+  "value": 106,
+  "heal": 30,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "raw_lobster",
+  "name": "Raw reef lobster",
+  "value": 63,
+  "heal": 6,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_lobster",
+  "name": "Cooked reef lobster",
+  "value": 124,
+  "heal": 37,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "raw_swordfish",
+  "name": "Raw swordfish",
+  "value": 73,
+  "heal": 8,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_swordfish",
+  "name": "Cooked swordfish",
+  "value": 144,
+  "heal": 45,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "raw_shark",
+  "name": "Raw gloomshark",
+  "value": 83,
+  "heal": 9,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_shark",
+  "name": "Cooked gloomshark",
+  "value": 164,
+  "heal": 54,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "raw_manta",
+  "name": "Raw manta",
+  "value": 93,
+  "heal": 10,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_manta",
+  "name": "Cooked manta",
+  "value": 184,
+  "heal": 63,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "raw_lanternfish",
+  "name": "Raw lanternfish",
+  "value": 103,
+  "heal": 12,
+  "examine": "Edible raw, but far better cooked."
+ },
+ {
+  "id": "cooked_lanternfish",
+  "name": "Cooked lanternfish",
+  "value": 204,
+  "heal": 73,
+  "examine": "Hot and tasty."
+ },
+ {
+  "id": "carp_wrap",
+  "name": "Carp & cabbage wrap",
+  "value": 276,
+  "heal": 30,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "pumpkin_soup",
+  "name": "Gloompumpkin soup",
+  "value": 312,
+  "heal": 35,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "eel_pie",
+  "name": "Bogeel pie",
+  "value": 336,
+  "heal": 39,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "bass_plate",
+  "name": "Deepbass & beet plate",
+  "value": 372,
+  "heal": 45,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "squash_mash",
+  "name": "Moonsquash mash",
+  "value": 408,
+  "heal": 52,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "lobster_roll",
+  "name": "Lobster roll",
+  "value": 432,
+  "heal": 55,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "swordfish_steak",
+  "name": "Spicy swordfish steak",
+  "value": 480,
+  "heal": 63,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "berry_tart",
+  "name": "Starberry tart",
+  "value": 504,
+  "heal": 68,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "shark_curry",
+  "name": "Gloomshark curry",
+  "value": 540,
+  "heal": 74,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "lotus_tea",
+  "name": "Voidlotus tea",
+  "value": 588,
+  "heal": 84,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "manta_feast",
+  "name": "Manta feast",
+  "value": 612,
+  "heal": 89,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "bloom_cake",
+  "name": "Dawnbloom cake",
+  "value": 636,
+  "heal": 94,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "lantern_platter",
+  "name": "Lanternfish platter",
+  "value": 654,
+  "heal": 96,
+  "examine": "A fine meal. It heals a lot."
+ },
+ {
+  "id": "blade_cape",
+  "name": "Blade cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "blade",
+  "reqLevel": 99,
+  "atk": 8,
+  "str": 4,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Blade master."
+ },
+ {
+  "id": "might_cape",
+  "name": "Might cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "might",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 8,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Might master."
+ },
+ {
+  "id": "guard_cape",
+  "name": "Guard cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "guard",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 12,
+  "cape": true,
+  "examine": "Only for a level 99 Guard master."
+ },
+ {
+  "id": "ranged_cape",
+  "name": "Ranged cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "ranged",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "ratk": 8,
+  "rstr": 3,
+  "cape": true,
+  "examine": "Only for a level 99 Ranged master."
+ },
+ {
+  "id": "magic_cape",
+  "name": "Magic cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "magic",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "matk": 12,
+  "cape": true,
+  "examine": "Only for a level 99 Magic master."
+ },
+ {
+  "id": "vigor_cape",
+  "name": "Vigor cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "vigor",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 6,
+  "cape": true,
+  "examine": "Only for a level 99 Vigor master."
+ },
+ {
+  "id": "prayer_cape",
+  "name": "Prayer cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "prayer",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 6,
+  "cape": true,
+  "examine": "Only for a level 99 Prayer master."
+ },
+ {
+  "id": "mining_cape",
+  "name": "Mining cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "mining",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Mining master."
+ },
+ {
+  "id": "woodcutting_cape",
+  "name": "Woodcutting cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "woodcutting",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Woodcutting master."
+ },
+ {
+  "id": "fishing_cape",
+  "name": "Fishing cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "fishing",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Fishing master."
+ },
+ {
+  "id": "smithing_cape",
+  "name": "Smithing cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "smithing",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Smithing master."
+ },
+ {
+  "id": "cooking_cape",
+  "name": "Cooking cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "cooking",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Cooking master."
+ },
+ {
+  "id": "firemaking_cape",
+  "name": "Firemaking cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "firemaking",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Firemaking master."
+ },
+ {
+  "id": "farming_cape",
+  "name": "Farming cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "farming",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Farming master."
+ },
+ {
+  "id": "slayer_cape",
+  "name": "Slayer cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "slayer",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Slayer master."
+ },
+ {
+  "id": "fletching_cape",
+  "name": "Fletching cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "fletching",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Fletching master."
+ },
+ {
+  "id": "crafting_cape",
+  "name": "Crafting cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "crafting",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Crafting master."
+ },
+ {
+  "id": "runecrafting_cape",
+  "name": "Runecrafting cape",
+  "value": 25000,
+  "slot": "back",
+  "reqSkill": "runecrafting",
+  "reqLevel": 99,
+  "atk": 0,
+  "str": 0,
+  "def": 4,
+  "cape": true,
+  "examine": "Only for a level 99 Runecrafting master."
+ },
+ {
+  "id": "maxed_cape",
+  "name": "Maxed cape",
+  "value": 100000,
+  "slot": "back",
+  "atk": 6,
+  "str": 6,
+  "def": 12,
+  "ratk": 6,
+  "rstr": 3,
+  "matk": 10,
+  "capeAll": true,
+  "examine": "Level 99 in every skill. Wow!"
+ },
+ {
+  "id": "nature_rune",
+  "name": "Nature rune",
+  "value": 24,
+  "stack": true,
+  "rune": "nature",
+  "examine": "Green and alive. It turns things into gold."
+ },
+ {
+  "id": "mud_crawler_bones",
+  "name": "Mud Crawler bones",
+  "value": 4,
+  "examine": "Left behind by a Mud Crawler.",
+  "bury": 5.15
+ },
+ {
+  "id": "dusk_moth_bones",
+  "name": "Dusk Moth bones",
+  "value": 4,
+  "examine": "Left behind by a Dusk Moth.",
+  "bury": 6.4
+ },
+ {
+  "id": "tunnel_rat_bones",
+  "name": "Tunnel Rat bones",
+  "value": 5,
+  "examine": "Left behind by a Tunnel Rat.",
+  "bury": 7.75
+ },
+ {
+  "id": "root_creeper_bones",
+  "name": "Root Creeper bones",
+  "value": 6,
+  "examine": "Left behind by a Root Creeper.",
+  "bury": 9.25
+ },
+ {
+  "id": "cave_slime_bones",
+  "name": "Cave Slime bones",
+  "value": 6,
+  "examine": "Left behind by a Cave Slime.",
+  "bury": 11.0
+ },
+ {
+  "id": "bone_rattler_bones",
+  "name": "Bone Rattler bones",
+  "value": 7,
+  "examine": "Left behind by a Bone Rattler.",
+  "bury": 12.75
+ },
+ {
+  "id": "gravel_imp_bones",
+  "name": "Gravel Imp bones",
+  "value": 8,
+  "examine": "Left behind by a Gravel Imp.",
+  "bury": 14.25
+ },
+ {
+  "id": "web_lurker_bones",
+  "name": "Web Lurker bones",
+  "value": 9,
+  "examine": "Left behind by a Web Lurker.",
+  "bury": 17.5
+ },
+ {
+  "id": "mine_phantom_bones",
+  "name": "Mine Phantom bones",
+  "value": 10,
+  "examine": "Left behind by a Mine Phantom.",
+  "bury": 21.5
+ },
+ {
+  "id": "lantern_ghoul_bones",
+  "name": "Lantern Ghoul bones",
+  "value": 12,
+  "examine": "Left behind by a Lantern Ghoul.",
+  "bury": 24.5
+ },
+ {
+  "id": "stone_beetle_bones",
+  "name": "Stone Beetle bones",
+  "value": 12,
+  "examine": "Left behind by a Stone Beetle.",
+  "bury": 27.5
+ },
+ {
+  "id": "ink_stalker_bones",
+  "name": "Ink Stalker bones",
+  "value": 14,
+  "examine": "Left behind by a Ink Stalker.",
+  "bury": 30.5
+ },
+ {
+  "id": "mossback_troll_bones",
+  "name": "Mossback Troll bones",
+  "value": 14,
+  "examine": "Left behind by a Mossback Troll.",
+  "bury": 33.65
+ },
+ {
+  "id": "candle_wraith_bones",
+  "name": "Candle Wraith bones",
+  "value": 13,
+  "examine": "Left behind by a Candle Wraith.",
+  "bury": 36.92
+ },
+ {
+  "id": "tomb_scarab_bones",
+  "name": "Tomb Scarab bones",
+  "value": 14,
+  "examine": "Left behind by a Tomb Scarab.",
+  "bury": 40.17
+ },
+ {
+  "id": "salt_revenant_bones",
+  "name": "Salt Revenant bones",
+  "value": 18,
+  "examine": "Left behind by a Salt Revenant.",
+  "bury": 43.4
+ },
+ {
+  "id": "pit_howler_bones",
+  "name": "Pit Howler bones",
+  "value": 19,
+  "examine": "Left behind by a Pit Howler.",
+  "bury": 47.5
+ },
+ {
+  "id": "hollow_mimic_bones",
+  "name": "Hollow Mimic bones",
+  "value": 22,
+  "examine": "Left behind by a Hollow Mimic.",
+  "bury": 52.5
+ },
+ {
+  "id": "ash_gorger_bones",
+  "name": "Ash Gorger bones",
+  "value": 22,
+  "examine": "Left behind by a Ash Gorger.",
+  "bury": 57.5
+ },
+ {
+  "id": "rime_crawler_bones",
+  "name": "Rime Crawler bones",
+  "value": 26,
+  "examine": "Left behind by a Rime Crawler.",
+  "bury": 65.0
+ },
+ {
+  "id": "smoke_wisp_bones",
+  "name": "Smoke Wisp bones",
+  "value": 30,
+  "examine": "Left behind by a Smoke Wisp.",
+  "bury": 73.33
+ },
+ {
+  "id": "basalt_brute_bones",
+  "name": "Basalt Brute bones",
+  "value": 28,
+  "examine": "Left behind by a Basalt Brute.",
+  "bury": 83.33
+ },
+ {
+  "id": "gale_specter_bones",
+  "name": "Gale Specter bones",
+  "value": 37,
+  "examine": "Left behind by a Gale Specter.",
+  "bury": 94.9
+ },
+ {
+  "id": "crystal_stalker_bones",
+  "name": "Crystal Stalker bones",
+  "value": 21,
+  "examine": "Left behind by a Crystal Stalker.",
+  "bury": 109.6
+ },
+ {
+  "id": "venom_weaver_bones",
+  "name": "Venom Weaver bones",
+  "value": 23,
+  "examine": "Left behind by a Venom Weaver.",
+  "bury": 129.2
+ },
+ {
+  "id": "thunder_hound_bones",
+  "name": "Thunder Hound bones",
+  "value": 24,
+  "examine": "Left behind by a Thunder Hound.",
+  "bury": 148.8
+ },
+ {
+  "id": "obsidian_wyrm_bones",
+  "name": "Obsidian Wyrm bones",
+  "value": 26,
+  "examine": "Left behind by a Obsidian Wyrm.",
+  "bury": 168.4
+ },
+ {
+  "id": "night_gaunt_bones",
+  "name": "Night Gaunt bones",
+  "value": 27,
+  "examine": "Left behind by a Night Gaunt.",
+  "bury": 188.0
+ },
+ {
+  "id": "plague_bearer_bones",
+  "name": "Plague Bearer bones",
+  "value": 28,
+  "examine": "Left behind by a Plague Bearer.",
+  "bury": 207.6
+ },
+ {
+  "id": "soul_reaver_bones",
+  "name": "Soul Reaver bones",
+  "value": 30,
+  "examine": "Left behind by a Soul Reaver.",
+  "bury": 227.2
+ },
+ {
+  "id": "ember_tyrant_bones",
+  "name": "Ember Tyrant bones",
+  "value": 31,
+  "examine": "Left behind by a Ember Tyrant.",
+  "bury": 246.8
+ },
+ {
+  "id": "void_weaver_bones",
+  "name": "Void Weaver bones",
+  "value": 32,
+  "examine": "Left behind by a Void Weaver.",
+  "bury": 266.4
+ },
+ {
+  "id": "abyss_hunter_bones",
+  "name": "Abyss Hunter bones",
+  "value": 34,
+  "examine": "Left behind by a Abyss Hunter.",
+  "bury": 286.0
+ },
+ {
+  "id": "dread_seraph_bones",
+  "name": "Dread Seraph bones",
+  "value": 35,
+  "examine": "Left behind by a Dread Seraph.",
+  "bury": 305.6
+ },
+ {
+  "id": "eclipse_beast_bones",
+  "name": "Eclipse Beast bones",
+  "value": 36,
+  "examine": "Left behind by a Eclipse Beast.",
+  "bury": 320.3
+ },
+ {
+  "id": "chaos_rune",
+  "name": "Chaos rune",
+  "value": 38,
+  "stack": true,
+  "rune": "chaos",
+  "examine": "Yellow and restless. It never sits still."
+ },
+ {
+  "id": "wrath_rune",
+  "name": "Wrath rune",
+  "value": 66,
+  "stack": true,
+  "rune": "wrath",
+  "examine": "Orange and angry. It hums with power."
+ },
+ {
+  "id": "staff_chaos",
+  "name": "Chaos staff",
+  "value": 1450,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 46,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of chaos runes.",
+  "matk": 45,
+  "speed": 5,
+  "infinite": "chaos"
+ },
+ {
+  "id": "staff_wrath",
+  "name": "Wrath staff",
+  "value": 2100,
+  "slot": "mainhand",
+  "reqSkill": "magic",
+  "reqLevel": 76,
+  "atk": 1,
+  "str": 1,
+  "def": 0,
+  "examine": "Never runs out of wrath runes.",
+  "matk": 64,
+  "speed": 5,
+  "infinite": "wrath"
+ },
+ {
+  "id": "badge_initiation",
+  "name": "Initiation badge",
+  "value": 0,
+  "examine": "Proof you finished the Initiation tier of the Adventurers' Guild."
+ },
+ {
+  "id": "badge_recognition",
+  "name": "Recognition badge",
+  "value": 0,
+  "examine": "Proof you finished the Recognition tier of the Adventurers' Guild."
+ },
+ {
+  "id": "badge_mastery",
+  "name": "Mastery badge",
+  "value": 0,
+  "examine": "Proof you finished the Mastery tier of the Adventurers' Guild."
+ },
+ {
+  "id": "badge_ascendancy",
+  "name": "Ascendancy badge",
+  "value": 0,
+  "examine": "Proof you finished the Ascendancy tier of the Adventurers' Guild."
+ },
+ {
+  "id": "badge_transcendence",
+  "name": "Transcendence badge",
+  "value": 0,
+  "examine": "Proof you finished the Transcendence tier of the Adventurers' Guild."
+ },
+ {
+  "id": "bronze_gauntlets",
+  "name": "Bronze gauntlets",
+  "value": 24,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "bronze_boots",
+  "name": "Bronze boots",
+  "value": 24,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 1,
+  "atk": 0,
+  "str": 0,
+  "def": 3,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "iron_gauntlets",
+  "name": "Iron gauntlets",
+  "value": 60,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 7,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "iron_boots",
+  "name": "Iron boots",
+  "value": 60,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 10,
+  "atk": 0,
+  "str": 0,
+  "def": 7,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "steel_gauntlets",
+  "name": "Steel gauntlets",
+  "value": 108,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 10,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "steel_boots",
+  "name": "Steel boots",
+  "value": 108,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 20,
+  "atk": 0,
+  "str": 0,
+  "def": 10,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "cinder_gauntlets",
+  "name": "Cinder gauntlets",
+  "value": 192,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 14,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "cinder_boots",
+  "name": "Cinder boots",
+  "value": 192,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 30,
+  "atk": 0,
+  "str": 0,
+  "def": 14,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "gloom_gauntlets",
+  "name": "Gloom gauntlets",
+  "value": 312,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 19,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "gloom_boots",
+  "name": "Gloom boots",
+  "value": 312,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 19,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "emberite_gauntlets",
+  "name": "Emberite gauntlets",
+  "value": 480,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 25,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "emberite_boots",
+  "name": "Emberite boots",
+  "value": 480,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 25,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "voidsteel_gauntlets",
+  "name": "Voidsteel gauntlets",
+  "value": 720,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 30,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "voidsteel_boots",
+  "name": "Voidsteel boots",
+  "value": 720,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 30,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "starsteel_gauntlets",
+  "name": "Starsteel gauntlets",
+  "value": 1080,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 36,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "starsteel_boots",
+  "name": "Starsteel boots",
+  "value": 1080,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 70,
+  "atk": 0,
+  "str": 0,
+  "def": 36,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "dawnsteel_gauntlets",
+  "name": "Dawnsteel gauntlets",
+  "value": 1560,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 43,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "dawnsteel_boots",
+  "name": "Dawnsteel boots",
+  "value": 1560,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 80,
+  "atk": 0,
+  "str": 0,
+  "def": 43,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "aether_gauntlets",
+  "name": "Aether gauntlets",
+  "value": 2160,
+  "slot": "hands",
+  "reqSkill": "guard",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 49,
+  "examine": "Metal gloves for tough hands."
+ },
+ {
+  "id": "aether_boots",
+  "name": "Aether boots",
+  "value": 2160,
+  "slot": "feet",
+  "reqSkill": "guard",
+  "reqLevel": 90,
+  "atk": 0,
+  "str": 0,
+  "def": 49,
+  "examine": "Heavy boots. Stomp stomp."
+ },
+ {
+  "id": "lumberjack_boots",
+  "name": "Lumberjack boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "woodcutting",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "woodcutting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more woodcutting XP."
+ },
+ {
+  "id": "lumberjack_legs",
+  "name": "Lumberjack legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "woodcutting",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "woodcutting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more woodcutting XP."
+ },
+ {
+  "id": "lumberjack_body",
+  "name": "Lumberjack top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "woodcutting",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "woodcutting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more woodcutting XP."
+ },
+ {
+  "id": "lumberjack_gauntlets",
+  "name": "Lumberjack gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "woodcutting",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "woodcutting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more woodcutting XP."
+ },
+ {
+  "id": "lumberjack_helm",
+  "name": "Lumberjack hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "woodcutting",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "woodcutting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more woodcutting XP."
+ },
+ {
+  "id": "prospector_boots",
+  "name": "Prospector boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "mining",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "mining",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more mining XP."
+ },
+ {
+  "id": "prospector_legs",
+  "name": "Prospector legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "mining",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "mining",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more mining XP."
+ },
+ {
+  "id": "prospector_body",
+  "name": "Prospector top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "mining",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "mining",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more mining XP."
+ },
+ {
+  "id": "prospector_gauntlets",
+  "name": "Prospector gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "mining",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "mining",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more mining XP."
+ },
+ {
+  "id": "prospector_helm",
+  "name": "Prospector hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "mining",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "mining",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more mining XP."
+ },
+ {
+  "id": "angler_boots",
+  "name": "Angler boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "fishing",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fishing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fishing XP."
+ },
+ {
+  "id": "angler_legs",
+  "name": "Angler legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "fishing",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fishing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fishing XP."
+ },
+ {
+  "id": "angler_body",
+  "name": "Angler top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "fishing",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fishing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fishing XP."
+ },
+ {
+  "id": "angler_gauntlets",
+  "name": "Angler gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "fishing",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fishing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fishing XP."
+ },
+ {
+  "id": "angler_helm",
+  "name": "Angler hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "fishing",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fishing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fishing XP."
+ },
+ {
+  "id": "blacksmith_boots",
+  "name": "Blacksmith boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "smithing",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "smithing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more smithing XP."
+ },
+ {
+  "id": "blacksmith_legs",
+  "name": "Blacksmith legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "smithing",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "smithing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more smithing XP."
+ },
+ {
+  "id": "blacksmith_body",
+  "name": "Blacksmith top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "smithing",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "smithing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more smithing XP."
+ },
+ {
+  "id": "blacksmith_gauntlets",
+  "name": "Blacksmith gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "smithing",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "smithing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more smithing XP."
+ },
+ {
+  "id": "blacksmith_helm",
+  "name": "Blacksmith hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "smithing",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "smithing",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more smithing XP."
+ },
+ {
+  "id": "chef_boots",
+  "name": "Chef boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "cooking",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "cooking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more cooking XP."
+ },
+ {
+  "id": "chef_legs",
+  "name": "Chef legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "cooking",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "cooking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more cooking XP."
+ },
+ {
+  "id": "chef_body",
+  "name": "Chef top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "cooking",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "cooking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more cooking XP."
+ },
+ {
+  "id": "chef_gauntlets",
+  "name": "Chef gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "cooking",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "cooking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more cooking XP."
+ },
+ {
+  "id": "chef_helm",
+  "name": "Chef hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "cooking",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "cooking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more cooking XP."
+ },
+ {
+  "id": "pyro_boots",
+  "name": "Pyro boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "firemaking",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "firemaking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more firemaking XP."
+ },
+ {
+  "id": "pyro_legs",
+  "name": "Pyro legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "firemaking",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "firemaking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more firemaking XP."
+ },
+ {
+  "id": "pyro_body",
+  "name": "Pyro top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "firemaking",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "firemaking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more firemaking XP."
+ },
+ {
+  "id": "pyro_gauntlets",
+  "name": "Pyro gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "firemaking",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "firemaking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more firemaking XP."
+ },
+ {
+  "id": "pyro_helm",
+  "name": "Pyro hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "firemaking",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "firemaking",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more firemaking XP."
+ },
+ {
+  "id": "harvester_boots",
+  "name": "Harvester boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "farming",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "farming",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more farming XP."
+ },
+ {
+  "id": "harvester_legs",
+  "name": "Harvester legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "farming",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "farming",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more farming XP."
+ },
+ {
+  "id": "harvester_body",
+  "name": "Harvester top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "farming",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "farming",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more farming XP."
+ },
+ {
+  "id": "harvester_gauntlets",
+  "name": "Harvester gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "farming",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "farming",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more farming XP."
+ },
+ {
+  "id": "harvester_helm",
+  "name": "Harvester hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "farming",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "farming",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more farming XP."
+ },
+ {
+  "id": "archer_boots",
+  "name": "Archer boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "fletching",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fletching",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fletching XP."
+ },
+ {
+  "id": "archer_legs",
+  "name": "Archer legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "fletching",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fletching",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fletching XP."
+ },
+ {
+  "id": "archer_body",
+  "name": "Archer top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "fletching",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fletching",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fletching XP."
+ },
+ {
+  "id": "archer_gauntlets",
+  "name": "Archer gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "fletching",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fletching",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fletching XP."
+ },
+ {
+  "id": "archer_helm",
+  "name": "Archer hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "fletching",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "fletching",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more fletching XP."
+ },
+ {
+  "id": "tailor_boots",
+  "name": "Tailor boots",
+  "value": 800,
+  "slot": "feet",
+  "reqSkill": "crafting",
+  "reqLevel": 40,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "crafting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more crafting XP."
+ },
+ {
+  "id": "tailor_legs",
+  "name": "Tailor legs",
+  "value": 1600,
+  "slot": "legs",
+  "reqSkill": "crafting",
+  "reqLevel": 45,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "crafting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more crafting XP."
+ },
+ {
+  "id": "tailor_body",
+  "name": "Tailor top",
+  "value": 3200,
+  "slot": "body",
+  "reqSkill": "crafting",
+  "reqLevel": 50,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "crafting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more crafting XP."
+ },
+ {
+  "id": "tailor_gauntlets",
+  "name": "Tailor gloves",
+  "value": 6000,
+  "slot": "hands",
+  "reqSkill": "crafting",
+  "reqLevel": 55,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "crafting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more crafting XP."
+ },
+ {
+  "id": "tailor_helm",
+  "name": "Tailor hat",
+  "value": 10000,
+  "slot": "head",
+  "reqSkill": "crafting",
+  "reqLevel": 60,
+  "atk": 0,
+  "str": 0,
+  "def": 0,
+  "outfit": "crafting",
+  "outfitPct": 10,
+  "examine": "Wear it to get 10% more crafting XP."
+ },
+ {
+  "id": "ore_sack",
+  "name": "Ore sack",
+  "value": 25000000,
+  "bag": "mining",
+  "examine": "A sack with room for 28 more things. It only holds ore."
+ },
+ {
+  "id": "log_bag",
+  "name": "Log bag",
+  "value": 25000000,
+  "bag": "woodcutting",
+  "examine": "A bag with room for 28 more things. It only holds logs."
+ },
+ {
+  "id": "fish_barrel",
+  "name": "Fish barrel",
+  "value": 25000000,
+  "bag": "fishing",
+  "examine": "A barrel with room for 28 more things. It only holds raw fish."
+ },
+ {
+  "id": "gem_sack",
+  "name": "Gem sack",
+  "value": 25000000,
+  "bag": "mining",
+  "examine": "A sack with room for 28 more things. It only holds gems."
+ },
+ {
+  "id": "runic_cloth",
+  "name": "Runic cloth",
+  "value": 120,
+  "stack": true,
+  "examine": "Rare cloth that glows at the altars. Sew it into an essence bag."
+ },
+ {
+  "id": "essence_bag_small",
+  "name": "Small essence bag",
+  "value": 90,
+  "ebag": 8,
+  "examine": "Holds 8 rune essence. You can only own one essence bag."
+ },
+ {
+  "id": "essence_bag_medium",
+  "name": "Medium essence bag",
+  "value": 260,
+  "ebag": 12,
+  "examine": "Holds 12 rune essence. You can only own one essence bag."
+ },
+ {
+  "id": "essence_bag_large",
+  "name": "Large essence bag",
+  "value": 500,
+  "ebag": 17,
+  "examine": "Holds 17 rune essence. You can only own one essence bag."
+ },
+ {
+  "id": "essence_bag_huge",
+  "name": "Huge essence bag",
+  "value": 850,
+  "ebag": 22,
+  "examine": "Holds 22 rune essence. You can only own one essence bag."
+ },
+ {
+  "id": "essence_bag_colossal",
+  "name": "Colossal essence bag",
+  "value": 1500,
+  "ebag": 28,
+  "examine": "Holds 28 rune essence. You can only own one essence bag."
+ }
+]

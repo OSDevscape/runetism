@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Runetism Hiscores</string>
+    <string name="title_activity_main">Runetism Hiscores</string>
+    <string name="package_name">com.osdevscape.runetism</string>
+    <string name="custom_url_scheme">com.osdevscape.runetism</string>
+</resources>

@@ -1,0 +1,15 @@
+{
+  "name": "runetism-server",
+  "version": "0.53.3",
+  "private": true,
+  "type": "module",
+  "description": "Playable vertical-slice server (authoritative rules reference implementation) for the Runetism MMORPG",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "start:cloud": "node --env-file=.env src/server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

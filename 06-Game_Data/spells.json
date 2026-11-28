@@ -1,0 +1,618 @@
+[
+ {
+  "id": "wind_strike",
+  "name": "Wind Strike",
+  "type": "combat",
+  "level": 1,
+  "runes": {
+   "air": 2
+  },
+  "max": 5,
+  "xp": 5.5,
+  "element": "air"
+ },
+ {
+  "id": "water_strike",
+  "name": "Water Strike",
+  "type": "combat",
+  "level": 5,
+  "runes": {
+   "water": 2,
+   "air": 1
+  },
+  "max": 8,
+  "xp": 7.5,
+  "element": "water"
+ },
+ {
+  "id": "earth_strike",
+  "name": "Earth Strike",
+  "type": "combat",
+  "level": 9,
+  "runes": {
+   "earth": 2,
+   "air": 1
+  },
+  "max": 11,
+  "xp": 9.5,
+  "element": "earth"
+ },
+ {
+  "id": "fire_strike",
+  "name": "Fire Strike",
+  "type": "combat",
+  "level": 13,
+  "runes": {
+   "fire": 3,
+   "air": 2
+  },
+  "max": 14,
+  "xp": 11.5,
+  "element": "fire"
+ },
+ {
+  "id": "wind_bolt",
+  "name": "Wind Bolt",
+  "type": "combat",
+  "level": 17,
+  "runes": {
+   "air": 4
+  },
+  "max": 17,
+  "xp": 13.5,
+  "element": "air"
+ },
+ {
+  "id": "water_bolt",
+  "name": "Water Bolt",
+  "type": "combat",
+  "level": 23,
+  "runes": {
+   "water": 4,
+   "air": 3
+  },
+  "max": 20,
+  "xp": 16.5,
+  "element": "water"
+ },
+ {
+  "id": "earth_bolt",
+  "name": "Earth Bolt",
+  "type": "combat",
+  "level": 29,
+  "runes": {
+   "earth": 4,
+   "air": 3
+  },
+  "max": 23,
+  "xp": 19.5,
+  "element": "earth"
+ },
+ {
+  "id": "fire_bolt",
+  "name": "Fire Bolt",
+  "type": "combat",
+  "level": 35,
+  "runes": {
+   "fire": 5,
+   "air": 4
+  },
+  "max": 26,
+  "xp": 22.5,
+  "element": "fire"
+ },
+ {
+  "id": "enchant_sapphire",
+  "name": "Enchant Sapphire",
+  "type": "enchant",
+  "level": 7,
+  "runes": {
+   "cosmic": 1,
+   "water": 1
+  },
+  "xp": 17.5,
+  "gem": "sapphire"
+ },
+ {
+  "id": "enchant_emerald",
+  "name": "Enchant Emerald",
+  "type": "enchant",
+  "level": 17,
+  "runes": {
+   "cosmic": 1,
+   "air": 2
+  },
+  "xp": 37,
+  "gem": "emerald"
+ },
+ {
+  "id": "enchant_ruby",
+  "name": "Enchant Ruby",
+  "type": "enchant",
+  "level": 27,
+  "runes": {
+   "cosmic": 1,
+   "fire": 3
+  },
+  "xp": 59,
+  "gem": "ruby"
+ },
+ {
+  "id": "enchant_diamond",
+  "name": "Enchant Diamond",
+  "type": "enchant",
+  "level": 37,
+  "runes": {
+   "cosmic": 1,
+   "earth": 4
+  },
+  "xp": 67,
+  "gem": "diamond"
+ },
+ {
+  "id": "enchant_moonstone",
+  "name": "Enchant Moonstone",
+  "type": "enchant",
+  "level": 47,
+  "runes": {
+   "cosmic": 1,
+   "mist": 2
+  },
+  "xp": 80,
+  "gem": "moonstone"
+ },
+ {
+  "id": "enchant_sunstone",
+  "name": "Enchant Sunstone",
+  "type": "enchant",
+  "level": 57,
+  "runes": {
+   "cosmic": 1,
+   "dust": 2
+  },
+  "xp": 95,
+  "gem": "sunstone"
+ },
+ {
+  "id": "enchant_starstone",
+  "name": "Enchant Starstone",
+  "type": "enchant",
+  "level": 67,
+  "runes": {
+   "cosmic": 1,
+   "mud": 3
+  },
+  "xp": 110,
+  "gem": "starstone"
+ },
+ {
+  "id": "enchant_voidstone",
+  "name": "Enchant Voidstone",
+  "type": "enchant",
+  "level": 77,
+  "runes": {
+   "cosmic": 1,
+   "smoke": 3
+  },
+  "xp": 125,
+  "gem": "voidstone"
+ },
+ {
+  "id": "enchant_dawnstone",
+  "name": "Enchant Dawnstone",
+  "type": "enchant",
+  "level": 87,
+  "runes": {
+   "cosmic": 1,
+   "steam": 4
+  },
+  "xp": 140,
+  "gem": "dawnstone"
+ },
+ {
+  "id": "wind_blast",
+  "name": "Wind Blast",
+  "type": "combat",
+  "level": 41,
+  "runes": {
+   "air": 5,
+   "water": 3
+  },
+  "max": 25,
+  "xp": 36.9,
+  "element": "air"
+ },
+ {
+  "id": "water_blast",
+  "name": "Water Blast",
+  "type": "combat",
+  "level": 47,
+  "runes": {
+   "water": 5,
+   "earth": 3
+  },
+  "max": 28,
+  "xp": 42.3,
+  "element": "water"
+ },
+ {
+  "id": "earth_blast",
+  "name": "Earth Blast",
+  "type": "combat",
+  "level": 53,
+  "runes": {
+   "earth": 5,
+   "fire": 3
+  },
+  "max": 31,
+  "xp": 47.7,
+  "element": "earth"
+ },
+ {
+  "id": "fire_blast",
+  "name": "Fire Blast",
+  "type": "combat",
+  "level": 59,
+  "runes": {
+   "fire": 5,
+   "air": 3
+  },
+  "max": 34,
+  "xp": 53.1,
+  "element": "fire"
+ },
+ {
+  "id": "wind_wave",
+  "name": "Wind Wave",
+  "type": "combat",
+  "level": 65,
+  "runes": {
+   "air": 6,
+   "water": 4
+  },
+  "max": 38,
+  "xp": 58.5,
+  "element": "air"
+ },
+ {
+  "id": "water_wave",
+  "name": "Water Wave",
+  "type": "combat",
+  "level": 71,
+  "runes": {
+   "water": 6,
+   "earth": 4
+  },
+  "max": 41,
+  "xp": 63.9,
+  "element": "water"
+ },
+ {
+  "id": "earth_wave",
+  "name": "Earth Wave",
+  "type": "combat",
+  "level": 77,
+  "runes": {
+   "earth": 6,
+   "fire": 4
+  },
+  "max": 44,
+  "xp": 69.3,
+  "element": "earth"
+ },
+ {
+  "id": "fire_wave",
+  "name": "Fire Wave",
+  "type": "combat",
+  "level": 83,
+  "runes": {
+   "fire": 6,
+   "air": 4
+  },
+  "max": 48,
+  "xp": 74.7,
+  "element": "fire"
+ },
+ {
+  "id": "wind_surge",
+  "name": "Wind Surge",
+  "type": "combat",
+  "level": 87,
+  "runes": {
+   "air": 7,
+   "water": 5
+  },
+  "max": 50,
+  "xp": 78.3,
+  "element": "air"
+ },
+ {
+  "id": "water_surge",
+  "name": "Water Surge",
+  "type": "combat",
+  "level": 91,
+  "runes": {
+   "water": 7,
+   "earth": 5
+  },
+  "max": 52,
+  "xp": 81.9,
+  "element": "water"
+ },
+ {
+  "id": "earth_surge",
+  "name": "Earth Surge",
+  "type": "combat",
+  "level": 95,
+  "runes": {
+   "earth": 7,
+   "fire": 5
+  },
+  "max": 54,
+  "xp": 85.5,
+  "element": "earth"
+ },
+ {
+  "id": "fire_surge",
+  "name": "Fire Surge",
+  "type": "combat",
+  "level": 99,
+  "runes": {
+   "fire": 7,
+   "air": 5
+  },
+  "max": 56,
+  "xp": 89.1,
+  "element": "fire"
+ },
+ {
+  "id": "mist_burst",
+  "name": "Mist Burst",
+  "type": "combat",
+  "level": 24,
+  "runes": {
+   "mist": 3
+  },
+  "max": 17,
+  "xp": 21.6,
+  "element": "water"
+ },
+ {
+  "id": "dust_burst",
+  "name": "Dust Burst",
+  "type": "combat",
+  "level": 32,
+  "runes": {
+   "dust": 3
+  },
+  "max": 22,
+  "xp": 28.8,
+  "element": "earth"
+ },
+ {
+  "id": "mud_burst",
+  "name": "Mud Burst",
+  "type": "combat",
+  "level": 36,
+  "runes": {
+   "mud": 3
+  },
+  "max": 24,
+  "xp": 32.4,
+  "element": "earth"
+ },
+ {
+  "id": "smoke_burst",
+  "name": "Smoke Burst",
+  "type": "combat",
+  "level": 44,
+  "runes": {
+   "smoke": 3
+  },
+  "max": 29,
+  "xp": 39.6,
+  "element": "fire"
+ },
+ {
+  "id": "steam_burst",
+  "name": "Steam Burst",
+  "type": "combat",
+  "level": 52,
+  "runes": {
+   "steam": 3
+  },
+  "max": 34,
+  "xp": 46.8,
+  "element": "fire"
+ },
+ {
+  "id": "lava_burst",
+  "name": "Lava Burst",
+  "type": "combat",
+  "level": 58,
+  "runes": {
+   "lava": 3
+  },
+  "max": 37,
+  "xp": 52.2,
+  "element": "fire"
+ },
+ {
+  "id": "mist_barrage",
+  "name": "Mist Barrage",
+  "type": "combat",
+  "level": 62,
+  "runes": {
+   "mist": 5,
+   "air": 2
+  },
+  "max": 45,
+  "xp": 62.0,
+  "element": "water"
+ },
+ {
+  "id": "dust_barrage",
+  "name": "Dust Barrage",
+  "type": "combat",
+  "level": 68,
+  "runes": {
+   "dust": 5,
+   "air": 2
+  },
+  "max": 49,
+  "xp": 68.0,
+  "element": "earth"
+ },
+ {
+  "id": "mud_barrage",
+  "name": "Mud Barrage",
+  "type": "combat",
+  "level": 74,
+  "runes": {
+   "mud": 5,
+   "water": 2
+  },
+  "max": 53,
+  "xp": 74.0,
+  "element": "earth"
+ },
+ {
+  "id": "smoke_barrage",
+  "name": "Smoke Barrage",
+  "type": "combat",
+  "level": 80,
+  "runes": {
+   "smoke": 5,
+   "air": 2
+  },
+  "max": 58,
+  "xp": 80.0,
+  "element": "fire"
+ },
+ {
+  "id": "steam_barrage",
+  "name": "Steam Barrage",
+  "type": "combat",
+  "level": 86,
+  "runes": {
+   "steam": 5,
+   "water": 2
+  },
+  "max": 62,
+  "xp": 86.0,
+  "element": "fire"
+ },
+ {
+  "id": "lava_barrage",
+  "name": "Lava Barrage",
+  "type": "combat",
+  "level": 92,
+  "runes": {
+   "lava": 5,
+   "earth": 2
+  },
+  "max": 66,
+  "xp": 92.0,
+  "element": "fire"
+ },
+ {
+  "id": "high_alchemy",
+  "name": "High Alchemy",
+  "type": "alch",
+  "level": 25,
+  "runes": {
+   "nature": 1,
+   "fire": 2
+  },
+  "xp": 31
+ },
+ {
+  "id": "chaos_burst",
+  "name": "Chaos Burst",
+  "type": "combat",
+  "level": 46,
+  "runes": {
+   "chaos": 3
+  },
+  "max": 31,
+  "xp": 49.6,
+  "element": "chaos"
+ },
+ {
+  "id": "chaos_blast",
+  "name": "Chaos Blast",
+  "type": "combat",
+  "level": 56,
+  "runes": {
+   "chaos": 4,
+   "fire": 2
+  },
+  "max": 38,
+  "xp": 60.8,
+  "element": "chaos"
+ },
+ {
+  "id": "chaos_wave",
+  "name": "Chaos Wave",
+  "type": "combat",
+  "level": 66,
+  "runes": {
+   "chaos": 5,
+   "earth": 3
+  },
+  "max": 45,
+  "xp": 72.0,
+  "element": "chaos"
+ },
+ {
+  "id": "wrath_bolt",
+  "name": "Wrath Bolt",
+  "type": "combat",
+  "level": 76,
+  "runes": {
+   "wrath": 3
+  },
+  "max": 50,
+  "xp": 80.0,
+  "element": "wrath"
+ },
+ {
+  "id": "wrath_blast",
+  "name": "Wrath Blast",
+  "type": "combat",
+  "level": 84,
+  "runes": {
+   "wrath": 4,
+   "air": 2
+  },
+  "max": 56,
+  "xp": 89.6,
+  "element": "wrath"
+ },
+ {
+  "id": "wrath_wave",
+  "name": "Wrath Wave",
+  "type": "combat",
+  "level": 91,
+  "runes": {
+   "wrath": 5,
+   "water": 3
+  },
+  "max": 63,
+  "xp": 100.8,
+  "element": "wrath"
+ },
+ {
+  "id": "wrath_storm",
+  "name": "Wrath Storm",
+  "type": "combat",
+  "level": 98,
+  "runes": {
+   "wrath": 6,
+   "fire": 4
+  },
+  "max": 71,
+  "xp": 113.6,
+  "element": "wrath"
+ }
+]

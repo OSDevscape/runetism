@@ -1,0 +1,1733 @@
+[
+ {
+  "id": "tree_hugger",
+  "name": "Tree Hugger",
+  "desc": "Reach Woodcutting level 15.",
+  "check": {
+   "skill": "woodcutting",
+   "level": 15
+  }
+ },
+ {
+  "id": "rock_breaker",
+  "name": "Rock Breaker",
+  "desc": "Reach Mining level 15.",
+  "check": {
+   "skill": "mining",
+   "level": 15
+  }
+ },
+ {
+  "id": "angler",
+  "name": "Angler",
+  "desc": "Reach Fishing level 15.",
+  "check": {
+   "skill": "fishing",
+   "level": 15
+  }
+ },
+ {
+  "id": "cook",
+  "name": "Cook",
+  "desc": "Reach Cooking level 15.",
+  "check": {
+   "skill": "cooking",
+   "level": 15
+  }
+ },
+ {
+  "id": "smith",
+  "name": "Smith",
+  "desc": "Reach Smithing level 15.",
+  "check": {
+   "skill": "smithing",
+   "level": 15
+  }
+ },
+ {
+  "id": "fire_starter",
+  "name": "Fire Starter",
+  "desc": "Reach Firemaking level 15.",
+  "check": {
+   "skill": "firemaking",
+   "level": 15
+  }
+ },
+ {
+  "id": "green_thumb",
+  "name": "Green Thumb",
+  "desc": "Reach Farming level 15.",
+  "check": {
+   "skill": "farming",
+   "level": 15
+  }
+ },
+ {
+  "id": "spell_slinger",
+  "name": "Spell Slinger",
+  "desc": "Reach Magic level 10.",
+  "check": {
+   "skill": "magic",
+   "level": 10
+  }
+ },
+ {
+  "id": "sharpshooter",
+  "name": "Sharpshooter",
+  "desc": "Reach Ranged level 10.",
+  "check": {
+   "skill": "ranged",
+   "level": 10
+  }
+ },
+ {
+  "id": "swordsman",
+  "name": "Swordsman",
+  "desc": "Reach Blade level 20.",
+  "check": {
+   "skill": "blade",
+   "level": 20
+  }
+ },
+ {
+  "id": "rune_maker",
+  "name": "Rune Maker",
+  "desc": "Reach Runecrafting level 10.",
+  "check": {
+   "skill": "runecrafting",
+   "level": 10
+  }
+ },
+ {
+  "id": "first_hunt",
+  "name": "First Hunt",
+  "desc": "Finish a Slayer job.",
+  "check": {
+   "tasks": 1
+  }
+ },
+ {
+  "id": "slayer_veteran",
+  "name": "Slayer Veteran",
+  "desc": "Finish 25 Slayer jobs.",
+  "check": {
+   "tasks": 25
+  }
+ },
+ {
+  "id": "fighter",
+  "name": "Fighter",
+  "desc": "Reach combat level 20.",
+  "check": {
+   "combat": 20
+  }
+ },
+ {
+  "id": "warrior",
+  "name": "Warrior",
+  "desc": "Reach combat level 50.",
+  "check": {
+   "combat": 50
+  }
+ },
+ {
+  "id": "well_rounded",
+  "name": "Well Rounded",
+  "desc": "Get 10 skills to level 10.",
+  "check": {
+   "skillsAt": 10,
+   "count": 10
+  }
+ },
+ {
+  "id": "hundred_club",
+  "name": "Hundred Club",
+  "desc": "Reach total level 100.",
+  "check": {
+   "total": 100
+  }
+ },
+ {
+  "id": "big_total",
+  "name": "Big Total",
+  "desc": "Reach total level 500.",
+  "check": {
+   "total": 500
+  }
+ },
+ {
+  "id": "master",
+  "name": "Master",
+  "desc": "Reach level 99 in any skill.",
+  "check": {
+   "skill": "any",
+   "level": 99
+  }
+ },
+ {
+  "id": "blade_30",
+  "name": "Blade Apprentice",
+  "desc": "Reach Blade level 30.",
+  "check": {
+   "skill": "blade",
+   "level": 30
+  }
+ },
+ {
+  "id": "blade_50",
+  "name": "Blade Adept",
+  "desc": "Reach Blade level 50.",
+  "check": {
+   "skill": "blade",
+   "level": 50
+  }
+ },
+ {
+  "id": "blade_70",
+  "name": "Blade Expert",
+  "desc": "Reach Blade level 70.",
+  "check": {
+   "skill": "blade",
+   "level": 70
+  }
+ },
+ {
+  "id": "blade_90",
+  "name": "Blade Master",
+  "desc": "Reach Blade level 90.",
+  "check": {
+   "skill": "blade",
+   "level": 90
+  }
+ },
+ {
+  "id": "blade_99",
+  "name": "Blade Legend",
+  "desc": "Reach Blade level 99.",
+  "check": {
+   "skill": "blade",
+   "level": 99
+  }
+ },
+ {
+  "id": "might_30",
+  "name": "Might Apprentice",
+  "desc": "Reach Might level 30.",
+  "check": {
+   "skill": "might",
+   "level": 30
+  }
+ },
+ {
+  "id": "might_50",
+  "name": "Might Adept",
+  "desc": "Reach Might level 50.",
+  "check": {
+   "skill": "might",
+   "level": 50
+  }
+ },
+ {
+  "id": "might_70",
+  "name": "Might Expert",
+  "desc": "Reach Might level 70.",
+  "check": {
+   "skill": "might",
+   "level": 70
+  }
+ },
+ {
+  "id": "might_90",
+  "name": "Might Master",
+  "desc": "Reach Might level 90.",
+  "check": {
+   "skill": "might",
+   "level": 90
+  }
+ },
+ {
+  "id": "might_99",
+  "name": "Might Legend",
+  "desc": "Reach Might level 99.",
+  "check": {
+   "skill": "might",
+   "level": 99
+  }
+ },
+ {
+  "id": "guard_30",
+  "name": "Guard Apprentice",
+  "desc": "Reach Guard level 30.",
+  "check": {
+   "skill": "guard",
+   "level": 30
+  }
+ },
+ {
+  "id": "guard_50",
+  "name": "Guard Adept",
+  "desc": "Reach Guard level 50.",
+  "check": {
+   "skill": "guard",
+   "level": 50
+  }
+ },
+ {
+  "id": "guard_70",
+  "name": "Guard Expert",
+  "desc": "Reach Guard level 70.",
+  "check": {
+   "skill": "guard",
+   "level": 70
+  }
+ },
+ {
+  "id": "guard_90",
+  "name": "Guard Master",
+  "desc": "Reach Guard level 90.",
+  "check": {
+   "skill": "guard",
+   "level": 90
+  }
+ },
+ {
+  "id": "guard_99",
+  "name": "Guard Legend",
+  "desc": "Reach Guard level 99.",
+  "check": {
+   "skill": "guard",
+   "level": 99
+  }
+ },
+ {
+  "id": "ranged_30",
+  "name": "Ranged Apprentice",
+  "desc": "Reach Ranged level 30.",
+  "check": {
+   "skill": "ranged",
+   "level": 30
+  }
+ },
+ {
+  "id": "ranged_50",
+  "name": "Ranged Adept",
+  "desc": "Reach Ranged level 50.",
+  "check": {
+   "skill": "ranged",
+   "level": 50
+  }
+ },
+ {
+  "id": "ranged_70",
+  "name": "Ranged Expert",
+  "desc": "Reach Ranged level 70.",
+  "check": {
+   "skill": "ranged",
+   "level": 70
+  }
+ },
+ {
+  "id": "ranged_90",
+  "name": "Ranged Master",
+  "desc": "Reach Ranged level 90.",
+  "check": {
+   "skill": "ranged",
+   "level": 90
+  }
+ },
+ {
+  "id": "ranged_99",
+  "name": "Ranged Legend",
+  "desc": "Reach Ranged level 99.",
+  "check": {
+   "skill": "ranged",
+   "level": 99
+  }
+ },
+ {
+  "id": "magic_30",
+  "name": "Magic Apprentice",
+  "desc": "Reach Magic level 30.",
+  "check": {
+   "skill": "magic",
+   "level": 30
+  }
+ },
+ {
+  "id": "magic_50",
+  "name": "Magic Adept",
+  "desc": "Reach Magic level 50.",
+  "check": {
+   "skill": "magic",
+   "level": 50
+  }
+ },
+ {
+  "id": "magic_70",
+  "name": "Magic Expert",
+  "desc": "Reach Magic level 70.",
+  "check": {
+   "skill": "magic",
+   "level": 70
+  }
+ },
+ {
+  "id": "magic_90",
+  "name": "Magic Master",
+  "desc": "Reach Magic level 90.",
+  "check": {
+   "skill": "magic",
+   "level": 90
+  }
+ },
+ {
+  "id": "magic_99",
+  "name": "Magic Legend",
+  "desc": "Reach Magic level 99.",
+  "check": {
+   "skill": "magic",
+   "level": 99
+  }
+ },
+ {
+  "id": "vigor_30",
+  "name": "Vigor Apprentice",
+  "desc": "Reach Vigor level 30.",
+  "check": {
+   "skill": "vigor",
+   "level": 30
+  }
+ },
+ {
+  "id": "vigor_50",
+  "name": "Vigor Adept",
+  "desc": "Reach Vigor level 50.",
+  "check": {
+   "skill": "vigor",
+   "level": 50
+  }
+ },
+ {
+  "id": "vigor_70",
+  "name": "Vigor Expert",
+  "desc": "Reach Vigor level 70.",
+  "check": {
+   "skill": "vigor",
+   "level": 70
+  }
+ },
+ {
+  "id": "vigor_90",
+  "name": "Vigor Master",
+  "desc": "Reach Vigor level 90.",
+  "check": {
+   "skill": "vigor",
+   "level": 90
+  }
+ },
+ {
+  "id": "vigor_99",
+  "name": "Vigor Legend",
+  "desc": "Reach Vigor level 99.",
+  "check": {
+   "skill": "vigor",
+   "level": 99
+  }
+ },
+ {
+  "id": "prayer_30",
+  "name": "Prayer Apprentice",
+  "desc": "Reach Prayer level 30.",
+  "check": {
+   "skill": "prayer",
+   "level": 30
+  }
+ },
+ {
+  "id": "prayer_50",
+  "name": "Prayer Adept",
+  "desc": "Reach Prayer level 50.",
+  "check": {
+   "skill": "prayer",
+   "level": 50
+  }
+ },
+ {
+  "id": "prayer_70",
+  "name": "Prayer Expert",
+  "desc": "Reach Prayer level 70.",
+  "check": {
+   "skill": "prayer",
+   "level": 70
+  }
+ },
+ {
+  "id": "prayer_90",
+  "name": "Prayer Master",
+  "desc": "Reach Prayer level 90.",
+  "check": {
+   "skill": "prayer",
+   "level": 90
+  }
+ },
+ {
+  "id": "prayer_99",
+  "name": "Prayer Legend",
+  "desc": "Reach Prayer level 99.",
+  "check": {
+   "skill": "prayer",
+   "level": 99
+  }
+ },
+ {
+  "id": "mining_30",
+  "name": "Mining Apprentice",
+  "desc": "Reach Mining level 30.",
+  "check": {
+   "skill": "mining",
+   "level": 30
+  }
+ },
+ {
+  "id": "mining_50",
+  "name": "Mining Adept",
+  "desc": "Reach Mining level 50.",
+  "check": {
+   "skill": "mining",
+   "level": 50
+  }
+ },
+ {
+  "id": "mining_70",
+  "name": "Mining Expert",
+  "desc": "Reach Mining level 70.",
+  "check": {
+   "skill": "mining",
+   "level": 70
+  }
+ },
+ {
+  "id": "mining_90",
+  "name": "Mining Master",
+  "desc": "Reach Mining level 90.",
+  "check": {
+   "skill": "mining",
+   "level": 90
+  }
+ },
+ {
+  "id": "mining_99",
+  "name": "Mining Legend",
+  "desc": "Reach Mining level 99.",
+  "check": {
+   "skill": "mining",
+   "level": 99
+  }
+ },
+ {
+  "id": "woodcutting_30",
+  "name": "Woodcutting Apprentice",
+  "desc": "Reach Woodcutting level 30.",
+  "check": {
+   "skill": "woodcutting",
+   "level": 30
+  }
+ },
+ {
+  "id": "woodcutting_50",
+  "name": "Woodcutting Adept",
+  "desc": "Reach Woodcutting level 50.",
+  "check": {
+   "skill": "woodcutting",
+   "level": 50
+  }
+ },
+ {
+  "id": "woodcutting_70",
+  "name": "Woodcutting Expert",
+  "desc": "Reach Woodcutting level 70.",
+  "check": {
+   "skill": "woodcutting",
+   "level": 70
+  }
+ },
+ {
+  "id": "woodcutting_90",
+  "name": "Woodcutting Master",
+  "desc": "Reach Woodcutting level 90.",
+  "check": {
+   "skill": "woodcutting",
+   "level": 90
+  }
+ },
+ {
+  "id": "woodcutting_99",
+  "name": "Woodcutting Legend",
+  "desc": "Reach Woodcutting level 99.",
+  "check": {
+   "skill": "woodcutting",
+   "level": 99
+  }
+ },
+ {
+  "id": "fishing_30",
+  "name": "Fishing Apprentice",
+  "desc": "Reach Fishing level 30.",
+  "check": {
+   "skill": "fishing",
+   "level": 30
+  }
+ },
+ {
+  "id": "fishing_50",
+  "name": "Fishing Adept",
+  "desc": "Reach Fishing level 50.",
+  "check": {
+   "skill": "fishing",
+   "level": 50
+  }
+ },
+ {
+  "id": "fishing_70",
+  "name": "Fishing Expert",
+  "desc": "Reach Fishing level 70.",
+  "check": {
+   "skill": "fishing",
+   "level": 70
+  }
+ },
+ {
+  "id": "fishing_90",
+  "name": "Fishing Master",
+  "desc": "Reach Fishing level 90.",
+  "check": {
+   "skill": "fishing",
+   "level": 90
+  }
+ },
+ {
+  "id": "fishing_99",
+  "name": "Fishing Legend",
+  "desc": "Reach Fishing level 99.",
+  "check": {
+   "skill": "fishing",
+   "level": 99
+  }
+ },
+ {
+  "id": "smithing_30",
+  "name": "Smithing Apprentice",
+  "desc": "Reach Smithing level 30.",
+  "check": {
+   "skill": "smithing",
+   "level": 30
+  }
+ },
+ {
+  "id": "smithing_50",
+  "name": "Smithing Adept",
+  "desc": "Reach Smithing level 50.",
+  "check": {
+   "skill": "smithing",
+   "level": 50
+  }
+ },
+ {
+  "id": "smithing_70",
+  "name": "Smithing Expert",
+  "desc": "Reach Smithing level 70.",
+  "check": {
+   "skill": "smithing",
+   "level": 70
+  }
+ },
+ {
+  "id": "smithing_90",
+  "name": "Smithing Master",
+  "desc": "Reach Smithing level 90.",
+  "check": {
+   "skill": "smithing",
+   "level": 90
+  }
+ },
+ {
+  "id": "smithing_99",
+  "name": "Smithing Legend",
+  "desc": "Reach Smithing level 99.",
+  "check": {
+   "skill": "smithing",
+   "level": 99
+  }
+ },
+ {
+  "id": "cooking_30",
+  "name": "Cooking Apprentice",
+  "desc": "Reach Cooking level 30.",
+  "check": {
+   "skill": "cooking",
+   "level": 30
+  }
+ },
+ {
+  "id": "cooking_50",
+  "name": "Cooking Adept",
+  "desc": "Reach Cooking level 50.",
+  "check": {
+   "skill": "cooking",
+   "level": 50
+  }
+ },
+ {
+  "id": "cooking_70",
+  "name": "Cooking Expert",
+  "desc": "Reach Cooking level 70.",
+  "check": {
+   "skill": "cooking",
+   "level": 70
+  }
+ },
+ {
+  "id": "cooking_90",
+  "name": "Cooking Master",
+  "desc": "Reach Cooking level 90.",
+  "check": {
+   "skill": "cooking",
+   "level": 90
+  }
+ },
+ {
+  "id": "cooking_99",
+  "name": "Cooking Legend",
+  "desc": "Reach Cooking level 99.",
+  "check": {
+   "skill": "cooking",
+   "level": 99
+  }
+ },
+ {
+  "id": "firemaking_30",
+  "name": "Firemaking Apprentice",
+  "desc": "Reach Firemaking level 30.",
+  "check": {
+   "skill": "firemaking",
+   "level": 30
+  }
+ },
+ {
+  "id": "firemaking_50",
+  "name": "Firemaking Adept",
+  "desc": "Reach Firemaking level 50.",
+  "check": {
+   "skill": "firemaking",
+   "level": 50
+  }
+ },
+ {
+  "id": "firemaking_70",
+  "name": "Firemaking Expert",
+  "desc": "Reach Firemaking level 70.",
+  "check": {
+   "skill": "firemaking",
+   "level": 70
+  }
+ },
+ {
+  "id": "firemaking_90",
+  "name": "Firemaking Master",
+  "desc": "Reach Firemaking level 90.",
+  "check": {
+   "skill": "firemaking",
+   "level": 90
+  }
+ },
+ {
+  "id": "firemaking_99",
+  "name": "Firemaking Legend",
+  "desc": "Reach Firemaking level 99.",
+  "check": {
+   "skill": "firemaking",
+   "level": 99
+  }
+ },
+ {
+  "id": "farming_30",
+  "name": "Farming Apprentice",
+  "desc": "Reach Farming level 30.",
+  "check": {
+   "skill": "farming",
+   "level": 30
+  }
+ },
+ {
+  "id": "farming_50",
+  "name": "Farming Adept",
+  "desc": "Reach Farming level 50.",
+  "check": {
+   "skill": "farming",
+   "level": 50
+  }
+ },
+ {
+  "id": "farming_70",
+  "name": "Farming Expert",
+  "desc": "Reach Farming level 70.",
+  "check": {
+   "skill": "farming",
+   "level": 70
+  }
+ },
+ {
+  "id": "farming_90",
+  "name": "Farming Master",
+  "desc": "Reach Farming level 90.",
+  "check": {
+   "skill": "farming",
+   "level": 90
+  }
+ },
+ {
+  "id": "farming_99",
+  "name": "Farming Legend",
+  "desc": "Reach Farming level 99.",
+  "check": {
+   "skill": "farming",
+   "level": 99
+  }
+ },
+ {
+  "id": "slayer_30",
+  "name": "Slayer Apprentice",
+  "desc": "Reach Slayer level 30.",
+  "check": {
+   "skill": "slayer",
+   "level": 30
+  }
+ },
+ {
+  "id": "slayer_50",
+  "name": "Slayer Adept",
+  "desc": "Reach Slayer level 50.",
+  "check": {
+   "skill": "slayer",
+   "level": 50
+  }
+ },
+ {
+  "id": "slayer_70",
+  "name": "Slayer Expert",
+  "desc": "Reach Slayer level 70.",
+  "check": {
+   "skill": "slayer",
+   "level": 70
+  }
+ },
+ {
+  "id": "slayer_90",
+  "name": "Slayer Master",
+  "desc": "Reach Slayer level 90.",
+  "check": {
+   "skill": "slayer",
+   "level": 90
+  }
+ },
+ {
+  "id": "slayer_99",
+  "name": "Slayer Legend",
+  "desc": "Reach Slayer level 99.",
+  "check": {
+   "skill": "slayer",
+   "level": 99
+  }
+ },
+ {
+  "id": "fletching_30",
+  "name": "Fletching Apprentice",
+  "desc": "Reach Fletching level 30.",
+  "check": {
+   "skill": "fletching",
+   "level": 30
+  }
+ },
+ {
+  "id": "fletching_50",
+  "name": "Fletching Adept",
+  "desc": "Reach Fletching level 50.",
+  "check": {
+   "skill": "fletching",
+   "level": 50
+  }
+ },
+ {
+  "id": "fletching_70",
+  "name": "Fletching Expert",
+  "desc": "Reach Fletching level 70.",
+  "check": {
+   "skill": "fletching",
+   "level": 70
+  }
+ },
+ {
+  "id": "fletching_90",
+  "name": "Fletching Master",
+  "desc": "Reach Fletching level 90.",
+  "check": {
+   "skill": "fletching",
+   "level": 90
+  }
+ },
+ {
+  "id": "fletching_99",
+  "name": "Fletching Legend",
+  "desc": "Reach Fletching level 99.",
+  "check": {
+   "skill": "fletching",
+   "level": 99
+  }
+ },
+ {
+  "id": "crafting_30",
+  "name": "Crafting Apprentice",
+  "desc": "Reach Crafting level 30.",
+  "check": {
+   "skill": "crafting",
+   "level": 30
+  }
+ },
+ {
+  "id": "crafting_50",
+  "name": "Crafting Adept",
+  "desc": "Reach Crafting level 50.",
+  "check": {
+   "skill": "crafting",
+   "level": 50
+  }
+ },
+ {
+  "id": "crafting_70",
+  "name": "Crafting Expert",
+  "desc": "Reach Crafting level 70.",
+  "check": {
+   "skill": "crafting",
+   "level": 70
+  }
+ },
+ {
+  "id": "crafting_90",
+  "name": "Crafting Master",
+  "desc": "Reach Crafting level 90.",
+  "check": {
+   "skill": "crafting",
+   "level": 90
+  }
+ },
+ {
+  "id": "crafting_99",
+  "name": "Crafting Legend",
+  "desc": "Reach Crafting level 99.",
+  "check": {
+   "skill": "crafting",
+   "level": 99
+  }
+ },
+ {
+  "id": "runecrafting_30",
+  "name": "Runecrafting Apprentice",
+  "desc": "Reach Runecrafting level 30.",
+  "check": {
+   "skill": "runecrafting",
+   "level": 30
+  }
+ },
+ {
+  "id": "runecrafting_50",
+  "name": "Runecrafting Adept",
+  "desc": "Reach Runecrafting level 50.",
+  "check": {
+   "skill": "runecrafting",
+   "level": 50
+  }
+ },
+ {
+  "id": "runecrafting_70",
+  "name": "Runecrafting Expert",
+  "desc": "Reach Runecrafting level 70.",
+  "check": {
+   "skill": "runecrafting",
+   "level": 70
+  }
+ },
+ {
+  "id": "runecrafting_90",
+  "name": "Runecrafting Master",
+  "desc": "Reach Runecrafting level 90.",
+  "check": {
+   "skill": "runecrafting",
+   "level": 90
+  }
+ },
+ {
+  "id": "runecrafting_99",
+  "name": "Runecrafting Legend",
+  "desc": "Reach Runecrafting level 99.",
+  "check": {
+   "skill": "runecrafting",
+   "level": 99
+  }
+ },
+ {
+  "id": "any_50",
+  "name": "Rising Star",
+  "desc": "Reach level 50 in any skill.",
+  "check": {
+   "skill": "any",
+   "level": 50
+  }
+ },
+ {
+  "id": "any_75",
+  "name": "Top Talent",
+  "desc": "Reach level 75 in any skill.",
+  "check": {
+   "skill": "any",
+   "level": 75
+  }
+ },
+ {
+  "id": "any_99",
+  "name": "Master of One",
+  "desc": "Reach level 99 in any skill.",
+  "check": {
+   "skill": "any",
+   "level": 99
+  }
+ },
+ {
+  "id": "total_250",
+  "name": "Getting Started",
+  "desc": "Reach total level 250.",
+  "check": {
+   "total": 250
+  }
+ },
+ {
+  "id": "total_600",
+  "name": "Dedicated",
+  "desc": "Reach total level 600.",
+  "check": {
+   "total": 600
+  }
+ },
+ {
+  "id": "total_900",
+  "name": "Seasoned",
+  "desc": "Reach total level 900.",
+  "check": {
+   "total": 900
+  }
+ },
+ {
+  "id": "total_1200",
+  "name": "Veteran",
+  "desc": "Reach total level 1200.",
+  "check": {
+   "total": 1200
+  }
+ },
+ {
+  "id": "total_1500",
+  "name": "Elite",
+  "desc": "Reach total level 1500.",
+  "check": {
+   "total": 1500
+  }
+ },
+ {
+  "id": "total_1782",
+  "name": "Maxed Out",
+  "desc": "Reach total level 1782.",
+  "check": {
+   "total": 1782
+  }
+ },
+ {
+  "id": "combat_40",
+  "name": "Brawler",
+  "desc": "Reach combat level 40.",
+  "check": {
+   "combat": 40
+  }
+ },
+ {
+  "id": "combat_70",
+  "name": "Champion",
+  "desc": "Reach combat level 70.",
+  "check": {
+   "combat": 70
+  }
+ },
+ {
+  "id": "combat_90",
+  "name": "Warlord",
+  "desc": "Reach combat level 90.",
+  "check": {
+   "combat": 90
+  }
+ },
+ {
+  "id": "combat_99",
+  "name": "Conqueror",
+  "desc": "Reach combat level 99.",
+  "check": {
+   "combat": 99
+  }
+ },
+ {
+  "id": "at50_5",
+  "name": "Jack of Trades",
+  "desc": "Get 5 skills to level 50.",
+  "check": {
+   "skillsAt": 50,
+   "count": 5
+  }
+ },
+ {
+  "id": "at50_10",
+  "name": "Skilled Hands",
+  "desc": "Get 10 skills to level 50.",
+  "check": {
+   "skillsAt": 50,
+   "count": 10
+  }
+ },
+ {
+  "id": "at99_10",
+  "name": "Highly Skilled",
+  "desc": "Get 10 skills to level 99.",
+  "check": {
+   "skillsAt": 99,
+   "count": 10
+  }
+ },
+ {
+  "id": "at99_18",
+  "name": "Master of All",
+  "desc": "Get 18 skills to level 99.",
+  "check": {
+   "skillsAt": 99,
+   "count": 18
+  }
+ },
+ {
+  "id": "at70_all",
+  "name": "Well Trained",
+  "desc": "Get every skill to level 70.",
+  "check": {
+   "skillsAt": 70,
+   "count": 18
+  }
+ },
+ {
+  "id": "tasks_10",
+  "name": "Task Taker",
+  "desc": "Finish 10 Slayer tasks.",
+  "check": {
+   "tasks": 10
+  }
+ },
+ {
+  "id": "tasks_50",
+  "name": "Slayer Pro",
+  "desc": "Finish 50 Slayer tasks.",
+  "check": {
+   "tasks": 50
+  }
+ },
+ {
+  "id": "tasks_100",
+  "name": "Slayer Legend",
+  "desc": "Finish 100 Slayer tasks.",
+  "check": {
+   "tasks": 100
+  }
+ },
+ {
+  "id": "tasks_250",
+  "name": "Slayer Master",
+  "desc": "Finish 250 Slayer tasks.",
+  "check": {
+   "tasks": 250
+  }
+ },
+ {
+  "id": "streak_5",
+  "name": "On a Roll",
+  "desc": "Finish 5 Slayer tasks in a row.",
+  "check": {
+   "streak": 5
+  }
+ },
+ {
+  "id": "streak_15",
+  "name": "Unstoppable",
+  "desc": "Finish 15 Slayer tasks in a row.",
+  "check": {
+   "streak": 15
+  }
+ },
+ {
+  "id": "kc_marsh_skitter",
+  "name": "Marsh Skitter Hunter",
+  "desc": "Defeat 25 Marsh Skitter.",
+  "check": {
+   "monster": "marsh_skitter",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_thornhide_boar",
+  "name": "Thornhide Boar Hunter",
+  "desc": "Defeat 25 Thornhide Boar.",
+  "check": {
+   "monster": "thornhide_boar",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_cellar_gnawer",
+  "name": "Cellar Gnawer Hunter",
+  "desc": "Defeat 25 Cellar Gnawer.",
+  "check": {
+   "monster": "cellar_gnawer",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_ashbone_walker",
+  "name": "Ashbone Walker Hunter",
+  "desc": "Defeat 25 Ashbone Walker.",
+  "check": {
+   "monster": "ashbone_walker",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_hollow_warden",
+  "name": "Hollow Warden Hunter",
+  "desc": "Defeat 25 Hollow Warden.",
+  "check": {
+   "monster": "hollow_warden",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_mire_leech",
+  "name": "Mire Leech Hunter",
+  "desc": "Defeat 25 Mire Leech.",
+  "check": {
+   "monster": "mire_leech",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_gloom_bat",
+  "name": "Gloom Bat Hunter",
+  "desc": "Defeat 25 Gloom Bat.",
+  "check": {
+   "monster": "gloom_bat",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_crypt_spider",
+  "name": "Crypt Spider Hunter",
+  "desc": "Defeat 25 Crypt Spider.",
+  "check": {
+   "monster": "crypt_spider",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_rust_golem",
+  "name": "Rust Golem Hunter",
+  "desc": "Defeat 25 Rust Golem.",
+  "check": {
+   "monster": "rust_golem",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_wraith_acolyte",
+  "name": "Wraith Acolyte Hunter",
+  "desc": "Defeat 25 Wraith Acolyte.",
+  "check": {
+   "monster": "wraith_acolyte",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_stone_gargoyle",
+  "name": "Stone Gargoyle Hunter",
+  "desc": "Defeat 25 Stone Gargoyle.",
+  "check": {
+   "monster": "stone_gargoyle",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_ember_knight",
+  "name": "Ember Knight Hunter",
+  "desc": "Defeat 15 Ember Knight.",
+  "check": {
+   "monster": "ember_knight",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_void_stalker",
+  "name": "Void Stalker Hunter",
+  "desc": "Defeat 15 Void Stalker.",
+  "check": {
+   "monster": "void_stalker",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_reed_hopper",
+  "name": "Reed Hopper Hunter",
+  "desc": "Defeat 25 Reed Hopper.",
+  "check": {
+   "monster": "reed_hopper",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_thorn_wolf",
+  "name": "Thorn Wolf Hunter",
+  "desc": "Defeat 25 Thorn Wolf.",
+  "check": {
+   "monster": "thorn_wolf",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_cinder_imp",
+  "name": "Cinder Imp Hunter",
+  "desc": "Defeat 25 Cinder Imp.",
+  "check": {
+   "monster": "cinder_imp",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_basin_bandit",
+  "name": "Basin Bandit Hunter",
+  "desc": "Defeat 25 Basin Bandit.",
+  "check": {
+   "monster": "basin_bandit",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_hollow_ghoul",
+  "name": "Hollow Ghoul Hunter",
+  "desc": "Defeat 25 Hollow Ghoul.",
+  "check": {
+   "monster": "hollow_ghoul",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_ridge_ogre",
+  "name": "Ridge Ogre Hunter",
+  "desc": "Defeat 25 Ridge Ogre.",
+  "check": {
+   "monster": "ridge_ogre",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_barrow_wight",
+  "name": "Barrow Wight Hunter",
+  "desc": "Defeat 25 Barrow Wight.",
+  "check": {
+   "monster": "barrow_wight",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_iron_revenant",
+  "name": "Iron Revenant Hunter",
+  "desc": "Defeat 25 Iron Revenant.",
+  "check": {
+   "monster": "iron_revenant",
+   "kc": 25
+  }
+ },
+ {
+  "id": "kc_pale_stalker",
+  "name": "Pale Stalker Hunter",
+  "desc": "Defeat 15 Pale Stalker.",
+  "check": {
+   "monster": "pale_stalker",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_cinder_drake",
+  "name": "Cinder Drake Hunter",
+  "desc": "Defeat 15 Cinder Drake.",
+  "check": {
+   "monster": "cinder_drake",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_frost_banshee",
+  "name": "Frost Banshee Hunter",
+  "desc": "Defeat 15 Frost Banshee.",
+  "check": {
+   "monster": "frost_banshee",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_blight_hound",
+  "name": "Blight Hound Hunter",
+  "desc": "Defeat 15 Blight Hound.",
+  "check": {
+   "monster": "blight_hound",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_obsidian_guard",
+  "name": "Obsidian Guard Hunter",
+  "desc": "Defeat 15 Obsidian Guard.",
+  "check": {
+   "monster": "obsidian_guard",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_crypt_lord",
+  "name": "Crypt Lord Hunter",
+  "desc": "Defeat 15 Crypt Lord.",
+  "check": {
+   "monster": "crypt_lord",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_storm_harpy",
+  "name": "Storm Harpy Hunter",
+  "desc": "Defeat 15 Storm Harpy.",
+  "check": {
+   "monster": "storm_harpy",
+   "kc": 15
+  }
+ },
+ {
+  "id": "kc_magma_beast",
+  "name": "Magma Beast Hunter",
+  "desc": "Defeat 5 Magma Beast.",
+  "check": {
+   "monster": "magma_beast",
+   "kc": 5
+  }
+ },
+ {
+  "id": "kc_dusk_reaper",
+  "name": "Dusk Reaper Hunter",
+  "desc": "Defeat 5 Dusk Reaper.",
+  "check": {
+   "monster": "dusk_reaper",
+   "kc": 5
+  }
+ },
+ {
+  "id": "kc_bone_colossus",
+  "name": "Bone Colossus Hunter",
+  "desc": "Defeat 5 Bone Colossus.",
+  "check": {
+   "monster": "bone_colossus",
+   "kc": 5
+  }
+ },
+ {
+  "id": "kc_star_phantom",
+  "name": "Star Phantom Hunter",
+  "desc": "Defeat 5 Star Phantom.",
+  "check": {
+   "monster": "star_phantom",
+   "kc": 5
+  }
+ },
+ {
+  "id": "kc_dread_knight",
+  "name": "Dread Knight Hunter",
+  "desc": "Defeat 5 Dread Knight.",
+  "check": {
+   "monster": "dread_knight",
+   "kc": 5
+  }
+ },
+ {
+  "id": "kc_abyss_serpent",
+  "name": "Abyss Serpent Hunter",
+  "desc": "Defeat the Abyss Serpent.",
+  "check": {
+   "monster": "abyss_serpent",
+   "kc": 1
+  }
+ },
+ {
+  "id": "kc_elder_wraith",
+  "name": "Elder Wraith Hunter",
+  "desc": "Defeat the Elder Wraith.",
+  "check": {
+   "monster": "elder_wraith",
+   "kc": 1
+  }
+ },
+ {
+  "id": "kc_hollow_king",
+  "name": "The Hollow King Hunter",
+  "desc": "Defeat the The Hollow King.",
+  "check": {
+   "monster": "hollow_king",
+   "kc": 1
+  }
+ },
+ {
+  "id": "kills_100",
+  "name": "Monster Masher",
+  "desc": "Defeat 100 monsters in total.",
+  "check": {
+   "kills": 100
+  }
+ },
+ {
+  "id": "kills_500",
+  "name": "Monster Hunter",
+  "desc": "Defeat 500 monsters in total.",
+  "check": {
+   "kills": 500
+  }
+ },
+ {
+  "id": "kills_2000",
+  "name": "Monster Slayer",
+  "desc": "Defeat 2,000 monsters in total.",
+  "check": {
+   "kills": 2000
+  }
+ },
+ {
+  "id": "kills_10000",
+  "name": "Monster Legend",
+  "desc": "Defeat 10,000 monsters in total.",
+  "check": {
+   "kills": 10000
+  }
+ },
+ {
+  "id": "kinds_10",
+  "name": "Monster Spotter",
+  "desc": "Defeat 10 kinds of monster.",
+  "check": {
+   "kinds": 10
+  }
+ },
+ {
+  "id": "kinds_25",
+  "name": "Monster Expert",
+  "desc": "Defeat 25 kinds of monster.",
+  "check": {
+   "kinds": 25
+  }
+ },
+ {
+  "id": "kinds_all",
+  "name": "Monster Scholar",
+  "desc": "Defeat every kind of monster.",
+  "check": {
+   "kinds": 36
+  }
+ },
+ {
+  "id": "bones_25",
+  "name": "Bone Burier",
+  "desc": "Bury 25 bones.",
+  "check": {
+   "bones": 25
+  }
+ },
+ {
+  "id": "bones_250",
+  "name": "Bone Collector",
+  "desc": "Bury 250 bones.",
+  "check": {
+   "bones": 250
+  }
+ },
+ {
+  "id": "bones_2500",
+  "name": "Bone Baron",
+  "desc": "Bury 2,500 bones.",
+  "check": {
+   "bones": 2500
+  }
+ },
+ {
+  "id": "bones_10000",
+  "name": "Bone Legend",
+  "desc": "Bury 10,000 bones.",
+  "check": {
+   "bones": 10000
+  }
+ },
+ {
+  "id": "pets_1",
+  "name": "Pet Owner",
+  "desc": "Find 1 skilling pet.",
+  "check": {
+   "pets": 1
+  }
+ },
+ {
+  "id": "pets_4",
+  "name": "Pet Collector",
+  "desc": "Find 4 skilling pets.",
+  "check": {
+   "pets": 4
+  }
+ },
+ {
+  "id": "pets_8",
+  "name": "Pet Lover",
+  "desc": "Find 8 skilling pets.",
+  "check": {
+   "pets": 8
+  }
+ },
+ {
+  "id": "pets_12",
+  "name": "Pet Master",
+  "desc": "Find 12 skilling pets.",
+  "check": {
+   "pets": 12
+  }
+ },
+ {
+  "id": "visit_desert",
+  "name": "Visit Sunscar Desert",
+  "desc": "Travel to Sunscar Desert.",
+  "check": {
+   "visit": "Sunscar Desert"
+  }
+ },
+ {
+  "id": "visit_tundra",
+  "name": "Visit Frostpeak Tundra",
+  "desc": "Travel to Frostpeak Tundra.",
+  "check": {
+   "visit": "Frostpeak Tundra"
+  }
+ },
+ {
+  "id": "visit_volcano",
+  "name": "Visit Ashfall Wastes",
+  "desc": "Travel to Ashfall Wastes.",
+  "check": {
+   "visit": "Ashfall Wastes"
+  }
+ },
+ {
+  "id": "visit_moor",
+  "name": "Visit Barrowmoor",
+  "desc": "Travel to Barrowmoor.",
+  "check": {
+   "visit": "Barrowmoor"
+  }
+ },
+ {
+  "id": "visit_deepwood",
+  "name": "Visit Gloomwood Depths",
+  "desc": "Travel to Gloomwood Depths.",
+  "check": {
+   "visit": "Gloomwood Depths"
+  }
+ },
+ {
+  "id": "visit_jungle",
+  "name": "Visit Emberleaf Jungle",
+  "desc": "Travel to Emberleaf Jungle.",
+  "check": {
+   "visit": "Emberleaf Jungle"
+  }
+ },
+ {
+  "id": "visit_highlands",
+  "name": "Visit Stormcrag Highlands",
+  "desc": "Travel to Stormcrag Highlands.",
+  "check": {
+   "visit": "Stormcrag Highlands"
+  }
+ },
+ {
+  "id": "visit_coast",
+  "name": "Visit Saltwind Coast",
+  "desc": "Travel to Saltwind Coast.",
+  "check": {
+   "visit": "Saltwind Coast"
+  }
+ },
+ {
+  "id": "visit_swamp",
+  "name": "Visit Mistmarsh",
+  "desc": "Travel to Mistmarsh.",
+  "check": {
+   "visit": "Mistmarsh"
+  }
+ },
+ {
+  "id": "visit_gulch",
+  "name": "Visit Gemstone Gulch",
+  "desc": "Travel to Gemstone Gulch.",
+  "check": {
+   "visit": "Gemstone Gulch"
+  }
+ },
+ {
+  "id": "regions_5",
+  "name": "Explorer",
+  "desc": "Visit 5 faraway regions.",
+  "check": {
+   "regions": 5
+  }
+ },
+ {
+  "id": "regions_all",
+  "name": "World Traveller",
+  "desc": "Visit every faraway region.",
+  "check": {
+   "regions": 10
+  }
+ },
+ {
+  "id": "cape_any",
+  "name": "Cape Wearer",
+  "desc": "Wear a skill cape.",
+  "check": {
+   "cape": true
+  }
+ },
+ {
+  "id": "cape_max",
+  "name": "Maxed Cape",
+  "desc": "Wear the Maxed cape.",
+  "check": {
+   "maxedCape": true
+  }
+ }
+]

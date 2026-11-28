@@ -1,0 +1,667 @@
+{
+ "slots": {
+  "head": "gear",
+  "neck": "jewelry",
+  "body": "gear",
+  "legs": "gear",
+  "hands": "gear",
+  "feet": "gear",
+  "mainhand": "weapon",
+  "offhand": "gear",
+  "ring": "jewelry"
+ },
+ "rations": {
+  "maxTier": 5,
+  "healPerTier": 5,
+  "costs": [
+   20,
+   40,
+   70,
+   110,
+   160
+  ]
+ },
+ "upgrades": {
+  "rollCost": {
+   "weapon": 45,
+   "gear": 35,
+   "jewelry": 40
+  },
+  "debuffChance": 0.3,
+  "rarities": [
+   {
+    "id": "common",
+    "name": "Common",
+    "weight": 600,
+    "color": "#c8c8c8"
+   },
+   {
+    "id": "uncommon",
+    "name": "Uncommon",
+    "weight": 250,
+    "color": "#5fd45f"
+   },
+   {
+    "id": "rare",
+    "name": "Rare",
+    "weight": 100,
+    "color": "#4da6ff"
+   },
+   {
+    "id": "epic",
+    "name": "Epic",
+    "weight": 40,
+    "color": "#c26bff"
+   },
+   {
+    "id": "legendary",
+    "name": "Legendary",
+    "weight": 10,
+    "color": "#ffb030"
+   }
+  ],
+  "buffs": [
+   {
+    "id": "sharp",
+    "name": "Sharp",
+    "rarity": "common",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "dmg": 3
+    },
+    "desc": "+3% damage"
+   },
+   {
+    "id": "steady",
+    "name": "Steady Hand",
+    "rarity": "common",
+    "cats": [
+     "weapon",
+     "jewelry"
+    ],
+    "fx": {
+     "acc": 3
+    },
+    "desc": "+3% accuracy"
+   },
+   {
+    "id": "padded",
+    "name": "Padded",
+    "rarity": "common",
+    "cats": [
+     "gear"
+    ],
+    "fx": {
+     "guard": 3
+    },
+    "desc": "Take 3% less damage"
+   },
+   {
+    "id": "hearty",
+    "name": "Hearty",
+    "rarity": "common",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "hp": 1
+    },
+    "desc": "+1 max HP"
+   },
+   {
+    "id": "lucky_coin",
+    "name": "Lucky Coin",
+    "rarity": "common",
+    "cats": [
+     "jewelry",
+     "gear"
+    ],
+    "fx": {
+     "gold": 5
+    },
+    "desc": "+5% Gold from kills"
+   },
+   {
+    "id": "quick_learner",
+    "name": "Quick Learner",
+    "rarity": "common",
+    "cats": [
+     "weapon",
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "xp": 3
+    },
+    "desc": "+3% combat XP"
+   },
+   {
+    "id": "keen_edge",
+    "name": "Keen Edge",
+    "rarity": "uncommon",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "dmg": 6
+    },
+    "desc": "+6% damage"
+   },
+   {
+    "id": "eagle_eye",
+    "name": "Eagle Eye",
+    "rarity": "uncommon",
+    "cats": [
+     "weapon",
+     "jewelry"
+    ],
+    "fx": {
+     "acc": 6
+    },
+    "desc": "+6% accuracy"
+   },
+   {
+    "id": "thick_hide",
+    "name": "Thick Hide",
+    "rarity": "uncommon",
+    "cats": [
+     "gear"
+    ],
+    "fx": {
+     "guard": 6
+    },
+    "desc": "Take 6% less damage"
+   },
+   {
+    "id": "second_wind",
+    "name": "Second Wind",
+    "rarity": "uncommon",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "regen": 20
+    },
+    "desc": "Heal 20% faster"
+   },
+   {
+    "id": "fleet_foot",
+    "name": "Fleet Foot",
+    "rarity": "uncommon",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "energy": 25
+    },
+    "desc": "Run energy comes back 25% faster"
+   },
+   {
+    "id": "bloodthirst",
+    "name": "Bloodthirst",
+    "rarity": "rare",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "leech": 5
+    },
+    "desc": "Heal 5% of the damage you deal"
+   },
+   {
+    "id": "gourmet",
+    "name": "Gourmet",
+    "rarity": "rare",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "heal": 20
+    },
+    "desc": "Food heals 20% more"
+   },
+   {
+    "id": "scholar",
+    "name": "Scholar",
+    "rarity": "rare",
+    "cats": [
+     "weapon",
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "xp": 8
+    },
+    "desc": "+8% combat XP"
+   },
+   {
+    "id": "vital",
+    "name": "Vital",
+    "rarity": "rare",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "hp": 2
+    },
+    "desc": "+2 max HP"
+   },
+   {
+    "id": "crushing",
+    "name": "Crushing",
+    "rarity": "epic",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "crit": 8
+    },
+    "desc": "8% chance to hit double"
+   },
+   {
+    "id": "unyielding",
+    "name": "Unyielding",
+    "rarity": "epic",
+    "cats": [
+     "gear"
+    ],
+    "fx": {
+     "guard": 10
+    },
+    "desc": "Take 10% less damage"
+   },
+   {
+    "id": "slayer_spirit",
+    "name": "Slayer Spirit",
+    "rarity": "epic",
+    "cats": [
+     "weapon",
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "sxp": 15
+    },
+    "desc": "+15% Slayer XP"
+   },
+   {
+    "id": "lightning",
+    "name": "Lightning",
+    "rarity": "legendary",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "speed": -1
+    },
+    "desc": "Attack one tick faster"
+   },
+   {
+    "id": "hunters_fortune",
+    "name": "Hunter's Fortune",
+    "rarity": "legendary",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "points": 20
+    },
+    "desc": "+20% Slayer points from jobs"
+   }
+  ],
+  "debuffs": [
+   {
+    "id": "dull",
+    "name": "Dull",
+    "rarity": "common",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "dmg": -3
+    },
+    "desc": "-3% damage"
+   },
+   {
+    "id": "shaky",
+    "name": "Shaky",
+    "rarity": "common",
+    "cats": [
+     "weapon",
+     "jewelry"
+    ],
+    "fx": {
+     "acc": -3
+    },
+    "desc": "-3% accuracy"
+   },
+   {
+    "id": "brittle",
+    "name": "Brittle",
+    "rarity": "common",
+    "cats": [
+     "gear"
+    ],
+    "fx": {
+     "guard": -3
+    },
+    "desc": "Take 3% more damage"
+   },
+   {
+    "id": "frail",
+    "name": "Frail",
+    "rarity": "common",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "hp": -1
+    },
+    "desc": "-1 max HP"
+   },
+   {
+    "id": "leaky_pockets",
+    "name": "Leaky Pockets",
+    "rarity": "common",
+    "cats": [
+     "jewelry",
+     "gear"
+    ],
+    "fx": {
+     "gold": -5
+    },
+    "desc": "-5% Gold from kills"
+   },
+   {
+    "id": "slow_study",
+    "name": "Slow Study",
+    "rarity": "common",
+    "cats": [
+     "weapon",
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "xp": -3
+    },
+    "desc": "-3% combat XP"
+   },
+   {
+    "id": "blunted",
+    "name": "Blunted",
+    "rarity": "uncommon",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "dmg": -6
+    },
+    "desc": "-6% damage"
+   },
+   {
+    "id": "blurry",
+    "name": "Blurry",
+    "rarity": "uncommon",
+    "cats": [
+     "weapon",
+     "jewelry"
+    ],
+    "fx": {
+     "acc": -6
+    },
+    "desc": "-6% accuracy"
+   },
+   {
+    "id": "thin_hide",
+    "name": "Thin Hide",
+    "rarity": "uncommon",
+    "cats": [
+     "gear"
+    ],
+    "fx": {
+     "guard": -6
+    },
+    "desc": "Take 6% more damage"
+   },
+   {
+    "id": "sluggish_blood",
+    "name": "Sluggish Blood",
+    "rarity": "uncommon",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "regen": -20
+    },
+    "desc": "Heal 20% slower"
+   },
+   {
+    "id": "heavy_legs",
+    "name": "Heavy Legs",
+    "rarity": "uncommon",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "energy": -25
+    },
+    "desc": "Run energy comes back 25% slower"
+   },
+   {
+    "id": "thirsty_blade",
+    "name": "Thirsty Blade",
+    "rarity": "rare",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "leech": -3
+    },
+    "desc": "Lose 3% of the damage you deal"
+   },
+   {
+    "id": "picky_eater",
+    "name": "Picky Eater",
+    "rarity": "rare",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "heal": -20
+    },
+    "desc": "Food heals 20% less"
+   },
+   {
+    "id": "dunce",
+    "name": "Dunce",
+    "rarity": "rare",
+    "cats": [
+     "weapon",
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "xp": -8
+    },
+    "desc": "-8% combat XP"
+   },
+   {
+    "id": "fragile",
+    "name": "Fragile",
+    "rarity": "rare",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "hp": -2
+    },
+    "desc": "-2 max HP"
+   },
+   {
+    "id": "fumbling",
+    "name": "Fumbling",
+    "rarity": "epic",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "crit": -8
+    },
+    "desc": "8% chance to whiff completely"
+   },
+   {
+    "id": "glass_skin",
+    "name": "Glass Skin",
+    "rarity": "epic",
+    "cats": [
+     "gear"
+    ],
+    "fx": {
+     "guard": -10
+    },
+    "desc": "Take 10% more damage"
+   },
+   {
+    "id": "haunted",
+    "name": "Haunted",
+    "rarity": "epic",
+    "cats": [
+     "weapon",
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "sxp": -15
+    },
+    "desc": "-15% Slayer XP"
+   },
+   {
+    "id": "leaden",
+    "name": "Leaden",
+    "rarity": "legendary",
+    "cats": [
+     "weapon"
+    ],
+    "fx": {
+     "speed": 1
+    },
+    "desc": "Attack one tick slower"
+   },
+   {
+    "id": "bad_omen",
+    "name": "Bad Omen",
+    "rarity": "legendary",
+    "cats": [
+     "gear",
+     "jewelry"
+    ],
+    "fx": {
+     "points": -20
+    },
+    "desc": "-20% Slayer points from jobs"
+   }
+  ]
+ },
+ "boons": {
+  "maxActive": 3,
+  "list": [
+   {
+    "id": "heavy_hands",
+    "name": "Heavy Hands",
+    "cost": 6,
+    "desc": "+10% damage to your job monsters",
+    "fx": {
+     "dmg": 10
+    }
+   },
+   {
+    "id": "tough_skin",
+    "name": "Tough Skin",
+    "cost": 6,
+    "desc": "Take 10% less damage from your job monsters",
+    "fx": {
+     "guard": 10
+    }
+   },
+   {
+    "id": "sharp_eyes",
+    "name": "Sharp Eyes",
+    "cost": 6,
+    "desc": "+10% accuracy against your job monsters",
+    "fx": {
+     "acc": 10
+    }
+   },
+   {
+    "id": "quick_spawn",
+    "name": "Quick Spawn",
+    "cost": 5,
+    "desc": "Your job monsters come back 25% faster",
+    "fx": {
+     "spawn": 25
+    }
+   },
+   {
+    "id": "gold_rush",
+    "name": "Gold Rush",
+    "cost": 5,
+    "desc": "+30% Gold from your job monsters",
+    "fx": {
+     "gold": 30
+    }
+   },
+   {
+    "id": "quick_study",
+    "name": "Quick Study",
+    "cost": 8,
+    "desc": "+25% combat XP and Slayer XP from your job monsters",
+    "fx": {
+     "xp": 25,
+     "sxp": 25
+    }
+   },
+   {
+    "id": "mender",
+    "name": "Mender",
+    "cost": 5,
+    "desc": "Heal 2 HP each time you win a fight on your job",
+    "fx": {
+     "mend": 2
+    }
+   },
+   {
+    "id": "treasure_hunter",
+    "name": "Treasure Hunter",
+    "cost": 12,
+    "desc": "Your job monsters drop loot twice",
+    "fx": {
+     "loot": 1
+    }
+   }
+  ]
+ },
+ "unlocks": {
+  "maxTier": 4,
+  "extraPerTier": 0.25,
+  "pointsShare": 0.5,
+  "costMult": [
+   2,
+   4,
+   7,
+   11
+  ]
+ }
+}

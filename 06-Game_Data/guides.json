@@ -1,0 +1,526 @@
+{
+ "woodcutter": {
+  "intro": "Hello! I am Elowen. I love trees. I can teach you 1 thing. Pick one!",
+  "chapters": [
+   {
+    "id": "woodcutting",
+    "title": "Woodcutting",
+    "icon": "logs",
+    "pages": [
+     "Trees give you logs. [logs]",
+     "Click your axe to hold it. [bronze_hatchet]",
+     "Click a tree. The trees are in the green woods by me.",
+     "Your hero will chop. Wait for the logs. You get XP too!",
+     "Grey oak trees are bigger. You need Woodcutting level 15.",
+     "Sell logs to me for Gold. Or keep them for fires and bows.",
+     "Your pack holds 28 things. Full? Sell or drop some logs.",
+     "I can keep your axe safe. Click Storage on my menu."
+    ]
+   }
+  ]
+ },
+ "miner": {
+  "intro": "Hello! I am Brokk. I love rocks! I can teach you 2 things. Pick one!",
+  "chapters": [
+   {
+    "id": "mining",
+    "title": "Mining",
+    "icon": "bronze_pickaxe",
+    "pages": [
+     "Rocks have metal inside. [copper_ore] [tin_ore]",
+     "Click your pickaxe to hold it. [bronze_pickaxe]",
+     "Click a rock. The rocks are in the hills by me.",
+     "Copper and tin are the easy rocks. Start with those.",
+     "Iron rocks need Mining level 15. [iron_ore]",
+     "Sell ore to me for Gold. Or keep it to make bars.",
+     "Shiny rocks have gems and gold. You need a high level."
+    ]
+   },
+   {
+    "id": "essence",
+    "title": "Mining Rune Essence",
+    "icon": "rune_essence",
+    "pages": [
+     "Rune essence is a magic rock. [rune_essence] You need it to make runes.",
+     "The essence rocks are in the hills. You mine them with a pickaxe. [bronze_pickaxe]",
+     "Click an essence rock. Wait for the essence. It never runs out!",
+     "Anyone can mine it. Even a new hero. It gives a little Mining XP.",
+     "Your pack holds 28 things. Mine until it is full.",
+     "Then take it to Zephyr the Mage. He is by the Rune Shrine, north of town.",
+     "Zephyr can keep your essence safe. Click Storage on his menu.",
+     "Zephyr buys essence too. But runes are more fun!"
+    ]
+   }
+  ]
+ },
+ "farmer": {
+  "intro": "Hello, friend! I am Fergus. I can teach you 1 thing. Pick one!",
+  "chapters": [
+   {
+    "id": "farming",
+    "title": "Farming",
+    "icon": "seed_potato",
+    "pages": [
+     "Let's grow food! [mirepotato]",
+     "You need a trowel [trowel] and a watering can. [watering_can] I sell both.",
+     "I sell seeds too. [seed_potato] Potatoes are the easiest.",
+     "Click an empty plot. Pick a seed. Plant it.",
+     "Water the plant. It grows faster.",
+     "Then wait. Plants grow even when you are away!",
+     "When it is ready, click the plot. Pick Harvest.",
+     "Cook your food with Pip. Or sell it to me.",
+     "You start with 6 plots. You can buy more."
+    ]
+   }
+  ]
+ },
+ "fisher": {
+  "intro": "Howdy! I am Cletus. I can teach you 2 things. Pick one!",
+  "chapters": [
+   {
+    "id": "fishing",
+    "title": "Fishing",
+    "icon": "small_net",
+    "pages": [
+     "Fish live in the lake! [raw_shrimp]",
+     "You have a small net. [small_net] It catches shrimp.",
+     "Look for sparkly rings at the edge of the water. Click one.",
+     "Wait. You will catch a fish!",
+     "Sardines need Fishing level 5. Use a net. [raw_sardine]",
+     "Trout and pike need a rod. [fishing_rod] I sell one.",
+     "Trout is level 15. Pike is level 30.",
+     "Sell fish to me for Gold. Or cook them and eat them!",
+     "I can keep your nets and rods safe. Click Storage."
+    ]
+   },
+   {
+    "id": "bigfish",
+    "title": "Big fish",
+    "icon": "harpoon",
+    "pages": [
+     "Deep fish need a harpoon. [harpoon] I sell one.",
+     "Mirecarp is level 22. Bogeel is 38. Deepbass is 46. Use a rod.",
+     "Lobster is level 55. Swordfish 65. Shark 75. Use a harpoon. [raw_lobster]",
+     "Manta is level 85. Lantern fish is 95. Brave fish!",
+     "Cook them on a range. Big fish heal a lot. [cooked_shark]"
+    ]
+   }
+  ]
+ },
+ "slayer": {
+  "intro": "Hello! I am Vex. I give you monster jobs. I can teach you 8 things. Pick one!",
+  "chapters": [
+   {
+    "id": "slayer",
+    "title": "Slayer jobs",
+    "icon": "slayer_ration",
+    "pages": [
+     "I give you monster jobs. They are called tasks.",
+     "Click Get a task. I say which monster to hunt. And how many.",
+     "Find the monster. Hit it. Each one counts.",
+     "All done? Come back to me. You win Gold and Slayer Points.",
+     "You can spend points on treats here. [slayer_ration]",
+     "Too hard? You can cancel for 20 points.",
+     "Stronger fighters get harder jobs."
+    ]
+   },
+   {
+    "id": "melee",
+    "title": "Fighting with a sword",
+    "icon": "bronze_sword",
+    "pages": [
+     "Melee is fighting up close. Use a sword. [bronze_sword]",
+     "Click a monster to hit it.",
+     "Open the Combat tab. You pick what to train.",
+     "Accurate trains Blade. Aggressive trains Might. Defensive trains Guard.",
+     "Blade helps you hit. Might makes your hits hit harder!",
+     "Wear armor. [bronze_body] It blocks hits."
+    ]
+   },
+   {
+    "id": "ranged",
+    "title": "Fighting with a bow",
+    "icon": "thorn_shortbow",
+    "pages": [
+     "Ranged means bows. [thorn_shortbow]",
+     "Put the bow on. Keep arrows in your pack. [bronze_arrow]",
+     "Click a monster. You shoot from far away!",
+     "Each shot uses 1 arrow. Robin shows how to make more.",
+     "A higher Ranged level lets you use better bows.",
+     "Ranged helps you hit. Might makes your arrows hit harder!"
+    ]
+   },
+   {
+    "id": "magic",
+    "title": "Fighting with magic",
+    "icon": "staff_air",
+    "pages": [
+     "Magic uses runes. [air_rune]",
+     "Open the Magic tab. Pick Wind Strike. It needs air runes.",
+     "Click a monster. Zap! The runes get used up.",
+     "Magic helps you hit. Prayer makes your spells hit harder!",
+     "A staff gives free runes of its kind. [staff_air] Zephyr the Mage sells staffs.",
+     "Chaos spells need level 46. Wrath spells need level 76.",
+     "Zephyr shows how to make runes. He sells some runes too.",
+     "Want to stop? Click Stop casting in the Magic tab."
+    ]
+   },
+   {
+    "id": "safe",
+    "title": "Staying safe",
+    "icon": "cooked_shrimp",
+    "pages": [
+     "Watch your hearts. They are at the top right.",
+     "Low? Eat food. [cooked_shrimp]",
+     "Run to town if you need a rest. Monsters stay out of town.",
+     "If you fall, you wake up in town. Some things drop where you fell.",
+     "Run back fast and pick them up!"
+    ]
+   },
+   {
+    "id": "dungeon",
+    "title": "The deep dungeon",
+    "icon": "bone",
+    "pages": [
+     "The dungeon is a maze with 52 floors. It is by me, past the cellar door.",
+     "Click the stairs down to go in.",
+     "Find the middle of the maze. The stairs down are there.",
+     "Each floor has tougher monsters. Be careful!",
+     "Near the start of each floor are stairs up. And a rope!",
+     "Climb the rope. You pop out at the top. A fast way home.",
+     "Rune rooms are not here. Use Zephyr's portal to find them."
+    ]
+   },
+   {
+    "id": "points",
+    "title": "Spending points",
+    "icon": "slayer_ration",
+    "pages": [
+     "Slayer Points can buy good things. Open my window. Click a tab.",
+     "Upgrades: a random bonus for a slot. It can be good or bad. You pick keep or toss.",
+     "Rations: make food heal more. Up to +5! [slayer_ration]",
+     "Boons: a perk for one job. It ends when the job ends.",
+     "Unlocks: bigger jobs for a monster. More kills, more Gold."
+    ]
+   },
+   {
+    "id": "prayer",
+    "title": "Prayer and bones",
+    "icon": "bone",
+    "pages": [
+     "Prayer makes your magic hit harder. Higher Prayer, bigger zaps!",
+     "To train it, bury bones. [bone]",
+     "Monsters drop bones when they die. Pick them up.",
+     "Click a bone in your pack. Pick Bury. You get Prayer XP!",
+     "Each kind of bone gives a different amount of XP.",
+     "Small monsters drop small bones. Big monsters drop big bones. [void_bones]",
+     "The Hollow Warden drops Warden bones. They give lots of XP! [warden_bones]"
+    ]
+   }
+  ]
+ },
+ "stylist": {
+  "intro": "Hello! I am Poppy. I can change how you look. Pick one!",
+  "chapters": [
+   {
+    "id": "looks",
+    "title": "Change my look",
+    "icon": "hide",
+    "pages": [
+     "I can change your hair. And your eyes. And your skin.",
+     "I can change your shirt, your pants and your shoes.",
+     "Click Change my look. Pick what you like.",
+     "Click Save when you are happy. You can come back any time!"
+    ]
+   }
+  ]
+ },
+ "mage": {
+  "intro": "Hello! I am Zephyr. I love magic. I can teach you 6 things. Pick one!",
+  "chapters": [
+   {
+    "id": "runecrafting",
+    "title": "Runecrafting",
+    "icon": "rune_essence",
+    "pages": [
+     "Runes are little stones with magic inside. [air_rune] [water_rune]",
+     "First mine Rune essence. [rune_essence] Brokk shows you how. You can store it with me.",
+     "Carry the essence to the portal next to me. Step through!",
+     "Inside, pick a portal. Each room has one altar. Click it!",
+     "Air altar is first. Anyone can use it. [air_rune]",
+     "Water needs level 5. Earth 9. Fire 14. Nature 20. Cosmic 27.",
+     "Chaos needs level 45. Wrath needs level 75. [chaos_rune] [wrath_rune]",
+     "A higher level gives you extra runes each time.",
+     "Runes make Magic work. I sell staffs and runes too. Vex shows you the spells."
+    ]
+   },
+   {
+    "id": "cosmic",
+    "title": "Cosmic runes and enchanting",
+    "icon": "cosmic_rune",
+    "pages": [
+     "Now for the magic part! A plain ring does nothing. Let's enchant it!",
+     "You need Cosmic runes. [cosmic_rune]",
+     "Mine Rune essence. [rune_essence] Brokk shows you. Take it to the Cosmic room in the Rune Realm.",
+     "The Cosmic altar needs Runecrafting level 27. I can teach you to train.",
+     "You need one more rune. Sapphire: water. Emerald: air. Ruby: fire. Diamond: earth.",
+     "Open the Magic tab. Pick an Enchant spell.",
+     "Then click your gem ring in your pack.",
+     "Your ring glows! [ring_of_tides] Put it on. It makes you stronger.",
+     "Sapphire helps magic. Emerald helps bows. Ruby helps swords. Diamond helps you stay safe."
+    ]
+   },
+   {
+    "id": "combo",
+    "title": "Mixed runes",
+    "icon": "mist_rune",
+    "pages": [
+     "Two runes can make a new rune! [mist_rune] [dust_rune] [mud_rune]",
+     "Hold one rune from the friend altar. Then click an altar with the right button.",
+     "Air and water make mist. Air and earth make dust. [mist_rune]",
+     "Water and earth make mud. Air and fire make smoke. [mud_rune]",
+     "Water and fire make steam. Earth and fire make lava. [lava_rune]",
+     "Each essence needs one rune. Mist is level 20. Dust 30. Mud 40.",
+     "Smoke is level 50. Steam 60. Lava 70. Bigger spells use them. [lava_rune]"
+    ]
+   },
+   {
+    "id": "robes",
+    "title": "Robes",
+    "icon": "wool_robe_top",
+    "pages": [
+     "Robes help your spells. [wool_robe_top] Tilda sells linen cloth.",
+     "Use a needle at the workbench. Sew hats, gloves and slippers.",
+     "Robe bottoms and tops need more cloth.",
+     "Better cloth drops from monsters. Wool is level 10. Cotton 20.",
+     "Spider silk is 30. Wraith cloth 40. Ember weave 50. [spidersilk_cloth]",
+     "Frost silk is 60. Storm silk 70. Dusk weave 80. Star weave 90."
+    ]
+   },
+   {
+    "id": "realm",
+    "title": "Rune Realm",
+    "icon": "rune_essence",
+    "pages": [
+     "My portal leads to the Rune Hub. Step in!",
+     "Eight portals ring the Hub. Each one leads to a room.",
+     "Each room has one altar. Take essence to it. It turns into runes. [air_rune]",
+     "Chaos and Wrath rooms are for big spells. [staff_chaos]"
+    ]
+   },
+   {
+    "id": "alchemy",
+    "title": "High Alchemy",
+    "icon": "nature_rune",
+    "pages": [
+     "Nature runes need level 20 at the altar.",
+     "High Alchemy is Magic level 25. [nature_rune]",
+     "Cast it, then click an item. The item turns into Gold.",
+     "It also trains Magic. No fighting needed!"
+    ]
+   }
+  ]
+ },
+ "capemaster": {
+  "intro": "Hello! I am Quill. I can teach you 2 things. Pick one!",
+  "chapters": [
+   {
+    "id": "capes",
+    "title": "Skill capes",
+    "icon": "mining_cape",
+    "pages": [
+     "A cape shows you are a master! [mining_cape]",
+     "Reach level 99 in a skill. Then buy its cape from me.",
+     "Each cape costs 25000 Gold. Save up!",
+     "Capes also give a small boost.",
+     "Level 99 in every skill? Buy the Maxed cape! [maxed_cape]"
+    ]
+   },
+   {
+    "id": "pets",
+    "title": "Pets",
+    "icon": "maxed_cape",
+    "pages": [
+     "Pets are tiny friends. They follow you!",
+     "Train a skill. You may find its pet!",
+     "Beat monsters too. Some have a baby pet!",
+     "Open the Skills tab. Pick a pet to call it.",
+     "Mining, fishing, cooking and more have a pet.",
+     "Gather your whole pet team!"
+    ]
+   }
+  ]
+ },
+ "guildmaster": {
+  "intro": "Hello! I am Bram. I run the big guild. I can teach you 3 things. Pick one!",
+  "chapters": [
+   {
+    "id": "jobs",
+    "title": "Guild jobs",
+    "icon": "bronze_sword",
+    "pages": [
+     "I post jobs on the board. There are daily, weekly and monthly jobs.",
+     "Click Jobs on my menu. Pick a job and see what it needs.",
+     "Some jobs say hunt a monster. Each one you beat counts.",
+     "Some jobs say bring things. Click Hand in when you have them.",
+     "New jobs show up each day, week and month."
+    ]
+   },
+   {
+    "id": "fame",
+    "title": "Fame and rewards",
+    "icon": "marks",
+    "pages": [
+     "Done jobs give Marks. They also give Fame.",
+     "Fame has a level. It grows as you do jobs.",
+     "A high level makes shops like you. You pay less to buy.",
+     "Shops also pay you more when you sell. It is a secret perk!",
+     "Fame does not change High Alchemy."
+    ]
+   },
+   {
+    "id": "ranks",
+    "title": "Ranks and tiers",
+    "icon": "badge_initiation",
+    "pages": [
+     "Fame gives you a rank. There are 50 ranks in all.",
+     "Ranks come in five tiers. Each tier has ten ranks.",
+     "Initiation is the first tier. Every hero starts here.",
+     "Recognition is next. People start to know your name.",
+     "Mastery is for fine heroes. Ascendancy is for true legends.",
+     "Transcendence is the last tier. Few heroes will ever get there.",
+     "Between the tiers are levels. Each new rank has its own badge.",
+     "Each new rank pays Marks. The end of a tier pays a big prize.",
+     "Open the Ranks tab to see them all. [badge_mastery]"
+    ]
+   },
+   {
+    "id": "marks",
+    "title": "Marks and the shop",
+    "icon": "marks",
+    "pages": [
+     "Marks are blue guild coins. Jobs pay them. [marks]",
+     "Spend Marks on the tabs. Rations heal more. [guild_ration]",
+     "Charms help you in every fight, for one day.",
+     "Tiers make jobs bigger. Upgrades add a perk to a slot.",
+     "Gold is for Marla and the other shops. Marks are for this guild."
+    ]
+   },
+   {
+    "id": "guilds",
+    "title": "The guild houses",
+    "icon": "bronze_pickaxe",
+    "pages": [
+     "Four big houses ring the town square. Each has 3 floors.",
+     "Walk up to a door. Click it. You go inside.",
+     "Use the spiral stairs at the back. Go up or down.",
+     "Each floor is a guild for one skill. Look for the sign.",
+     "Every guild floor has a helper. Click one to talk."
+    ]
+   }
+  ]
+ },
+ "smith": {
+  "intro": "Hello! I am Magnus. I love the forge. Pick one!",
+  "chapters": [
+   {
+    "id": "smithing",
+    "title": "Smithing",
+    "icon": "hammer",
+    "pages": [
+     "Smithing turns ore into bars. Then bars into things!",
+     "Take 1 copper and 1 tin to the furnace. Click the furnace.",
+     "Pick Bronze bar. [bronze_bar]",
+     "Now go to the anvil. You need your hammer. [hammer]",
+     "Click the anvil. Pick a dagger, a sword or a helm.",
+     "Small things use 1 bar. Big things use more bars.",
+     "Iron bars need Smithing level 15. Put iron ore in the furnace. [iron_bar]",
+     "At the anvil you can also make arrowheads. [bronze_arrowhead]"
+    ]
+   }
+  ]
+ },
+ "cook": {
+  "intro": "Hello! I am Pip. I love food. Pick one!",
+  "chapters": [
+   {
+    "id": "cooking",
+    "title": "Cooking",
+    "icon": "cooked_shrimp",
+    "pages": [
+     "Cooking makes fish yummy. And it heals you!",
+     "Raw fish does not heal. Cooked fish does. [cooked_shrimp]",
+     "Use a cooking range in the Cooking Guild. Or make a fire. Ember shows how.",
+     "Click the range or a fire. Pick the fish to cook.",
+     "Careful! Low level cooks can burn food. [burnt_food] You get better with level.",
+     "To eat, click the cooked food in your pack. Your hearts go up!",
+     "Fancy dishes mix food. [fish_soup] Fish soup needs a sardine, an onion and a potato.",
+     "Fergus grows onions and potatoes. Mix food for big healing!"
+    ]
+   }
+  ]
+ },
+ "firetender": {
+  "intro": "Hello! I am Ember. I love fire. Pick one!",
+  "chapters": [
+   {
+    "id": "firemaking",
+    "title": "Firemaking",
+    "icon": "tinderbox",
+    "pages": [
+     "Fire is fun! You need logs [logs] and a tinderbox. [tinderbox]",
+     "Hold the tinderbox. Click the logs. Then click Light.",
+     "Wait a bit. A fire pops up!",
+     "A fire goes out after a while. You can have 3 fires.",
+     "You can cook fish on a fire. Pip shows you how.",
+     "Every fire gives you Firemaking XP."
+    ]
+   }
+  ]
+ },
+ "fletcher": {
+  "intro": "Hello! I am Robin. I love bows. Pick one!",
+  "chapters": [
+   {
+    "id": "fletching",
+    "title": "Fletching",
+    "icon": "thorn_shortbow",
+    "pages": [
+     "Fletching makes bows and arrows. [thorn_shortbow] [bronze_arrow]",
+     "Go to the Fletching Guild. It is upstairs in the Growers' house.",
+     "You need a knife. [knife] Click it to hold it.",
+     "Arrows, step 1: click the workbench. Pick Arrow shafts. Use logs. [arrow_shaft]",
+     "Step 2: make arrowheads at the anvil. Magnus can show you. [bronze_arrowhead]",
+     "Step 3: pick Bronze arrows. You need 15 shafts and 15 heads. [bronze_arrow]",
+     "Now a bow! Pick Thornwood shortbow (unstrung). Use a log. [thorn_shortbow_u]",
+     "A bow needs a string. At the workbench, pick Bowstring. Use a hide. [hide]",
+     "Boars drop hides. Now pick Thornwood shortbow to add the string. [thorn_shortbow]",
+     "Put on the bow. Keep arrows in your pack. Vex shows you how to shoot.",
+     "Greyoak bows are better. You need Fletching level 15 and Ranged level 15."
+    ]
+   }
+  ]
+ },
+ "crafter": {
+  "intro": "Hello! I am Tilda. I love to sew. Pick one!",
+  "chapters": [
+   {
+    "id": "crafting",
+    "title": "Crafting",
+    "icon": "needle",
+    "pages": [
+     "Crafting makes armor and jewelry with your hands.",
+     "Use the workbench in the Crafting Guild. Jewelry uses the furnace.",
+     "Leather armor: you need a needle [needle] and hides. [hide]",
+     "Click the workbench. Pick a leather piece. [leather_body]",
+     "Leather armor is for archers. You wear it with Ranged skill.",
+     "Gems are in the hills. Mine a gem rock. [uncut_sapphire]",
+     "Cut it at the workbench. You need a chisel. [chisel] [sapphire]",
+     "Gold ore needs Mining 25. [gold_ore] Melt it at the furnace. [gold_bar]",
+     "Buy a ring mould from me. [ring_mould]",
+     "At the furnace, make a gold ring. [gold_ring] Add a gem for a gem ring. [sapphire_ring]"
+    ]
+   }
+  ]
+ }
+}

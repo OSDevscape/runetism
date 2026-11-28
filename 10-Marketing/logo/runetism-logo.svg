@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 512"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3d2b"/><stop offset="1" stop-color="#241c12"/></linearGradient>
+<linearGradient id="go" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="470"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c58a1c"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7ad0ff" stop-opacity=".55"/><stop offset="1" stop-color="#7ad0ff" stop-opacity="0"/></radialGradient>
+</defs><g><polygon points="256,34 442,120 468,300 360,470 152,470 44,300 70,120" fill="url(#st)" stroke="url(#go)" stroke-width="18" stroke-linejoin="round"/>
+<polygon points="256,70 410,142 432,292 340,432 172,432 80,292 102,142" fill="none" stroke="#e3b341" stroke-opacity=".35" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="256" cy="250" r="150" fill="url(#gl)"/><g fill="none" stroke="url(#go)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+<path d="M222 130V392"/><path d="M222 150L330 214L222 280"/><path d="M262 262L346 392"/></g>
+<polygon points="222,92 244,116 222,140 200,116" fill="#7ad0ff" stroke="#fff" stroke-opacity=".6" stroke-width="3"/></g><g transform="translate(520,0)"><text x="0" y="270" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="150" letter-spacing="8" fill="url(#go)" stroke="#2a1f10" stroke-width="3" paint-order="stroke">RUNETISM</text><text x="6" y="345" font-family="system-ui,Arial,sans-serif" font-size="46" letter-spacing="14" fill="#a39880">OSDEVSCAPE GAMES</text></g></svg>

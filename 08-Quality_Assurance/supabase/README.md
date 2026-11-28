@@ -1,0 +1,3 @@
+Schema test against a real PostgreSQL (16): create roles `anon`, `authenticated`; run `schema.sql` twice (must be re-runnable); generate rows with `gen_rows.mjs` (same shape the server sends), insert them with `jsonb_populate_recordset`, then `set role anon` and check that only public players are visible, `characters` is empty, and `player_gains` / `top_gains` return data. Done once for 0.14.1 (all passed).
+
+Updated for schema v2 (0.18): rows now include bones (player_bones); run schema.sql twice + migrate_v1_to_v2.sql on a v1 database; anon sees only public players bones. All passed on PostgreSQL 16.
