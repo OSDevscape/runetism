@@ -37,7 +37,7 @@ test('pets: found by training (chance grows with XP), one per skill, follow, per
 });
 
 test('monster pets: only some monsters have one, drop on kill with their own odds, no duplicates; skilling odds are easy and varied', () => {
-  const P = data.config.pets; assert.equal(P.monsterDefs.length, 24); assert.ok(P.monsterDefs.length < Object.keys(data.monsters).length);
+  const P = data.config.pets; assert.equal(P.monsterDefs.length, 30); assert.ok(P.monsterDefs.length < Object.keys(data.monsters).length);
   assert.ok(P.monsterDefs.every((d) => data.monsters[d.monster] && d.chance >= 20 && d.chance <= 500));
   assert.ok(new Set(P.monsterDefs.map((d) => d.chance)).size >= 10, 'varied odds'); assert.ok(new Set(P.defs.map((d) => d.xp)).size >= 4);
   assert.ok(P.defs.every((d) => d.xp <= 10000), 'skilling pets are no longer 1 in 45,000');
@@ -45,7 +45,7 @@ test('monster pets: only some monsters have one, drop on kill with their own odd
   game._petRng = () => 0.5; game.petByMonster('marsh_skitter'); // high roll: nothing
   assert.equal(game.petByMonster('marsh_skitter').id, 'mp_marsh_skitter'); assert.equal(game.petByMonster('hollow_warden'), undefined, 'not every monster has a pet');
   assert.ok(game.givePet(p, game.petByMonster('marsh_skitter'))); assert.ok(!game.givePet(p, game.petByMonster('marsh_skitter'))); assert.deepEqual(p.pets, ['mp_marsh_skitter']);
-  assert.equal(game.staticInfo().monsterPets.length, 24);
+  assert.equal(game.staticInfo().monsterPets.length, 30);
   { const { game: g2, p: p2 } = mk(); const kill = (id) => { const mm = g2.monsters.find((x) => x.def.id === id); mm.alive = true; g2.killMonster(mm, p2); };
     g2._petRng = () => 0.999; kill('marsh_skitter'); assert.deepEqual(p2.pets, [], 'high roll: no pet'); g2._petRng = () => 0; kill('hollow_warden'); assert.deepEqual(p2.pets, [], 'no pet for this monster');
     kill('marsh_skitter'); assert.deepEqual(p2.pets, ['mp_marsh_skitter'], 'low roll on a kill gives the pet'); }

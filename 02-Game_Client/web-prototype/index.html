@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="tcg.css?v=3"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Runetism — OSDevscape Games</title>
 <style>
   :root { --stone:#4b4437; --stone2:#3b3529; --stoneHi:#6d6350; --edge:#2a251c; --ink:#e8dcc0; --mute:#b4a687; --gold:#ffcf3b; --tan:#d3c6a2; --tanEdge:#6d5f40; }
@@ -37,6 +37,7 @@
   #minimap { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:150px; height:150px; border-radius:50%; border:3px solid #1d1810; background:#000; }
   .orb { position:absolute; width:42px; height:42px; border-radius:50%; border:3px solid #1d1810; outline:2px solid #8a7a52; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; color:#fff; text-shadow:1px 1px 0 #000; cursor:default; }
   .mapico { position:absolute; bottom:8px; width:30px; height:30px; background:#3a3326 center/22px no-repeat; image-rendering:pixelated; border:2px solid var(--edge); border-top-color:var(--stoneHi); border-left-color:var(--stoneHi); cursor:pointer; padding:0; } .mapico:hover { background-color:#51482f; } .mapico.on { background-color:#6e5418; outline:1px solid var(--gold); }
+  #compass { position:absolute; right:8px; top:18px; width:34px; height:34px; border-radius:50%; background:#1d1810; border:2px solid #8a7a52; padding:0; cursor:pointer; } #compass svg { width:100%; height:100%; transition:none; } #compass:hover { border-color:#e0c060; }
   #hpOrb { left:8px; top:12px; } #enOrb { left:8px; top:66px; cursor:pointer; } .orb small { position:absolute; bottom:-14px; font-size:9px; color:var(--mute); text-shadow:none; }
   #zone { position:absolute; right:8px; top:4px; color:var(--gold); font-weight:bold; font-size:11px; text-shadow:1px 1px 0 #000; max-width:80px; text-align:right; }
   #side { flex:0 1 auto; min-height:0; display:flex; flex-direction:column; background:var(--stone); border:3px solid var(--edge); outline:1px solid var(--stoneHi); }
@@ -98,6 +99,7 @@
   .ndq { display:flex; gap:6px; justify-content:center; margin:8px 0; } .ndgo { display:flex; gap:8px; justify-content:center; }
   .stgrp { margin:10px 0 3px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); border-bottom:1px solid #3a2e1e; padding-bottom:2px; } .stsep { color:#5a4a30; margin:0 2px; } .stall { margin-top:12px; } .stall summary { cursor:pointer; color:var(--mute); font-size:12px; }
   .cdep { display:flex; justify-content:flex-end; gap:6px; margin-top:8px; } .cic { width:40px; height:40px; padding:0; background-color:#3a3326; background-repeat:no-repeat; background-position:center; background-size:30px 30px; image-rendering:pixelated; border:2px solid #16100a; border-radius:5px; cursor:pointer; } .cic:hover { background-color:#5a4a26; } .cic.on { border-color:#e3b341; background-color:#6b5a2a; box-shadow:0 0 0 1px #e3b341; }
+  .cbags { display:flex; flex-wrap:wrap; gap:4px; margin:4px 0; } .cbags .btn { padding:3px 7px; font-size:11px; } .cbags small { display:block; font-size:9px; opacity:.75; } .cbags .btn.over, #packLbl.over { outline:2px solid #e0c060; background:#5a5141; } #packLbl { padding:2px 0; } .chx { width:70px; margin-left:4px; }
   .cgrid { display:grid; grid-template-columns:repeat(8,1fr); gap:3px; max-height:190px; overflow:auto; } .cgrid.pack { max-height:none; } .cgrid .slot { min-height:38px; }
   .cqty { display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin:4px 0; } .cqty .btn { padding:3px 9px; font-size:11px; }
   #chatwrap { position:absolute; left:6px; bottom:6px; max-width:calc(100% - 312px); display:flex; align-items:flex-end; gap:6px; }
@@ -165,10 +167,14 @@
   .snapbox { position:absolute; display:flex; gap:4px; min-width:190px; min-height:58px; border:2px dashed transparent; border-radius:3px; box-sizing:border-box; padding:2px; } .snapbox.v { flex-direction:column; } .snapbox.h { flex-direction:row; align-items:flex-start; }
   .snapbox:not(:empty) { min-width:0; min-height:0; }
   body.snapedit .snapbox { border-color:#e0c060; background:#00000066; pointer-events:auto; cursor:move; min-width:190px; min-height:58px; } body.snapedit .snapbox::before { content:attr(data-label); position:absolute; left:4px; top:-15px; font-size:10px; color:#e0c060; text-shadow:1px 1px 0 #000,0 0 3px #000; } body.snapedit .snapbox.hot { background:#6e541899; border-style:solid; }
-  .pover.snapped { position:static; pointer-events:auto; cursor:default; } body.snapedit .pover { outline:1px dashed #e0c060; cursor:grab; }
+  .pover.snapped { position:static; cursor:default; } body.snapedit .pover { outline:1px dashed #e0c060; cursor:grab; }
   .pctx { position:fixed; z-index:30; background:var(--stone); border:2px solid var(--edge); outline:1px solid #8a6a2a; box-shadow:0 3px 10px #000a; min-width:150px; } .pctx div { padding:5px 10px; cursor:pointer; color:var(--tan); } .pctx div:hover { background:#6e5418; color:#fff; } .xprow.pinned { outline:1px solid #c9913f; } .sbh { margin:8px 0 2px; color:var(--gold); font-size:12px; letter-spacing:.06em; }
   #plugfloat { position:fixed; inset:0; pointer-events:none; z-index:6; } #plugfloat > * { pointer-events:auto; } .pplug.floating .ph { cursor:move; }
-  #plugover { position:fixed; inset:0 var(--dock,0px) 0 0; pointer-events:none; z-index:5; } .pover { position:absolute; min-width:130px; background:#2a251ccc; border:2px solid #8a6a2a; padding:3px 6px; pointer-events:auto; cursor:move; font-size:11.5px; text-shadow:1px 1px 0 #000; }
+  /* info boxes are click-through: the mouse goes to the game underneath. Hold Alt to grab and move them; their own buttons still work. */
+  body.snapedit .pover { pointer-events:auto; } .pover button, .pover input, .pover select { pointer-events:auto; }
+  .qgrp > summary { cursor:pointer; padding:6px 4px; font-weight:bold; color:#ffd24a; } .qgrp > summary small { color:#b9ad8a; font-weight:normal; } .qgrp { margin-bottom:4px; } .qdot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; border:1px solid #000; } .qgrp .qrow2 { display:block; width:100%; margin:3px 0; }
+  .qlist { display:flex; flex-direction:column; gap:4px; } .qrow2 { text-align:left; padding:7px 9px; background:#3a3326; color:#f0e6c8; border:2px solid var(--edge); border-top-color:var(--stoneHi); border-left-color:var(--stoneHi); cursor:pointer; font:inherit; font-weight:bold; } .qrow2:hover { background:#4a4232; }
+  #plugover { position:fixed; inset:0 var(--dock,0px) 0 0; pointer-events:none; z-index:5; } .pover { position:absolute; min-width:130px; background:#2a251ccc; border:2px solid #8a6a2a; padding:3px 6px; pointer-events:none; cursor:move; font-size:11.5px; text-shadow:1px 1px 0 #000; }
   .ovh { color:var(--gold); font-weight:bold; border-bottom:1px solid #6d5f40; margin-bottom:2px; } .ovr { display:flex; gap:8px; justify-content:space-between; } .ovr b { color:#fff; } .ovr small { color:var(--mute); }
   /* Skills tab: same tiles as the website profile */
   #skg { grid-template-columns:repeat(3,1fr); gap:6px; } #skg .skt { position:relative; overflow:hidden; flex-direction:column; align-items:center; gap:1px; padding:7px 2px 11px; margin:0; background:#2d2418; border:1px solid #2a251c; border-radius:10px; }
@@ -199,6 +205,7 @@
       <div id="zone">—</div><button id="plugToggle" title="Show / hide the plugin bar"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M11 2.5v7.5M21 2.5v7.5" stroke="#e8e8f0" stroke-width="3.2" stroke-linecap="round"/><path d="M11 2.5v7.5M21 2.5v7.5" stroke="#6a6a78" stroke-width="1" stroke-linecap="round" transform="translate(1,0)"/><path d="M6.5 10h19v6.5a9.5 9.5 0 0 1-19 0z" fill="#f4b81c" stroke="#2e2006" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h5v4.5a5 5 0 0 1-3 4.5 5.5 5.5 0 0 1-2-4.5z" fill="#fff3b0" opacity=".75"/><path d="M16 26v2.2c0 1.8 1.6 2.8 4 2.8h3" stroke="#2e2006" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M16 26v2.2c0 1.8 1.6 2.8 4 2.8h3" stroke="#c9913f" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></button>
       <div class="orb" id="hpOrb"><span id="hptxt"></span><small>HP</small></div>
       <div class="orb" id="enOrb" title="Toggle run"><span id="entxt"></span><small>RUN</small></div>
+            <button id="compass" title="Compass: click = face North, right-click = N / E / S / W"><svg id="compassSvg" viewBox="-17 -17 34 34" aria-hidden="true"><path d="M0 -13 L4 0 L-4 0Z" fill="#e0443a"/><path d="M0 13 L4 0 L-4 0Z" fill="#cfc8b0"/><text x="0" y="-5" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif" stroke="#000" stroke-width=".4">N</text></svg></button>
             <canvas id="minimap" width="150" height="150" title="World map (M)" style="cursor:pointer"></canvas>
     </div>
     <div id="side"><div id="tabs"></div><div id="panel"></div></div>
@@ -222,6 +229,6 @@
 <div id="tip"></div><div id="ctx"></div><div id="toast"></div><div id="dead">Oh dear, you are dead!</div>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script type="module" src="./client.js?v=96"></script>
+<script type="module" src="./client.js?v=116"></script>
 </body>
 </html>

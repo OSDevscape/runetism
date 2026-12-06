@@ -30,8 +30,9 @@ with sync_playwright() as p:
     kid.close(); kid2 = page(name, False); kid2.wait_for_timeout(1500); assert not kid2.is_visible('#creator'); assert js(kid2, "window.__osd.players.get(window.__osd.myId).view.look")['hs'] == 4
     # Poppy: first talk shows her guide; "Change my look" opens the creator with Cancel available
     send = lambda o: kid2.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
+    pp = js(kid2, 'window.__osd.info.npcs.find(n => n.id === "stylist")')
     adm = page('Bender', True); adm.wait_for_selector('#creator', state='visible'); js(adm, "document.getElementById('cOk').click()")
-    adm.evaluate("o => window.__osd.ws.send(JSON.stringify(o))", {'type': 'admin', 'line': f'tele {name} 36 32'}); kid2.wait_for_timeout(1200)
+    adm.evaluate("o => window.__osd.ws.send(JSON.stringify(o))", {'type': 'admin', 'line': f"tele {name} {pp['x']} {pp['y'] + 1}"}); kid2.wait_for_timeout(1200)
     send({'type': 'npc', 'id': 'stylist'}); kid2.wait_for_selector('#guideModal', state='visible', timeout=8000); assert 'Poppy' in kid2.inner_text('#guideBody')
     js(kid2, "document.getElementById('gLook').click()"); kid2.wait_for_selector('#creator', state='visible'); assert kid2.is_visible('#cCancel')
     js(kid2, "document.querySelector('#cTabs [data-k=\"hc\"]').click()"); js(kid2, "document.querySelectorAll('#cOpts [data-i]')[12].click()"); js(kid2, "document.getElementById('cOk').click()"); kid2.wait_for_timeout(1200)

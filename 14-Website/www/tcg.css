@@ -1,0 +1,93 @@
+/* Runetism TCG (0.82): cards, binder, packs. Shared by the game and the website. */
+.tc { --sl:transparent; --w:112px; position:relative; width:var(--w); aspect-ratio:200/280; border-radius:9px; padding:4px; box-sizing:border-box; background:var(--sl); box-shadow:0 2px 5px rgba(0,0,0,.45); cursor:pointer; user-select:none; font-family:Georgia,serif; transition:transform .12s; }
+.tc.sleeved { padding:6px; box-shadow:0 0 0 1px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.5), inset 0 0 6px rgba(255,255,255,.35); }
+.tc:hover { transform:translateY(-3px) scale(1.03); z-index:2; }
+.tc.m { --w:132px; } .tc.l { --w:200px; } .tc.s { --w:84px; }
+.tc-in { position:relative; width:100%; height:100%; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; border:2px solid var(--fr,#8a7a60); background:linear-gradient(#efe3c4,#d9c8a0); color:#2a1d0a; --fr:#8a7a60; }
+.tc.r1 .tc-in { --fr:#3fae5a; } .tc.r2 .tc-in { --fr:#3a7bd8; } .tc.r3 .tc-in { --fr:#9a5ad8; } .tc.r4 .tc-in { --fr:#e8b830; background:linear-gradient(#fff2c0,#e6c878); }
+.tc.r4 .tc-in { box-shadow:inset 0 0 8px #e8b830; }
+.tc-h { background:var(--fr); padding:2px 3px; text-align:center; color:#fff; font-size:calc(var(--w)*.09); line-height:1.15; text-shadow:1px 1px 0 rgba(0,0,0,.6); min-height:2.3em; display:flex; align-items:center; justify-content:center; }
+.tc-h b { font-weight:bold; }
+.tc-art { flex:1; margin:3px; border:1px solid rgba(0,0,0,.35); border-radius:4px; background:radial-gradient(circle at 50% 40%,#fffbe8,#cdbb90); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
+.tc-art img { width:86%; height:86%; object-fit:contain; image-rendering:pixelated; position:relative; z-index:1; }
+.tc-g { font-size:calc(var(--w)*.5); color:var(--fr); opacity:.8; font-weight:bold; } .tc-q { font-size:calc(var(--w)*.45); color:#6a5a40; opacity:.6; font-weight:bold; }
+.tc-f { display:flex; justify-content:space-between; padding:1px 4px 3px; font-size:calc(var(--w)*.075); color:#4a3a20; gap:2px; } .tc-f em { font-style:normal; font-weight:bold; color:var(--fr); }
+.tc.locked .tc-in { filter:grayscale(1) brightness(.62); } .tc.locked { opacity:.8; }
+.tc-ct { position:absolute; right:4px; bottom:20%; background:#222; color:#fff; border-radius:9px; padding:0 6px; font-size:calc(var(--w)*.1); z-index:3; font-family:sans-serif; }
+.tc-tag { position:absolute; left:50%; transform:translateX(-50%); top:calc(var(--w)*.2); background:rgba(0,0,0,.7); color:#ffe9a0; font-size:calc(var(--w)*.065); padding:0 5px; border-radius:6px; letter-spacing:1px; z-index:3; font-family:sans-serif; white-space:nowrap; }
+.tc.foil .tc-in::after, .tc-shine { content:''; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 40%,rgba(120,200,255,.35) 50%,rgba(255,150,230,.35) 58%,transparent 72%); background-size:250% 100%; mix-blend-mode:overlay; animation:tcshine 3.2s linear infinite; }
+.tc.foil .tc-in::after { display:none; }
+@keyframes tcshine { from { background-position:150% 0; } to { background-position:-100% 0; } }
+.tc.foil .tc-in { box-shadow:inset 0 0 10px rgba(150,220,255,.8); }
+.tc.alt .tc-in { --fr:#b02a6a; background:linear-gradient(#2a1440,#4a1c5a); color:#f6e8c8; border-color:#e8b830; box-shadow:inset 0 0 0 2px #7a2a8a; }
+.tc.alt .tc-f { color:#e8d8b0; } .tc.alt .tc-art { background:radial-gradient(circle,#ffd86a,#c0306a 55%,#2a1440); border-color:#e8b830; }
+.tc-rays { position:absolute; inset:-30%; z-index:0; background:repeating-conic-gradient(rgba(255,240,180,.35) 0 8deg,transparent 8deg 20deg); animation:tcspin 14s linear infinite; }
+@keyframes tcspin { to { transform:rotate(360deg); } }
+.tc.back .tc-in { border:0; background:none; } .tc.back img { width:100%; height:100%; display:block; border-radius:6px; }
+/* ---- binder ---- */
+.tcg-binder { position:relative; background:var(--bind,#6a4a2a); border-radius:12px 8px 8px 12px; padding:12px 12px 12px 34px; box-shadow:inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 22px rgba(0,0,0,.35), 0 3px 10px rgba(0,0,0,.5); color:#fff8e8; font-family:Georgia,serif; }
+.tcg-binder::before { content:''; position:absolute; left:6px; top:12px; bottom:12px; width:18px; background:repeating-linear-gradient(180deg,#d8d8de 0 14px,transparent 14px 42px); border-radius:9px; opacity:.85; box-shadow:0 0 0 1px rgba(0,0,0,.4); -webkit-mask:linear-gradient(#000,#000); }
+.tcg-binder::after { content:''; position:absolute; left:28px; top:6px; bottom:6px; width:2px; background:rgba(0,0,0,.35); }
+.tcg-bh { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px; margin-bottom:6px; text-shadow:1px 1px 0 rgba(0,0,0,.6); } .tcg-bh b { font-size:17px; color:#ffe9a0; } .tcg-bh span { font-size:12px; opacity:.9; }
+.tcg-filters { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px; } .tcg-filters select, .tcg-filters input { background:rgba(0,0,0,.35); color:#fff8e8; border:1px solid rgba(255,255,255,.3); border-radius:5px; padding:3px 5px; font-size:12px; max-width:150px; }
+.tcg-seg { display:flex; } .tcg-seg button, .tcg-nav button, .tcg-acts button, .tcg-sets button, .tcg-btn { background:rgba(0,0,0,.35); color:#fff8e8; border:1px solid rgba(255,255,255,.3); padding:3px 9px; font-size:12px; cursor:pointer; } .tcg-seg button:first-child { border-radius:5px 0 0 5px; } .tcg-seg button:last-child { border-radius:0 5px 5px 0; }
+.tcg-seg button.on, .tcg-btn.gold, .tcg-acts button.gold { background:#e8b830; color:#2a1d0a; border-color:#fff2b0; font-weight:bold; } .tcg-nav button:disabled { opacity:.35; cursor:default; }
+.tcg-page { display:grid; grid-template-columns:repeat(3,max-content); justify-content:center; gap:10px; padding:10px; background:rgba(0,0,0,.22); border-radius:6px; min-height:200px; }
+.tcg-empty { grid-column:1/-1; text-align:center; padding:30px; opacity:.8; } .tcg-nav { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:8px; font-size:12px; }
+.tcg-detail { position:absolute; inset:0; background:rgba(0,0,0,.72); z-index:30; display:flex; align-items:center; justify-content:center; padding:8px; border-radius:10px; }
+.tcg-dbox { position:relative; background:#2a2118; color:#fff8e8; border:2px solid #e8b830; border-radius:10px; padding:26px 12px 12px; max-width:100%; max-height:100%; overflow:auto; text-align:center; } .tcg-dbox h4 { margin:8px 0 4px; color:#ffe9a0; } .tcg-dbox small { opacity:.85; font-weight:normal; }
+.tcg-x { position:absolute; right:6px; top:4px; z-index:6; background:none; border:0; color:#f66; font-size:16px; cursor:pointer; }
+.tcg-dcards { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; } .tcg-dv { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.tcg-acts, .tcg-sets { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; } .tcg-sets button { border-radius:10px; }
+.tcg-back-note { font-size:11px; opacity:.8; }
+@media (max-width:520px) { .tc { --w:92px; } .tc.m { --w:100px; } .tcg-page { gap:6px; padding:6px; } .tcg-binder { padding-left:30px; } }
+/* ---- game hub: packs, shop, reveal ---- */
+.tcgv { position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; padding:10px; } .tcgv.open { display:flex; }
+.tcgw { position:relative; width:min(560px,100%); max-height:94vh; overflow:auto; background:#1d1810; border:3px solid #8a6a3a; border-radius:10px; padding:10px; color:#fff8e8; font-family:Georgia,serif; }
+.tcgw h3 { margin:0 0 6px; color:#ffe9a0; } .tcgw > .tcg-x { position:absolute; right:10px; top:8px; z-index:20; font-size:18px; background:#1d1810; border-radius:50%; width:26px; height:26px; line-height:22px; }
+.tcg-tabs { display:flex; gap:4px; margin-bottom:8px; flex-wrap:wrap; } .tcg-tabs button { background:#3b2a18; color:#fff8e8; border:1px solid #8a6a3a; padding:4px 10px; border-radius:6px 6px 0 0; cursor:pointer; } .tcg-tabs button.on { background:#e8b830; color:#2a1d0a; font-weight:bold; }
+.tcg-coins { float:right; background:#000; color:#ffe9a0; padding:2px 9px; border-radius:10px; font-size:13px; margin-right:8px; }
+.tcg-packs { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; } .tcg-pk { background:#2a2118; border:1px solid #6a5030; border-radius:8px; padding:8px; text-align:center; font-size:12px; } .tcg-pk svg { display:block; margin:0 auto 4px; }
+.tcg-dots { display:flex; justify-content:center; gap:4px; margin:4px 0; } .tcg-dots button { width:16px; height:16px; border-radius:50%; border:2px solid #fff8; cursor:pointer; padding:0; } .tcg-dots button.on { border-color:#ffe9a0; box-shadow:0 0 0 2px #e8b830; }
+.tcg-shop { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px; } .tcg-it { background:#2a2118; border:1px solid #6a5030; border-radius:8px; padding:6px; text-align:center; font-size:12px; } .tcg-sw { height:34px; border-radius:6px; margin-bottom:4px; border:1px solid #000; }
+.tcg-reveal { text-align:center; } .tcg-row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:8px 0; } .tcg-flip { perspective:600px; } .tcg-flip .tc { transition:transform .35s; }
+.tcg-new { position:absolute; left:-4px; top:-6px; background:#e04040; color:#fff; font:bold 10px sans-serif; padding:1px 5px; border-radius:6px; z-index:4; } .tcg-slot { position:relative; }
+.tcg-setrow { display:flex; justify-content:space-between; gap:6px; padding:4px 6px; border-bottom:1px solid #3b2a18; font-size:12px; } .tcg-setrow.done b { color:#7ee07e; }
+.tcg-popbtn { cursor:pointer; background:none; border:0; padding:0; }
+
+/* grading badge, favorite star, full-size card view with its info bar (0.83) */
+.tc-gr { position:absolute; left:calc(var(--w)*.07); bottom:calc(var(--w)*.2); z-index:3; width:calc(var(--w)*.15); height:calc(var(--w)*.15); min-width:14px; min-height:14px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:bold calc(var(--w)*.09) sans-serif; color:#fff; border:1px solid #000; }
+.tc-fav { position:absolute; right:calc(var(--w)*.06); top:calc(var(--w)*.2); z-index:3; color:#ffd84a; font-size:calc(var(--w)*.14); text-shadow:0 0 3px #000,0 0 2px #000; }
+.tS { background:#e8b830; color:#2a1d0a !important; box-shadow:0 0 6px #ffe06a; } .tA { background:#3fae5a; } .tB { background:#3a7bd8; } .tC { background:#9a5ad8; } .tD { background:#d8802a; } .tE { background:#b04a4a; } .tF { background:#6a6a6a; }
+.tc.xl { --w:260px; cursor:default; } .tc.xl:hover { transform:none; }
+.tcg-wrap { width:max-content; max-width:100%; margin:0 auto; } .tcg-wrap .tc { border-radius:10px 10px 0 0; }
+.tcg-bar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center; background:#0f0b06; border:2px solid #e8b830; border-radius:0 0 10px 10px; padding:5px 6px; font:12px sans-serif; width:260px; box-sizing:border-box; margin-top:-1px; color:#fff8e8; }
+.tcg-bar b { color:#ffe9a0; } .tcg-bar .tier { font-style:normal; font-weight:bold; padding:0 6px; border-radius:8px; color:#fff; } .tcg-bar button { background:#3b2a18; color:#fff8e8; border:1px solid #8a6a3a; border-radius:5px; padding:2px 7px; font-size:12px; cursor:pointer; } .tcg-bar button:disabled { opacity:.4; }
+.tcg-bar .bfav.on { background:#e8b830; color:#2a1d0a; border-color:#fff2b0; font-weight:bold; } .tcg-bar span.bfav { color:#ffd84a; }
+@media (max-width:520px) { .tc.xl { --w:min(260px,66vw); } .tcg-bar { width:min(260px,66vw); } }
+
+/* 0.85: Set / Favorite buttons, rank filter, sell panel, cog, taller binder, X no longer covers the coins */
+.tcg-bar .bset { background:#2a5a8a; border-color:#9ac8f0; font-weight:bold; } .tcg-bar .bset.on { background:#1d3d5a; color:#9ae0a0; opacity:1; } .tcg-bar span.bset { color:#9ae0a0; font-weight:bold; }
+.tcg-bar { gap:5px; } .tcg-bar .bdup, .tcg-bar .bgr { margin-right:2px; }
+.tcg-acts button:disabled, .tcg-btn:disabled { opacity:.4; cursor:default; }
+.tcg-cog { background:rgba(0,0,0,.4); color:#ffe9a0; border:1px solid rgba(255,255,255,.4); border-radius:50%; width:30px; height:30px; font-size:19px; line-height:1; cursor:pointer; padding:0; margin-left:6px; }
+.tcg-cog:hover { background:#e8b830; color:#2a1d0a; } .tcg-bh { align-items:center; } .tcg-bh span { flex:1; text-align:right; }
+.tcg-shop .tcg-lock { font-size:10px; opacity:.75; } .tcg-login { display:flex; flex-direction:column; gap:8px; align-items:center; } .tcg-login input { background:rgba(0,0,0,.4); color:#fff8e8; border:1px solid rgba(255,255,255,.4); border-radius:5px; padding:6px 8px; width:min(260px,100%); }
+.tcg-cogmsg { min-height:1.2em; font-size:12px; margin-top:8px; color:#ffe9a0; } .tcg-cogv { z-index:40; } .tcg-cogv .tcg-dbox { width:min(460px,100%); }
+.tcg-best { font-size:13px; margin:2px 0 6px; } .tcg-best .tier { font-style:normal; font-weight:bold; padding:0 6px; border-radius:8px; color:#fff; }
+/* the Trading cards window: taller, and the close X gets its own corner so it never sits on the coin amount */
+.tcgw { min-height:min(700px,96vh); max-height:97vh; padding-top:14px; } .tcgw h3 { margin-top:2px; } .tcg-coins { margin-right:42px; } .tcgw > .tcg-x { right:8px; top:8px; }
+.tcg-page { min-height:380px; }
+/* sell panel */
+.tcg-sell { position:fixed; inset:0; z-index:9500; background:rgba(0,0,0,.72); display:flex; align-items:center; justify-content:center; padding:8px; }
+.sp-box { position:relative; width:min(640px,100%); max-height:96vh; display:flex; flex-direction:column; background:#1d1810; border:3px solid #e8b830; border-radius:10px; padding:12px; color:#fff8e8; font-family:Georgia,serif; }
+.sp-box h3 { margin:0 0 2px; color:#ffe9a0; } .sp-box > .tcg-x { right:10px; top:8px; font-size:18px; position:absolute; }
+.sp-top { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; font-size:12px; } .sp-top select { background:rgba(0,0,0,.4); color:#fff8e8; border:1px solid rgba(255,255,255,.3); border-radius:5px; padding:3px 5px; }
+.sp-grid { flex:1; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:14px 10px; justify-items:center; padding:10px 6px; background:rgba(0,0,0,.25); border-radius:6px; min-height:200px; }
+.sp-it { position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent; font:11px sans-serif; }
+.sp-it.on { border-color:#e8b830; background:rgba(232,184,48,.18); box-shadow:0 0 8px rgba(232,184,48,.6); } .sp-it.on::after { content:'✓'; position:absolute; left:6px; top:6px; background:#e8b830; color:#2a1d0a; border-radius:50%; width:18px; height:18px; text-align:center; font:bold 13px/18px sans-serif; z-index:6; }
+.sp-it .tc { --w:84px; } .sp-it.stk .tc { box-shadow:3px 3px 0 -1px #6a5a40, 6px 6px 0 -2px #4a3d2a, 0 2px 5px rgba(0,0,0,.45); }
+.sp-n { position:absolute; right:2px; top:0; background:#c03030; color:#fff; border-radius:9px; padding:0 6px; font:bold 12px sans-serif; z-index:6; } .sp-it small { opacity:.85; }
+.sp-foot { margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; } .sp-sum { font-size:12px; opacity:.9; } .sp-btns { display:flex; flex-wrap:wrap; gap:6px; } .sp-btns .tcg-btn { padding:6px 12px; font-size:13px; border-radius:6px; }
+.sp-ask { position:absolute; inset:0; background:rgba(0,0,0,.7); display:flex; align-items:center; justify-content:center; border-radius:8px; z-index:10; } .sp-askbox { background:#2a2118; border:2px solid #e8b830; border-radius:10px; padding:14px; max-width:320px; text-align:center; } .sp-askbox b { color:#ffe9a0; } .sp-askbox .sp-btns { justify-content:center; }
+@media (max-width:520px) { .sp-grid { grid-template-columns:repeat(3,1fr); } .sp-it .tc { --w:78px; } }

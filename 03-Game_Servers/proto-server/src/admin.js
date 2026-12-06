@@ -3,8 +3,9 @@ import path from 'node:path';
 import { addItem, removeItem, count } from './inventory.js';
 import { levelForXp } from './xp.js';
 import { isSafe, zoneName } from './world.js';
+import { PACKS } from './tcg.js';
 
-export class AdminError extends Error { }
+export class AdminError extends Error {}
 const RANK = { player: 1, mod: 2, admin: 3 };
 const rankOf = (actor) => RANK[actor && actor.role] || 0; // unknown / missing role = no rank (never staff)
 const fmt = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
@@ -14,8 +15,8 @@ const int = (s, lo, hi, what) => { const v = num(s, lo, hi, what); if (!Number.i
 // Executes staff commands. The ONLY entry point is exec(actor, line); permissions come from actor.role,
 // which the server sets from the account (never from the client). Every call is written to audit.log.
 export class Admin {
-  constructor({ game, store, mod, sessions, kickKey, dir }) {
-    this.game = game; this.store = store; this.mod = mod; this.sessions = sessions; this.kickKey = kickKey;
+  constructor({ game, store, mod, sessions, kickKey, dir, logger }) {
+    this.logger = logger || null; this.game = game; this.store = store; this.mod = mod; this.sessions = sessions; this.kickKey = kickKey;
     this.auditFile = path.join(dir, 'audit.log');
     this.commands = this.defineCommands();
   }
@@ -27,6 +28,7 @@ export class Admin {
     return acc.name;
   }
   live(canon) { return this.sessions.get(canon.toLowerCase())?.p || null; }
+  inGame(actor) { if (!Number.isFinite(actor.x)) throw new AdminError('That command needs you to be standing in the game world. Use it from the in-game Admin panel.'); }
   need(a, n, usage) { if (a.length < n) throw new AdminError(`Usage: /${usage}`); }
   outrank(actor, canon) { if (rankOf(actor) <= RANK[this.mod.roleOf(canon)]) throw new AdminError(`You can't do that to ${canon}.`); }
   clamp(c) { const max = levelForXp(this.game.xpTable, c.skills?.vigor || 0); c.hp = Math.max(1, Math.min(Number.isFinite(c.hp) ? c.hp : max, max)); }
@@ -54,8 +56,12 @@ export class Admin {
   }
 
   log(actor, line, result, note = '') {
+    if (this.logger) this.logger.command(actor, line, result, note);
     try { fs.appendFileSync(this.auditFile, JSON.stringify({ t: new Date().toISOString(), actor: actor.name, role: actor.role, line, result, note }) + '\n'); } catch { /* never break gameplay over logging */ }
   }
+
+  // the commands this staff member may use, for the dashboard's help pop-up
+  commandList(actor) { return Object.entries(this.commands).filter(([, c]) => rankOf(actor) >= RANK[c.min]).map(([name, c]) => ({ name, min: c.min, usage: c.usage, help: c.help })); }
 
   exec(actor, raw) {
     const line = String(raw ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().replace(/^\/+/, '').slice(0, 200);
@@ -112,8 +118,8 @@ export class Admin {
       const eq = Object.entries(c.equip || {}).map(([k, v]) => `${k}: ${v}`);
       const bits = []; const ban = A.mod.bans[canon.toLowerCase()]; if (ban) bits.push(ban.until ? 'TIMED OUT' : 'BANNED'); if (A.mod.muteUntil(canon)) bits.push('MUTED'); if (A.mod.isGod(canon)) bits.push('GOD MODE');
       return [`${canon} [${A.mod.roleOf(canon)}] ${live ? 'online' : 'offline'} at (${c.x},${c.y}) hp ${c.hp}${bits.length ? ' - ' + bits.join(', ') : ''}`,
-      `Levels (total ${total}): ${levels}`, `Gear: ${eq.join(', ') || 'none'}`, `Pack (${inv.length}/${g.cfg.inventorySlots}): ${inv.join(', ') || 'empty'}`,
-      `Storage: ${c.storage ? `${c.storage.items.filter(Boolean).length}/${c.storage.slots} used, PIN ${c.storage.pin ? 'set' : 'not set'}` : 'none'} · Farm plots: ${c.farm ? c.farm.unlocked : 'n/a'}`];
+        `Levels (total ${total}): ${levels}`, `Gear: ${eq.join(', ') || 'none'}`, `Pack (${inv.length}/${g.cfg.inventorySlots}): ${inv.join(', ') || 'empty'}`,
+        `Storage: ${c.storage ? `${c.storage.items.filter(Boolean).length}/${c.storage.slots} used, PIN ${c.storage.pin ? 'set' : 'not set'}` : 'none'} · Farm plots: ${c.farm ? c.farm.unlocked : 'n/a'}`];
     });
 
     // ----- moderation -----
@@ -216,6 +222,17 @@ export class Admin {
       A.need(a, 2, 'slayerpoints <player> <points>'); const v = int(a[1], 0, 1e6, 'Points');
       const r = A.editChar(a[0], (c) => { c.slayer = c.slayer || { task: null, points: 0, streak: 0, done: 0 }; c.slayer.points = v; }); return [`${r.canon}: Slayer Points set to ${v}${r.online ? '' : ' [offline - saved]'}.`];
     });
+    def('tcgcoins', 'admin', 'tcgcoins <player> <coins>', 'Give trading card coins (a minus takes them away)', (actor, a) => {
+      A.need(a, 2, 'tcgcoins <player> <coins>'); const v = int(a[1], -1e7, 1e7, 'Coins'); let now = 0;
+      const r = A.editChar(a[0], (c) => { g.tcgGift(c, v, null, 0); now = c.tcg.credits; }); if (r.online && v > 0) A.tell(r.canon, `You were given ${v} card coins!`);
+      return [`${r.canon}: card coins now ${now}${r.online ? '' : ' [offline - saved]'}.`];
+    });
+    def('tcgpack', 'admin', 'tcgpack <player> <pack> [count]', 'Give unopened card packs (items, armor, weapons, outfits, capes, pets, monsters, npcs)', (actor, a) => {
+      A.need(a, 2, 'tcgpack <player> <pack> [count]'); const id = String(a[1]).toLowerCase().replace(/ pack$/, ''), pk = PACKS.find((x) => x.id === id || x.name.toLowerCase().startsWith(id));
+      if (!pk) throw new AdminError(`Unknown pack '${a[1]}'. Packs: ${PACKS.map((x) => x.id).join(', ')}.`); const n = int(a[2] ?? '1', 1, 100, 'Count');
+      const r = A.editChar(a[0], (c) => g.tcgGift(c, 0, pk.id, n)); if (r.online) A.tell(r.canon, `You were given ${n} ${pk.name}${n > 1 ? 's' : ''}! Open ${n > 1 ? 'them' : 'it'} in the Trading cards plugin.`);
+      return [`${r.canon}: gave ${n} x ${pk.name}${r.online ? '' : ' [offline - saved]'}.`];
+    });
     def('canceltask', 'admin', 'canceltask <player>', 'Clear a Slayer task (free)', (actor, a) => {
       A.need(a, 1, 'canceltask <player>'); const r = A.editChar(a[0], (c) => { if (c.slayer) c.slayer.task = null; }); return [`${r.canon}: Slayer task cleared${r.online ? '' : ' [offline - saved]'}.`];
     });
@@ -225,13 +242,23 @@ export class Admin {
 
     // ----- world -----
     def('goto', 'mod', 'goto <player>', 'Teleport to a player', (actor, a) => {
-      A.need(a, 1, 'goto <player>'); const t = liveTarget(a[0]); moveTo(actor, t.x, t.y); return [`Teleported to ${t.name}.`];
+      A.inGame(actor); A.need(a, 1, 'goto <player>'); const t = liveTarget(a[0]); moveTo(actor, t.x, t.y); return [`Teleported to ${t.name}.`];
     });
     def('bring', 'admin', 'bring <player>', 'Teleport a player to you', (actor, a) => {
-      A.need(a, 1, 'bring <player>'); const t = liveTarget(a[0]); moveTo(t, actor.x, actor.y); g.msg(t, 'An administrator summoned you.'); return [`Brought ${t.name} to you.`];
+      A.inGame(actor); A.need(a, 1, 'bring <player>'); const t = liveTarget(a[0]); moveTo(t, actor.x, actor.y); g.msg(t, 'An administrator summoned you.'); return [`Brought ${t.name} to you.`];
     });
     def('tele', 'admin', 'tele <player> <x> <y>', 'Teleport a player to a tile', (actor, a) => {
       A.need(a, 3, 'tele <player> <x> <y>'); const t = liveTarget(a[0]); moveTo(t, Number(a[1]), Number(a[2])); return [`${t.name} teleported to (${t.x}, ${t.y}).`];
+    });
+    def('quest', 'admin', 'quest <player> <done|reset> [quest]', 'Finish a quest (and the ones before it) or reset it (and the ones after it). Without a quest name: finish the next one / reset all. Live players only.', (actor, a) => {
+      A.need(a, 2, 'quest <player> <done|reset> [quest]'); const t = liveTarget(a[0]), defs = g.questDefs(), key = (a[2] || '').toLowerCase().replace(/[^a-z]/g, '');
+      const pick = a[2] ? defs.findIndex((d) => d.id.replace(/_/g, '') === key || d.name.toLowerCase().replace(/[^a-z]/g, '') === key) : -1;
+      if (a[2] && pick < 0) throw new AdminError(`Unknown quest. Try: ${defs.map((d) => d.id).join(', ')}`);
+      if (a[1] === 'done') {
+        const to = a[2] ? pick : Math.max(0, defs.findIndex((d) => t.quests[d.id].state !== 2));
+        for (const d of defs.slice(0, to + 1)) { const q = t.quests[d.id]; if (q.state === 2) continue; q.state = 2; q.at = new Date().toISOString(); for (const id of g.questNeeds(d)) q.met[id] = true; if (d.kind === 'story') g.storyReset(t, d, true); }
+      } else if (a[1] === 'reset') { for (const d of defs.slice(Math.max(0, pick))) { const q = t.quests[d.id]; q.state = 0; q.met = {}; delete q.at; if (d.kind === 'story') g.storyReset(t, d, false); } } else throw new AdminError('Usage: /quest <player> <done|reset> [quest]');
+      t.qp = g.questPoints(t.quests); g.touch(t); t.syncFull = true; return [`Quests ${a[1] === 'done' ? 'completed' : 'reset'} for ${t.name}${a[2] ? ' (' + defs[pick].name + ')' : ''}.`];
     });
     def('god', 'admin', 'god [player] [on|off]', 'God mode (nothing can hurt or kill): yourself, or a named player. Kept after they log out.', (actor, a) => {
       let who = null, want = null;
@@ -260,7 +287,7 @@ export class Admin {
     });
     def('spawn', 'admin', 'spawn <monster> [count]', 'Spawn temporary monsters at your position', (actor, a) => {
       A.need(a, 1, 'spawn <monster> [count]'); const id = String(a[0]).toLowerCase(); if (!d.monsters[id]) throw new AdminError(`Unknown monster '${a[0]}'. Monsters: ${Object.keys(d.monsters).join(', ')}.`);
-      const n = int(a[1] ?? '1', 1, 10, 'Count'); if (isSafe(actor.x, actor.y)) throw new AdminError("Monsters can't be spawned inside the town.");
+      A.inGame(actor); const n = int(a[1] ?? '1', 1, 10, 'Count'); if (isSafe(actor.x, actor.y)) throw new AdminError("Monsters can't be spawned inside the town.");
       for (let i = 0; i < n; i++) g.spawnTemp(id, actor.x, actor.y); return [`Spawned ${n}x ${d.monsters[id].name}.`];
     });
     def('announce', 'admin', 'announce <text>', 'Broadcast a message to everyone', (actor, a, line) => {

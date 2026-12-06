@@ -24,7 +24,7 @@ with sync_playwright() as p:
     # chest amount buttons (non-stackable items)
     send = lambda o: adm.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
     cmd = lambda l: (send({'type': 'admin', 'line': l}), adm.wait_for_timeout(400))
-    cmd('tele Bender 30 36'); cmd('give Bender raw_shrimp 12')
+    cmd('tele Bender 126 132'); cmd('give Bender raw_shrimp 12')
     cnt = lambda: adm.evaluate("window.__osd.me.inv.filter(x=>x&&x.id==='raw_shrimp').length")
     idx = lambda: adm.evaluate("window.__osd.me.inv.findIndex(x=>x&&x.id==='raw_shrimp')")
     send({'type': 'chest', 'kind': 'personal'}); adm.wait_for_selector('#pinA', timeout=5000)

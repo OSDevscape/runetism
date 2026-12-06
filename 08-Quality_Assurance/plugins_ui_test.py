@@ -16,7 +16,7 @@ with sync_playwright() as p:
     ico = lambda i: pg.click(f'#plugbar [data-plugin={i}]')
     # sidebar: 3 plugins + manager, each with an icon image
     ids = pg.evaluate("[...document.querySelectorAll('#plugbar .pbtn-ico')].map(b => b.dataset.plugin)"); print(ids)
-    assert ids == ['lookup', 'lootbag', 'xptracker', 'snapboxes', 'manager'], ids
+    assert ids == ['lookup', 'lootbag', 'xptracker', 'quests', 'infobox', 'competition', 'snapboxes', 'tcg', 'manager'], ids
     assert pg.evaluate("[...document.querySelectorAll('#plugbar img')].every(i => i.src.startsWith('data:image/png') && i.src.length > 200)")
     # open two panels at once; collapse / expand / close; game still accepts input
     ico('lootbag'); pg.wait_for_timeout(300); ico('xptracker'); pg.wait_for_timeout(300)
@@ -83,8 +83,15 @@ with sync_playwright() as p:
     pg.fill('.pplug[data-plugin=lookup] .pin', 'Kiddo'); pg.click('.pplug[data-plugin=lookup] .go'); pg.wait_for_timeout(1200)
     assert 'Offline' in pg.inner_text('.pplug[data-plugin=lookup]')
     pg.fill('.pplug[data-plugin=lookup] .pin', 'Nobodyhere'); pg.click('.pplug[data-plugin=lookup] .go'); pg.wait_for_timeout(1000); assert 'No player' in pg.inner_text('.pplug[data-plugin=lookup]')
-    pg.click('.pplug[data-plugin=lookup] .mine'); pg.wait_for_timeout(1000); assert 'Bender' in pg.inner_text('.pplug[data-plugin=lookup] .lkres') and 'Blade' in pg.inner_text('.pplug[data-plugin=lookup] .lkres')
-    rt = pg.inner_text('.pplug[data-plugin=lookup] .lkres'); assert 'Playing since' in rt and 'sessions' in rt and 'Monsters (' in rt and 'Achievements' in rt, rt[:400]
+    pg.click('.pplug[data-plugin=lookup] .mine'); pg.wait_for_timeout(1000); assert 'Bender' in pg.inner_text('.pplug[data-plugin=lookup] .lkres') and 'Blade' in pg.text_content('.pplug[data-plugin=lookup] .lkres')
+    rt = pg.inner_text('.pplug[data-plugin=lookup] .lkres'); assert 'Playing since' in rt and 'sessions' in rt and 'Monsters (' in rt and 'Accomplishments' in rt and 'Guild undefined' not in rt, rt[:400]
+    L = '.pplug[data-plugin=lookup] '
+    assert pg.evaluate("[...document.querySelectorAll('.pplug[data-plugin=lookup] .lkres details')].filter(d => d.open).length") == 0, 'all dropdowns start collapsed'
+    sm = pg.evaluate("[...document.querySelectorAll('.pplug[data-plugin=lookup] .lkres summary')].map(s => s.textContent.trim().split(' ')[0])"); print(sm); assert sm[:3] == ['Skills', "Adventurers'", 'Pets'] and sm[-1] == 'Accomplishments', sm
+    pg.click(L + 'summary:has-text("Accomplishments")'); pg.click(L + '[data-lt=quests]'); pg.click(L + '[data-lt=acct]'); pg.click(L + '[data-lt=ach]')
+    assert pg.evaluate("[...document.querySelectorAll('.pplug[data-plugin=lookup] .lkres details')].filter(d => d.open).length") == 1, 'tab switching must not open other dropdowns'
+    pg.click('.pplug[data-plugin=lookup] [data-lt=quests]'); rq = pg.inner_text('.pplug[data-plugin=lookup] .lkres'); assert 'Friendly Faces' in rq, rq[:300]
+    pg.click('.pplug[data-plugin=lookup] [data-lt=acct]'); ra = pg.inner_text('.pplug[data-plugin=lookup] .lkres'); assert 'Time played' in ra and 'Total XP' in ra, ra[:300]
     # ---- manager: disable lootbag -> its icon disappears; enable again
     ico('manager'); pg.wait_for_selector('.pplug[data-plugin=manager] [data-en=lootbag]')
     pg.uncheck('.pplug[data-plugin=manager] [data-en=lootbag]', force=True); pg.wait_for_timeout(300)

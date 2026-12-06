@@ -1,7 +1,9 @@
 // The Bestiary: a book listing every monster. Monsters you have killed show their picture, stats, strengths and weaknesses;
 // the rest show a big question mark and a blank entry.
 import * as THREE from 'three';
-import { makeMonster, makePet, iconUrl } from './art.js?v=46';
+import { makeMonster, makePet, makeNpc, iconUrl } from './art.js?v=50';
+import { skillIcon } from './skillicons.js?v=3';
+import { guildArt } from './tcg_ui.js?v=3';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let R = null, scene = null, cam = null; const pics = new Map();
 function pic(id) {
@@ -36,10 +38,13 @@ export function openBestiary(S) {
   else {
     const t = traits(m, mons), u = pic(m.id), srow = (a, b) => `<div class="prow"><span>${a}</span><b>${b}</b></div>`;
     const loot = (m.loot || []).map((l) => { const it = S.info.defs.items[l.item] || { name: l.item }; return `<div class="bd"><img width="20" height="20" src="${iconUrl(l.item)}"> ${esc(it.name)} <small>${l.min === l.max ? l.min : l.min + '–' + l.max} · ${l.chance >= 1 ? 'always' : Math.round(l.chance * 1000) / 10 + '%'}</small></div>`; }).join('');
+    const CN = { weapons: 'Weapons', armor: 'Armor', jewelry: 'Jewelry', runes: 'Runes', gems: 'Gems', ore: 'Ores & bars', food: 'Food', ammo: 'Ammo' };
+    const T = m.table, cw = T ? T.cats.reduce((a, c) => a + c.weight, 0) : 0, pc = (x) => (x >= 0.1 ? Math.round(x * 100) : Math.round(x * 1000) / 10) + '%';
+    const tab = T ? T.cats.map((c) => `<div class="bd"><b>${CN[c.cat] || esc(c.cat)}</b> <small>${pc(T.chance * c.weight / cw)} per kill</small><div class="mutep">${c.items.map((e) => esc((S.info.defs.items[e.item] || { name: e.item }).name)).join(', ')}</div></div>`).join('') : '';
     right = `<div class="bpic">${u ? `<img src="${u}" width="150" height="150">` : ''}</div><h4>${esc(m.name)} <small>Level ${m.level}</small></h4>
       <div class="bcols"><div>${srow('Hitpoints', m.hp)}${srow('Attack', m.attack)}${srow('Strength', m.strength)}${srow('Defence', m.defence)}</div><div>${srow('Max hit', m.maxHit)}${srow('Speed', (m.speed * 0.6).toFixed(1) + ' s')}${srow('Respawn', Math.round(m.respawnTicks * 0.6) + ' s')}${srow('Temper', m.aggressive ? 'Aggressive' : 'Passive')}</div></div>
       <div class="bcols"><div><div class="bh good">Strengths</div>${t.strong.length ? t.strong.map((s) => `<div class="bd">▲ ${esc(s)}</div>`).join('') : '<div class="bd mutep">Nothing special</div>'}</div><div><div class="bh bad">Weaknesses</div>${t.weak.length ? t.weak.map((s) => `<div class="bd">▼ ${esc(s)}</div>`).join('') : '<div class="bd mutep">Nothing special</div>'}</div></div>
-      <div class="bh">Drops</div><div class="bdrops">${loot}</div><div class="mutep" style="margin-top:6px">Defeated ${rec.kc || 0} time${rec.kc === 1 ? '' : 's'}${rec.pb ? ' · fastest kill ' + rec.pb + ' s' : ''}</div>`;
+      <div class="bh">Drops</div><div class="bdrops">${loot}</div>${tab ? `<div class="bh">Drop table <small>(${pc(T.chance)} per kill, then a category, then an item)</small></div><div class="bdrops">${tab}</div>` : ''}<div class="mutep" style="margin-top:6px">Defeated ${rec.kc || 0} time${rec.kc === 1 ? '' : 's'}${rec.pb ? ' · fastest kill ' + rec.pb + ' s' : ''}</div>`;
   }
   box.innerHTML = `<span class="x" id="beastX">✕</span><div class="bookhead">Bestiary <small>${known} / ${mons.length} discovered</small></div><div class="book"><div class="bpage left">${left}</div><div class="bspine"></div><div class="bpage right">${right}</div></div>`;
   box.style.display = 'block';
@@ -61,4 +66,15 @@ export function petPic(id, monster) {
       cam.position.set(c.x + r * 0.8, c.y + r * 0.4, c.z + r * 1.35); cam.lookAt(c); R.render(scene, cam); scene.remove(g); u = R.domElement.toDataURL(); }
   } catch { u = ''; }
   ppics.set(k, u); return u;
+}
+
+// a picture for a trading card: an NPC (by its definition), a pet or a monster, drawn once in the same studio
+const cpics = new Map();
+export function cardArt(c, S) {
+  if (c.k === 'item') return iconUrl(c.ref); if (c.k === 'guild' || c.k === 'room') return guildArt(c, skillIcon);
+  if (c.k === 'monster') return pic(c.ref);
+  if (c.k === 'pet') return c.mp ? petPic(null, c.ref) : petPic(c.id.slice(4));
+  if (c.k === 'npc') { if (cpics.has(c.id)) return cpics.get(c.id); let u = ''; try { pic('rat'); const def = S.info.npcs.find((n) => n.id === c.ref);
+    if (R && def) { const g = makeNpc(def); scene.add(g); const bb = new THREE.Box3().setFromObject(g), ct = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()), r = Math.max(s.x, s.y, s.z, 0.3); cam.position.set(ct.x + r * 0.5, ct.y + r * 0.2, ct.z + r * 1.5); cam.lookAt(ct); R.render(scene, cam); scene.remove(g); u = R.domElement.toDataURL(); } } catch { u = ''; } cpics.set(c.id, u); return u; }
+  return '';
 }

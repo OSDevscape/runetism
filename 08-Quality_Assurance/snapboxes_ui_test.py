@@ -95,7 +95,7 @@ with sync_playwright() as p:
     assert pg.evaluate("s => getComputedStyle(document.querySelector(s)).display", auto) == 'none'
     pg.click('#plugbar [data-plugin=xptracker]'); pg.wait_for_timeout(300)                        # close the panel: box stays
     assert pg.locator(box).count() == 1
-    pg.click(box, button='right'); pg.wait_for_selector('#pctx'); assert 'Remove from screen' in pg.inner_text('#pctx'); pg.click('#pctx div'); pg.wait_for_timeout(500); assert pg.locator(box).count() == 0
+    pg.keyboard.down('Alt'); pg.click(box, button='right'); pg.keyboard.up('Alt'); pg.wait_for_selector('#pctx'); assert 'Remove from screen' in pg.inner_text('#pctx'); pg.click('#pctx div'); pg.wait_for_timeout(500); assert pg.locator(box).count() == 0
     pg.evaluate("s => window.__osd.fireEvent({type: 'xp', skill: s, amount: 5})", sk); pg.wait_for_timeout(1500)
     assert pg.evaluate("s => getComputedStyle(document.querySelector(s)).display", auto) != 'none', 'unpinned: the automatic box follows the skill again'
     pg.screenshot(path=f'{out}/snap_plugin.png'); assert not errs, errs; print('snapboxes ui ok')

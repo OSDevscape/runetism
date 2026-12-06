@@ -432,3 +432,277 @@ Gaps: monster pets are drawn as shrunken copies of the monster (not hand-made ar
 - Skill tiles (website profile, in-game Skills tab, Android home-screen widget): the colored bar is now at the bottom and shows progress through the current level.
 - Website skill pop-up: "Road to 99" heading removed; the ring and bar show progress to the next level. The panel now closes with the Android back button (and Esc) before the page goes back.
 - The widget needs a rebuild of the Android app to pick this up (`SkillsWidget.java` changed; not compiled here).
+
+## v0.53.4 — Batch action timer, helper lore
+- The Action timer box now counts the whole batch when you make things (cooking, smithing, fletching...): "All done in" shows the time until every item is finished, and "Left to make" still shows the count. Gathering still shows the next action.
+- Wiki: Magnus (Smith), Pip (Cook), Ember (Fire Keeper), Robin (Fletcher) and Tilda (Crafting) now have full lore like the other helpers: background, personality, secrets, relationships and quest ideas.
+
+## v0.53.5 — Android build memory
+- `android/gradle.properties`: Gradle now uses 1.5 GB (was 4 GB) and no background daemon, so the APK builds on a PC with 8 GB of RAM. Build with Android Studio's JDK 21.
+- No game changes. The launch crash on the phone is still being investigated (needs the phone's error log).
+
+## v0.54.0 — Skill pop-up: bar shows % to 99
+- Website skill pop-up: the ring still shows progress to the next level; the bar and % line under it now show progress to level 99.
+
+## v0.54.1 — Profile pets
+- Website profile, Equipped items: shows only the pet that is with the player ("Pet with them"), not the whole collection.
+- Pets section: shows only the pets the player owns (everything if they own all 36). The Skilling and Monster sections stay; an empty one says "None yet."
+
+## v0.55.0 — Item pop-ups on the profile page
+- Website profile, Equipped items: tapping an item opens a pop-up panel (replaces the text box in the section) with icon, name, slot, rarity, description, all stats, level requirement, sell price (Marla pays), shop price, how many owned and totals.
+- Closes with the ✕, a tap outside, Esc, or the Back button (phone and browser). The skill pop-up uses the same close rules now.
+- The profile only knows what a hero wears, not their pack, so "How many" is 1 (worn). Showing pack counts would need the game server to sync inventory counts to the database.
+
+## v0.56.0 — Pack counts on the profile page
+- The game server now syncs each hero's pack as counts (`players.inv`, e.g. {"iron_sword": 2, "logs": 40}). Noted items count as the real item.
+- Website item pop-up: shows Worn, In pack, Total owned and the total sell / shop price.
+- **Database step:** run `07-Infrastructure/supabase/migrate_v6_to_v7.sql` in Supabase > SQL Editor. Until then the server keeps syncing without it (and says so in its console) and the pop-up shows worn items only.
+- **Privacy:** pack counts are readable by anyone who can read the hero's public profile, the same rule as skills and equipment. If a hero turns "Let others see my profile" off, the server sends an empty pack. Gold and everything else in the pack is included.
+- Tests: `sync_inv.test.js`.
+
+## v0.57.0 — Arrow quivers and the Ammo slot
+- New **Ammo slot** in the Gear tab (and on the website profile). Put a quiver or a kind of arrow in it.
+- **3 quivers:** Scout (Fletching 10, saves 25% of shots), Ranger (40, 40%), Master (75, 60%). Sewn at the workbench with a knife from **Ranger hide**; tiers 2 and 3 use the old quiver plus more hide. One quiver per hero.
+- **Ranger hide** drops (1 in 40) from absolutely any monster, on the ground for the killer. Fairies are rare to meet, so they stay rare.
+- A saved arrow is simply not used up, so it stays in the pack. With a quiver the best arrow you can use is fired; with an arrow in Ammo, that kind goes first. Arrows in the slot stay in the pack (they do not move).
+- Fishing bait will use the same slot in the next update.
+- "How many" on the website already counts worn + pack. It does not count the storage chest, skilling bags or essence bag.
+- Tests: `quiver.test.js`.
+
+## v0.58.0 — Fishing bait
+- Cletus (fishing helper) sells 5 baits: Worm (Fishing 2), Cricket (15), Minnow (30), Squid (50), Glow (75). Buy and sell at his shop.
+- Bait goes in the **Ammo slot** (click it in the pack). It stays in the pack; **one bait is used per catch**. When it runs out the slot clears.
+- Bait slightly raises the chance of a **double catch** (1% up to 5%) and has a very very small chance (0.2% up to 0.7%) to give the **next fish up** the ladder, even if your level or tool could not catch it.
+- The Ammo slot holds one thing: a quiver, an arrow type or bait. Picking one puts a worn quiver back in the pack.
+- Tests: `bait.test.js`.
+
+## v0.59.0 — Armour flair
+- New `02-Game_Client/web-prototype/flair.js`: every set now has its own emblem medallion, trim colour and silhouette extras on its icons.
+- **Melee:** Bronze rivets, Iron cross, Steel diamond, Cinder flame (flame-crest helm), Gloom moon (horns), Emberite red gem (crown), Voidsteel swirl (tall spike), Starsteel star, Dawnsteel sun (ray crest), Aether wings (winged helm, wing tips).
+- **Ranged:** hide sets now take their tier colour, with claw marks in the tier's trim colour (Leather stitching, Studded rivets).
+- **Magic:** Linen stitching, Wool curls, Cotton flower, Spidersilk web, Wraithcloth wisp, Emberweave flame, Frostsilk snowflake, Stormsilk bolt, Duskweave moon, Starweave star.
+- **Skilling outfits:** Lumberjack leaf, Prospector pick, Angler fish, Blacksmith anvil, Chef spoon (chef's hat), Pyro flame, Harvester wheat, Archer arrow, Tailor spool.
+- **Capes:** gold-trimmed with their skill's emblem; the Maxed cape has a star burst.
+- Icons only (the 3D hero models are unchanged). QA: `08-Quality_Assurance/flair_sheet.py` makes a contact sheet of every piece.
+
+## v0.60.0 — Armour flair on the 3D hero models
+- New `flair3d.js`: the same emblems, trim and silhouette extras from the icons now show on worn armour in the game world and on the website hero.
+- Helm crests (fins, flames, horns, crowns, spike, star, ray crest, wings), shoulder pads / spikes / wing tips on bodies, emblem medallions on helm, chest, belt, gloves and cape, side stripes on legs, trim on gloves and boots.
+- Cloth sets get a pointed wizard hat; outfits get their own hat (chef's toque, lumberjack cap, miner's lamp, pyro flame, archer feather ...).
+- Capes: gold edge and the skill emblem on the back.
+- QA: `flair3d_sheet.py` (with `flair3d_preview.html`) renders a sheet of every set.
+
+## v0.61.0 — Craft your own staffs
+- **Staff prices x3** at the Mage's shop (and what shops pay back).
+- The chain, one skill per step:
+  1. **Woodcutting** — chop logs (as before).
+  2. **Mining** — new **Sand pits** (Mining 1; a few in the hometown mine, many out on the sand).
+  3. **Smithing** (furnace) — melt Sand into **Molten glass** (Smithing 1).
+  4. **Crafting** (furnace) — 5 tiers of **glass orb** from 2/4/6/8/10 Molten glass (Crafting 3/22/45/68/88).
+  5. **Magic** — new **Orbs** tab with 4 *Charge* spells (Air, Water, Earth, Fire). Cast on an empty orb: costs 8 runes x the orb's tier, needs the Magic level of that tier's staff (1/20/45/70/90). Makes e.g. *Air orb 3*.
+  6. **Fletching** (workbench, knife) — logs into a **staff pole** (2 logs): Thornwood or Greyoak -> tier 1; Bogwillow -> tier 2; Emberbark or Gloomyew -> tier 3; Starelm -> tier 4; Dawnbirch -> tier 5.
+  7. **Crafting + Magic** (workbench) — pole + powered orb of the SAME tier -> the staff (Gale / Battle / Arch / Storm / Star, for each of the 4 elements = 20 staffs). Needs Crafting 5/25/48/70/90 and the staff's Magic level; trains both.
+- Staff and rune names are unchanged. The mixed-rune staffs (Mist, Dust ... Wrath) are still shop-only.
+- A recipe can now need a second skill level (`req2`) and give a second skill XP (`xp2`).
+- Sand pits are laid out after every other node, so the old tree/rock/pool layout is unchanged.
+- Tests: `staff_craft.test.js`; QA: `orb_ui_test.py`.
+
+## v0.62.0 — New website navigation
+- Bottom bar is now **Home | Profile | Wiki | More**. Friends is gone from the bar (the Friends page still opens from the Hiscores tabs).
+- **More** opens a pop-up panel (closes on the X, a tap outside, Esc, or Back) with **Competition** (was Calendar), **Compare Players** and **Map**.
+- The hamburger menu now holds just **Account** and **Server stats**.
+- Old `#/calendar` links still work (same page as `#/competition`).
+- Tests: `website_social_test.py` updated for the new bar.
+
+## v0.62.1 — Pop-up panels clear the phone's back buttons
+- All website pop-up panels (More, item, skill sheets) now float 56px above the bottom edge (plus the phone's safe area), so they no longer sit behind the native back / home buttons.
+
+## v0.63.0 — Sell prices: Marla, High Alchemy, Guild shops
+- Removed "Shop price (Marla sells)" everywhere on the website (Marla only buys).
+- The item pop-up now shows three **sell prices**: **Marla pays** (60%, cheapest), **High Alchemy** (75%, middle) and **Guild shops** (90%, pays the most; shown when a specialist helper buys the item, with their names), plus totals for what you own. The wiki page shows the same.
+- The specialist helpers (Fergus, Cletus, ...) now really pay 90% of an item's value (config `shop.guildSellRate`); Marla stays at 60%. Their shop screens show the new price.
+- Tests: `sell_rates.test.js`.
+
+## v0.64.0 — Pull the pill to close panels
+- Website pop-up panels can be closed by pulling the pill at the top down (a short pull springs back; a long or fast pull closes).
+- Panels now always slide DOWN to close, however they are closed (X, tap outside, Esc, Back, pill).
+- Tests: `website_social_test.py` covers the pill; other tests wait for the slide.
+
+## v0.65.0 — Wiki section menu
+- The Wiki's Items / Monsters / NPCs / Pets buttons moved into a second hamburger menu, under the search box (only shown on Wiki pages; it shows the current section).
+- New **Quests (0)** section with a placeholder ("Friendly Faces" is being planned).
+- Tests: `website_wiki_test.py` updated for the new menu.
+
+## Build 0.66.0 - Bank on your own profile
+Done: website profile of the account's default hero shows a Bank card (storage chest items with counts, tap for details) and an "In storage" row in item pop-ups (included in totals). Server syncs `bank` counts (empty when profile is private; falls back if DB lacks the column). Needs `07-Infrastructure/supabase/migrate_v7_to_v8.sql`.
+Gaps: only the UI hides it from others - the counts sit on the public players row (no Supabase Auth yet). Chest only, not skilling bags/essence bag.
+
+## Build 0.67.0 - Compass
+Done: compass button beside the minimap (needle turns with the camera). Click = face North; right-click = Face North/East/South/West. Test: `08-Quality_Assurance/compass_ui_test.py`.
+
+## Build 0.68.0 - Storage bags + custom click amount
+Done: storage chest is now 5 Bags x 60 = 300 slots (tabs in the chest window), gold upgrades (+8 each, cost unchanged) add "Extra" pages on top, max 420. Old chests keep items and bought upgrades (ver 2 migration). Chest "Click amount" gets an X button with a custom number. Tests: `test/storage_bags.test.js`, `08-Quality_Assurance/bags_ui_test.py`.
+Gaps: pack stays 28 slots; community chest unchanged (250); drag between bag tabs not supported (click moves auto-place in first free slot).
+
+## Build 0.69.0 - Drag onto bag tabs
+Done: in the storage chest, dropping an item on a Bag tab puts it in that bag's first free slot (from the pack or another bag); dropping a chest item on "Your pack" sends it to the first free pack slot. Test: `bags_ui_test.py`.
+
+## Build 0.70.0 - Quest: Friendly Faces
+Done: Marla Quillfeather gives the first quest. Meet all 14 Guild Masters (any order, talking to them counts; ones you already met are pre-ticked), then return to Marla for 500 Gold + 1 Quest point. Overhead marker on Marla: red ! (can start), 3 blue dots (in progress), green arrow (finished, go back). Until the quest is done Marla's shop and all guild-helper shops are closed (`game.questGate`; off inside `node --test` via NODE_TEST_CONTEXT so older tests are unaffected). Wiki > Quests lists it; profile data has `quests {done,total,points,list}`.
+Tests: `test/quest_friendly.test.js`, `08-Quality_Assurance/quest_ui_test.py`, wiki test updated.
+Gaps: quest state is not synced to the website player row; reward numbers (500 Gold, 1 point) are my choice, edit `config.quests`; no quest tab in the game yet (dialog at Marla only); UI tests that buy/sell as a fresh account now need the quest done.
+
+## Build 0.71.0 - Quest helper plugin, quests on the website, UI tests re-run
+Done: "Quest helper" plugin (panel + floating box: next task, NPC checklist ticks off as you talk to them; box hides while a window is open). Quest state syncs to the website `players.quests` (needs `07-Infrastructure/supabase/migrate_v8_to_v9.sql`); profile page gets a Quests card (state, Quest points, who you met). Admin `/quest <player> <done|reset>`; env `RUNETISM_NO_QUEST_GATE=1` turns the shop gate off for a test server.
+UI tests re-run (52 + new): updated shop_sell, shop_tiles, outfit, npc, tools (quest done first), features (300-slot chest, PIN once per login, new coords), plugins (new plugin id). New: quest_box_ui_test.
+
+## Build 0.71.1 - All UI tests brought up to date
+Fixed (test-only changes): bag, creator, dungeon (rewritten for the 512 map and Deep Halls stairs), features, fixes_062, grid_face, guide, guild_shop, icons_tools, light, npc (rewritten), outfit, plugins, prayer, realm, skills, staff, tools, v062. Common causes: old map coordinates (+96 offset or npc positions read from info), tools only work while equipped, skill tiles show icons not names, guild/NPC shops now buy via item tiles, PIN asked once per login.
+Run: `/tmp`-style loop: start server with a fresh SAVE_DIR, then `python3 08-Quality_Assurance/<name>_ui_test.py http://localhost:PORT outdir` (admin account must be named Bender).
+
+## Build 0.72.0 - Quest dock list + click-through info boxes
+Done: Quest helper dock panel is one row per quest (title only). Clicking a row opens the quest inside the dock (steps checklist + "Show info box on screen" tick box) and pops the info box up; the tick box turns it off/on (remembered per hero in the browser). ALL info boxes are now click-through (mouse goes to the game); hold Alt to grab/move/right-click them (their own buttons, e.g. guild tabs, still work). Tests: quest_box_ui_test (rewritten), snapboxes_ui_test (Alt for right-click), infobox + plugins re-run.
+
+## Build 0.73.0 - Wiki quest rows + detail pop-up
+- Wiki > Quests: compact rows with just the title and a green ✔ (finished) or red ✗ (not finished) for the signed-in website account's default hero.
+- Tapping a row opens a pop-up panel with giver, difficulty, length, task, reward, the ticked checklist, and "Completed on <date>" at the bottom when finished.
+- Server stores the completion time (`quests.friendly_faces.at`), synced as `done_at` in the existing `quests` column (no new migration). Quests finished before this build show "date not recorded".
+
+## Build 0.74.0 - Quest 2: Tools of the Trade (quest chain)
+- Quests are now a chain (config order). Each quest has `requires`; it cannot be started or finished until the one before is done. Marla's marker, dialog, quest helper plugin, profile, website profile + Wiki all read the whole list.
+- New quest "Tools of the Trade" (Easy, Medium, Marla): give 1 item to 7 Guild Masters (logs, tin ore, bronze bar, raw shrimp, cooked shrimp, arrow shaft, mirepotato) and show 3 others you trained a skill (firemaking, crafting, runecrafting). Reward 750 Gold + 2 Quest points.
+- Quest points: 2 per quest (Friendly Faces was 1). Points are re-counted from finished quests on login, so earlier heroes get the extra point automatically.
+- Admin: `/quest <player> done|reset [quest]` (done finishes earlier quests too; reset also resets the later ones).
+- New quests are added by adding an entry to `config.quests` (kind `meet` or `bring`). Combat/prayer/magic/slayer/farming-style quests are still to come.
+
+## Build 0.74.1 - Tools of the Trade: Ash, Leather body, Air runes
+- New item **Ash**: a burnt-out fire leaves 1 Ash on the ground for the player who lit it (Ember's gift).
+- Tilda wants to SEE a Leather body (kept); Zephyr wants to SEE 5 Air runes (kept). Quest steps can now use `show: true` and `qty`.
+
+## Build 0.74.2 - Item categories re-organised (Wiki filter + in-game admin item list)
+- Wiki: "Runes & staffs" now holds every rune, essence, staff, staff pole, orb and runic cloth (74 items). New filters: Bows (with unstrung bows + bowstring), Bags, Hides & cloth, Ores & bars, Seeds & crops, Ammo & bait (arrowheads, shafts, quivers, bait). Tools are no longer listed as weapons; gem rings/amulets are Jewellery. Every item is in exactly one category (test checks all are non-empty).
+- Game admin item spawner: tools, capes (incl. max cape), bags, quivers, bait, staff parts, hides/cloth, glass, ash, all crops and cut gems now have proper groups instead of Misc / Weapons.
+
+## Build 0.75.0 - Skill of the Week (competition)
+- **Schedule** (`03-Game_Servers/proto-server/src/competition.js`, copied to the website by build.mjs): one skill per week, Monday 00:00 to Sunday 11:59 pm in `config.competition.timezone` (UTC). All 18 skills get one turn per round in a seeded random order, then a new random round starts; the last skill of a round is never the first of the next. Nothing is stored: the date decides the skill everywhere. `config.competition.startDate` (2026-11-30) = first week.
+- **Game**: each player counts XP gained in the week's skill (`p.comp`, saved), keeps last week + best week. New plugin **Skill of the Week** (`plugin_competition.js`): skill, your XP, level, place among players online, time left, last/best week.
+- **Database**: new table `comp_scores` (week, slug, name, skill, gained) filled by the server. RUN `07-Infrastructure/supabase/migrate_v9_to_v10.sql` once. Without it the game still works and says so in the console.
+- **Website**: Home banner (latest champion, stays until the next one), Home section "Skill of the Week" (top 3, tap for top 10, live countdown), More > Competition page (top 10 + past champions), Wiki > Competitions (how it works, this week's skill, time until reset, skills already played this round).
+- Only heroes with a public profile show on the website lists.
+
+## Build 0.75.1 - Skill of the Week runs on UTC
+- `config.competition.timezone` is now `UTC`: weeks run Monday 00:00 UTC to Sunday 11:59 pm UTC (Pacific: Sunday 4:00 pm winter / 5:00 pm summer). Any time zone name still works if you change it later.
+
+## Build 0.76.0 - Loot under monsters + Wiki gear charts
+- Game: loot lying under a monster (or any player/NPC) is listed as "Take <item>" in its right-click menu, between the main action and Examine. (Left-click still attacks.)
+- Wiki: new "Gear charts" tab. Weapons (Melee / Ranged / Magic) listed from level 1 to the best with stats and a bar against the strongest. Armour (Melee / Ranged / Magic) shown as sets (Head, Body, Legs, Hands, Feet, Shield) with set defence and bonus, level 1 to 90.
+
+## Build 0.77.0 - Job infoboxes
+- Infoboxes plugin is now on by default. The Slayer box and Guild jobs box show by themselves while you are on a job and hide when you are not (both settings default on).
+- Slayer box has a new "Dungeon floor" row: the Deep Halls floor(s) where the monster lives, or "Outside". Server sends `floors` with the task.
+- Tests: infobox_ui_test (hidden with no job, floor row), plugins_ui_test (plugin list).
+
+## Build 0.77.1 - "You are on" floor line
+- Slayer box also shows which Deep Halls floor you are standing on ("Floor N" or "Outside").
+
+## Build 0.78.0 - Parchment & Oxblood light mode
+- Website + Wiki get a light theme (parchment paper, oxblood accents). Toggle ☀/☾ button in the header; choice is remembered. Dark stays the default. Maps/canvases stay dark.
+- Test: website_theme_test.py.
+
+## Build 0.78.1 - Theme toggle moved, white highlight text
+- Light/dark toggle now lives in the header menu (burger). Highlighted buttons/tabs in Parchment mode are oxblood with white text (were green).
+
+## Build 0.79.0 - Accomplishments
+- In-game Journal tab renamed Accomplishments; new Quests sub-tab (Achievements | Quests | Account) with clickable quest rows.
+- Player Lookup plugin: Accomplishments section with the same 3 tabs.
+- Website profile: one Accomplishments card with 2 tabs (Achievements | Quests); the separate Quests card is gone.
+
+## Build 0.79.1 - Lookup dropdowns
+- Player Lookup: Skills and Guild start collapsed; switching Accomplishments tabs no longer re-opens dropdowns (open state is remembered). Order: Skills, Adventurers Guild, Pets, Monsters, Accomplishments. New Pets dropdown.
+- Also fixed a stray "Guild undefined" line in the Lookup stats.
+
+## Build 0.79.2
+- Light mode menu item now just says "Light mode".
+
+## Build 0.80.0 - Drop tables, 100 monsters, 30 monster pets
+- Every monster has a drop table: roll the table (35%) -> pick a CATEGORY by weight (weapons, armor, jewelry, runes, gems, ores & bars, food, ammo) -> pick an ITEM in it by weight. Always-drops (gold, bones, hides) stay in `loot`; gems and cosmic runes moved into the tables.
+- Tiered: a monster only drops gear/items near its own level (band about half its level up to level+3). Each monster has its own category mix and its own subset of items.
+- 29 new monsters (71 -> 100) with bones, slayer jobs, Deep Halls floors. 6 new monster pets (24 -> 30): Burrow Bunny, Mothlet, Wyrmling, Frosty Mini, Wisp Wee, Little Seraph.
+- Wiki: monster pages show the drop table by category; item pages list table drops. Bestiary shows it too (and opens on the first monster you have seen).
+- Website: Bank shows "N items" / "1 item".
+- Generator: 12-Tools_and_Automation/gen_drops_0_80.py (idempotent). Tests: test/drop_tables.test.js.
+
+## Build 0.81.0 - new monster models, rarer armor, value-weighted drops
+- New hand-built 3D model for every monster that had generic art (86) plus the 12 skill pets: 99 distinct body plans + parts (horns, wings, shells, crowns, weapons, tentacles...). Monster pets reuse the monster model. File: web-prototype/monster_models.js. Test: monster_models_ui_test.py (99 distinct shapes).
+- Drop rates: weapons about 1 in 190 per item, armor 1 in ~290-520 (avg 380). Inside every category an item's weight falls with its value (bronze dagger far more common than aether dagger). Generator: gen_drops_0_80.py.
+- Bestiary is back to "kill it to see its entry" (locked entries stay ???). Its test now clicks the monster it killed.
+
+## Build 0.82.0 - trading cards (TCG), based on RuneLite's OSRS TCG plugin
+- Every item, monster, NPC, guild and pet has a card (872), plus a foil card (about 1 in 8 per pack slot) and an Alt Art card (bought, price by rarity). Five rarities. Catalog: `proto-server/src/tcg.js` (pure; shared by server, game client and website).
+- You earn 1 card coin per 25 XP gained (same numbers as the Hiscores), and start with 600. Packs hold 7 cards; the 7th is never common. 8 pack categories: Items, Armor, Weapons, Skilling Outfits, Capes, Pets, Monsters, NPC & Guilds. Each has 5 cover art styles to pick.
+- Sell spare cards one by one or "Sell all spare cards" (you always keep one of each). Shop: 12 sleeves (colour trim round every card) and 9 binders (the collection looks like a binder of that colour).
+- Binder filters: All / Owned / Not owned, Normal / Foil / Alt art, category, rarity, search, and Sets (58 sets: all swords, all rings, every armour slot, materials, outfits, capes, pets, monster levels, townsfolk, guilds). Finishing a set pays a coin reward once.
+- In game: "Trading cards" plugin (panel + hub with Packs / Binder / Shop / Sets tabs, pack-opening reveal). Website: a fan-of-cards icon next to the name on a character page opens a read-only collection popup (only when the hero's profile is public).
+- Card back logo (game logo + Hiscores podium): `10-Marketing/logo/runetism-card-back.svg/png`.
+- DATABASE: run `07-Infrastructure/supabase/migrate_v10_to_v11.sql` for collections to show on the website (the game keeps syncing without it and logs a warning).
+- Fixed a small bug: the first tick after login now always includes the Skill of the Week data (the sync flag was cleared a line too early).
+- Tests: `test/tcg.test.js`, `08-Quality_Assurance/tcg_ui_test.py`, `website_tcg_test.py`.
+
+## Build 0.82.1 - phone profile layout
+- On phones the character page now reads top to bottom: picture, then name + Follow + cards icon, then the stats in two columns.
+
+## Build 0.82.2 - Trading cards in the Wiki
+- New Wiki section "Trading cards": how coins, packs, rarity odds, foil, alt art, sleeves, binders, filters and all 58 sets work, with the pack covers and card back.
+
+## Build 0.83.0 - card grading, favorites, admin gifts
+- GRADING: every card variant you own (normal, foil, alt art) has its own grade 0.00-100.00 (stored in hundredths) and one tier S/A/B/C/D/E/F worked out from it (S 95-100, A 90-94.99, B 85-89.99, C 80-84.99, D 75-79.99, E 70-74.99, F under 70). New cards roll a tier by odds (S 5%, A 15, B 25, C 25, D 15, E 10, F 5; nothing graded under 40.00). Spare copies roll too; you keep the best. Cards from before grading get their grade once, then keep it. Tier badge on every binder card.
+- CARD VIEW: tap a card for a full-size card with an info bar: duplicates (always shown, 0 if none), grade + tier, Favorite button, and Normal/Foil/Alt art buttons. Favorite sets which version the binder shows.
+- Binder opens on Owned, rarest first (game and website). Website popup shows the sleeve name; favorites and grades show on the website too.
+- ADMIN: "Trading cards (prizes)" section in the Admin panel + commands `tcgcoins <player> <coins>` and `tcgpack <player> <pack> [count]` (works for offline players). Given packs show as "Free packs" in the Packs tab and open free. Good for Skill of the Week prizes.
+- Wiki: new Grading + Card view sections on the Trading cards page.
+- No new database migration (grades/favorites live in the existing tcg column).
+
+## Build 0.84.0 - Admin Dashboard
+- Website/Android app: staff login (`#/admin`, menu "Admin") with the in-game Admin panel, a Console for any command, a Logs console and a Communications log (all chat/announcements). "?" icon opens a searchable popup of every command and its syntax.
+- How it works: website -> Supabase RPCs -> the game server (polls every 2 s, uploads logs every 3 s). Server checks the real password; tokens are stored hashed; 5 wrong tries lock a name for 10 min.
+- Log files: `03-Game_Servers/proto-server/logs/` - `server-`, `chat-`, `commands-` daily files, 60-day cleanup, `LOG_DIR` to move.
+- Needs: run `migrate_v11_to_v12.sql` in Supabase; game server must run with SUPABASE_URL + SUPABASE_SERVICE_KEY. Go to/Bring/Tele/Spawn are in-game only.
+- Tests: `admin_bridge.test.js` (4), `website_admin_test.py`. NOT tested against a real Supabase project.
+
+## Build 0.85.0 - Cards: selling, favorites, guild cards, website cog
+- Alt art can be bought again and again (x1/x5/x10, same price each); every copy rolls a grade, best is kept; pack reveal shows each roll.
+- Rank (S-F) filter and a Favorites list. "Favorite" now only stars a card; new "Set" button picks the art (normal/foil/alt) the binder shows. Old saves convert automatically.
+- Guild cards: the 4 guild houses use their sign picture; 12 new guild room cards + a set per guild + "All guild rooms".
+- Sell panel: pick spare cards, Sell Single (1 of each) / Sell Bulk (all spares of picked) / Sell All, each with an "Are you sure?" popup. Price = rarity, then foil/alt, then grade (S x2 ... F x0.5).
+- Website/app: ⚙ cog on your own (Account) profile changes sleeve and binder you own, after a password check by the game server (needs `migrate_v12_to_v13.sql`). Binder window taller; close X no longer covers the coins.
+
+## Build 0.86.0 - Story quests: "The Ironvow Eleven"
+- New 5-part quest line told by Brokk (Mining Dwarf), from his lore backstory: eleven lost miners left one iron pin each at a camp stone. Parts: The Pouch That Clinks, Names in the Book, The Long Road, What the Stone Sang, Properly. Easy to hard; reward grows each part; last part also gives a Voidsteel pickaxe.
+- Uses all 12 regions of the Surface map (one camp stone per region; walk to the middle of a land and the stone glows). Also talk steps (Bram, Magnus, Vex, Zephyr), kill steps (basin bandits, barrow wights) and hand-in steps.
+- 2 quest items (Ironvow pin, Singing stone): only from this quest, cannot be dropped, sold, stored or lost on death, cleared when the quest ends. Left out of the card collection.
+- New story engine (`src/story.js`): stages in order, progress saved. Brokk starts part 1 once Tools of the Trade is done. Marla's "!" ignores story quests.
+- Client: NPC talk window (Next/Close), quest list shows each step, gold diamond on the minimap and world map, quest box says which way to walk. Website wiki lists all 5 quests; admin `/quest` handles them.
+- Gaps: not tried with real players or real Supabase; the stone spots are fixed tiles (no 3D glow marker yet); the quest box direction text only refreshes when a step changes.
+
+## Build 0.87.0 - A story line for every NPC
+- The other 13 NPCs (Zephyr, Vex, Elowen, Fergus, Cletus, Poppy, Quill, Bram, Magnus, Pip, Ember, Robin, Tilda) each tell a 4-part story from their lore quest idea: Ninth Door, Iron Key, Leaning Oaks, Three Pots of Gold, Past the Last Buoy, Book of Faces, Blank Cape, Leather Bag, Grey Metal, Forty-Year Stew, Quiet Fire, Unfired Arrow, Patchwork Cloak. Brokk's 5 parts stay. 59 quests in all.
+- Each line has 2 quest items of its own (a stack you collect, and one special item), is easy to hard, uses most of the 12 regions, and ends with a gear reward. Each NPC's line starts after Tools of the Trade, so you can run several lines at once.
+- Characters send you to each other (Elowen -> Magnus -> Cletus -> Zephyr and so on). If two lines wait on the same NPC, each click finishes one step.
+- All text is checked by a test against the easy-reading rules. A test also plays every line start to end.
+- Gaps: the quest list is now long (59 rows); the stone spots are the same 12 tiles for every line; story text is not tried on a real 8-year-old yet; not tested with real Supabase.
+
+## Build 0.88.0 - Quest list grouped by NPC, one map marker per story line
+- Quest panel in the game: one folder per quest giver (done count, a dot when a line is running); Marla's and any running line open by default. Website wiki: quests under a heading per NPC.
+- Minimap and world map: every running story line gets its own diamond, coloured by who gave it (world map shows their first letter), so several lines can run at once.
+- Gaps: the colour for each NPC is picked automatically (two may look alike); markers show the next camp stone only, not talk or hand-in steps.
+
+## Build 0.89.0 - Own colour per NPC, markers for talk and hand-in steps
+- Every story line has a fixed map colour and 1-2 letters (set in `config.json`: `color`, `tag`), 14 colours at least ~100 apart in RGB so no two NPCs look alike; letters turn white on dark colours. The quest list shows the giver's colour dot. A test checks colours and letters are all different.
+- Markers now cover every step type except kills: camp stones show a diamond; talk, hand-in and show steps show a round marker on the NPC. On the surface it points to that guild house's door; inside a house it points to the NPC, the stairs (other floor) or the way out (other house). Zephyr and other outdoor NPCs point to them directly. The quest box text says which way to walk and how far, and refreshes as you move.
+- Gaps: kill steps have no marker (any matching monster counts); markers do not show in the Underworld or Deep Halls; the map-colour choice is not yet used on the website wiki.
+
+## Build 0.90.0 - Kill-step markers, markers in the Underworld, master prompt in every zip
+- Kill steps get a square marker on the nearest place that monster lives (server sends one spot per region or Deep Halls floor; worked out once).
+- Markers now route you from anywhere: surface -> guild house door / Deep Halls stairs / Rune Realm portal; guild room -> NPC, stairs or way out; Deep Halls -> stairs down or up, or the rope out; Rune Realm -> portal back. Shown on the minimap and on both world-map tabs (Surface and Underworld).
+- `Runetism-Master-Prompt.md` (repo root) describes the current game and ships in every zip.
+- Gaps: a kill marker points at a spawn spot, not at a live monster; the quest box direction text is as the crow flies, not along the route.

@@ -11,6 +11,7 @@ with sync_playwright() as p:
     send = lambda o: pg.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
     send({'type': 'admin', 'line': 'give Bender logs 2'}); pg.wait_for_timeout(500)
     pos = pg.evaluate("(() => { const e = window.__osd.players.get(window.__osd.myId); return [Math.round(e.mesh.position.x), Math.round(e.mesh.position.z)] })()")
+    send({'type': 'equip', 'slot': pg.evaluate('window.__osd.me.inv.findIndex(s => s && s.id === "tinderbox")')}); pg.wait_for_timeout(500)  # tools only work while equipped
     send({'type': 'light', 'slot': pg.evaluate("window.__osd.me.inv.findIndex(s => s && s.id === 'logs')")})
     pg.wait_for_function("!!window.__osd.players.get(window.__osd.myId).logMesh", polling=30, timeout=10000)  # the log is down while lighting
     pg.screenshot(path=f'{out}/f1_log.png')

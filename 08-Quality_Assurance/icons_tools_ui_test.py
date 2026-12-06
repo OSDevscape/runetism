@@ -21,10 +21,12 @@ with sync_playwright() as p:
     # tools in hand: stand next to a tree and a fishing spot (bypass walking with admin tele)
     nodes = pg.evaluate("window.__osd.info.nodes"); tree = next(n for n in nodes if n['def'] == 'thorn_tree'); spot = next(n for n in nodes if n['def'] == 'shrimp_spot')
     def hold(): return pg.evaluate("(() => { const e = window.__osd.players.get(window.__osd.myId); return [e.hold ?? null, e.model.userData.parts.holding ?? null, !!e.model.userData.parts.toolG, e.model.userData.parts.weapon.visible]; })()")
+    send({'type': 'equip', 'slot': pg.evaluate('window.__osd.me.inv.findIndex(s => s && s.id === "bronze_hatchet")')}); pg.wait_for_timeout(500)  # tools only work while equipped
     send({'type': 'admin', 'line': f"tele Bender {tree['x']} {tree['y'] + 1}"}); pg.wait_for_timeout(800); send({'type': 'gather', 'id': tree['id']}); pg.wait_for_timeout(2500)
     assert not errs, errs
     h = hold(); print('tree', h); assert h[0] == 'bronze_hatchet' and h[1] == 'bronze_hatchet' and h[2] and not h[3], h; pg.screenshot(path=f'{out}/i2_hatchet.png')
-    send({'type': 'move', 'x': tree['x'] + 3, 'y': tree['y'] + 3}); pg.wait_for_timeout(2500); h = hold(); print('idle', h); assert h[0] is None and h[2] is False and h[3], h
+    send({'type': 'move', 'x': tree['x'] + 3, 'y': tree['y'] + 3}); pg.wait_for_timeout(2500); h = hold(); print('idle', h); assert h[0] == 'bronze_hatchet' and h[2], h  # an equipped tool stays in hand
+    send({'type': 'equip', 'slot': pg.evaluate('window.__osd.me.inv.findIndex(s => s && s.id === "small_net")')}); pg.wait_for_timeout(500)  # tools only work while equipped
     h = None
     for dx, dy in [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)]:   # some neighbours are water; find one we can stand on
         send({'type': 'admin', 'line': f"tele Bender {spot['x'] + dx} {spot['y'] + dy}"}); pg.wait_for_timeout(600); send({'type': 'gather', 'id': spot['id']}); pg.wait_for_timeout(1800)

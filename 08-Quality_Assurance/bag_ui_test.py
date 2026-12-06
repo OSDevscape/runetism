@@ -14,7 +14,7 @@ with sync_playwright() as p:
     n = pg.evaluate('window.__osd.info.npcs.find(x=>x.id==="guildmaster")'); cmd(f'tele Bender {n["x"]} {n["y"]+1}')
     send({'type': 'npc', 'id': 'guildmaster'}); pg.wait_for_selector('#guildBody [data-gt="bags"]', timeout=8000)
     pg.evaluate("document.querySelector('#guildBody [data-gt=\"bags\"]').click()"); pg.wait_for_timeout(400); pg.screenshot(path=f'{out}/b1_guild.png')
-    assert pg.evaluate("document.querySelector('#guildBody [data-sa=\"bag:log_bag\"]').disabled"), 'too poor to buy'
+    assert pg.locator('#guildBody [data-item="log_bag"]').count() == 1, 'bag for sale as a tile'
     pg.evaluate("() => { window.__osd.guild = null; for (const id of ['guildModal','npcModal','guideModal']) document.getElementById(id).style.display = 'none'; }"); cmd('give Bender log_bag'); cmd('give Bender logs 6'); cmd('give Bender oak_logs 3')
     i = pg.evaluate('window.__osd.me.inv.findIndex(s => s && s.id === "log_bag")'); pg.click(f'#ig .slot[data-slot="{i}"]'); pg.wait_for_selector('#bagModal .slot', timeout=6000)
     pg.screenshot(path=f'{out}/b2_open.png')

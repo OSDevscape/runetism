@@ -33,7 +33,7 @@ registerPlugin({
     },
   },
 });
-const LK = { names: [], res: null };
+const LK = { names: [], res: null, tab: 'ach', open: {} };
 function paintNames(api) {
   const el = document.querySelector('.pplug[data-plugin="lookup"] .lknames'); if (!el) return;
   const esc = api.host.esc; const names = (LK.names = LK.names || []);
@@ -53,13 +53,19 @@ function paintResult(el, api) {
   const gst = gd ? ['daily', 'weekly', 'monthly'].map((k) => { const x = gd.stats[k] || { done: 0, streak: 0 }; return `<div class="lkm"><span>${k[0].toUpperCase() + k.slice(1)} jobs</span><b>${x.done}</b><small>streak ${x.streak}</small><small></small></div>`; }).join('') : '';
   const guildBox = rk ? `<div class="lkrank"><img src="${rankIcon(rk.n)}" width="44" height="44" alt=""><div><b>${esc(rk.title)}</b><div><small>Rank ${rk.n} · ${esc(tn)} tier · Fame ${fmt(gd.xp)}</small></div></div></div>` : '';
   const q = p.quests.total ? `${p.quests.done} / ${p.quests.total}` : 'No quests in the game yet';
+  const allPets = [...(api.S.info.pets || []), ...(api.S.info.monsterPets || [])], petIds = p.pets || [];
+  const qs = p.quests.list || [], qbody = `<div class="pmute">Quests ${p.quests.done} / ${p.quests.total}${p.quests.points != null ? ' · ' + p.quests.points + ' Quest points' : ''}</div>` + (qs.length ? qs.map((x) => `<div class="lkm"><span>${esc(x.name)}</span><b>${x.state === 2 ? '✔' : '✗'}</b><small>${x.state === 2 ? 'Complete' : x.state === 1 ? 'In progress' : 'Not started'}</small><small></small></div>`).join('') : '<div class="pmute">No quests in the game yet.</div>');
+  const abody = `<div class="lkm"><span>Name</span><b>${esc(p.name)}</b><small></small><small></small></div><div class="lkm"><span>Playing since</span><b>${since}</b><small></small><small></small></div><div class="lkm"><span>Time played</span><b>${hrs < 1 ? Math.round(p.playMs / 60000) + ' min' : hrs.toFixed(1) + ' h'}</b><small></small><small></small></div><div class="lkm"><span>Sessions</span><b>${p.sessions || 1}</b><small></small><small></small></div><div class="lkm"><span>Total level</span><b>${p.totalLevel}</b><small></small><small></small></div><div class="lkm"><span>Total XP</span><b>${fmt(p.totalXp)}</b><small></small><small></small></div><div class="lkm"><span>Monsters discovered</span><b>${p.monsters.length}</b><small></small><small></small></div>`;
   box.innerHTML = `<div class="card"><div class="lkhead"><img class="avatar" src="${av}" alt=""><div><b class="nm">${esc(p.name)}</b>${rk ? `<div class="lkrk"><img src="${rankIcon(rk.n)}" width="20" height="20" alt=""> <b>${esc(rk.title)}</b> <small>${esc(tn)}</small></div>` : ''}<div><span class="st ${p.online ? 'on' : ''}">${p.online ? 'Online' : 'Offline'}</span>${!p.online && p.lastSeen ? `<small> seen ${ago(Date.now() - p.lastSeen)}</small>` : ''}</div></div></div>
     <div class="lkstats"><div><small>Combat level</small><b>${p.combat}</b></div><div><small>Total level</small><b>${p.totalLevel}</b></div><div><small>Total XP</small><b>${fmt(p.totalXp)}</b></div></div>
-    <div class="lkmore"><div><small>Slayer tasks done</small> <b>${p.slayer.done}</b> <small>streak</small> <b>${p.slayer.streak}</b></div><div><small>Quests</small> <b>${q}</b></div><div><small>Bones buried</small> <b>${p.bonesBuried || 0}</b></div><div><small>Playing since</small> <b>${since}</b> <small>time played</small> <b>${hrs < 1 ? Math.round(p.playMs / 60000) + ' min' : hrs.toFixed(1) + ' h'}</b> <small>sessions</small> <b>${p.sessions}</b></div><div><small>Guild</small> <b>${p.guild ? esc(p.guild.name) : 'None (guilds are not in the game yet)'}</b></div></div>
-    ${rk ? `<details open><summary>Adventurers' Guild</summary>${guildBox}<div class="lkm head"><span></span><b>Done</b><small>Streak</small><small></small></div>${gst}</details>` : ''}
-    <details open><summary>Skills</summary><div class="lksk head"><span></span><b>Lvl</b><small>XP</small></div>${sk}</details>
+    <div class="lkmore"><div><small>Slayer tasks done</small> <b>${p.slayer.done}</b> <small>streak</small> <b>${p.slayer.streak}</b></div><div><small>Quests</small> <b>${q}</b></div><div><small>Bones buried</small> <b>${p.bonesBuried || 0}</b></div><div><small>Playing since</small> <b>${since}</b> <small>time played</small> <b>${hrs < 1 ? Math.round(p.playMs / 60000) + ' min' : hrs.toFixed(1) + ' h'}</b> <small>sessions</small> <b>${p.sessions}</b></div><div><small>Guild</small> <b>${p.guild && p.guild.name ? esc(p.guild.name) : 'None (guilds are not in the game yet)'}</b></div></div>
+    <details><summary>Skills</summary><div class="lksk head"><span></span><b>Lvl</b><small>XP</small></div>${sk}</details>
+    ${rk ? `<details><summary>Adventurers' Guild</summary>${guildBox}<div class="lkm head"><span></span><b>Done</b><small>Streak</small><small></small></div>${gst}</details>` : ''}
+    <details><summary>Pets (${petIds.length} / ${allPets.length})</summary>${petIds.length ? petIds.map((id) => `<div class="lkm"><span>${esc((allPets.find((d) => d.id === id) || { name: id }).name)}</span><b></b><small></small><small></small></div>`).join('') : '<div class="pmute">No pets yet.</div>'}</details>
     <details><summary>Monsters (${p.monsters.length})</summary><div class="lkm head"><span></span><b>Kills</b><small>Best</small><small>Last</small></div>${mon || '<div class="pmute">No kills yet.</div>'}</details>
-    <details><summary>Achievements ${p.achievements.done} / ${p.achievements.total}</summary><ul class="lkach">${ach}</ul></details></div>`;
+    <details><summary>Accomplishments</summary><div class="jt lktabs"><button data-lt="ach" class="${LK.tab === 'ach' ? 'on' : ''}">Achievements</button><button data-lt="quests" class="${LK.tab === 'quests' ? 'on' : ''}">Quests</button><button data-lt="acct" class="${LK.tab === 'acct' ? 'on' : ''}">Account</button></div>${LK.tab === 'quests' ? qbody : LK.tab === 'acct' ? abody : `<div class="pmute">Achievements ${p.achievements.done} / ${p.achievements.total}</div><ul class="lkach">${ach}</ul>`}</details></div>`;
+  box.querySelectorAll('details').forEach((d) => { const k = d.querySelector('summary').textContent.replace(/[ (].*$/, ''); if (LK.open[k]) d.open = true; d.ontoggle = () => { LK.open[k] = d.open; }; });
+  box.querySelectorAll('[data-lt]').forEach((b) => (b.onclick = () => { LK.tab = b.dataset.lt; paintResult(el, api); }));
 }
 
 // ---------------------------------------------------------------------------------------------------- Loot Tracker
@@ -96,7 +102,7 @@ const pinToggle = (id, api) => { PIN.has(id) ? PIN.delete(id) : PIN.add(id); api
 function pinBox(id, api) { // the same box design as the Infoboxes "current skill" box, kept on screen for one skill
   const nm = ((api.S.info.defs.skills[id] || {}).name) || id;
   return { id: 'sk_' + id, label: nm + ' box', show: () => PIN.has(id), render(el, api) {
-    el.title = 'Right-click to remove from the screen'; el.oncontextmenu = (e) => { e.preventDefault(); showMenu(e.clientX, e.clientY, [['Remove from screen', () => pinToggle(id, api)]]); };
+    el.title = 'Hold Alt and right-click to remove from the screen'; el.oncontextmenu = (e) => { e.preventDefault(); showMenu(e.clientX, e.clientY, [['Remove from screen', () => pinToggle(id, api)]]); };
     const h = skillHtml(api, id, ALL_ON); if (el._h !== h) { el._h = h; el.innerHTML = h; }
   } };
 }

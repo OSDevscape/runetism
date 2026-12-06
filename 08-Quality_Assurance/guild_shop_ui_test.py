@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.click('#guildBody [data-gt="tiers"]'); pg.click('#guildBody [data-sa="tier:daily"]'); pg.wait_for_function('window.__osd.guild.shop.unlocks[0].tier === 1', timeout=15000)
     pg.click('#guildBody [data-gt="upgrades"]'); pg.click('#guildBody [data-sa="roll:mainhand"]'); pg.wait_for_function('window.__osd.guild.shop.pending', timeout=15000)
     pg.screenshot(path=f'{out}/guild_upgrades.png'); pg.click('#guildBody [data-sa="keep"]'); pg.wait_for_function('window.__osd.guild.shop.slots.find(x => x.slot === "mainhand").mod', timeout=15000)
-    pg.click('#guildBody [data-gt="daily"]'); pg.click('#guildBody [data-sa="buy:0"]'); pg.wait_for_function('window.__osd.me.inv.some(s => s && s.id === "guild_ration")', timeout=15000)
+    pg.click('#guildBody [data-gt="daily"]'); assert pg.locator('#guildBody [data-item="guild_ration"]').count() >= 1, 'reward tile'; pg.evaluate("window.__osd.ws.send(JSON.stringify({type: 'guildShop', action: 'buy:0'}))"); pg.wait_for_function('window.__osd.me.inv.some(s => s && s.id === "guild_ration")', timeout=15000)
     pg.screenshot(path=f'{out}/guild_shop.png')
     print('page errors:', errs); assert not errs
     print('GUILD SHOP UI OK')

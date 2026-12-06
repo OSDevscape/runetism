@@ -11,12 +11,13 @@ with sync_playwright() as p:
     pg.evaluate("() => { const c = document.getElementById('creator'); if (c && getComputedStyle(c).display !== 'none') document.getElementById('cOk').click(); }")
     send = lambda o: pg.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
     cmd = lambda l: (send({'type': 'admin', 'line': l}), pg.wait_for_timeout(450))
+    cmd('quest Bender done')  # shops stay shut until Friendly Faces is finished
     n = pg.evaluate('window.__osd.info.npcs.find(x=>x.id==="woodcutter")'); cmd(f'tele Bender {n["x"]} {n["y"]+1}')
     cmd('give Bender gold 50000'); cmd('setxp Bender woodcutting 1000000')
-    send({'type': 'npc', 'id': 'woodcutter'}); pg.wait_for_selector('#npcBody [data-buy="lumberjack_boots"]', timeout=6000)
+    send({'type': 'npc', 'id': 'woodcutter'}); pg.wait_for_selector('#npcBody [data-item="lumberjack_boots"]', timeout=6000)
     pg.screenshot(path=f'{out}/o1_shop.png')
     for suf in ['boots','legs','body','gauntlets','helm']:
-        pg.evaluate('id => document.querySelector(`#npcBody [data-buy="${id}"]`).click()', 'lumberjack_' + suf); pg.wait_for_timeout(500)
+        send({'type': 'npcBuy', 'npc': 'woodcutter', 'item': 'lumberjack_' + suf, 'qty': 1}); pg.wait_for_timeout(500)
     pg.keyboard.press('Escape')
     for suf in ['boots','legs','body','gauntlets','helm']:
         i = pg.evaluate('id => window.__osd.me.inv.findIndex(x => x && x.id === id)', 'lumberjack_' + suf); assert i >= 0, suf

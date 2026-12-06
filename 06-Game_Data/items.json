@@ -478,6 +478,13 @@
   "examine": "Smoky and filling."
  },
  {
+  "id": "ash",
+  "name": "Ash",
+  "value": 1,
+  "stack": true,
+  "examine": "What a log leaves behind."
+ },
+ {
   "id": "burnt_food",
   "name": "Burnt food",
   "value": 1,
@@ -1031,7 +1038,7 @@
  {
   "id": "staff_air",
   "name": "Gale staff",
-  "value": 80,
+  "value": 240,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 1,
@@ -1046,7 +1053,7 @@
  {
   "id": "staff_water",
   "name": "Tide staff",
-  "value": 80,
+  "value": 240,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 1,
@@ -1061,7 +1068,7 @@
  {
   "id": "staff_earth",
   "name": "Stone staff",
-  "value": 80,
+  "value": 240,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 1,
@@ -1076,7 +1083,7 @@
  {
   "id": "staff_fire",
   "name": "Ember staff",
-  "value": 80,
+  "value": 240,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 1,
@@ -3316,7 +3323,7 @@
  {
   "id": "battlestaff_air",
   "name": "Battle air staff",
-  "value": 440,
+  "value": 1320,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 20,
@@ -3331,7 +3338,7 @@
  {
   "id": "battlestaff_water",
   "name": "Battle water staff",
-  "value": 440,
+  "value": 1320,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 20,
@@ -3346,7 +3353,7 @@
  {
   "id": "battlestaff_earth",
   "name": "Battle earth staff",
-  "value": 440,
+  "value": 1320,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 20,
@@ -3361,7 +3368,7 @@
  {
   "id": "battlestaff_fire",
   "name": "Battle fire staff",
-  "value": 440,
+  "value": 1320,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 20,
@@ -3376,7 +3383,7 @@
  {
   "id": "archstaff_air",
   "name": "Arch air staff",
-  "value": 890,
+  "value": 2670,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 45,
@@ -3391,7 +3398,7 @@
  {
   "id": "archstaff_water",
   "name": "Arch water staff",
-  "value": 890,
+  "value": 2670,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 45,
@@ -3406,7 +3413,7 @@
  {
   "id": "archstaff_earth",
   "name": "Arch earth staff",
-  "value": 890,
+  "value": 2670,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 45,
@@ -3421,7 +3428,7 @@
  {
   "id": "archstaff_fire",
   "name": "Arch fire staff",
-  "value": 890,
+  "value": 2670,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 45,
@@ -3436,7 +3443,7 @@
  {
   "id": "stormstaff_air",
   "name": "Storm air staff",
-  "value": 1340,
+  "value": 4020,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 70,
@@ -3451,7 +3458,7 @@
  {
   "id": "stormstaff_water",
   "name": "Storm water staff",
-  "value": 1340,
+  "value": 4020,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 70,
@@ -3466,7 +3473,7 @@
  {
   "id": "stormstaff_earth",
   "name": "Storm earth staff",
-  "value": 1340,
+  "value": 4020,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 70,
@@ -3481,7 +3488,7 @@
  {
   "id": "stormstaff_fire",
   "name": "Storm fire staff",
-  "value": 1340,
+  "value": 4020,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 70,
@@ -3496,7 +3503,7 @@
  {
   "id": "starstaff_air",
   "name": "Star air staff",
-  "value": 1700,
+  "value": 5100,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 90,
@@ -3511,7 +3518,7 @@
  {
   "id": "starstaff_water",
   "name": "Star water staff",
-  "value": 1700,
+  "value": 5100,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 90,
@@ -3526,7 +3533,7 @@
  {
   "id": "starstaff_earth",
   "name": "Star earth staff",
-  "value": 1700,
+  "value": 5100,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 90,
@@ -3541,7 +3548,7 @@
  {
   "id": "starstaff_fire",
   "name": "Star fire staff",
-  "value": 1700,
+  "value": 5100,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 90,
@@ -3556,7 +3563,7 @@
  {
   "id": "staff_mist",
   "name": "Mist staff",
-  "value": 560,
+  "value": 1680,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 20,
@@ -3571,7 +3578,7 @@
  {
   "id": "staff_dust",
   "name": "Dust staff",
-  "value": 810,
+  "value": 2430,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 30,
@@ -3586,7 +3593,7 @@
  {
   "id": "staff_mud",
   "name": "Mud staff",
-  "value": 1060,
+  "value": 3180,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 40,
@@ -3601,7 +3608,7 @@
  {
   "id": "staff_smoke",
   "name": "Smoke staff",
-  "value": 1310,
+  "value": 3930,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 50,
@@ -3616,7 +3623,7 @@
  {
   "id": "staff_steam",
   "name": "Steam staff",
-  "value": 1560,
+  "value": 4680,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 60,
@@ -3631,7 +3638,7 @@
  {
   "id": "staff_lava",
   "name": "Lava staff",
-  "value": 1810,
+  "value": 5430,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 70,
@@ -5413,7 +5420,7 @@
  {
   "id": "staff_chaos",
   "name": "Chaos staff",
-  "value": 1450,
+  "value": 4350,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 46,
@@ -5428,7 +5435,7 @@
  {
   "id": "staff_wrath",
   "name": "Wrath staff",
-  "value": 2100,
+  "value": 6300,
   "slot": "mainhand",
   "reqSkill": "magic",
   "reqLevel": 76,
@@ -6409,5 +6416,813 @@
   "value": 1500,
   "ebag": 28,
   "examine": "Holds 28 rune essence. You can only own one essence bag."
+ },
+ {
+  "id": "ranger_hide",
+  "name": "Ranger hide",
+  "value": 60,
+  "stack": true,
+  "examine": "Tough, supple hide. A fletcher can sew it into a quiver."
+ },
+ {
+  "id": "quiver_1",
+  "name": "Scout quiver",
+  "value": 150,
+  "slot": "ammo",
+  "quiver": 25,
+  "examine": "Catches 25 of every 100 arrows you shoot and puts them back in your pack. You can only own one quiver."
+ },
+ {
+  "id": "quiver_2",
+  "name": "Ranger quiver",
+  "value": 420,
+  "slot": "ammo",
+  "quiver": 40,
+  "examine": "Catches 40 of every 100 arrows you shoot and puts them back in your pack. You can only own one quiver."
+ },
+ {
+  "id": "quiver_3",
+  "name": "Master quiver",
+  "value": 1100,
+  "slot": "ammo",
+  "quiver": 60,
+  "examine": "Catches 60 of every 100 arrows you shoot and puts them back in your pack. You can only own one quiver."
+ },
+ {
+  "id": "bait_worm",
+  "name": "Worm bait",
+  "value": 3,
+  "stack": true,
+  "ammo": "bait",
+  "bait": {
+   "double": 1.0,
+   "next": 0.2
+  },
+  "reqSkill": "fishing",
+  "reqLevel": 2,
+  "examine": "A wiggly worm. Fish like it."
+ },
+ {
+  "id": "bait_cricket",
+  "name": "Cricket bait",
+  "value": 8,
+  "stack": true,
+  "ammo": "bait",
+  "bait": {
+   "double": 2.0,
+   "next": 0.3
+  },
+  "reqSkill": "fishing",
+  "reqLevel": 15,
+  "examine": "A chirpy little cricket on a hook."
+ },
+ {
+  "id": "bait_minnow",
+  "name": "Minnow bait",
+  "value": 20,
+  "stack": true,
+  "ammo": "bait",
+  "bait": {
+   "double": 3.0,
+   "next": 0.4
+  },
+  "reqSkill": "fishing",
+  "reqLevel": 30,
+  "examine": "A small live fish to tempt big ones."
+ },
+ {
+  "id": "bait_squid",
+  "name": "Squid bait",
+  "value": 45,
+  "stack": true,
+  "ammo": "bait",
+  "bait": {
+   "double": 4.0,
+   "next": 0.5
+  },
+  "reqSkill": "fishing",
+  "reqLevel": 50,
+  "examine": "Squid pieces. Strong smell!"
+ },
+ {
+  "id": "bait_glow",
+  "name": "Glow bait",
+  "value": 100,
+  "stack": true,
+  "ammo": "bait",
+  "bait": {
+   "double": 5.0,
+   "next": 0.7
+  },
+  "reqSkill": "fishing",
+  "reqLevel": 75,
+  "examine": "A glowing lure. Deep fish love it."
+ },
+ {
+  "id": "sand",
+  "name": "Sand",
+  "value": 2,
+  "stack": true,
+  "examine": "Soft yellow sand. Melt it in a furnace."
+ },
+ {
+  "id": "molten_glass",
+  "name": "Molten glass",
+  "value": 6,
+  "stack": true,
+  "examine": "Hot, glowing glass. Shape it into an orb."
+ },
+ {
+  "id": "staffpole_1",
+  "name": "Rough staff pole",
+  "value": 10,
+  "examine": "A staff pole, tier 1. Made from Thornwood or Greyoak logs.",
+  "staffTier": 1
+ },
+ {
+  "id": "orb_u_1",
+  "name": "Clear glass orb",
+  "value": 20,
+  "examine": "An empty orb, tier 1. Cast a Charge spell on it.",
+  "orbTier": 1,
+  "reqSkill": "magic",
+  "reqLevel": 1
+ },
+ {
+  "id": "orb_air_1",
+  "name": "Air orb 1",
+  "value": 60,
+  "examine": "A glowing air orb, tier 1. Fits a tier 1 staff pole.",
+  "poweredOrb": {
+   "element": "air",
+   "tier": 1
+  }
+ },
+ {
+  "id": "orb_water_1",
+  "name": "Water orb 1",
+  "value": 60,
+  "examine": "A glowing water orb, tier 1. Fits a tier 1 staff pole.",
+  "poweredOrb": {
+   "element": "water",
+   "tier": 1
+  }
+ },
+ {
+  "id": "orb_earth_1",
+  "name": "Earth orb 1",
+  "value": 60,
+  "examine": "A glowing earth orb, tier 1. Fits a tier 1 staff pole.",
+  "poweredOrb": {
+   "element": "earth",
+   "tier": 1
+  }
+ },
+ {
+  "id": "orb_fire_1",
+  "name": "Fire orb 1",
+  "value": 60,
+  "examine": "A glowing fire orb, tier 1. Fits a tier 1 staff pole.",
+  "poweredOrb": {
+   "element": "fire",
+   "tier": 1
+  }
+ },
+ {
+  "id": "staffpole_2",
+  "name": "Strong staff pole",
+  "value": 60,
+  "examine": "A staff pole, tier 2. Made from Bogwillow logs.",
+  "staffTier": 2
+ },
+ {
+  "id": "orb_u_2",
+  "name": "Bright glass orb",
+  "value": 90,
+  "examine": "An empty orb, tier 2. Cast a Charge spell on it.",
+  "orbTier": 2,
+  "reqSkill": "magic",
+  "reqLevel": 20
+ },
+ {
+  "id": "orb_air_2",
+  "name": "Air orb 2",
+  "value": 240,
+  "examine": "A glowing air orb, tier 2. Fits a tier 2 staff pole.",
+  "poweredOrb": {
+   "element": "air",
+   "tier": 2
+  }
+ },
+ {
+  "id": "orb_water_2",
+  "name": "Water orb 2",
+  "value": 240,
+  "examine": "A glowing water orb, tier 2. Fits a tier 2 staff pole.",
+  "poweredOrb": {
+   "element": "water",
+   "tier": 2
+  }
+ },
+ {
+  "id": "orb_earth_2",
+  "name": "Earth orb 2",
+  "value": 240,
+  "examine": "A glowing earth orb, tier 2. Fits a tier 2 staff pole.",
+  "poweredOrb": {
+   "element": "earth",
+   "tier": 2
+  }
+ },
+ {
+  "id": "orb_fire_2",
+  "name": "Fire orb 2",
+  "value": 240,
+  "examine": "A glowing fire orb, tier 2. Fits a tier 2 staff pole.",
+  "poweredOrb": {
+   "element": "fire",
+   "tier": 2
+  }
+ },
+ {
+  "id": "staffpole_3",
+  "name": "Sturdy staff pole",
+  "value": 140,
+  "examine": "A staff pole, tier 3. Made from Emberbark or Gloomyew logs.",
+  "staffTier": 3
+ },
+ {
+  "id": "orb_u_3",
+  "name": "Shiny glass orb",
+  "value": 200,
+  "examine": "An empty orb, tier 3. Cast a Charge spell on it.",
+  "orbTier": 3,
+  "reqSkill": "magic",
+  "reqLevel": 45
+ },
+ {
+  "id": "orb_air_3",
+  "name": "Air orb 3",
+  "value": 520,
+  "examine": "A glowing air orb, tier 3. Fits a tier 3 staff pole.",
+  "poweredOrb": {
+   "element": "air",
+   "tier": 3
+  }
+ },
+ {
+  "id": "orb_water_3",
+  "name": "Water orb 3",
+  "value": 520,
+  "examine": "A glowing water orb, tier 3. Fits a tier 3 staff pole.",
+  "poweredOrb": {
+   "element": "water",
+   "tier": 3
+  }
+ },
+ {
+  "id": "orb_earth_3",
+  "name": "Earth orb 3",
+  "value": 520,
+  "examine": "A glowing earth orb, tier 3. Fits a tier 3 staff pole.",
+  "poweredOrb": {
+   "element": "earth",
+   "tier": 3
+  }
+ },
+ {
+  "id": "orb_fire_3",
+  "name": "Fire orb 3",
+  "value": 520,
+  "examine": "A glowing fire orb, tier 3. Fits a tier 3 staff pole.",
+  "poweredOrb": {
+   "element": "fire",
+   "tier": 3
+  }
+ },
+ {
+  "id": "staffpole_4",
+  "name": "Fine staff pole",
+  "value": 260,
+  "examine": "A staff pole, tier 4. Made from Starelm logs.",
+  "staffTier": 4
+ },
+ {
+  "id": "orb_u_4",
+  "name": "Gleaming glass orb",
+  "value": 360,
+  "examine": "An empty orb, tier 4. Cast a Charge spell on it.",
+  "orbTier": 4,
+  "reqSkill": "magic",
+  "reqLevel": 70
+ },
+ {
+  "id": "orb_air_4",
+  "name": "Air orb 4",
+  "value": 900,
+  "examine": "A glowing air orb, tier 4. Fits a tier 4 staff pole.",
+  "poweredOrb": {
+   "element": "air",
+   "tier": 4
+  }
+ },
+ {
+  "id": "orb_water_4",
+  "name": "Water orb 4",
+  "value": 900,
+  "examine": "A glowing water orb, tier 4. Fits a tier 4 staff pole.",
+  "poweredOrb": {
+   "element": "water",
+   "tier": 4
+  }
+ },
+ {
+  "id": "orb_earth_4",
+  "name": "Earth orb 4",
+  "value": 900,
+  "examine": "A glowing earth orb, tier 4. Fits a tier 4 staff pole.",
+  "poweredOrb": {
+   "element": "earth",
+   "tier": 4
+  }
+ },
+ {
+  "id": "orb_fire_4",
+  "name": "Fire orb 4",
+  "value": 900,
+  "examine": "A glowing fire orb, tier 4. Fits a tier 4 staff pole.",
+  "poweredOrb": {
+   "element": "fire",
+   "tier": 4
+  }
+ },
+ {
+  "id": "staffpole_5",
+  "name": "Grand staff pole",
+  "value": 420,
+  "examine": "A staff pole, tier 5. Made from Dawnbirch logs.",
+  "staffTier": 5
+ },
+ {
+  "id": "orb_u_5",
+  "name": "Radiant glass orb",
+  "value": 560,
+  "examine": "An empty orb, tier 5. Cast a Charge spell on it.",
+  "orbTier": 5,
+  "reqSkill": "magic",
+  "reqLevel": 90
+ },
+ {
+  "id": "orb_air_5",
+  "name": "Air orb 5",
+  "value": 1400,
+  "examine": "A glowing air orb, tier 5. Fits a tier 5 staff pole.",
+  "poweredOrb": {
+   "element": "air",
+   "tier": 5
+  }
+ },
+ {
+  "id": "orb_water_5",
+  "name": "Water orb 5",
+  "value": 1400,
+  "examine": "A glowing water orb, tier 5. Fits a tier 5 staff pole.",
+  "poweredOrb": {
+   "element": "water",
+   "tier": 5
+  }
+ },
+ {
+  "id": "orb_earth_5",
+  "name": "Earth orb 5",
+  "value": 1400,
+  "examine": "A glowing earth orb, tier 5. Fits a tier 5 staff pole.",
+  "poweredOrb": {
+   "element": "earth",
+   "tier": 5
+  }
+ },
+ {
+  "id": "orb_fire_5",
+  "name": "Fire orb 5",
+  "value": 1400,
+  "examine": "A glowing fire orb, tier 5. Fits a tier 5 staff pole.",
+  "poweredOrb": {
+   "element": "fire",
+   "tier": 5
+  }
+ },
+ {
+  "id": "pond_strider_bones",
+  "name": "Pond Strider bones",
+  "value": 2,
+  "examine": "Left behind by a Pond Strider.",
+  "bury": 3.6
+ },
+ {
+  "id": "burrow_hare_bones",
+  "name": "Burrow Hare bones",
+  "value": 22,
+  "examine": "Left behind by a Burrow Hare.",
+  "bury": 62.5
+ },
+ {
+  "id": "grub_swarm_bones",
+  "name": "Grub Swarm bones",
+  "value": 30,
+  "examine": "Left behind by a Grub Swarm.",
+  "bury": 67.5
+ },
+ {
+  "id": "fern_imp_bones",
+  "name": "Fern Imp bones",
+  "value": 24,
+  "examine": "Left behind by a Fern Imp.",
+  "bury": 76.66
+ },
+ {
+  "id": "sand_creeper_bones",
+  "name": "Sand Creeper bones",
+  "value": 36,
+  "examine": "Left behind by a Sand Creeper.",
+  "bury": 86.66
+ },
+ {
+  "id": "chalk_brute_bones",
+  "name": "Chalk Brute bones",
+  "value": 29,
+  "examine": "Left behind by a Chalk Brute.",
+  "bury": 99.8
+ },
+ {
+  "id": "hedge_wraith_bones",
+  "name": "Hedge Wraith bones",
+  "value": 22,
+  "examine": "Left behind by a Hedge Wraith.",
+  "bury": 114.5
+ },
+ {
+  "id": "mire_moth_bones",
+  "name": "Mire Moth bones",
+  "value": 22,
+  "examine": "Left behind by a Mire Moth.",
+  "bury": 124.3
+ },
+ {
+  "id": "ridge_hunter_bones",
+  "name": "Ridge Hunter bones",
+  "value": 24,
+  "examine": "Left behind by a Ridge Hunter.",
+  "bury": 134.1
+ },
+ {
+  "id": "fog_specter_bones",
+  "name": "Fog Specter bones",
+  "value": 24,
+  "examine": "Left behind by a Fog Specter.",
+  "bury": 143.9
+ },
+ {
+  "id": "cave_howler_bones",
+  "name": "Cave Howler bones",
+  "value": 24,
+  "examine": "Left behind by a Cave Howler.",
+  "bury": 153.7
+ },
+ {
+  "id": "tin_golem_bones",
+  "name": "Tin Golem bones",
+  "value": 26,
+  "examine": "Left behind by a Tin Golem.",
+  "bury": 163.5
+ },
+ {
+  "id": "briar_ghoul_bones",
+  "name": "Briar Ghoul bones",
+  "value": 26,
+  "examine": "Left behind by a Briar Ghoul.",
+  "bury": 173.3
+ },
+ {
+  "id": "swamp_wyrm_bones",
+  "name": "Swamp Wyrm bones",
+  "value": 26,
+  "examine": "Left behind by a Swamp Wyrm.",
+  "bury": 183.1
+ },
+ {
+  "id": "bog_stalker_bones",
+  "name": "Bog Stalker bones",
+  "value": 28,
+  "examine": "Left behind by a Bog Stalker.",
+  "bury": 192.9
+ },
+ {
+  "id": "lava_mimic_bones",
+  "name": "Lava Mimic bones",
+  "value": 28,
+  "examine": "Left behind by a Lava Mimic.",
+  "bury": 195.35
+ },
+ {
+  "id": "frost_troll_bones",
+  "name": "Frost Troll bones",
+  "value": 28,
+  "examine": "Left behind by a Frost Troll.",
+  "bury": 202.7
+ },
+ {
+  "id": "gloom_phantom_bones",
+  "name": "Gloom Phantom bones",
+  "value": 28,
+  "examine": "Left behind by a Gloom Phantom.",
+  "bury": 212.5
+ },
+ {
+  "id": "dune_wyrm_bones",
+  "name": "Dune Wyrm bones",
+  "value": 30,
+  "examine": "Left behind by a Dune Wyrm.",
+  "bury": 222.3
+ },
+ {
+  "id": "storm_moth_bones",
+  "name": "Storm Moth bones",
+  "value": 30,
+  "examine": "Left behind by a Storm Moth.",
+  "bury": 232.1
+ },
+ {
+  "id": "grave_revenant_bones",
+  "name": "Grave Revenant bones",
+  "value": 30,
+  "examine": "Left behind by a Grave Revenant.",
+  "bury": 241.9
+ },
+ {
+  "id": "tide_reaver_bones",
+  "name": "Tide Reaver bones",
+  "value": 32,
+  "examine": "Left behind by a Tide Reaver.",
+  "bury": 251.7
+ },
+ {
+  "id": "cinder_brute_bones",
+  "name": "Cinder Brute bones",
+  "value": 32,
+  "examine": "Left behind by a Cinder Brute.",
+  "bury": 261.5
+ },
+ {
+  "id": "bone_howler_bones",
+  "name": "Bone Howler bones",
+  "value": 32,
+  "examine": "Left behind by a Bone Howler.",
+  "bury": 271.3
+ },
+ {
+  "id": "void_wisp_bones",
+  "name": "Void Wisp bones",
+  "value": 34,
+  "examine": "Left behind by a Void Wisp.",
+  "bury": 281.1
+ },
+ {
+  "id": "crystal_wyrm_bones",
+  "name": "Crystal Wyrm bones",
+  "value": 34,
+  "examine": "Left behind by a Crystal Wyrm.",
+  "bury": 290.9
+ },
+ {
+  "id": "night_hunter_bones",
+  "name": "Night Hunter bones",
+  "value": 34,
+  "examine": "Left behind by a Night Hunter.",
+  "bury": 300.7
+ },
+ {
+  "id": "doom_gaunt_bones",
+  "name": "Doom Gaunt bones",
+  "value": 36,
+  "examine": "Left behind by a Doom Gaunt.",
+  "bury": 310.5
+ },
+ {
+  "id": "eclipse_seraph_bones",
+  "name": "Eclipse Seraph bones",
+  "value": 36,
+  "examine": "Left behind by a Eclipse Seraph.",
+  "bury": 325.2
+ },
+ {
+  "id": "ironvow_pin",
+  "name": "Ironvow pin",
+  "value": 0,
+  "stack": true,
+  "quest": true,
+  "examine": "Quest item. A small iron pin from a lost miner's camp."
+ },
+ {
+  "id": "singing_stone",
+  "name": "Singing stone",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A grey stone that hums a low song."
+ },
+ {
+  "id": "oak_mark",
+  "name": "Oak mark",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A bark disc carved with a tree count.",
+  "stack": true
+ },
+ {
+  "id": "heartwood_seed",
+  "name": "Heartwood seed",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A warm seed that leans like the old oaks."
+ },
+ {
+  "id": "lantern_shard",
+  "name": "Lantern shard",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A shard of glass from a broken lantern.",
+  "stack": true
+ },
+ {
+  "id": "iron_key_old",
+  "name": "Old iron key",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A cold key. Vex lost it long ago."
+ },
+ {
+  "id": "gold_clover",
+  "name": "Gold clover",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A four-leaf clover with a gold edge.",
+  "stack": true
+ },
+ {
+  "id": "founders_deed",
+  "name": "Founders deed",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A torn deed. It needs three witnesses."
+ },
+ {
+  "id": "buoy_rope",
+  "name": "Buoy rope",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A salt-stiff rope from an old buoy.",
+  "stack": true
+ },
+ {
+  "id": "shaft_lantern",
+  "name": "Shaft lantern",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A lantern for a dark shaft under the sea."
+ },
+ {
+  "id": "face_page",
+  "name": "Face page",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A torn page from the Book of Faces.",
+  "stack": true
+ },
+ {
+  "id": "mirror_shard",
+  "name": "Mirror shard",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A shard of mirror that shows a face you once knew."
+ },
+ {
+  "id": "cape_thread",
+  "name": "Cape thread",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A silver thread that never frays.",
+  "stack": true
+ },
+ {
+  "id": "blank_cape",
+  "name": "Blank cape",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A cape with no skill. It warms near a Warden."
+ },
+ {
+  "id": "job_slip",
+  "name": "Job slip",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A job slip in an unknown hand.",
+  "stack": true
+ },
+ {
+  "id": "leather_bag_old",
+  "name": "Old leather bag",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A bag that posts jobs nobody wrote."
+ },
+ {
+  "id": "grey_sliver",
+  "name": "Grey sliver",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A sliver of grey metal that will not melt.",
+  "stack": true
+ },
+ {
+  "id": "cold_anvil",
+  "name": "Cold anvil chip",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A chip from an anvil that never warms."
+ },
+ {
+  "id": "stew_spice",
+  "name": "Stew spice",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A pinch of spice from a far land.",
+  "stack": true
+ },
+ {
+  "id": "old_ladle",
+  "name": "Old ladle",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A ladle as old as the stew."
+ },
+ {
+  "id": "ember_coal",
+  "name": "Ember coal",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A coal that glows but gives no heat.",
+  "stack": true
+ },
+ {
+  "id": "first_spark",
+  "name": "First spark",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A spark from the First Flame. It is cold."
+ },
+ {
+  "id": "reed_feather",
+  "name": "Reed feather",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A grey feather from a marsh bird.",
+  "stack": true
+ },
+ {
+  "id": "unfired_arrow",
+  "name": "Unfired arrow",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. Robin's one arrow she never fired."
+ },
+ {
+  "id": "cloth_square",
+  "name": "Cloth square",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A mended square of old cloth.",
+  "stack": true
+ },
+ {
+  "id": "last_square",
+  "name": "Last square",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. The last square of the patchwork cloak."
+ },
+ {
+  "id": "cosmic_scrap",
+  "name": "Cosmic scrap",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A scrap of paper with one rune on it.",
+  "stack": true
+ },
+ {
+  "id": "ninth_key",
+  "name": "Ninth key",
+  "value": 0,
+  "quest": true,
+  "examine": "Quest item. A key that fits no door in the Hub."
  }
 ]

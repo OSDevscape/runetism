@@ -13,14 +13,15 @@ with sync_playwright() as p:
     inv = lambda: pg.evaluate('window.__osd.me.inv.filter(Boolean).reduce((a,s)=>{a[s.id]=(a[s.id]||0)+s.qty;return a},{})')
     tab = lambda t: (pg.click(f'#tabs button[data-t="{t}"]'), pg.wait_for_timeout(300))
     assert pg.evaluate('Object.keys(window.__osd.info.defs.skills).length') == 18
-    tab('skills'); txt = pg.inner_text('#panel'); [ (_ for _ in ()).throw(AssertionError(n)) for n in ['Ranged','Magic','Fletching','Crafting','Runecrafting'] if n not in txt ]
+    tab('skills'); txt = pg.inner_text('#panel'); [ (_ for _ in ()).throw(AssertionError(n)) for n in ['ranged','magic','fletching','crafting','runecrafting'] if pg.locator(f'#panel [data-s="{n}"]').count() != 1 ]
     pg.screenshot(path=f'{out}/s1_skills.png')
     # runecrafting at an altar
     al = pg.evaluate("window.__osd.info.altars.find(a => a.id === 'air')"); cmd(f"tele Bender {al['x']} {al['y'] + 2}"); cmd('give Bender rune_essence 6'); send({'type': 'altar', 'id': 'air'}); pg.wait_for_timeout(2500)
     print('after altar:', {k: v for k, v in inv().items() if 'rune' in k}); assert inv().get('air_rune') == 6 and not inv().get('rune_essence')
     pg.screenshot(path=f'{out}/s2_altars.png')
     # workbench: fletch a bow
-    cmd('tele Bender 128 125'); cmd('give Bender logs 3')
+    cmd('tele Bender 128 124'); cmd('give Bender logs 3')
+    send({'type': 'equip', 'slot': pg.evaluate('window.__osd.me.inv.findIndex(s => s && s.id === "knife")')}); pg.wait_for_timeout(400)  # tools only work while equipped
     send({'type': 'craft', 'recipe': 'fletch_thorn_shortbow_u', 'count': 1}); pg.wait_for_timeout(2500); assert inv().get('thorn_shortbow_u') == 1
     send({'type': 'station', 'station': 'workbench'}); pg.wait_for_selector('#craftBody .recipe', timeout=6000); assert 'Workbench' in pg.inner_text('#craftBody'); pg.screenshot(path=f'{out}/s3_workbench.png'); pg.click('#craftModal .x')
     # gear + equip tab

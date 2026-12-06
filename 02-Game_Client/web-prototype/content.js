@@ -11,6 +11,7 @@ export const COMBO_COL = { mist: ['#cfe8f5', '#3a7bd8'], dust: ['#cfe8f5', '#8a6
 export const NEW_CROP = { marshcabbage: '#7ab86a', gloompumpkin: '#d98a3a', emberbeet: '#a02a4a', moonsquash: '#d8e8c0', firepepper: '#e8402a', starberry: '#f0e070', sunmelon: '#f0a830', voidlotus: '#9a50d0', dawnbloom: '#ff9aa8' };
 export const SEED_TO_CROP = { seed_cabbage: 'marshcabbage', seed_pumpkin: 'gloompumpkin', seed_beet: 'emberbeet', seed_squash: 'moonsquash', seed_pepper: 'firepepper', seed_berry: 'starberry', seed_melon: 'sunmelon', seed_lotus: 'voidlotus', seed_bloom: 'dawnbloom' };
 export const NEW_ROCK = { // base stone + fleck colours
+  sand_pit: [0xdcc486, 0xf4e6b0],
   ...Object.fromEntries(Object.entries(NEW_METAL).map(([k, v]) => [k + '_rock', [0x6a6a70, v]])),
   moonstone_rock: [0x6a6a72, 0xd8e8ff], sunstone_rock: [0x6a6a72, 0xffc030], starstone_rock: [0x6a6a72, 0xfff088], voidstone_rock: [0x5a5a64, 0x8a30d0], dawnstone_rock: [0x6a6a72, 0xffa0a0] };
 // monsters: kind = body shape; col = body colour; eye = eye glow; s = scale

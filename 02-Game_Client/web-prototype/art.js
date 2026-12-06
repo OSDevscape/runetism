@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { skillIcon } from './skillicons.js?v=3';
-import { NEW_METAL, NEW_ORE, NEW_TREE, NEW_GEM, NEW_ENCH_GEM, COMBO_COL, NEW_CROP, SEED_TO_CROP, NEW_ROCK, MON_ART, CLOTH_COL, HIDE_COL, HIDE_ARMOR, FISH_COL, DISH_COL, capeColour, CAPE_COL } from './content.js?v=3';
+import { drawFlair } from './flair.js';
+import { buildModel } from './monster_models.js?v=1';
+import { addFlair3d } from './flair3d.js';
+import { NEW_METAL, NEW_ORE, NEW_TREE, NEW_GEM, NEW_ENCH_GEM, COMBO_COL, NEW_CROP, SEED_TO_CROP, NEW_ROCK, MON_ART, CLOTH_COL, HIDE_COL, HIDE_ARMOR, FISH_COL, DISH_COL, capeColour, CAPE_COL } from './content.js?v=4';
 
 // Procedural low-poly art: everything is flat-shaded, hand-tuned and generated in code (no external assets).
 export const flat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, flatShading: true, ...o });
@@ -165,7 +168,7 @@ export function buildScene(info, scene) {
   const groundPlane = new THREE.Mesh(new THREE.PlaneGeometry(N, N), new THREE.MeshBasicMaterial({ visible: false }));
   groundPlane.rotation.x = -Math.PI / 2; groundPlane.position.set(N / 2 - 0.5, 0.1, N / 2 - 0.5); scene.add(groundPlane);
 
-  const collidables = [], pickables = [], labels = [];
+  const collidables = [], pickables = [], labels = []; let questMark = null;
 
   // cliff / dungeon walls (map border left as black void)
   const doorTiles = new Set((info.props || []).filter((q) => q.kind === 'door' && /^g\d+_out$/.test(q.id)).map((q) => q.x + ',' + q.y)); // the way out of each guild: no wall block in front of it
@@ -302,6 +305,13 @@ export function buildScene(info, scene) {
       for (const sx of [-1.05, 1.05]) g.add(box(0.09, 2.1, 0.09, flat(0x4a2f1a), sx, 1.05, 0.85));
       for (let i = 0; i < 4; i++) g.add(box(0.28, 0.18, 0.28, flat([0xc9a14a, 0x8fb4c9, 0xb8773a, 0xa0a8b0][i]), -0.7 + i * 0.47, 1.0, 0.45));
       const npc = makeHuman({}, { skin: 0xdeb48a, shirt: 0x6a3d8a, pants: 0x3a2a4a, hair: 0xcfcfcf }); npc.position.set(0, 0, -0.35); g.add(npc);
+      { const mk = (draw) => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.lineJoin = 'round'; draw(x); return new THREE.CanvasTexture(c); };
+        const tex = { start: mk((x) => { x.fillStyle = '#e53935'; x.strokeStyle = '#000'; x.lineWidth = 5; x.beginPath(); x.roundRect(23, 6, 18, 36, 6); x.fill(); x.stroke(); x.beginPath(); x.arc(32, 53, 7, 0, 7); x.fill(); x.stroke(); }),
+          busy: mk((x) => { x.fillStyle = '#2f80ed'; x.strokeStyle = '#000'; x.lineWidth = 4; for (const cx of [14, 32, 50]) { x.beginPath(); x.arc(cx, 32, 8, 0, 7); x.fill(); x.stroke(); } }),
+          done: mk((x) => { x.fillStyle = '#2ecc40'; x.strokeStyle = '#000'; x.lineWidth = 5; x.beginPath(); x.moveTo(20, 6); x.lineTo(44, 6); x.lineTo(44, 30); x.lineTo(56, 30); x.lineTo(32, 58); x.lineTo(8, 30); x.lineTo(20, 30); x.closePath(); x.fill(); x.stroke(); }) };
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.start, transparent: true, depthTest: false })); sp.scale.set(1.3, 1.3, 1); sp.position.set(0, 4.1, -0.35); sp.renderOrder = 10; g.add(sp);
+        anim.push((t) => { sp.position.y = 4.1 + Math.sin(t * 3) * 0.12; });
+        questMark = { set(k) { sp.visible = !!k; if (k) { sp.material.map = tex[k]; sp.material.needsUpdate = true; } } }; questMark.set(null); }
       g.userData.pick = { kind: 'shop', name: info.shop.name }; labels.push({ key: 'npc:shop', text: info.shop.name, obj: g, h: 2.7 });
     }
     scene.add(g); pickables.push(g);
@@ -375,7 +385,7 @@ export function buildScene(info, scene) {
   const MC = { '.': '#5f9a3c', ',': '#b09a6c', '^': '#7d8043', f: '#6e665c', '~': '#3a6f9a', '#': '#2a2724', h: '#a0522d', v: '#000', _: '#d9c078', s: '#e6eef2', a: '#4b4640', l: '#ff5a14', j: '#2e7a3a', m: '#6d7048', b: '#4f6038', r: '#8a8378', q: '#E6E6E6', A: '#9CD3F5', W: '#2F6FD0', E: '#7A4B1E', F: '#C8261E', N: '#2E7D32', C: '#6A2FC0', X: '#F2C811', Z: '#E8661A' };
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { mc.fillStyle = MC[rows[y][x]]; mc.fillRect(x * 4, y * 4, 4, 4); }
   for (const n of info.nodes) { mc.fillStyle = n.def.includes('rock') ? '#ffb070' : n.def.includes('spot') ? '#bfeaff' : '#1f5a1f'; mc.fillRect(n.x * 4, n.y * 4, 4, 4); }
-  return { terrainY, groundPlane, collidables, pickables, labels, nodeMesh, plots, blocked, minimapBase: mm, water, wtex, anim };
+  return { questMark, terrainY, groundPlane, collidables, pickables, labels, nodeMesh, plots, blocked, minimapBase: mm, water, wtex, anim };
 }
 
 // ---------------------------------------------------------------- characters
@@ -499,6 +509,7 @@ export function makeHuman(equip, look) {
   if (eq.hands) for (const k of ['armL', 'armR']) { const a = parts[k]; if (a) a.add(box(0.15, 0.15, 0.15, metalMat(eq.hands), 0, -0.56, 0)); }
   if (eq.feet) for (const k of ['legL', 'legR']) { const l = parts[k]; if (l) l.add(box(0.24, 0.16, 0.33, metalMat(eq.feet), 0, -0.49, 0.04)); }
   if (eq.offhand) { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 8), metalMat(eq.offhand)); sh.rotation.x = Math.PI / 2; sh.position.set(-0.46, 0.85, 0.12); g.add(sh, box(0.1, 0.1, 0.07, flat(0xe0d0a0), -0.46, 0.85, 0.16)); }
+  try { addFlair3d(g, eq, parts); } catch (e) { /* plain armour is fine */ }
   g.userData.parts = parts; g.scale.setScalar(0.92); return g;
 }
 
@@ -616,6 +627,7 @@ export function makeMonster(id) {
     m(B(0.11, 2.0, 0.05), 0x9b6cf0, 0.95, 1.5, 0.25, { emissive: 0x6a3cd0, emissiveIntensity: 0.9, metalness: 0.5 }); m(B(0.4, 0.07, 0.1), 0x3a2a1a, 0.95, 0.65, 0.25);
     g.scale.setScalar(1.2);
   }
+  if (!g.children.length) { const bm = buildModel(id, flat); if (bm) return bm; }
   if (!g.children.length) { const a = MON_ART[id] || autoArt(id), k = a.kind, c = a.col, ey = (x, y, z) => m(new THREE.IcosahedronGeometry(0.05, 0), a.eye, x, y, z, { emissive: a.eye, emissiveIntensity: 1 });
     if (k === 'humanoid' || k === 'giant') { const w = k === 'giant' ? 1.3 : 1; m(B(0.5 * w, 0.75, 0.3 * w), c, 0, 0.95, 0); m(B(0.3 * w, 0.3, 0.3 * w), c, 0, 1.55, 0); for (const sx of [-1, 1]) { m(B(0.16 * w, 0.6, 0.16 * w), c, sx * 0.34 * w, 0.95, 0); m(B(0.18 * w, 0.6, 0.18 * w), 0x2a2420, sx * 0.14 * w, 0.3, 0); } ey(-0.08 * w, 1.58, 0.16 * w); ey(0.08 * w, 1.58, 0.16 * w); if (k === 'giant') m(B(0.14, 0.9, 0.14), 0x4a3220, 0.62, 0.9, 0.1); }
     else if (k === 'beast' || k === 'hopper') { const l = k === 'hopper' ? 0.7 : 1.1; m(B(0.5, 0.45, l), c, 0, 0.5, 0); m(B(0.34, 0.34, 0.4), c, 0, 0.6, l / 2 + 0.15); for (const [x, z] of [[-0.2, -l / 3], [0.2, -l / 3], [-0.2, l / 3], [0.2, l / 3]]) m(B(0.12, 0.34, 0.12), c, x, 0.17, z); m(B(0.08, 0.08, 0.5), c, 0, 0.62, -l / 2 - 0.2).rotation.x = -0.5; ey(-0.09, 0.66, l / 2 + 0.34); ey(0.09, 0.66, l / 2 + 0.34); }
@@ -664,6 +676,16 @@ export function iconUrl(id) {
   const M = metalOf(id), mcol = hex(M), mlt = shade(M, 1.35), mdk = shade(M, 0.7);
   const ORE = { copper_ore: 0xd9783a, tin_ore: 0xdfe6ee, iron_ore: 0xb0583a, gold_ore: 0xe3b341, ...NEW_ORE };
   if (id === 'gold') { for (let i = 0; i < 3; i++) circ(8 + i * 4, 16 - i * 3, 5, '#e3b341'); circ(12, 10, 5, '#f4cf5e'); x.fillStyle = '#b88a1c'; x.fillRect(11, 8, 2, 4); }
+  else if (id === 'ironvow_pin') { poly([[11, 3], [13, 3], [13, 15], [12, 20], [11, 15]], '#8d97a6'); x.fillStyle = '#c9d1dc'; x.fillRect(11, 3, 1, 12); poly([[8, 3], [16, 3], [16, 6], [8, 6]], '#5a6371'); x.fillStyle = '#ffd24a'; x.fillRect(11, 4, 2, 1); }
+  else if (id === 'singing_stone') { poly([[6, 17], [5, 11], [9, 6], [15, 6], [19, 11], [18, 17], [12, 20]], '#7e8794'); poly([[9, 6], [15, 6], [13, 11], [8, 11]], '#a4adba'); x.strokeStyle = '#7fd4ff'; x.lineWidth = 1; for (const r of [8, 10]) { x.beginPath(); x.arc(12, 12, r, -0.9, 0.9); x.stroke(); } }
+  else if (id === 'sand') { poly([[3, 19], [8, 10], [12, 7], [16, 10], [21, 19]], '#dcc486'); poly([[8, 10], [12, 7], [16, 10], [12, 12]], '#f0dca0'); for (const [a2, b2] of [[8, 16], [13, 15], [17, 17], [11, 18]]) { x.fillStyle = '#b89c5a'; x.fillRect(a2, b2, 1, 1); } }
+  else if (id === 'molten_glass') { poly([[5, 11], [19, 11], [20, 20], [4, 20]], '#4a4640'); poly([[6, 11], [18, 11], [19, 14], [5, 14]], '#ff9a30'); poly([[8, 8], [16, 8], [17, 12], [7, 12]], '#ffd060'); circ(12, 7, 2, '#fff0b0'); circ(9, 5, 1, '#ffd060'); }
+  else if (id.startsWith('orb_u_')) { const t = +id.slice(-1); circ(12, 12, 8, '#cfe8f0'); circ(10, 10, 3, '#ffffff'); x.strokeStyle = '#7ab0c8'; x.lineWidth = 1; x.beginPath(); x.arc(12, 12, 5.5, 0.3, 2.2); x.stroke(); for (let k = 0; k < t; k++) { x.fillStyle = '#7ab0c8'; x.fillRect(5 + k * 3, 21, 2, 2); } }
+  else if (id.startsWith('orb_')) { const m = id.match(/^orb_(air|water|earth|fire)_(\d)$/); const col = { air: '#e0f4ff', water: '#3a7bd8', earth: '#9a7a3a', fire: '#ff6a1c' }[m[1]], t = +m[2]; circ(12, 12, 8, col); circ(12, 12, 5, shade(parseInt(col.slice(1), 16), 1.35)); circ(10, 10, 2, '#ffffff'); if (m[1] === 'fire') poly([[12, 6], [15, 12], [12, 17], [9, 12]], '#ffd060'); else if (m[1] === 'water') poly([[12, 6], [16, 13], [12, 18], [8, 13]], '#bfe0ff'); else if (m[1] === 'earth') poly([[7, 16], [10, 8], [14, 8], [17, 16]], '#6a4a1a'); else { line(7, 12, 17, 12, '#ffffff', 1); line(8, 15, 15, 15, '#ffffff', 1); line(9, 9, 16, 9, '#ffffff', 1); } for (let k = 0; k < t; k++) { x.fillStyle = '#ffd24d'; x.fillRect(5 + k * 3, 21, 2, 2); } }
+  else if (id.startsWith('staffpole_')) { const t = +id.slice(-1), c = ['#a07a4a', '#7a8a4a', '#8a4a30', '#5a6a88', '#c0903a'][t - 1]; line(5, 21, 18, 4, c, 3); for (let k = 0; k < t; k++) { const f = (k + 1) / (t + 1); line(5 + 13 * f - 2, 21 - 17 * f - 1, 5 + 13 * f + 2, 21 - 17 * f + 1, '#ffd24d', 1); } poly([[16, 2], [20, 2], [21, 6], [17, 6]], shade(parseInt(c.slice(1), 16), 1.3)); }
+  else if (id.startsWith('bait_')) { const c = { bait_worm: '#d98a8a', bait_cricket: '#6b8e23', bait_minnow: '#9ec9e8', bait_squid: '#e8b4d8', bait_glow: '#7dffb8' }[id]; poly([[5, 14], [8, 9], [14, 8], [19, 12], [17, 18], [9, 19]], c); poly([[5, 14], [8, 9], [10, 11], [8, 15]], '#ffffffaa'); line(14, 4, 14, 9, '#ccc', 1); line(14, 4, 18, 3, '#ccc', 1); line(11, 13, 16, 14, '#00000044', 1); }
+  else if (id === 'ranger_hide') { poly([[3, 7], [10, 3], [20, 6], [21, 16], [12, 21], [4, 15]], '#8a5a2b'); poly([[3, 7], [10, 3], [12, 8], [6, 11]], '#a9743d'); line(9, 12, 17, 14, '#5e3a17', 1); line(8, 16, 15, 17, '#5e3a17', 1); }
+  else if (id.startsWith('quiver_')) { const t = +id.slice(-1), c = ['#b07a3c', '#4c8f5a', '#6a4bc0'][t - 1]; poly([[8, 7], [16, 3], [20, 17], [11, 21]], c); poly([[8, 7], [16, 3], [17, 6], [9, 10]], '#e8d3a6'); for (let k = 0; k < t + 1; k++) { line(10 + k * 2, 6 - k, 9 + k * 2, 1, '#eee', 1); poly([[8 + k * 2, 2], [9 + k * 2, 0], [11 + k * 2, 2]], '#bbb'); } line(10, 14, 17, 12, '#f5e6c4', 1); }
   else if (id === 'runic_cloth') { poly([[3, 6], [17, 4], [21, 17], [7, 20]], '#7b5ec9'); poly([[3, 6], [17, 4], [18, 8], [5, 10]], '#9a82e0'); line(8, 12, 16, 11, '#e9dcff', 1); line(9, 16, 17, 15, '#e9dcff', 1); poly([[19, 1], [20, 3], [22, 4], [20, 5], [19, 7], [18, 5], [16, 4], [18, 3]], '#ffd24d'); }
   else if (id.startsWith('essence_bag_')) { const t = ['small', 'medium', 'large', 'huge', 'colossal'].indexOf(id.slice(12)), col = ['#a9b3c1', '#6fb3d9', '#7bc86c', '#c986e0', '#ffb030'][t], w = 3 + t; poly([[6 - w / 4, 8], [18 + w / 4, 8], [21 + w / 3, 14], [19 + w / 4, 21], [5 - w / 4, 21], [3 - w / 3, 14]], '#5a4a86'); poly([[8, 3], [16, 3], [18, 8], [6, 8]], '#7b5ec9'); line(6, 8, 18, 8, col, 2); poly([[12, 11], [15, 15], [12, 19], [9, 15]], col); for (let i = 0; i <= t; i++) circ(4 + i * 4, 22.5, 1.2, col); }
   else if (id === 'ore_sack' || id === 'gem_sack' || id === 'log_bag' || id === 'fish_barrel') { // legendary bags: gold trim and a sparkle
@@ -701,6 +723,7 @@ export function iconUrl(id) {
   else if (id.endsWith('shield')) { poly([[4, 4], [20, 4], [20, 13], [12, 21], [4, 13]], mcol); poly([[4, 4], [20, 4], [20, 7], [4, 7]], mlt); circ(12, 11, 3, mdk); }
   else if (drawMore(id, { x, poly, circ, line, hex, shade, OUT, mcol })) { /* drawn */ }
   else { circ(12, 12, 7, '#aaa'); }
+  try { drawFlair(id, { x, poly, circ, line, mcol }, shade); } catch (e) { /* the plain icon is fine */ }
   ICON_CV[id] = cv; return (ICON_CACHE[id] = cv.toDataURL());
 }
 
@@ -731,7 +754,7 @@ function drawNew(id, { x, poly, circ, line, shade, OUT, mcol }) {
     return true; }
   if (id === 'harpoon') { line(5, 21, 17, 6, '#7a5230', 2); poly([[15, 2], [21, 4], [18, 9], [16, 8]], '#c9ced6'); poly([[12, 5], [16, 8], [13, 9]], '#c9ced6'); line(14, 7, 20, 3, '#c9ced6', 1); return true; }
   const hd = id.match(/^[a-z]+_hide_(coif|vambraces|boots|legs|body)$/);
-  if (hd) { const col = '#7a5a40', lt = shade(0x7a5a40, 1.3); const k = hd[1];
+  if (hd) { const hb = HIDE_ARMOR[id.split('_')[0]] ?? 0x7a5a40, col = '#' + hb.toString(16).padStart(6, '0'), lt = shade(hb, 1.3); const k = hd[1];
     if (k === 'coif') { poly([[4, 19], [4, 10], [8, 4], [16, 4], [20, 10], [20, 19], [16, 19], [15, 12], [9, 12], [8, 19]], col); poly([[8, 4], [16, 4], [18, 8], [6, 8]], lt); }
     else if (k === 'vambraces') { poly([[4, 5], [10, 5], [10, 20], [4, 20]], col); poly([[14, 5], [20, 5], [20, 20], [14, 20]], col); line(4, 9, 10, 9, lt, 1); line(14, 9, 20, 9, lt, 1); }
     else if (k === 'boots') { poly([[5, 4], [11, 4], [11, 15], [20, 17], [20, 21], [5, 21]], col); poly([[5, 4], [11, 4], [11, 7], [5, 7]], lt); }
@@ -796,6 +819,7 @@ function drawMore(id, { x, poly, circ, line, hex, shade, OUT, mcol }) {
     case 'cooked_trout': fish('#c9904f', '#e8bf86'); return true;
     case 'cooked_pike': fish('#b8884e', '#dcb27a'); return true;
     case 'cooked_boar': poly([[4, 8], [14, 4], [21, 9], [19, 18], [9, 20], [3, 14]], '#8a4a2a'); poly([[4, 8], [14, 4], [15, 8], [7, 11]], '#b0703e'); circ(14, 13, 2, '#f0d6c8'); return true;
+    case 'ash': poly([[4, 17], [8, 11], [13, 9], [18, 12], [20, 17], [17, 20], [7, 20]], '#8d8a86'); x.fillStyle = '#b9b6b1'; x.fillRect(8, 14, 4, 2); x.fillRect(14, 12, 3, 2); x.fillStyle = '#4a4744'; x.fillRect(11, 17, 5, 2); return true;
     case 'burnt_food': poly([[4, 10], [12, 5], [20, 10], [19, 18], [8, 20]], '#2a2622'); x.fillStyle = '#55504a'; x.fillRect(8, 9, 3, 2); x.fillRect(14, 14, 3, 2); return true;
     case 'hearth_loaf': poly([[3, 14], [5, 8], [12, 5], [19, 8], [21, 14], [19, 19], [5, 19]], '#c88a45'); poly([[5, 8], [12, 5], [19, 8], [12, 10]], '#e2ab68'); for (const a of [8, 12, 16]) line(a, 8, a + 1, 12, '#8a5a28', 1); return true;
     case 'mirepotato_mash': bowl('#e8d9a0'); circ(12, 11, 4, '#f0e4b4'); return true;

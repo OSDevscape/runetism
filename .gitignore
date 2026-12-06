@@ -1,26 +1,24 @@
+# Node
+node_modules/
+*.log
 
-# Secrets and env
-.env
-*.secret
-appsettings.Production.json
+# Game server runtime data (player accounts and logs)
+03-Game_Servers/proto-server/saves/
+03-Game_Servers/proto-server/logs/
 
-# Unreal
-02-Game_Client/**/Binaries/
-02-Game_Client/**/Intermediate/
-02-Game_Client/**/Saved/
-02-Game_Client/**/DerivedDataCache/
-.vs/
+# Android / Capacitor
+google-services.json
+14-Website/android/build/
+14-Website/android/app/build/
+14-Website/android/.gradle/
+.gradle/
+local.properties
+*.apk
+*.aab
 
-# .NET
-bin/
-obj/
+# Website build output (rebuilt by `node build.mjs`)
+# 14-Website/www/data/maps.json   <- uncomment only if you don't want it committed
 
-# Builds
-*/Builds/
-
-# Archive (past builds and archived files)
-13-Archive/
-
-# Firebase service account keys (secret)
-firebase-service-account*.json
-*-firebase-adminsdk-*.json
+# Delivery zips and editor files
+Runetism-m1-v*.zip
+.DS_Store

@@ -192,7 +192,7 @@ export function buildWorld(data, seed = 1337) {
   const radiusOf = (lvl) => 36 + lvl * 1.45;
   const gr = mulberry32(seed + 26), dist = (x, y) => Math.hypot(x - 128, y - 128);
   const plan = (skill, total, per, shore) => {
-    const defs = Object.values(data.nodes).filter((n) => n.skill === skill).sort((a, b) => a.reqLevel - b.reqLevel), rs = defs.map((d) => radiusOf(d.reqLevel)), sum = rs.reduce((a, b) => a + b, 0);
+    const defs = Object.values(data.nodes).filter((n) => n.skill === skill && !n.late).sort((a, b) => a.reqLevel - b.reqLevel), rs = defs.map((d) => radiusOf(d.reqLevel)), sum = rs.reduce((a, b) => a + b, 0);
     defs.forEach((d, i) => {
       const want = Math.max(shore ? 8 : 12, Math.round(total * rs[i] / sum) * (d.reqLevel <= 1 ? 2 : 1)), r = rs[i], w = 9 + d.reqLevel * 0.1; let placed = 0;
       for (let cl = 0; cl < 60 && placed < want; cl++) {
@@ -222,6 +222,9 @@ export function buildWorld(data, seed = 1337) {
     const SP = ['shrimp_spot', 'sardine_spot', 'shrimp_spot', 'trout_spot', 'sardine_spot', 'pike_spot', 'trout_spot', 'carp_spot']; let k = 0;
     lake.forEach(([x, y], i) => { if (i % 5 === 0 && placeInWater(SP[k % SP.length], x, y)) k++; }); }
   plan('woodcutting', 150, 4, false); plan('mining', 240, 3, false); plan('fishing', 110, 3, true);
+  // sand pits (laid out last so every older tree, rock and pool stays where it was): a few in the hometown mine, and patches out on the sand
+  if (data.nodes.sand_pit) { scatter('sand_pit', 8, 45, 5, 59, 23); const sandT = []; for (let y = 3; y < SURFACE - 3; y++) for (let x = 3; x < SURFACE - 3; x++) if (T[y][x] === 's') sandT.push([x, y]);
+    for (let k = 0, placed = 0, tries = 0; placed < 70 && tries < 4000 && sandT.length; tries++) { const [x, y] = sandT[Math.floor(gr() * sandT.length)]; if (gap(x, y) && place('sand_pit', x, y)) placed++; } }
 
   // blocked tiles = terrain + props + node tiles
   const blocked = new Uint8Array(N * N);

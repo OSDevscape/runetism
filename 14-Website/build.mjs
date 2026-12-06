@@ -5,12 +5,25 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '..'), www = join(here, 'www');
 mkdirSync(join(www, 'data'), { recursive: true });
 copyFileSync(join(root, '02-Game_Client/web-prototype/art.js'), join(www, 'art.js'));
+copyFileSync(join(root, '02-Game_Client/web-prototype/monster_models.js'), join(www, 'monster_models.js'));
+copyFileSync(join(root, '02-Game_Client/web-prototype/admin_actions.js'), join(www, 'admin_actions.js'));
+copyFileSync(join(root, '02-Game_Client/web-prototype/tcg_ui.js'), join(www, 'tcg_ui.js')); copyFileSync(join(root, '02-Game_Client/web-prototype/tcg.css'), join(www, 'tcg.css'));
+{ const { loadData } = await import(pathToFileURL(join(root, '03-Game_Servers/proto-server/src/data.js')).href), { buildTcg, infoOf } = await import(pathToFileURL(join(root, '03-Game_Servers/proto-server/src/tcg.js')).href), d = loadData(); writeFileSync(join(www, 'data', 'tcg.json'), JSON.stringify(infoOf(buildTcg({ items: d.items, monsters: d.monsters, config: d.config, guilds: d.guilds })))); } // every card (the game uses the same code)
 copyFileSync(join(root, '02-Game_Client/web-prototype/content.js'), join(www, 'content.js'));
+copyFileSync(join(root, '02-Game_Client/web-prototype/flair.js'), join(www, 'flair.js'));
+copyFileSync(join(root, '02-Game_Client/web-prototype/flair3d.js'), join(www, 'flair3d.js'));
 copyFileSync(join(root, '02-Game_Client/web-prototype/skillicons.js'), join(www, 'skillicons.js'));
 copyFileSync(join(root, '02-Game_Client/web-prototype/rankicons.js'), join(www, 'rankicons.js'));
 copyFileSync(join(root, '06-Game_Data/ranks.json'), join(www, 'data', 'ranks.json'));
+copyFileSync(join(root, '03-Game_Servers/proto-server/src/competition.js'), join(www, 'competition.js')); // Skill of the Week schedule: the same code the game server uses
+writeFileSync(join(www, 'data', 'competition.json'), JSON.stringify(JSON.parse(readFileSync(join(root, '06-Game_Data/config.json'), 'utf8')).competition));
 cpSync(join(root, '02-Game_Client/web-prototype/vendor'), join(www, 'vendor'), { recursive: true });
-for (const f of ['skills', 'monsters', 'achievements', 'appearance', 'items']) copyFileSync(join(root, '06-Game_Data', f + '.json'), join(www, 'data', f + '.json'));
+for (const f of ['skills', 'monsters', 'achievements', 'appearance']) copyFileSync(join(root, '06-Game_Data', f + '.json'), join(www, 'data', f + '.json'));
+{ // items.json carries the three sell prices: Marla (cheapest), High Alchemy, and the guild helpers (pay the most, only for what they buy)
+  const C = JSON.parse(readFileSync(join(root, '06-Game_Data/config.json'), 'utf8')), items = JSON.parse(readFileSync(join(root, '06-Game_Data/items.json'), 'utf8'));
+  const guilds = C.npcs.filter((n) => (n.buys || []).length && n.role === 'supply');
+  for (const it of items) { it.alch = Math.max(1, Math.floor(it.value * C.alchemy.payRate)); const by = guilds.filter((n) => n.buys.includes(it.id)).map((n) => n.name); if (by.length) { it.guild = Math.max(1, Math.floor(it.value * C.shop.guildSellRate)); it.guildBy = by; } }
+  writeFileSync(join(www, 'data', 'items.json'), JSON.stringify(items)); }
 { const P = JSON.parse(readFileSync(join(root, '06-Game_Data/config.json'), 'utf8')).pets; writeFileSync(join(www, 'data', 'pets.json'), JSON.stringify([...P.defs.map((d) => ({ ...d, kind: 'skilling' })), ...(P.monsterDefs || []).map((d) => ({ ...d, kind: 'monster' }))])); }
 { const { makeXpTable } = await import(pathToFileURL(join(root, '03-Game_Servers/proto-server/src/xp.js')).href); const C = JSON.parse(readFileSync(join(root, '06-Game_Data/config.json'), 'utf8')); writeFileSync(join(www, 'data', 'xptable.json'), JSON.stringify(makeXpTable(C.xpCurve, C.maxLevel))); }
 if (!existsSync(join(www, 'config.js'))) copyFileSync(join(here, 'config.example.js'), join(www, 'config.js'));

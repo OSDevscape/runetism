@@ -16,8 +16,9 @@ const autoHtml = (api) => { const st = api.settings.all(), id = activeSkill(api,
 // the action timer: its own box, ticks (1 tick = 0.6 s) until the current action finishes
 function timerHtml(api) {
   const st = api.settings.all(), tk = api.S.me.tk; if (!tk) return '';
-  const t = tk.left + 1, sk = tk.skill && api.S.info.defs.skills[tk.skill];
-  const rows = [['Next action', st.tickUnit === 'sec' ? `${(t * 0.6).toFixed(1)} s` : `${t} tick${t === 1 ? '' : 's'}`]];
+  // making things in a batch: count the whole batch (every item still to make), not one item at a time
+  const batch = tk.k === 'craft' && tk.n > 0, t = tk.left + 1 + (batch ? (tk.n - 1) * ((tk.of || 2) + 1) : 0), sk = tk.skill && api.S.info.defs.skills[tk.skill];
+  const rows = [[batch ? 'All done in' : 'Next action', st.tickUnit === 'sec' ? `${(t * 0.6).toFixed(1)} s` : `${t} tick${t === 1 ? '' : 's'}`]];
   if (tk.k === 'craft') rows.push(['Left to make', nf(tk.n)]);
   return `<div class="ovh">⏱ Action timer${sk ? ` <small>${api.host.esc(sk.name)}</small>` : ''}</div>${rows.map(([a, b]) => `<div class="ovr"><span>${a}</span><b>${b}</b></div>`).join('')}`;
 }
@@ -26,8 +27,8 @@ const skillPanelHtml = (api) => { const st = api.settings.all(), id = activeSkil
 function slayerHtml(api) {
   const sl = api.S.me.slayer, t = sl && sl.task, esc = api.host.esc;
   if (!t) return '<div class="pmute">No Slayer job right now. Ask the Slayer master for one.</div>';
-  const done = t.total - t.left;
-  return `<div class="ovh">⚔ Slayer</div><div class="ovr"><span>Monster</span><b>${esc(t.name)}</b></div><div class="ovr"><span>Started with</span><b>${nf(t.total)}</b></div><div class="ovr"><span>Left</span><b>${nf(t.left)}</b></div>${bar((done / t.total) * 100, '#b58cff')}<div class="ovr"><small>Streak ${sl.streak || 0}</small><small>Points ${nf(sl.points || 0)}</small></div>`;
+  const done = t.total - t.left, fs = t.floors || [], fl = fs.length ? fs.join(', ') : 'Outside';
+  return `<div class="ovh">⚔ Slayer</div><div class="ovr"><span>Monster</span><b>${esc(t.name)}</b></div><div class="ovr"><span>Started with</span><b>${nf(t.total)}</b></div><div class="ovr"><span>Left</span><b>${nf(t.left)}</b></div><div class="ovr"><span>Dungeon floor</span><b>${fl}</b></div><div class="ovr"><span>You are on</span><b>${api.S.myFloor ? 'Floor ' + api.S.myFloor : 'Outside'}</b></div>${bar((done / t.total) * 100, '#b58cff')}<div class="ovr"><small>Streak ${sl.streak || 0}</small><small>Points ${nf(sl.points || 0)}</small></div>`;
 }
 function guildHtml(api, ovl) {
   const esc = api.host.esc;
@@ -42,14 +43,14 @@ function bind(el, api) { el.querySelectorAll('[data-tab]').forEach((b) => (b.onc
 const put = (el, html, api) => { if (el._h === html) return; el._h = html; el.innerHTML = html; bind(el, api); };
 
 registerPlugin({
-  id: 'infobox', name: 'Infoboxes', tagline: 'Floating boxes for skills, Slayer and guild jobs', order: 5, defaultEnabled: false,
+  id: 'infobox', name: 'Infoboxes', tagline: 'Floating boxes for skills, Slayer and guild jobs', order: 5, defaultEnabled: true,
   icon: (c, a) => { a.poly(c, [[3, 4], [21, 4], [21, 16], [12, 16], [8, 21], [8, 16], [3, 16]], '#3a6ea8'); c.fillStyle = '#fff'; c.fillRect(11, 7, 2, 2); c.fillRect(11, 10, 2, 4); },
   settings: [
     { key: 'ovSkill', label: 'Show the current-skill box (follows what you train)', type: 'bool', default: true },
     { key: 'ovTimer', label: 'Show the action timer box (ticks until cooking, smithing, chopping... finishes)', type: 'bool', default: true },
     { key: 'tickUnit', label: 'Show the timer as', type: 'select', default: 'ticks', options: [['ticks', 'Ticks (0.6 s each)'], ['sec', 'Seconds']] },
-    { key: 'ovSlayer', label: 'Show the Slayer box', type: 'bool', default: false },
-    { key: 'ovGuild', label: 'Show the Guild jobs box', type: 'bool', default: false },
+    { key: 'ovSlayer', label: 'Show the Slayer box (while on a job)', type: 'bool', default: true },
+    { key: 'ovGuild', label: 'Show the Guild jobs box (while on a job)', type: 'bool', default: true },
     { type: 'group', label: 'Skill box settings', settings: [
       { key: 'skills', label: 'Skills to show', type: 'skills', default: null },
       { key: 'showXp', label: 'Gained', type: 'bool', default: true },
@@ -81,7 +82,7 @@ registerPlugin({
   overlay: [
     { id: 'skill', label: 'Current skill box', setting: 'ovSkill', render(el, api) { const h = autoHtml(api); if (!h) { el.style.display = 'none'; return; } el.style.display = ''; put(el, h, api); } },
     { id: 'timer', label: 'Action timer box', setting: 'ovTimer', render(el, api) { const h = timerHtml(api); if (!h) { el.style.display = 'none'; return; } el.style.display = ''; put(el, h, api); } },
-    { id: 'slayer', label: 'Slayer box', setting: 'ovSlayer', render(el, api) { put(el, slayerHtml(api), api); } },
-    { id: 'guild', label: 'Guild jobs box', setting: 'ovGuild', render(el, api) { put(el, guildHtml(api, true), api); } },
+    { id: 'slayer', label: 'Slayer box', setting: 'ovSlayer', render(el, api) { const on = !!(api.S.me.slayer && api.S.me.slayer.task); el.style.display = on ? '' : 'none'; if (on) put(el, slayerHtml(api), api); } },
+    { id: 'guild', label: 'Guild jobs box', setting: 'ovGuild', render(el, api) { const on = !!(G && G.periods.some((x) => x.tasks.some((t) => !t.done))); el.style.display = on ? '' : 'none'; if (on) put(el, guildHtml(api, true), api); } },
   ],
 });

@@ -38,7 +38,7 @@ const DRAW = {
   admin: (x) => { poly(x, [[3, 18], [3, 7], [8, 12], [12, 4], [16, 12], [21, 7], [21, 18]], '#e3b341'); rect(x, 3, 18, 18, 3, '#b8773a'); rect(x, 11, 11, 3, 3, '#c0392b'); circ(x, 3, 6, 1.5, '#fff0b0', O); circ(x, 12, 3, 1.5, '#fff0b0', O); circ(x, 21, 6, 1.5, '#fff0b0', O); },
 };
 DRAW.mod = (x) => { poly(x, [[3, 18], [3, 7], [8, 12], [12, 4], [16, 12], [21, 7], [21, 18]], '#c9ced6'); rect(x, 3, 18, 18, 3, '#7d8591'); rect(x, 11, 11, 3, 3, '#3b82c4'); circ(x, 3, 6, 1.5, '#ffffff', O); circ(x, 12, 3, 1.5, '#ffffff', O); circ(x, 21, 6, 1.5, '#ffffff', O); };
-export const TAB_NAMES = { inventory: 'Pack', equipment: 'Gear', skills: 'Skills', map: 'World map', bestiary: 'Bestiary', combat: 'Combat', magic: 'Magic', journal: 'Journal', settings: 'Config', admin: 'Admin', mod: 'Mod' };
+export const TAB_NAMES = { inventory: 'Pack', equipment: 'Gear', skills: 'Skills', map: 'World map', bestiary: 'Bestiary', combat: 'Combat', magic: 'Magic', journal: 'Accomplishments', settings: 'Config', admin: 'Admin', mod: 'Mod' };
 const cache = {}; export const tabIcon = (id) => (cache[id] ||= mk(DRAW[id]));
 // the grid, row by row
 export const GRID = ['inventory', 'equipment', 'skills', 'map', 'bestiary', 'combat', 'magic', 'journal', 'settings', 'admin'];

@@ -1,4718 +1,5358 @@
 [
- {
-  "id": "smelt_bronze",
-  "name": "Bronze bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 1,
-  "xp": 6.2,
-  "inputs": {
-   "copper_ore": 1,
-   "tin_ore": 1
-  },
-  "output": "bronze_bar",
-  "qty": 1
- },
- {
-  "id": "smelt_iron",
-  "name": "Iron bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 15,
-  "xp": 12.5,
-  "inputs": {
-   "iron_ore": 1
-  },
-  "output": "iron_bar",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_dagger",
-  "name": "Bronze dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 1,
-  "xp": 12.5,
-  "inputs": {
-   "bronze_bar": 1
-  },
-  "output": "bronze_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_sword",
-  "name": "Bronze sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 4,
-  "xp": 25,
-  "inputs": {
-   "bronze_bar": 2
-  },
-  "output": "bronze_sword",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_helm",
-  "name": "Bronze helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 3,
-  "xp": 12.5,
-  "inputs": {
-   "bronze_bar": 1
-  },
-  "output": "bronze_helm",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_shield",
-  "name": "Bronze shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 5,
-  "xp": 25,
-  "inputs": {
-   "bronze_bar": 2
-  },
-  "output": "bronze_shield",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_legs",
-  "name": "Bronze greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 7,
-  "xp": 37.5,
-  "inputs": {
-   "bronze_bar": 3
-  },
-  "output": "bronze_legs",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_body",
-  "name": "Bronze cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 9,
-  "xp": 37.5,
-  "inputs": {
-   "bronze_bar": 3
-  },
-  "output": "bronze_body",
-  "qty": 1
- },
- {
-  "id": "smith_iron_sword",
-  "name": "Iron sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 19,
-  "xp": 50,
-  "inputs": {
-   "iron_bar": 2
-  },
-  "output": "iron_sword",
-  "qty": 1
- },
- {
-  "id": "smith_iron_helm",
-  "name": "Iron helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 18,
-  "xp": 25,
-  "inputs": {
-   "iron_bar": 1
-  },
-  "output": "iron_helm",
-  "qty": 1
- },
- {
-  "id": "smith_iron_body",
-  "name": "Iron cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 24,
-  "xp": 75,
-  "inputs": {
-   "iron_bar": 3
-  },
-  "output": "iron_body",
-  "qty": 1
- },
- {
-  "id": "smith_iron_dagger",
-  "name": "Iron dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 16,
-  "xp": 25,
-  "inputs": {
-   "iron_bar": 1
-  },
-  "output": "iron_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_iron_legs",
-  "name": "Iron greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 21,
-  "xp": 50,
-  "inputs": {
-   "iron_bar": 3
-  },
-  "output": "iron_legs",
-  "qty": 1
- },
- {
-  "id": "smith_iron_shield",
-  "name": "Iron shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 22,
-  "xp": 50,
-  "inputs": {
-   "iron_bar": 2
-  },
-  "output": "iron_shield",
-  "qty": 1
- },
- {
-  "id": "smith_iron_pickaxe",
-  "name": "Iron pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 20,
-  "xp": 37.5,
-  "inputs": {
-   "iron_bar": 2
-  },
-  "output": "iron_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_iron_hatchet",
-  "name": "Iron hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 20,
-  "xp": 37.5,
-  "inputs": {
-   "iron_bar": 2
-  },
-  "output": "iron_hatchet",
-  "qty": 1
- },
- {
-  "id": "grill_shrimp",
-  "name": "Cooked mere-shrimp",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 1,
-  "xp": 30,
-  "inputs": {
-   "raw_shrimp": 1
-  },
-  "output": "cooked_shrimp",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_sardine",
-  "name": "Grilled sardine",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 5,
-  "xp": 40,
-  "inputs": {
-   "raw_sardine": 1
-  },
-  "output": "cooked_sardine",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_boar",
-  "name": "Roast boar meat",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 12,
-  "xp": 55,
-  "inputs": {
-   "raw_boar_meat": 1
-  },
-  "output": "cooked_boar",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_trout",
-  "name": "Cooked lakefin trout",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 20,
-  "xp": 70,
-  "inputs": {
-   "raw_trout": 1
-  },
-  "output": "cooked_trout",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_pike",
-  "name": "Cooked gloomwater pike",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 35,
-  "xp": 110,
-  "inputs": {
-   "raw_pike": 1
-  },
-  "output": "cooked_pike",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "cook_loaf",
-  "name": "Hearth loaf",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 1,
-  "xp": 20,
-  "inputs": {
-   "hearthwheat": 2
-  },
-  "output": "hearth_loaf",
-  "qty": 1
- },
- {
-  "id": "cook_mash",
-  "name": "Mirepotato mash",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 3,
-  "xp": 26,
-  "inputs": {
-   "mirepotato": 2
-  },
-  "output": "mirepotato_mash",
-  "qty": 1
- },
- {
-  "id": "cook_soup",
-  "name": "Fish soup",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 8,
-  "xp": 40,
-  "inputs": {
-   "raw_sardine": 1,
-   "bog_onion": 1,
-   "mirepotato": 1
-  },
-  "output": "fish_soup",
-  "qty": 1
- },
- {
-  "id": "cook_sammich",
-  "name": "Boar meat sammich",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 15,
-  "xp": 70,
-  "inputs": {
-   "cooked_boar": 1,
-   "hearth_loaf": 1
-  },
-  "output": "boar_sammich",
-  "qty": 1
- },
- {
-  "id": "cook_trout_plate",
-  "name": "Trout & onion plate",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 22,
-  "xp": 95,
-  "inputs": {
-   "cooked_trout": 1,
-   "bog_onion": 1,
-   "marshmint": 1
-  },
-  "output": "trout_plate",
-  "qty": 1
- },
- {
-  "id": "cook_pike_pie",
-  "name": "Pike & mint pie",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 32,
-  "xp": 150,
-  "inputs": {
-   "cooked_pike": 1,
-   "marshmint": 1,
-   "hearthwheat": 2
-  },
-  "output": "pike_pie",
-  "qty": 1
- },
- {
-  "id": "cook_stew",
-  "name": "Hearty warden stew",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 40,
-  "xp": 240,
-  "inputs": {
-   "cooked_boar": 2,
-   "mirepotato": 2,
-   "sunberry": 1,
-   "marshmint": 1
-  },
-  "output": "warden_stew",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_arrowheads",
-  "name": "Bronze arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 5,
-  "xp": 12.5,
-  "inputs": {
-   "bronze_bar": 1
-  },
-  "output": "bronze_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "smith_iron_arrowheads",
-  "name": "Iron arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 20,
-  "xp": 25,
-  "inputs": {
-   "iron_bar": 1
-  },
-  "output": "iron_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "smelt_gold",
-  "name": "Gold bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 25,
-  "xp": 22.5,
-  "inputs": {
-   "gold_ore": 1
-  },
-  "output": "gold_bar",
-  "qty": 1
- },
- {
-  "id": "fletch_shafts",
-  "name": "Arrow shafts x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 1,
-  "xp": 5,
-  "inputs": {
-   "logs": 1
-  },
-  "output": "arrow_shaft",
-  "qty": 15,
-  "tool": "knife"
- },
- {
-  "id": "fletch_shafts_oak",
-  "name": "Arrow shafts x30",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 15,
-  "xp": 10,
-  "inputs": {
-   "oak_logs": 1
-  },
-  "output": "arrow_shaft",
-  "qty": 30,
-  "tool": "knife"
- },
- {
-  "id": "fletch_bronze_arrows",
-  "name": "Bronze arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 1,
-  "xp": 15,
-  "inputs": {
-   "arrow_shaft": 15,
-   "bronze_arrowhead": 15
-  },
-  "output": "bronze_arrow",
-  "qty": 15
- },
- {
-  "id": "fletch_iron_arrows",
-  "name": "Iron arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 15,
-  "xp": 30,
-  "inputs": {
-   "arrow_shaft": 15,
-   "iron_arrowhead": 15
-  },
-  "output": "iron_arrow",
-  "qty": 15
- },
- {
-  "id": "fletch_thorn_shortbow_u",
-  "name": "Thornwood shortbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 1,
-  "xp": 5,
-  "inputs": {
-   "logs": 1
-  },
-  "output": "thorn_shortbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_thorn_shortbow",
-  "name": "Thornwood shortbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 1,
-  "xp": 5,
-  "inputs": {
-   "thorn_shortbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "thorn_shortbow",
-  "qty": 1
- },
- {
-  "id": "fletch_thorn_longbow_u",
-  "name": "Thornwood longbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 5,
-  "xp": 10,
-  "inputs": {
-   "logs": 1
-  },
-  "output": "thorn_longbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_thorn_longbow",
-  "name": "Thornwood longbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 5,
-  "xp": 10,
-  "inputs": {
-   "thorn_longbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "thorn_longbow",
-  "qty": 1
- },
- {
-  "id": "fletch_oak_shortbow_u",
-  "name": "Greyoak shortbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 15,
-  "xp": 16.5,
-  "inputs": {
-   "oak_logs": 1
-  },
-  "output": "oak_shortbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_oak_shortbow",
-  "name": "Greyoak shortbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 15,
-  "xp": 16.5,
-  "inputs": {
-   "oak_shortbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "oak_shortbow",
-  "qty": 1
- },
- {
-  "id": "fletch_oak_longbow_u",
-  "name": "Greyoak longbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 20,
-  "xp": 25,
-  "inputs": {
-   "oak_logs": 1
-  },
-  "output": "oak_longbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_oak_longbow",
-  "name": "Greyoak longbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 20,
-  "xp": 25,
-  "inputs": {
-   "oak_longbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "oak_longbow",
-  "qty": 1
- },
- {
-  "id": "craft_bowstring",
-  "name": "Bowstring",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 1,
-  "xp": 5,
-  "inputs": {
-   "hide": 1
-  },
-  "output": "bowstring",
-  "qty": 1
- },
- {
-  "id": "craft_leather_coif",
-  "name": "Leather coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 1,
-  "xp": 6,
-  "inputs": {
-   "hide": 1
-  },
-  "output": "leather_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_leather_vambraces",
-  "name": "Leather vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 3,
-  "xp": 8,
-  "inputs": {
-   "hide": 1
-  },
-  "output": "leather_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_leather_boots",
-  "name": "Leather boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 5,
-  "xp": 10,
-  "inputs": {
-   "hide": 1
-  },
-  "output": "leather_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_leather_legs",
-  "name": "Leather chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 7,
-  "xp": 14,
-  "inputs": {
-   "hide": 2
-  },
-  "output": "leather_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_leather_body",
-  "name": "Leather body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 9,
-  "xp": 22,
-  "inputs": {
-   "hide": 3
-  },
-  "output": "leather_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_studded_coif",
-  "name": "Studded leather coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 15,
-  "xp": 12,
-  "inputs": {
-   "hide": 1,
-   "iron_bar": 1
-  },
-  "output": "studded_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_studded_vambraces",
-  "name": "Studded leather vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 17,
-  "xp": 16,
-  "inputs": {
-   "hide": 1,
-   "iron_bar": 1
-  },
-  "output": "studded_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_studded_boots",
-  "name": "Studded leather boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 19,
-  "xp": 20,
-  "inputs": {
-   "hide": 1,
-   "iron_bar": 1
-  },
-  "output": "studded_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_studded_legs",
-  "name": "Studded leather chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 21,
-  "xp": 28,
-  "inputs": {
-   "hide": 2,
-   "iron_bar": 1
-  },
-  "output": "studded_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_studded_body",
-  "name": "Studded leather body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 23,
-  "xp": 44,
-  "inputs": {
-   "hide": 3,
-   "iron_bar": 2
-  },
-  "output": "studded_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "cut_sapphire",
-  "name": "Cut sapphire",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 8,
-  "xp": 30,
-  "inputs": {
-   "uncut_sapphire": 1
-  },
-  "output": "sapphire",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "cut_emerald",
-  "name": "Cut emerald",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 18,
-  "xp": 45,
-  "inputs": {
-   "uncut_emerald": 1
-  },
-  "output": "emerald",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "cut_ruby",
-  "name": "Cut ruby",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 28,
-  "xp": 60,
-  "inputs": {
-   "uncut_ruby": 1
-  },
-  "output": "ruby",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "cut_diamond",
-  "name": "Cut diamond",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 38,
-  "xp": 75,
-  "inputs": {
-   "uncut_diamond": 1
-  },
-  "output": "diamond",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "craft_gold_ring",
-  "name": "Gold ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 5,
-  "xp": 15,
-  "inputs": {
-   "gold_bar": 1
-  },
-  "output": "gold_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_gold_amulet",
-  "name": "Gold amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 8,
-  "xp": 30,
-  "inputs": {
-   "gold_bar": 1
-  },
-  "output": "gold_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "craft_sapphire_ring",
-  "name": "Sapphire ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 10,
-  "xp": 40,
-  "inputs": {
-   "gold_bar": 1,
-   "sapphire": 1
-  },
-  "output": "sapphire_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_sapphire_amulet",
-  "name": "Sapphire amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 13,
-  "xp": 55,
-  "inputs": {
-   "gold_bar": 1,
-   "sapphire": 1
-  },
-  "output": "sapphire_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "craft_emerald_ring",
-  "name": "Emerald ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 20,
-  "xp": 55,
-  "inputs": {
-   "gold_bar": 1,
-   "emerald": 1
-  },
-  "output": "emerald_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_emerald_amulet",
-  "name": "Emerald amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 23,
-  "xp": 70,
-  "inputs": {
-   "gold_bar": 1,
-   "emerald": 1
-  },
-  "output": "emerald_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "craft_ruby_ring",
-  "name": "Ruby ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 30,
-  "xp": 70,
-  "inputs": {
-   "gold_bar": 1,
-   "ruby": 1
-  },
-  "output": "ruby_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_ruby_amulet",
-  "name": "Ruby amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 33,
-  "xp": 85,
-  "inputs": {
-   "gold_bar": 1,
-   "ruby": 1
-  },
-  "output": "ruby_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "craft_diamond_ring",
-  "name": "Diamond ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 40,
-  "xp": 85,
-  "inputs": {
-   "gold_bar": 1,
-   "diamond": 1
-  },
-  "output": "diamond_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_diamond_amulet",
-  "name": "Diamond amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 43,
-  "xp": 100,
-  "inputs": {
-   "gold_bar": 1,
-   "diamond": 1
-  },
-  "output": "diamond_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "smelt_steel",
-  "name": "Steel bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 25,
-  "xp": 22.5,
-  "inputs": {
-   "steel_ore": 1
-  },
-  "output": "steel_bar",
-  "qty": 1
- },
- {
-  "id": "smith_steel_pickaxe",
-  "name": "Steel pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 25,
-  "xp": 67.5,
-  "inputs": {
-   "steel_bar": 2
-  },
-  "output": "steel_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_steel_hatchet",
-  "name": "Steel hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 25,
-  "xp": 67.5,
-  "inputs": {
-   "steel_bar": 2
-  },
-  "output": "steel_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_steel_dagger",
-  "name": "Steel dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 21,
-  "xp": 30.5,
-  "inputs": {
-   "steel_bar": 1
-  },
-  "output": "steel_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_steel_sword",
-  "name": "Steel sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 24,
-  "xp": 55.0,
-  "inputs": {
-   "steel_bar": 2
-  },
-  "output": "steel_sword",
-  "qty": 1
- },
- {
-  "id": "smith_steel_helm",
-  "name": "Steel helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 23,
-  "xp": 30.5,
-  "inputs": {
-   "steel_bar": 1
-  },
-  "output": "steel_helm",
-  "qty": 1
- },
- {
-  "id": "smith_steel_legs",
-  "name": "Steel greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 26,
-  "xp": 48.8,
-  "inputs": {
-   "steel_bar": 2
-  },
-  "output": "steel_legs",
-  "qty": 1
- },
- {
-  "id": "smith_steel_body",
-  "name": "Steel cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 29,
-  "xp": 67.1,
-  "inputs": {
-   "steel_bar": 3
-  },
-  "output": "steel_body",
-  "qty": 1
- },
- {
-  "id": "smith_steel_shield",
-  "name": "Steel shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 27,
-  "xp": 45.8,
-  "inputs": {
-   "steel_bar": 2
-  },
-  "output": "steel_shield",
-  "qty": 1
- },
- {
-  "id": "smith_steel_arrowheads",
-  "name": "Steel arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 22,
-  "xp": 28.5,
-  "inputs": {
-   "steel_bar": 1
-  },
-  "output": "steel_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_steel_arrows",
-  "name": "Steel arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 20,
-  "xp": 37.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "steel_arrowhead": 15
-  },
-  "output": "steel_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_steel_hide_coif",
-  "name": "Steel hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 22,
-  "xp": 30,
-  "inputs": {
-   "wolf_hide": 1,
-   "steel_bar": 1
-  },
-  "output": "steel_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_steel_hide_vambraces",
-  "name": "Steel hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 24,
-  "xp": 38,
-  "inputs": {
-   "wolf_hide": 1,
-   "steel_bar": 1
-  },
-  "output": "steel_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_steel_hide_boots",
-  "name": "Steel hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 26,
-  "xp": 46,
-  "inputs": {
-   "wolf_hide": 1,
-   "steel_bar": 1
-  },
-  "output": "steel_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_steel_hide_legs",
-  "name": "Steel hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 28,
-  "xp": 54,
-  "inputs": {
-   "wolf_hide": 2,
-   "steel_bar": 1
-  },
-  "output": "steel_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_steel_hide_body",
-  "name": "Steel hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 30,
-  "xp": 62,
-  "inputs": {
-   "wolf_hide": 3,
-   "steel_bar": 2
-  },
-  "output": "steel_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "smelt_cinder",
-  "name": "Cinder bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 35,
-  "xp": 32.5,
-  "inputs": {
-   "cinder_ore": 1
-  },
-  "output": "cinder_bar",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_pickaxe",
-  "name": "Cinder pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 35,
-  "xp": 82.5,
-  "inputs": {
-   "cinder_bar": 2
-  },
-  "output": "cinder_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_hatchet",
-  "name": "Cinder hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 35,
-  "xp": 82.5,
-  "inputs": {
-   "cinder_bar": 2
-  },
-  "output": "cinder_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_dagger",
-  "name": "Cinder dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 31,
-  "xp": 39.5,
-  "inputs": {
-   "cinder_bar": 1
-  },
-  "output": "cinder_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_sword",
-  "name": "Cinder sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 34,
-  "xp": 70.0,
-  "inputs": {
-   "cinder_bar": 2
-  },
-  "output": "cinder_sword",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_helm",
-  "name": "Cinder helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 33,
-  "xp": 39.5,
-  "inputs": {
-   "cinder_bar": 1
-  },
-  "output": "cinder_helm",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_legs",
-  "name": "Cinder greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 36,
-  "xp": 63.2,
-  "inputs": {
-   "cinder_bar": 2
-  },
-  "output": "cinder_legs",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_body",
-  "name": "Cinder cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 39,
-  "xp": 86.9,
-  "inputs": {
-   "cinder_bar": 3
-  },
-  "output": "cinder_body",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_shield",
-  "name": "Cinder shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 37,
-  "xp": 59.2,
-  "inputs": {
-   "cinder_bar": 2
-  },
-  "output": "cinder_shield",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_arrowheads",
-  "name": "Cinder arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 32,
-  "xp": 36.5,
-  "inputs": {
-   "cinder_bar": 1
-  },
-  "output": "cinder_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_cinder_arrows",
-  "name": "Cinder arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 30,
-  "xp": 48.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "cinder_arrowhead": 15
-  },
-  "output": "cinder_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_cinder_hide_coif",
-  "name": "Cinder hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 32,
-  "xp": 39,
-  "inputs": {
-   "ogre_hide": 1,
-   "cinder_bar": 1
-  },
-  "output": "cinder_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cinder_hide_vambraces",
-  "name": "Cinder hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 34,
-  "xp": 47,
-  "inputs": {
-   "ogre_hide": 1,
-   "cinder_bar": 1
-  },
-  "output": "cinder_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cinder_hide_boots",
-  "name": "Cinder hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 36,
-  "xp": 55,
-  "inputs": {
-   "ogre_hide": 1,
-   "cinder_bar": 1
-  },
-  "output": "cinder_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cinder_hide_legs",
-  "name": "Cinder hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 38,
-  "xp": 63,
-  "inputs": {
-   "ogre_hide": 2,
-   "cinder_bar": 1
-  },
-  "output": "cinder_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cinder_hide_body",
-  "name": "Cinder hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 40,
-  "xp": 71,
-  "inputs": {
-   "ogre_hide": 3,
-   "cinder_bar": 2
-  },
-  "output": "cinder_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "smelt_gloom",
-  "name": "Gloom bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 45,
-  "xp": 42.5,
-  "inputs": {
-   "gloom_ore": 1
-  },
-  "output": "gloom_bar",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_pickaxe",
-  "name": "Gloom pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 45,
-  "xp": 97.5,
-  "inputs": {
-   "gloom_bar": 2
-  },
-  "output": "gloom_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_hatchet",
-  "name": "Gloom hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 45,
-  "xp": 97.5,
-  "inputs": {
-   "gloom_bar": 2
-  },
-  "output": "gloom_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_dagger",
-  "name": "Gloom dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 41,
-  "xp": 48.5,
-  "inputs": {
-   "gloom_bar": 1
-  },
-  "output": "gloom_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_sword",
-  "name": "Gloom sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 44,
-  "xp": 85.0,
-  "inputs": {
-   "gloom_bar": 2
-  },
-  "output": "gloom_sword",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_helm",
-  "name": "Gloom helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 43,
-  "xp": 48.5,
-  "inputs": {
-   "gloom_bar": 1
-  },
-  "output": "gloom_helm",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_legs",
-  "name": "Gloom greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 46,
-  "xp": 77.6,
-  "inputs": {
-   "gloom_bar": 2
-  },
-  "output": "gloom_legs",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_body",
-  "name": "Gloom cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 49,
-  "xp": 106.7,
-  "inputs": {
-   "gloom_bar": 3
-  },
-  "output": "gloom_body",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_shield",
-  "name": "Gloom shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 47,
-  "xp": 72.8,
-  "inputs": {
-   "gloom_bar": 2
-  },
-  "output": "gloom_shield",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_arrowheads",
-  "name": "Gloom arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 42,
-  "xp": 44.5,
-  "inputs": {
-   "gloom_bar": 1
-  },
-  "output": "gloom_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_gloom_arrows",
-  "name": "Gloom arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 40,
-  "xp": 59.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "gloom_arrowhead": 15
-  },
-  "output": "gloom_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_gloom_hide_coif",
-  "name": "Gloom hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 42,
-  "xp": 48,
-  "inputs": {
-   "stalker_hide": 1,
-   "gloom_bar": 1
-  },
-  "output": "gloom_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_gloom_hide_vambraces",
-  "name": "Gloom hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 44,
-  "xp": 56,
-  "inputs": {
-   "stalker_hide": 1,
-   "gloom_bar": 1
-  },
-  "output": "gloom_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_gloom_hide_boots",
-  "name": "Gloom hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 46,
-  "xp": 64,
-  "inputs": {
-   "stalker_hide": 1,
-   "gloom_bar": 1
-  },
-  "output": "gloom_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_gloom_hide_legs",
-  "name": "Gloom hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 48,
-  "xp": 72,
-  "inputs": {
-   "stalker_hide": 2,
-   "gloom_bar": 1
-  },
-  "output": "gloom_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_gloom_hide_body",
-  "name": "Gloom hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 50,
-  "xp": 80,
-  "inputs": {
-   "stalker_hide": 3,
-   "gloom_bar": 2
-  },
-  "output": "gloom_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "smelt_emberite",
-  "name": "Emberite bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 55,
-  "xp": 52.5,
-  "inputs": {
-   "emberite_ore": 1
-  },
-  "output": "emberite_bar",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_pickaxe",
-  "name": "Emberite pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 55,
-  "xp": 112.5,
-  "inputs": {
-   "emberite_bar": 2
-  },
-  "output": "emberite_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_hatchet",
-  "name": "Emberite hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 55,
-  "xp": 112.5,
-  "inputs": {
-   "emberite_bar": 2
-  },
-  "output": "emberite_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_dagger",
-  "name": "Emberite dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 51,
-  "xp": 57.5,
-  "inputs": {
-   "emberite_bar": 1
-  },
-  "output": "emberite_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_sword",
-  "name": "Emberite sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 54,
-  "xp": 100.0,
-  "inputs": {
-   "emberite_bar": 2
-  },
-  "output": "emberite_sword",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_helm",
-  "name": "Emberite helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 53,
-  "xp": 57.5,
-  "inputs": {
-   "emberite_bar": 1
-  },
-  "output": "emberite_helm",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_legs",
-  "name": "Emberite greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 56,
-  "xp": 92.0,
-  "inputs": {
-   "emberite_bar": 2
-  },
-  "output": "emberite_legs",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_body",
-  "name": "Emberite cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 59,
-  "xp": 126.5,
-  "inputs": {
-   "emberite_bar": 3
-  },
-  "output": "emberite_body",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_shield",
-  "name": "Emberite shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 57,
-  "xp": 86.2,
-  "inputs": {
-   "emberite_bar": 2
-  },
-  "output": "emberite_shield",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_arrowheads",
-  "name": "Emberite arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 52,
-  "xp": 52.5,
-  "inputs": {
-   "emberite_bar": 1
-  },
-  "output": "emberite_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_emberite_arrows",
-  "name": "Emberite arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 50,
-  "xp": 70.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "emberite_arrowhead": 15
-  },
-  "output": "emberite_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_emberite_hide_coif",
-  "name": "Emberite hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 52,
-  "xp": 57,
-  "inputs": {
-   "drake_hide": 1,
-   "emberite_bar": 1
-  },
-  "output": "emberite_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberite_hide_vambraces",
-  "name": "Emberite hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 54,
-  "xp": 65,
-  "inputs": {
-   "drake_hide": 1,
-   "emberite_bar": 1
-  },
-  "output": "emberite_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberite_hide_boots",
-  "name": "Emberite hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 56,
-  "xp": 73,
-  "inputs": {
-   "drake_hide": 1,
-   "emberite_bar": 1
-  },
-  "output": "emberite_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberite_hide_legs",
-  "name": "Emberite hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 58,
-  "xp": 81,
-  "inputs": {
-   "drake_hide": 2,
-   "emberite_bar": 1
-  },
-  "output": "emberite_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberite_hide_body",
-  "name": "Emberite hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 60,
-  "xp": 89,
-  "inputs": {
-   "drake_hide": 3,
-   "emberite_bar": 2
-  },
-  "output": "emberite_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "smelt_voidsteel",
-  "name": "Voidsteel bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 65,
-  "xp": 62.5,
-  "inputs": {
-   "voidsteel_ore": 1
-  },
-  "output": "voidsteel_bar",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_pickaxe",
-  "name": "Voidsteel pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 65,
-  "xp": 127.5,
-  "inputs": {
-   "voidsteel_bar": 2
-  },
-  "output": "voidsteel_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_hatchet",
-  "name": "Voidsteel hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 65,
-  "xp": 127.5,
-  "inputs": {
-   "voidsteel_bar": 2
-  },
-  "output": "voidsteel_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_dagger",
-  "name": "Voidsteel dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 61,
-  "xp": 66.5,
-  "inputs": {
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_sword",
-  "name": "Voidsteel sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 64,
-  "xp": 115.0,
-  "inputs": {
-   "voidsteel_bar": 2
-  },
-  "output": "voidsteel_sword",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_helm",
-  "name": "Voidsteel helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 63,
-  "xp": 66.5,
-  "inputs": {
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_helm",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_legs",
-  "name": "Voidsteel greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 66,
-  "xp": 106.4,
-  "inputs": {
-   "voidsteel_bar": 2
-  },
-  "output": "voidsteel_legs",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_body",
-  "name": "Voidsteel cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 69,
-  "xp": 146.3,
-  "inputs": {
-   "voidsteel_bar": 3
-  },
-  "output": "voidsteel_body",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_shield",
-  "name": "Voidsteel shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 67,
-  "xp": 99.8,
-  "inputs": {
-   "voidsteel_bar": 2
-  },
-  "output": "voidsteel_shield",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_arrowheads",
-  "name": "Voidsteel arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 62,
-  "xp": 60.5,
-  "inputs": {
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_voidsteel_arrows",
-  "name": "Voidsteel arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 60,
-  "xp": 81.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "voidsteel_arrowhead": 15
-  },
-  "output": "voidsteel_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_voidsteel_hide_coif",
-  "name": "Voidsteel hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 62,
-  "xp": 66,
-  "inputs": {
-   "hound_hide": 1,
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_voidsteel_hide_vambraces",
-  "name": "Voidsteel hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 64,
-  "xp": 74,
-  "inputs": {
-   "hound_hide": 1,
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_voidsteel_hide_boots",
-  "name": "Voidsteel hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 66,
-  "xp": 82,
-  "inputs": {
-   "hound_hide": 1,
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_voidsteel_hide_legs",
-  "name": "Voidsteel hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 68,
-  "xp": 90,
-  "inputs": {
-   "hound_hide": 2,
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_voidsteel_hide_body",
-  "name": "Voidsteel hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 70,
-  "xp": 98,
-  "inputs": {
-   "hound_hide": 3,
-   "voidsteel_bar": 2
-  },
-  "output": "voidsteel_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "smelt_starsteel",
-  "name": "Starsteel bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 75,
-  "xp": 72.5,
-  "inputs": {
-   "starsteel_ore": 1
-  },
-  "output": "starsteel_bar",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_pickaxe",
-  "name": "Starsteel pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 75,
-  "xp": 142.5,
-  "inputs": {
-   "starsteel_bar": 2
-  },
-  "output": "starsteel_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_hatchet",
-  "name": "Starsteel hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 75,
-  "xp": 142.5,
-  "inputs": {
-   "starsteel_bar": 2
-  },
-  "output": "starsteel_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_dagger",
-  "name": "Starsteel dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 71,
-  "xp": 75.5,
-  "inputs": {
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_sword",
-  "name": "Starsteel sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 74,
-  "xp": 130.0,
-  "inputs": {
-   "starsteel_bar": 2
-  },
-  "output": "starsteel_sword",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_helm",
-  "name": "Starsteel helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 73,
-  "xp": 75.5,
-  "inputs": {
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_helm",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_legs",
-  "name": "Starsteel greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 76,
-  "xp": 120.8,
-  "inputs": {
-   "starsteel_bar": 2
-  },
-  "output": "starsteel_legs",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_body",
-  "name": "Starsteel cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 79,
-  "xp": 166.1,
-  "inputs": {
-   "starsteel_bar": 3
-  },
-  "output": "starsteel_body",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_shield",
-  "name": "Starsteel shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 77,
-  "xp": 113.2,
-  "inputs": {
-   "starsteel_bar": 2
-  },
-  "output": "starsteel_shield",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_arrowheads",
-  "name": "Starsteel arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 72,
-  "xp": 68.5,
-  "inputs": {
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_starsteel_arrows",
-  "name": "Starsteel arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 70,
-  "xp": 92.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "starsteel_arrowhead": 15
-  },
-  "output": "starsteel_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_starsteel_hide_coif",
-  "name": "Starsteel hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 72,
-  "xp": 75,
-  "inputs": {
-   "harpy_hide": 1,
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starsteel_hide_vambraces",
-  "name": "Starsteel hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 74,
-  "xp": 83,
-  "inputs": {
-   "harpy_hide": 1,
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starsteel_hide_boots",
-  "name": "Starsteel hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 76,
-  "xp": 91,
-  "inputs": {
-   "harpy_hide": 1,
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starsteel_hide_legs",
-  "name": "Starsteel hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 78,
-  "xp": 99,
-  "inputs": {
-   "harpy_hide": 2,
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starsteel_hide_body",
-  "name": "Starsteel hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 80,
-  "xp": 107,
-  "inputs": {
-   "harpy_hide": 3,
-   "starsteel_bar": 2
-  },
-  "output": "starsteel_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "smelt_dawnsteel",
-  "name": "Dawnsteel bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 85,
-  "xp": 82.5,
-  "inputs": {
-   "dawnsteel_ore": 1
-  },
-  "output": "dawnsteel_bar",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_pickaxe",
-  "name": "Dawnsteel pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 85,
-  "xp": 157.5,
-  "inputs": {
-   "dawnsteel_bar": 2
-  },
-  "output": "dawnsteel_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_hatchet",
-  "name": "Dawnsteel hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 85,
-  "xp": 157.5,
-  "inputs": {
-   "dawnsteel_bar": 2
-  },
-  "output": "dawnsteel_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_dagger",
-  "name": "Dawnsteel dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 81,
-  "xp": 84.5,
-  "inputs": {
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_sword",
-  "name": "Dawnsteel sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 84,
-  "xp": 145.0,
-  "inputs": {
-   "dawnsteel_bar": 2
-  },
-  "output": "dawnsteel_sword",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_helm",
-  "name": "Dawnsteel helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 83,
-  "xp": 84.5,
-  "inputs": {
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_helm",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_legs",
-  "name": "Dawnsteel greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 86,
-  "xp": 135.2,
-  "inputs": {
-   "dawnsteel_bar": 2
-  },
-  "output": "dawnsteel_legs",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_body",
-  "name": "Dawnsteel cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 89,
-  "xp": 185.9,
-  "inputs": {
-   "dawnsteel_bar": 3
-  },
-  "output": "dawnsteel_body",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_shield",
-  "name": "Dawnsteel shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 87,
-  "xp": 126.8,
-  "inputs": {
-   "dawnsteel_bar": 2
-  },
-  "output": "dawnsteel_shield",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_arrowheads",
-  "name": "Dawnsteel arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 82,
-  "xp": 76.5,
-  "inputs": {
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_dawnsteel_arrows",
-  "name": "Dawnsteel arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 80,
-  "xp": 103.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "dawnsteel_arrowhead": 15
-  },
-  "output": "dawnsteel_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_dawnsteel_hide_coif",
-  "name": "Dawnsteel hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 82,
-  "xp": 84,
-  "inputs": {
-   "magma_hide": 1,
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_dawnsteel_hide_vambraces",
-  "name": "Dawnsteel hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 84,
-  "xp": 92,
-  "inputs": {
-   "magma_hide": 1,
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_dawnsteel_hide_boots",
-  "name": "Dawnsteel hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 86,
-  "xp": 100,
-  "inputs": {
-   "magma_hide": 1,
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_dawnsteel_hide_legs",
-  "name": "Dawnsteel hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 88,
-  "xp": 108,
-  "inputs": {
-   "magma_hide": 2,
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_dawnsteel_hide_body",
-  "name": "Dawnsteel hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 90,
-  "xp": 116,
-  "inputs": {
-   "magma_hide": 3,
-   "dawnsteel_bar": 2
-  },
-  "output": "dawnsteel_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "smelt_aether",
-  "name": "Aether bar",
-  "station": "furnace",
-  "skill": "smithing",
-  "reqLevel": 95,
-  "xp": 92.5,
-  "inputs": {
-   "aether_ore": 1
-  },
-  "output": "aether_bar",
-  "qty": 1
- },
- {
-  "id": "smith_aether_pickaxe",
-  "name": "Aether pickaxe",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 95,
-  "xp": 172.5,
-  "inputs": {
-   "aether_bar": 2
-  },
-  "output": "aether_pickaxe",
-  "qty": 1
- },
- {
-  "id": "smith_aether_hatchet",
-  "name": "Aether hatchet",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 95,
-  "xp": 172.5,
-  "inputs": {
-   "aether_bar": 2
-  },
-  "output": "aether_hatchet",
-  "qty": 1
- },
- {
-  "id": "smith_aether_dagger",
-  "name": "Aether dagger",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 91,
-  "xp": 93.5,
-  "inputs": {
-   "aether_bar": 1
-  },
-  "output": "aether_dagger",
-  "qty": 1
- },
- {
-  "id": "smith_aether_sword",
-  "name": "Aether sword",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 94,
-  "xp": 160.0,
-  "inputs": {
-   "aether_bar": 2
-  },
-  "output": "aether_sword",
-  "qty": 1
- },
- {
-  "id": "smith_aether_helm",
-  "name": "Aether helm",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 93,
-  "xp": 93.5,
-  "inputs": {
-   "aether_bar": 1
-  },
-  "output": "aether_helm",
-  "qty": 1
- },
- {
-  "id": "smith_aether_legs",
-  "name": "Aether greaves",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 96,
-  "xp": 149.6,
-  "inputs": {
-   "aether_bar": 2
-  },
-  "output": "aether_legs",
-  "qty": 1
- },
- {
-  "id": "smith_aether_body",
-  "name": "Aether cuirass",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 99,
-  "xp": 205.7,
-  "inputs": {
-   "aether_bar": 3
-  },
-  "output": "aether_body",
-  "qty": 1
- },
- {
-  "id": "smith_aether_shield",
-  "name": "Aether shield",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 97,
-  "xp": 140.2,
-  "inputs": {
-   "aether_bar": 2
-  },
-  "output": "aether_shield",
-  "qty": 1
- },
- {
-  "id": "smith_aether_arrowheads",
-  "name": "Aether arrowheads x15",
-  "station": "anvil",
-  "skill": "smithing",
-  "reqLevel": 92,
-  "xp": 84.5,
-  "inputs": {
-   "aether_bar": 1
-  },
-  "output": "aether_arrowhead",
-  "qty": 15,
-  "tool": "hammer"
- },
- {
-  "id": "fletch_aether_arrows",
-  "name": "Aether arrows x15",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 90,
-  "xp": 114.0,
-  "inputs": {
-   "arrow_shaft": 15,
-   "aether_arrowhead": 15
-  },
-  "output": "aether_arrow",
-  "qty": 15
- },
- {
-  "id": "craft_aether_hide_coif",
-  "name": "Aether hide coif",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 92,
-  "xp": 93,
-  "inputs": {
-   "serpent_hide": 1,
-   "aether_bar": 1
-  },
-  "output": "aether_hide_coif",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_aether_hide_vambraces",
-  "name": "Aether hide vambraces",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 94,
-  "xp": 101,
-  "inputs": {
-   "serpent_hide": 1,
-   "aether_bar": 1
-  },
-  "output": "aether_hide_vambraces",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_aether_hide_boots",
-  "name": "Aether hide boots",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 96,
-  "xp": 109,
-  "inputs": {
-   "serpent_hide": 1,
-   "aether_bar": 1
-  },
-  "output": "aether_hide_boots",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_aether_hide_legs",
-  "name": "Aether hide chaps",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 98,
-  "xp": 117,
-  "inputs": {
-   "serpent_hide": 2,
-   "aether_bar": 1
-  },
-  "output": "aether_hide_legs",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_aether_hide_body",
-  "name": "Aether hide body",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 100,
-  "xp": 125,
-  "inputs": {
-   "serpent_hide": 3,
-   "aether_bar": 2
-  },
-  "output": "aether_hide_body",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "fletch_bogwillow_shortbow_u",
-  "name": "Bogwillow shortbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 30,
-  "xp": 40.5,
-  "inputs": {
-   "bogwillow_logs": 1
-  },
-  "output": "bogwillow_shortbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_bogwillow_shortbow",
-  "name": "Bogwillow shortbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 30,
-  "xp": 40.5,
-  "inputs": {
-   "bogwillow_shortbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "bogwillow_shortbow",
-  "qty": 1
- },
- {
-  "id": "fletch_bogwillow_longbow_u",
-  "name": "Bogwillow longbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 35,
-  "xp": 44.5,
-  "inputs": {
-   "bogwillow_logs": 1
-  },
-  "output": "bogwillow_longbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_bogwillow_longbow",
-  "name": "Bogwillow longbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 35,
-  "xp": 44.5,
-  "inputs": {
-   "bogwillow_longbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "bogwillow_longbow",
-  "qty": 1
- },
- {
-  "id": "fletch_shafts_bogwillow",
-  "name": "Arrow shafts x30",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 30,
-  "xp": 16.0,
-  "inputs": {
-   "bogwillow_logs": 1
-  },
-  "output": "arrow_shaft",
-  "qty": 30,
-  "tool": "knife"
- },
- {
-  "id": "fletch_emberbark_shortbow_u",
-  "name": "Emberbark shortbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 45,
-  "xp": 52.5,
-  "inputs": {
-   "emberbark_logs": 1
-  },
-  "output": "emberbark_shortbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_emberbark_shortbow",
-  "name": "Emberbark shortbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 45,
-  "xp": 52.5,
-  "inputs": {
-   "emberbark_shortbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "emberbark_shortbow",
-  "qty": 1
- },
- {
-  "id": "fletch_emberbark_longbow_u",
-  "name": "Emberbark longbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 50,
-  "xp": 56.5,
-  "inputs": {
-   "emberbark_logs": 1
-  },
-  "output": "emberbark_longbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_emberbark_longbow",
-  "name": "Emberbark longbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 50,
-  "xp": 56.5,
-  "inputs": {
-   "emberbark_longbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "emberbark_longbow",
-  "qty": 1
- },
- {
-  "id": "fletch_shafts_emberbark",
-  "name": "Arrow shafts x30",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 45,
-  "xp": 19.0,
-  "inputs": {
-   "emberbark_logs": 1
-  },
-  "output": "arrow_shaft",
-  "qty": 30,
-  "tool": "knife"
- },
- {
-  "id": "fletch_gloomyew_shortbow_u",
-  "name": "Gloomyew shortbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 60,
-  "xp": 64.5,
-  "inputs": {
-   "gloomyew_logs": 1
-  },
-  "output": "gloomyew_shortbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_gloomyew_shortbow",
-  "name": "Gloomyew shortbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 60,
-  "xp": 64.5,
-  "inputs": {
-   "gloomyew_shortbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "gloomyew_shortbow",
-  "qty": 1
- },
- {
-  "id": "fletch_gloomyew_longbow_u",
-  "name": "Gloomyew longbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 65,
-  "xp": 68.5,
-  "inputs": {
-   "gloomyew_logs": 1
-  },
-  "output": "gloomyew_longbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_gloomyew_longbow",
-  "name": "Gloomyew longbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 65,
-  "xp": 68.5,
-  "inputs": {
-   "gloomyew_longbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "gloomyew_longbow",
-  "qty": 1
- },
- {
-  "id": "fletch_shafts_gloomyew",
-  "name": "Arrow shafts x30",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 60,
-  "xp": 22.0,
-  "inputs": {
-   "gloomyew_logs": 1
-  },
-  "output": "arrow_shaft",
-  "qty": 30,
-  "tool": "knife"
- },
- {
-  "id": "fletch_starelm_shortbow_u",
-  "name": "Starelm shortbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 75,
-  "xp": 76.5,
-  "inputs": {
-   "starelm_logs": 1
-  },
-  "output": "starelm_shortbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_starelm_shortbow",
-  "name": "Starelm shortbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 75,
-  "xp": 76.5,
-  "inputs": {
-   "starelm_shortbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "starelm_shortbow",
-  "qty": 1
- },
- {
-  "id": "fletch_starelm_longbow_u",
-  "name": "Starelm longbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 80,
-  "xp": 80.5,
-  "inputs": {
-   "starelm_logs": 1
-  },
-  "output": "starelm_longbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_starelm_longbow",
-  "name": "Starelm longbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 80,
-  "xp": 80.5,
-  "inputs": {
-   "starelm_longbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "starelm_longbow",
-  "qty": 1
- },
- {
-  "id": "fletch_shafts_starelm",
-  "name": "Arrow shafts x30",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 75,
-  "xp": 25.0,
-  "inputs": {
-   "starelm_logs": 1
-  },
-  "output": "arrow_shaft",
-  "qty": 30,
-  "tool": "knife"
- },
- {
-  "id": "fletch_dawnbirch_shortbow_u",
-  "name": "Dawnbirch shortbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 90,
-  "xp": 88.5,
-  "inputs": {
-   "dawnbirch_logs": 1
-  },
-  "output": "dawnbirch_shortbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_dawnbirch_shortbow",
-  "name": "Dawnbirch shortbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 90,
-  "xp": 88.5,
-  "inputs": {
-   "dawnbirch_shortbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "dawnbirch_shortbow",
-  "qty": 1
- },
- {
-  "id": "fletch_dawnbirch_longbow_u",
-  "name": "Dawnbirch longbow (unstrung)",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 95,
-  "xp": 92.5,
-  "inputs": {
-   "dawnbirch_logs": 1
-  },
-  "output": "dawnbirch_longbow_u",
-  "qty": 1,
-  "tool": "knife"
- },
- {
-  "id": "fletch_dawnbirch_longbow",
-  "name": "Dawnbirch longbow",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 95,
-  "xp": 92.5,
-  "inputs": {
-   "dawnbirch_longbow_u": 1,
-   "bowstring": 1
-  },
-  "output": "dawnbirch_longbow",
-  "qty": 1
- },
- {
-  "id": "fletch_shafts_dawnbirch",
-  "name": "Arrow shafts x30",
-  "station": "workbench",
-  "skill": "fletching",
-  "reqLevel": 90,
-  "xp": 28.0,
-  "inputs": {
-   "dawnbirch_logs": 1
-  },
-  "output": "arrow_shaft",
-  "qty": 30,
-  "tool": "knife"
- },
- {
-  "id": "cut_moonstone",
-  "name": "Cut moonstone",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 48,
-  "xp": 90,
-  "inputs": {
-   "uncut_moonstone": 1
-  },
-  "output": "moonstone",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "craft_moonstone_ring",
-  "name": "Moonstone ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 50,
-  "xp": 100,
-  "inputs": {
-   "gold_bar": 1,
-   "moonstone": 1
-  },
-  "output": "moonstone_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_moonstone_amulet",
-  "name": "Moonstone amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 53,
-  "xp": 115,
-  "inputs": {
-   "gold_bar": 1,
-   "moonstone": 1
-  },
-  "output": "moonstone_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "cut_sunstone",
-  "name": "Cut sunstone",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 58,
-  "xp": 115,
-  "inputs": {
-   "uncut_sunstone": 1
-  },
-  "output": "sunstone",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "craft_sunstone_ring",
-  "name": "Sunstone ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 60,
-  "xp": 125,
-  "inputs": {
-   "gold_bar": 1,
-   "sunstone": 1
-  },
-  "output": "sunstone_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_sunstone_amulet",
-  "name": "Sunstone amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 63,
-  "xp": 140,
-  "inputs": {
-   "gold_bar": 1,
-   "sunstone": 1
-  },
-  "output": "sunstone_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "cut_starstone",
-  "name": "Cut starstone",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 68,
-  "xp": 140,
-  "inputs": {
-   "uncut_starstone": 1
-  },
-  "output": "starstone",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "craft_starstone_ring",
-  "name": "Starstone ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 70,
-  "xp": 150,
-  "inputs": {
-   "gold_bar": 1,
-   "starstone": 1
-  },
-  "output": "starstone_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_starstone_amulet",
-  "name": "Starstone amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 73,
-  "xp": 165,
-  "inputs": {
-   "gold_bar": 1,
-   "starstone": 1
-  },
-  "output": "starstone_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "cut_voidstone",
-  "name": "Cut voidstone",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 78,
-  "xp": 165,
-  "inputs": {
-   "uncut_voidstone": 1
-  },
-  "output": "voidstone",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "craft_voidstone_ring",
-  "name": "Voidstone ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 80,
-  "xp": 175,
-  "inputs": {
-   "gold_bar": 1,
-   "voidstone": 1
-  },
-  "output": "voidstone_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_voidstone_amulet",
-  "name": "Voidstone amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 83,
-  "xp": 190,
-  "inputs": {
-   "gold_bar": 1,
-   "voidstone": 1
-  },
-  "output": "voidstone_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "cut_dawnstone",
-  "name": "Cut dawnstone",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 88,
-  "xp": 190,
-  "inputs": {
-   "uncut_dawnstone": 1
-  },
-  "output": "dawnstone",
-  "qty": 1,
-  "tool": "chisel"
- },
- {
-  "id": "craft_dawnstone_ring",
-  "name": "Dawnstone ring",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 90,
-  "xp": 200,
-  "inputs": {
-   "gold_bar": 1,
-   "dawnstone": 1
-  },
-  "output": "dawnstone_ring",
-  "qty": 1,
-  "tool": "ring_mould"
- },
- {
-  "id": "craft_dawnstone_amulet",
-  "name": "Dawnstone amulet",
-  "station": "furnace",
-  "skill": "crafting",
-  "reqLevel": 93,
-  "xp": 215,
-  "inputs": {
-   "gold_bar": 1,
-   "dawnstone": 1
-  },
-  "output": "dawnstone_amulet",
-  "qty": 1,
-  "tool": "amulet_mould"
- },
- {
-  "id": "craft_linen_hat",
-  "name": "Linen hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 1,
-  "xp": 13,
-  "inputs": {
-   "linen_cloth": 1
-  },
-  "output": "linen_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_linen_gloves",
-  "name": "Linen gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 2,
-  "xp": 21,
-  "inputs": {
-   "linen_cloth": 1
-  },
-  "output": "linen_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_linen_slippers",
-  "name": "Linen slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 3,
-  "xp": 25,
-  "inputs": {
-   "linen_cloth": 1
-  },
-  "output": "linen_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_linen_robe_bottom",
-  "name": "Linen robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 5,
-  "xp": 37,
-  "inputs": {
-   "linen_cloth": 2
-  },
-  "output": "linen_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_linen_robe_top",
-  "name": "Linen robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 7,
-  "xp": 49,
-  "inputs": {
-   "linen_cloth": 3
-  },
-  "output": "linen_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wool_hat",
-  "name": "Wool hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 9,
-  "xp": 20,
-  "inputs": {
-   "wool_cloth": 1
-  },
-  "output": "wool_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wool_gloves",
-  "name": "Wool gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 11,
-  "xp": 28,
-  "inputs": {
-   "wool_cloth": 1
-  },
-  "output": "wool_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wool_slippers",
-  "name": "Wool slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 12,
-  "xp": 32,
-  "inputs": {
-   "wool_cloth": 1
-  },
-  "output": "wool_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wool_robe_bottom",
-  "name": "Wool robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 14,
-  "xp": 44,
-  "inputs": {
-   "wool_cloth": 2
-  },
-  "output": "wool_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wool_robe_top",
-  "name": "Wool robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 16,
-  "xp": 56,
-  "inputs": {
-   "wool_cloth": 3
-  },
-  "output": "wool_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cotton_hat",
-  "name": "Cotton hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 19,
-  "xp": 28,
-  "inputs": {
-   "cotton_cloth": 1
-  },
-  "output": "cotton_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cotton_gloves",
-  "name": "Cotton gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 21,
-  "xp": 36,
-  "inputs": {
-   "cotton_cloth": 1
-  },
-  "output": "cotton_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cotton_slippers",
-  "name": "Cotton slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 22,
-  "xp": 40,
-  "inputs": {
-   "cotton_cloth": 1
-  },
-  "output": "cotton_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cotton_robe_bottom",
-  "name": "Cotton robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 24,
-  "xp": 52,
-  "inputs": {
-   "cotton_cloth": 2
-  },
-  "output": "cotton_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_cotton_robe_top",
-  "name": "Cotton robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 26,
-  "xp": 64,
-  "inputs": {
-   "cotton_cloth": 3
-  },
-  "output": "cotton_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_spidersilk_hat",
-  "name": "Spidersilk hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 29,
-  "xp": 36,
-  "inputs": {
-   "spidersilk_cloth": 1
-  },
-  "output": "spidersilk_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_spidersilk_gloves",
-  "name": "Spidersilk gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 31,
-  "xp": 44,
-  "inputs": {
-   "spidersilk_cloth": 1
-  },
-  "output": "spidersilk_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_spidersilk_slippers",
-  "name": "Spidersilk slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 32,
-  "xp": 48,
-  "inputs": {
-   "spidersilk_cloth": 1
-  },
-  "output": "spidersilk_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_spidersilk_robe_bottom",
-  "name": "Spidersilk robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 34,
-  "xp": 60,
-  "inputs": {
-   "spidersilk_cloth": 2
-  },
-  "output": "spidersilk_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_spidersilk_robe_top",
-  "name": "Spidersilk robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 36,
-  "xp": 72,
-  "inputs": {
-   "spidersilk_cloth": 3
-  },
-  "output": "spidersilk_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wraithcloth_hat",
-  "name": "Wraithcloth hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 39,
-  "xp": 44,
-  "inputs": {
-   "wraithcloth_cloth": 1
-  },
-  "output": "wraithcloth_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wraithcloth_gloves",
-  "name": "Wraithcloth gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 41,
-  "xp": 52,
-  "inputs": {
-   "wraithcloth_cloth": 1
-  },
-  "output": "wraithcloth_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wraithcloth_slippers",
-  "name": "Wraithcloth slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 42,
-  "xp": 56,
-  "inputs": {
-   "wraithcloth_cloth": 1
-  },
-  "output": "wraithcloth_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wraithcloth_robe_bottom",
-  "name": "Wraithcloth robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 44,
-  "xp": 68,
-  "inputs": {
-   "wraithcloth_cloth": 2
-  },
-  "output": "wraithcloth_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_wraithcloth_robe_top",
-  "name": "Wraithcloth robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 46,
-  "xp": 80,
-  "inputs": {
-   "wraithcloth_cloth": 3
-  },
-  "output": "wraithcloth_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberweave_hat",
-  "name": "Emberweave hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 49,
-  "xp": 52,
-  "inputs": {
-   "emberweave_cloth": 1
-  },
-  "output": "emberweave_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberweave_gloves",
-  "name": "Emberweave gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 51,
-  "xp": 60,
-  "inputs": {
-   "emberweave_cloth": 1
-  },
-  "output": "emberweave_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberweave_slippers",
-  "name": "Emberweave slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 52,
-  "xp": 64,
-  "inputs": {
-   "emberweave_cloth": 1
-  },
-  "output": "emberweave_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberweave_robe_bottom",
-  "name": "Emberweave robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 54,
-  "xp": 76,
-  "inputs": {
-   "emberweave_cloth": 2
-  },
-  "output": "emberweave_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_emberweave_robe_top",
-  "name": "Emberweave robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 56,
-  "xp": 88,
-  "inputs": {
-   "emberweave_cloth": 3
-  },
-  "output": "emberweave_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_frostsilk_hat",
-  "name": "Frostsilk hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 59,
-  "xp": 60,
-  "inputs": {
-   "frostsilk_cloth": 1
-  },
-  "output": "frostsilk_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_frostsilk_gloves",
-  "name": "Frostsilk gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 61,
-  "xp": 68,
-  "inputs": {
-   "frostsilk_cloth": 1
-  },
-  "output": "frostsilk_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_frostsilk_slippers",
-  "name": "Frostsilk slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 62,
-  "xp": 72,
-  "inputs": {
-   "frostsilk_cloth": 1
-  },
-  "output": "frostsilk_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_frostsilk_robe_bottom",
-  "name": "Frostsilk robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 64,
-  "xp": 84,
-  "inputs": {
-   "frostsilk_cloth": 2
-  },
-  "output": "frostsilk_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_frostsilk_robe_top",
-  "name": "Frostsilk robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 66,
-  "xp": 96,
-  "inputs": {
-   "frostsilk_cloth": 3
-  },
-  "output": "frostsilk_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_stormsilk_hat",
-  "name": "Stormsilk hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 69,
-  "xp": 68,
-  "inputs": {
-   "stormsilk_cloth": 1
-  },
-  "output": "stormsilk_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_stormsilk_gloves",
-  "name": "Stormsilk gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 71,
-  "xp": 76,
-  "inputs": {
-   "stormsilk_cloth": 1
-  },
-  "output": "stormsilk_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_stormsilk_slippers",
-  "name": "Stormsilk slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 72,
-  "xp": 80,
-  "inputs": {
-   "stormsilk_cloth": 1
-  },
-  "output": "stormsilk_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_stormsilk_robe_bottom",
-  "name": "Stormsilk robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 74,
-  "xp": 92,
-  "inputs": {
-   "stormsilk_cloth": 2
-  },
-  "output": "stormsilk_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_stormsilk_robe_top",
-  "name": "Stormsilk robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 76,
-  "xp": 104,
-  "inputs": {
-   "stormsilk_cloth": 3
-  },
-  "output": "stormsilk_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_duskweave_hat",
-  "name": "Duskweave hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 79,
-  "xp": 76,
-  "inputs": {
-   "duskweave_cloth": 1
-  },
-  "output": "duskweave_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_duskweave_gloves",
-  "name": "Duskweave gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 81,
-  "xp": 84,
-  "inputs": {
-   "duskweave_cloth": 1
-  },
-  "output": "duskweave_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_duskweave_slippers",
-  "name": "Duskweave slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 82,
-  "xp": 88,
-  "inputs": {
-   "duskweave_cloth": 1
-  },
-  "output": "duskweave_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_duskweave_robe_bottom",
-  "name": "Duskweave robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 84,
-  "xp": 100,
-  "inputs": {
-   "duskweave_cloth": 2
-  },
-  "output": "duskweave_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_duskweave_robe_top",
-  "name": "Duskweave robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 86,
-  "xp": 112,
-  "inputs": {
-   "duskweave_cloth": 3
-  },
-  "output": "duskweave_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starweave_hat",
-  "name": "Starweave hat",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 89,
-  "xp": 84,
-  "inputs": {
-   "starweave_cloth": 1
-  },
-  "output": "starweave_hat",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starweave_gloves",
-  "name": "Starweave gloves",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 91,
-  "xp": 92,
-  "inputs": {
-   "starweave_cloth": 1
-  },
-  "output": "starweave_gloves",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starweave_slippers",
-  "name": "Starweave slippers",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 92,
-  "xp": 96,
-  "inputs": {
-   "starweave_cloth": 1
-  },
-  "output": "starweave_slippers",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starweave_robe_bottom",
-  "name": "Starweave robe bottom",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 94,
-  "xp": 108,
-  "inputs": {
-   "starweave_cloth": 2
-  },
-  "output": "starweave_robe_bottom",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "craft_starweave_robe_top",
-  "name": "Starweave robe top",
-  "station": "workbench",
-  "skill": "crafting",
-  "reqLevel": 96,
-  "xp": 120,
-  "inputs": {
-   "starweave_cloth": 3
-  },
-  "output": "starweave_robe_top",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "grill_carp",
-  "name": "Cooked mirecarp",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 24,
-  "xp": 58,
-  "inputs": {
-   "raw_carp": 1
-  },
-  "output": "cooked_carp",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_eel",
-  "name": "Cooked bogeel",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 40,
-  "xp": 84,
-  "inputs": {
-   "raw_eel": 1
-  },
-  "output": "cooked_eel",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_bass",
-  "name": "Cooked deepbass",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 48,
-  "xp": 97,
-  "inputs": {
-   "raw_bass": 1
-  },
-  "output": "cooked_bass",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_lobster",
-  "name": "Cooked reef lobster",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 57,
-  "xp": 111,
-  "inputs": {
-   "raw_lobster": 1
-  },
-  "output": "cooked_lobster",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_swordfish",
-  "name": "Cooked swordfish",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 67,
-  "xp": 127,
-  "inputs": {
-   "raw_swordfish": 1
-  },
-  "output": "cooked_swordfish",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_shark",
-  "name": "Cooked gloomshark",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 77,
-  "xp": 143,
-  "inputs": {
-   "raw_shark": 1
-  },
-  "output": "cooked_shark",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_manta",
-  "name": "Cooked manta",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 87,
-  "xp": 159,
-  "inputs": {
-   "raw_manta": 1
-  },
-  "output": "cooked_manta",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "grill_lanternfish",
-  "name": "Cooked lanternfish",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 97,
-  "xp": 175,
-  "inputs": {
-   "raw_lanternfish": 1
-  },
-  "output": "cooked_lanternfish",
-  "qty": 1,
-  "grill": true
- },
- {
-  "id": "cook_carp_wrap",
-  "name": "Carp & cabbage wrap",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 36,
-  "xp": 162,
-  "inputs": {
-   "cooked_carp": 1,
-   "marshcabbage": 1
-  },
-  "output": "carp_wrap",
-  "qty": 1
- },
- {
-  "id": "cook_pumpkin_soup",
-  "name": "Gloompumpkin soup",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 42,
-  "xp": 189,
-  "inputs": {
-   "gloompumpkin": 2,
-   "bog_onion": 1
-  },
-  "output": "pumpkin_soup",
-  "qty": 1
- },
- {
-  "id": "cook_eel_pie",
-  "name": "Bogeel pie",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 46,
-  "xp": 207,
-  "inputs": {
-   "cooked_eel": 1,
-   "gloompumpkin": 1,
-   "hearthwheat": 2
-  },
-  "output": "eel_pie",
-  "qty": 1
- },
- {
-  "id": "cook_bass_plate",
-  "name": "Deepbass & beet plate",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 52,
-  "xp": 234,
-  "inputs": {
-   "cooked_bass": 1,
-   "emberbeet": 1,
-   "mirepotato": 1
-  },
-  "output": "bass_plate",
-  "qty": 1
- },
- {
-  "id": "cook_squash_mash",
-  "name": "Moonsquash mash",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 58,
-  "xp": 261,
-  "inputs": {
-   "moonsquash": 2,
-   "mirepotato": 1
-  },
-  "output": "squash_mash",
-  "qty": 1
- },
- {
-  "id": "cook_lobster_roll",
-  "name": "Lobster roll",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 62,
-  "xp": 279,
-  "inputs": {
-   "cooked_lobster": 1,
-   "hearth_loaf": 1,
-   "firepepper": 1
-  },
-  "output": "lobster_roll",
-  "qty": 1
- },
- {
-  "id": "cook_swordfish_steak",
-  "name": "Spicy swordfish steak",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 70,
-  "xp": 315,
-  "inputs": {
-   "cooked_swordfish": 1,
-   "firepepper": 1,
-   "starberry": 1
-  },
-  "output": "swordfish_steak",
-  "qty": 1
- },
- {
-  "id": "cook_berry_tart",
-  "name": "Starberry tart",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 74,
-  "xp": 333,
-  "inputs": {
-   "starberry": 2,
-   "hearthwheat": 2
-  },
-  "output": "berry_tart",
-  "qty": 1
- },
- {
-  "id": "cook_shark_curry",
-  "name": "Gloomshark curry",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 80,
-  "xp": 360,
-  "inputs": {
-   "cooked_shark": 1,
-   "firepepper": 2,
-   "sunmelon": 1
-  },
-  "output": "shark_curry",
-  "qty": 1
- },
- {
-  "id": "cook_lotus_tea",
-  "name": "Voidlotus tea",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 88,
-  "xp": 396,
-  "inputs": {
-   "voidlotus": 2,
-   "marshmint": 1
-  },
-  "output": "lotus_tea",
-  "qty": 1
- },
- {
-  "id": "cook_manta_feast",
-  "name": "Manta feast",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 92,
-  "xp": 414,
-  "inputs": {
-   "cooked_manta": 1,
-   "voidlotus": 1,
-   "sunmelon": 1
-  },
-  "output": "manta_feast",
-  "qty": 1
- },
- {
-  "id": "cook_bloom_cake",
-  "name": "Dawnbloom cake",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 96,
-  "xp": 432,
-  "inputs": {
-   "dawnbloom": 2,
-   "hearthwheat": 2,
-   "sunmelon": 1
-  },
-  "output": "bloom_cake",
-  "qty": 1
- },
- {
-  "id": "cook_lantern_platter",
-  "name": "Lanternfish platter",
-  "station": "range",
-  "skill": "cooking",
-  "reqLevel": 99,
-  "xp": 446,
-  "inputs": {
-   "cooked_lanternfish": 1,
-   "dawnbloom": 1,
-   "voidlotus": 1,
-   "starberry": 1
-  },
-  "output": "lantern_platter",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_gauntlets",
-  "name": "Bronze gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 4,
-  "xp": 12.5,
-  "inputs": {
-   "bronze_bar": 1
-  },
-  "output": "bronze_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_bronze_boots",
-  "name": "Bronze boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 5,
-  "xp": 12.5,
-  "inputs": {
-   "bronze_bar": 1
-  },
-  "output": "bronze_boots",
-  "qty": 1
- },
- {
-  "id": "smith_iron_gauntlets",
-  "name": "Iron gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 19,
-  "xp": 25,
-  "inputs": {
-   "iron_bar": 1
-  },
-  "output": "iron_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_iron_boots",
-  "name": "Iron boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 20,
-  "xp": 25,
-  "inputs": {
-   "iron_bar": 1
-  },
-  "output": "iron_boots",
-  "qty": 1
- },
- {
-  "id": "smith_steel_gauntlets",
-  "name": "Steel gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 24,
-  "xp": 30.5,
-  "inputs": {
-   "steel_bar": 1
-  },
-  "output": "steel_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_steel_boots",
-  "name": "Steel boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 25,
-  "xp": 30.5,
-  "inputs": {
-   "steel_bar": 1
-  },
-  "output": "steel_boots",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_gauntlets",
-  "name": "Cinder gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 34,
-  "xp": 39.5,
-  "inputs": {
-   "cinder_bar": 1
-  },
-  "output": "cinder_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_cinder_boots",
-  "name": "Cinder boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 35,
-  "xp": 39.5,
-  "inputs": {
-   "cinder_bar": 1
-  },
-  "output": "cinder_boots",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_gauntlets",
-  "name": "Gloom gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 44,
-  "xp": 48.5,
-  "inputs": {
-   "gloom_bar": 1
-  },
-  "output": "gloom_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_gloom_boots",
-  "name": "Gloom boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 45,
-  "xp": 48.5,
-  "inputs": {
-   "gloom_bar": 1
-  },
-  "output": "gloom_boots",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_gauntlets",
-  "name": "Emberite gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 54,
-  "xp": 57.5,
-  "inputs": {
-   "emberite_bar": 1
-  },
-  "output": "emberite_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_emberite_boots",
-  "name": "Emberite boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 55,
-  "xp": 57.5,
-  "inputs": {
-   "emberite_bar": 1
-  },
-  "output": "emberite_boots",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_gauntlets",
-  "name": "Voidsteel gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 64,
-  "xp": 66.5,
-  "inputs": {
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_voidsteel_boots",
-  "name": "Voidsteel boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 65,
-  "xp": 66.5,
-  "inputs": {
-   "voidsteel_bar": 1
-  },
-  "output": "voidsteel_boots",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_gauntlets",
-  "name": "Starsteel gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 74,
-  "xp": 75.5,
-  "inputs": {
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_starsteel_boots",
-  "name": "Starsteel boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 75,
-  "xp": 75.5,
-  "inputs": {
-   "starsteel_bar": 1
-  },
-  "output": "starsteel_boots",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_gauntlets",
-  "name": "Dawnsteel gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 84,
-  "xp": 84.5,
-  "inputs": {
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_dawnsteel_boots",
-  "name": "Dawnsteel boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 85,
-  "xp": 84.5,
-  "inputs": {
-   "dawnsteel_bar": 1
-  },
-  "output": "dawnsteel_boots",
-  "qty": 1
- },
- {
-  "id": "smith_aether_gauntlets",
-  "name": "Aether gauntlets",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 94,
-  "xp": 93.5,
-  "inputs": {
-   "aether_bar": 1
-  },
-  "output": "aether_gauntlets",
-  "qty": 1
- },
- {
-  "id": "smith_aether_boots",
-  "name": "Aether boots",
-  "station": "anvil",
-  "tool": "hammer",
-  "skill": "smithing",
-  "reqLevel": 95,
-  "xp": 93.5,
-  "inputs": {
-   "aether_bar": 1
-  },
-  "output": "aether_boots",
-  "qty": 1
- },
- {
-  "id": "sew_essence_bag_small",
-  "name": "Small essence bag",
-  "station": "workbench",
-  "skill": "runecrafting",
-  "reqLevel": 20,
-  "xp": 60,
-  "inputs": {
-   "runic_cloth": 3
-  },
-  "output": "essence_bag_small",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "sew_essence_bag_medium",
-  "name": "Medium essence bag",
-  "station": "workbench",
-  "skill": "runecrafting",
-  "reqLevel": 35,
-  "xp": 110,
-  "inputs": {
-   "runic_cloth": 4,
-   "essence_bag_small": 1
-  },
-  "output": "essence_bag_medium",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "sew_essence_bag_large",
-  "name": "Large essence bag",
-  "station": "workbench",
-  "skill": "runecrafting",
-  "reqLevel": 50,
-  "xp": 170,
-  "inputs": {
-   "runic_cloth": 5,
-   "essence_bag_medium": 1
-  },
-  "output": "essence_bag_large",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "sew_essence_bag_huge",
-  "name": "Huge essence bag",
-  "station": "workbench",
-  "skill": "runecrafting",
-  "reqLevel": 65,
-  "xp": 250,
-  "inputs": {
-   "runic_cloth": 6,
-   "essence_bag_large": 1
-  },
-  "output": "essence_bag_huge",
-  "qty": 1,
-  "tool": "needle"
- },
- {
-  "id": "sew_essence_bag_colossal",
-  "name": "Colossal essence bag",
-  "station": "workbench",
-  "skill": "runecrafting",
-  "reqLevel": 80,
-  "xp": 350,
-  "inputs": {
-   "runic_cloth": 7,
-   "essence_bag_huge": 1
-  },
-  "output": "essence_bag_colossal",
-  "qty": 1,
-  "tool": "needle"
- }
+  {
+    "id": "smelt_bronze",
+    "name": "Bronze bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 1,
+    "xp": 6.2,
+    "inputs": {
+      "copper_ore": 1,
+      "tin_ore": 1
+    },
+    "output": "bronze_bar",
+    "qty": 1
+  },
+  {
+    "id": "smelt_iron",
+    "name": "Iron bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 15,
+    "xp": 12.5,
+    "inputs": {
+      "iron_ore": 1
+    },
+    "output": "iron_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_dagger",
+    "name": "Bronze dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 1,
+    "xp": 12.5,
+    "inputs": {
+      "bronze_bar": 1
+    },
+    "output": "bronze_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_sword",
+    "name": "Bronze sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 4,
+    "xp": 25,
+    "inputs": {
+      "bronze_bar": 2
+    },
+    "output": "bronze_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_helm",
+    "name": "Bronze helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 3,
+    "xp": 12.5,
+    "inputs": {
+      "bronze_bar": 1
+    },
+    "output": "bronze_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_shield",
+    "name": "Bronze shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 5,
+    "xp": 25,
+    "inputs": {
+      "bronze_bar": 2
+    },
+    "output": "bronze_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_legs",
+    "name": "Bronze greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 7,
+    "xp": 37.5,
+    "inputs": {
+      "bronze_bar": 3
+    },
+    "output": "bronze_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_body",
+    "name": "Bronze cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 9,
+    "xp": 37.5,
+    "inputs": {
+      "bronze_bar": 3
+    },
+    "output": "bronze_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_sword",
+    "name": "Iron sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 19,
+    "xp": 50,
+    "inputs": {
+      "iron_bar": 2
+    },
+    "output": "iron_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_helm",
+    "name": "Iron helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 18,
+    "xp": 25,
+    "inputs": {
+      "iron_bar": 1
+    },
+    "output": "iron_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_body",
+    "name": "Iron cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 24,
+    "xp": 75,
+    "inputs": {
+      "iron_bar": 3
+    },
+    "output": "iron_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_dagger",
+    "name": "Iron dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 16,
+    "xp": 25,
+    "inputs": {
+      "iron_bar": 1
+    },
+    "output": "iron_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_legs",
+    "name": "Iron greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 21,
+    "xp": 50,
+    "inputs": {
+      "iron_bar": 3
+    },
+    "output": "iron_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_shield",
+    "name": "Iron shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 22,
+    "xp": 50,
+    "inputs": {
+      "iron_bar": 2
+    },
+    "output": "iron_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_pickaxe",
+    "name": "Iron pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 20,
+    "xp": 37.5,
+    "inputs": {
+      "iron_bar": 2
+    },
+    "output": "iron_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_hatchet",
+    "name": "Iron hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 20,
+    "xp": 37.5,
+    "inputs": {
+      "iron_bar": 2
+    },
+    "output": "iron_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "grill_shrimp",
+    "name": "Cooked mere-shrimp",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 1,
+    "xp": 30,
+    "inputs": {
+      "raw_shrimp": 1
+    },
+    "output": "cooked_shrimp",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_sardine",
+    "name": "Grilled sardine",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 5,
+    "xp": 40,
+    "inputs": {
+      "raw_sardine": 1
+    },
+    "output": "cooked_sardine",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_boar",
+    "name": "Roast boar meat",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 12,
+    "xp": 55,
+    "inputs": {
+      "raw_boar_meat": 1
+    },
+    "output": "cooked_boar",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_trout",
+    "name": "Cooked lakefin trout",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 20,
+    "xp": 70,
+    "inputs": {
+      "raw_trout": 1
+    },
+    "output": "cooked_trout",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_pike",
+    "name": "Cooked gloomwater pike",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 35,
+    "xp": 110,
+    "inputs": {
+      "raw_pike": 1
+    },
+    "output": "cooked_pike",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "cook_loaf",
+    "name": "Hearth loaf",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 1,
+    "xp": 20,
+    "inputs": {
+      "hearthwheat": 2
+    },
+    "output": "hearth_loaf",
+    "qty": 1
+  },
+  {
+    "id": "cook_mash",
+    "name": "Mirepotato mash",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 3,
+    "xp": 26,
+    "inputs": {
+      "mirepotato": 2
+    },
+    "output": "mirepotato_mash",
+    "qty": 1
+  },
+  {
+    "id": "cook_soup",
+    "name": "Fish soup",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 8,
+    "xp": 40,
+    "inputs": {
+      "raw_sardine": 1,
+      "bog_onion": 1,
+      "mirepotato": 1
+    },
+    "output": "fish_soup",
+    "qty": 1
+  },
+  {
+    "id": "cook_sammich",
+    "name": "Boar meat sammich",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 15,
+    "xp": 70,
+    "inputs": {
+      "cooked_boar": 1,
+      "hearth_loaf": 1
+    },
+    "output": "boar_sammich",
+    "qty": 1
+  },
+  {
+    "id": "cook_trout_plate",
+    "name": "Trout & onion plate",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 22,
+    "xp": 95,
+    "inputs": {
+      "cooked_trout": 1,
+      "bog_onion": 1,
+      "marshmint": 1
+    },
+    "output": "trout_plate",
+    "qty": 1
+  },
+  {
+    "id": "cook_pike_pie",
+    "name": "Pike & mint pie",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 32,
+    "xp": 150,
+    "inputs": {
+      "cooked_pike": 1,
+      "marshmint": 1,
+      "hearthwheat": 2
+    },
+    "output": "pike_pie",
+    "qty": 1
+  },
+  {
+    "id": "cook_stew",
+    "name": "Hearty warden stew",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 40,
+    "xp": 240,
+    "inputs": {
+      "cooked_boar": 2,
+      "mirepotato": 2,
+      "sunberry": 1,
+      "marshmint": 1
+    },
+    "output": "warden_stew",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_arrowheads",
+    "name": "Bronze arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 5,
+    "xp": 12.5,
+    "inputs": {
+      "bronze_bar": 1
+    },
+    "output": "bronze_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "smith_iron_arrowheads",
+    "name": "Iron arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 20,
+    "xp": 25,
+    "inputs": {
+      "iron_bar": 1
+    },
+    "output": "iron_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "smelt_gold",
+    "name": "Gold bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 25,
+    "xp": 22.5,
+    "inputs": {
+      "gold_ore": 1
+    },
+    "output": "gold_bar",
+    "qty": 1
+  },
+  {
+    "id": "fletch_shafts",
+    "name": "Arrow shafts x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 1,
+    "xp": 5,
+    "inputs": {
+      "logs": 1
+    },
+    "output": "arrow_shaft",
+    "qty": 15,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_shafts_oak",
+    "name": "Arrow shafts x30",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 15,
+    "xp": 10,
+    "inputs": {
+      "oak_logs": 1
+    },
+    "output": "arrow_shaft",
+    "qty": 30,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_bronze_arrows",
+    "name": "Bronze arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 1,
+    "xp": 15,
+    "inputs": {
+      "arrow_shaft": 15,
+      "bronze_arrowhead": 15
+    },
+    "output": "bronze_arrow",
+    "qty": 15
+  },
+  {
+    "id": "fletch_iron_arrows",
+    "name": "Iron arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 15,
+    "xp": 30,
+    "inputs": {
+      "arrow_shaft": 15,
+      "iron_arrowhead": 15
+    },
+    "output": "iron_arrow",
+    "qty": 15
+  },
+  {
+    "id": "fletch_thorn_shortbow_u",
+    "name": "Thornwood shortbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 1,
+    "xp": 5,
+    "inputs": {
+      "logs": 1
+    },
+    "output": "thorn_shortbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_thorn_shortbow",
+    "name": "Thornwood shortbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 1,
+    "xp": 5,
+    "inputs": {
+      "thorn_shortbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "thorn_shortbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_thorn_longbow_u",
+    "name": "Thornwood longbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 5,
+    "xp": 10,
+    "inputs": {
+      "logs": 1
+    },
+    "output": "thorn_longbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_thorn_longbow",
+    "name": "Thornwood longbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 5,
+    "xp": 10,
+    "inputs": {
+      "thorn_longbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "thorn_longbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_oak_shortbow_u",
+    "name": "Greyoak shortbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 15,
+    "xp": 16.5,
+    "inputs": {
+      "oak_logs": 1
+    },
+    "output": "oak_shortbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_oak_shortbow",
+    "name": "Greyoak shortbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 15,
+    "xp": 16.5,
+    "inputs": {
+      "oak_shortbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "oak_shortbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_oak_longbow_u",
+    "name": "Greyoak longbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 20,
+    "xp": 25,
+    "inputs": {
+      "oak_logs": 1
+    },
+    "output": "oak_longbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_oak_longbow",
+    "name": "Greyoak longbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 20,
+    "xp": 25,
+    "inputs": {
+      "oak_longbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "oak_longbow",
+    "qty": 1
+  },
+  {
+    "id": "craft_bowstring",
+    "name": "Bowstring",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 1,
+    "xp": 5,
+    "inputs": {
+      "hide": 1
+    },
+    "output": "bowstring",
+    "qty": 1
+  },
+  {
+    "id": "craft_leather_coif",
+    "name": "Leather coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 1,
+    "xp": 6,
+    "inputs": {
+      "hide": 1
+    },
+    "output": "leather_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_leather_vambraces",
+    "name": "Leather vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 3,
+    "xp": 8,
+    "inputs": {
+      "hide": 1
+    },
+    "output": "leather_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_leather_boots",
+    "name": "Leather boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 5,
+    "xp": 10,
+    "inputs": {
+      "hide": 1
+    },
+    "output": "leather_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_leather_legs",
+    "name": "Leather chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 7,
+    "xp": 14,
+    "inputs": {
+      "hide": 2
+    },
+    "output": "leather_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_leather_body",
+    "name": "Leather body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 9,
+    "xp": 22,
+    "inputs": {
+      "hide": 3
+    },
+    "output": "leather_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_studded_coif",
+    "name": "Studded leather coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 15,
+    "xp": 12,
+    "inputs": {
+      "hide": 1,
+      "iron_bar": 1
+    },
+    "output": "studded_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_studded_vambraces",
+    "name": "Studded leather vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 17,
+    "xp": 16,
+    "inputs": {
+      "hide": 1,
+      "iron_bar": 1
+    },
+    "output": "studded_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_studded_boots",
+    "name": "Studded leather boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 19,
+    "xp": 20,
+    "inputs": {
+      "hide": 1,
+      "iron_bar": 1
+    },
+    "output": "studded_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_studded_legs",
+    "name": "Studded leather chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 21,
+    "xp": 28,
+    "inputs": {
+      "hide": 2,
+      "iron_bar": 1
+    },
+    "output": "studded_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_studded_body",
+    "name": "Studded leather body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 23,
+    "xp": 44,
+    "inputs": {
+      "hide": 3,
+      "iron_bar": 2
+    },
+    "output": "studded_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "cut_sapphire",
+    "name": "Cut sapphire",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 8,
+    "xp": 30,
+    "inputs": {
+      "uncut_sapphire": 1
+    },
+    "output": "sapphire",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "cut_emerald",
+    "name": "Cut emerald",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 18,
+    "xp": 45,
+    "inputs": {
+      "uncut_emerald": 1
+    },
+    "output": "emerald",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "cut_ruby",
+    "name": "Cut ruby",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 28,
+    "xp": 60,
+    "inputs": {
+      "uncut_ruby": 1
+    },
+    "output": "ruby",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "cut_diamond",
+    "name": "Cut diamond",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 38,
+    "xp": 75,
+    "inputs": {
+      "uncut_diamond": 1
+    },
+    "output": "diamond",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "craft_gold_ring",
+    "name": "Gold ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 5,
+    "xp": 15,
+    "inputs": {
+      "gold_bar": 1
+    },
+    "output": "gold_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_gold_amulet",
+    "name": "Gold amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 8,
+    "xp": 30,
+    "inputs": {
+      "gold_bar": 1
+    },
+    "output": "gold_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "craft_sapphire_ring",
+    "name": "Sapphire ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 10,
+    "xp": 40,
+    "inputs": {
+      "gold_bar": 1,
+      "sapphire": 1
+    },
+    "output": "sapphire_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_sapphire_amulet",
+    "name": "Sapphire amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 13,
+    "xp": 55,
+    "inputs": {
+      "gold_bar": 1,
+      "sapphire": 1
+    },
+    "output": "sapphire_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "craft_emerald_ring",
+    "name": "Emerald ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 20,
+    "xp": 55,
+    "inputs": {
+      "gold_bar": 1,
+      "emerald": 1
+    },
+    "output": "emerald_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_emerald_amulet",
+    "name": "Emerald amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 23,
+    "xp": 70,
+    "inputs": {
+      "gold_bar": 1,
+      "emerald": 1
+    },
+    "output": "emerald_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "craft_ruby_ring",
+    "name": "Ruby ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 30,
+    "xp": 70,
+    "inputs": {
+      "gold_bar": 1,
+      "ruby": 1
+    },
+    "output": "ruby_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_ruby_amulet",
+    "name": "Ruby amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 33,
+    "xp": 85,
+    "inputs": {
+      "gold_bar": 1,
+      "ruby": 1
+    },
+    "output": "ruby_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "craft_diamond_ring",
+    "name": "Diamond ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 40,
+    "xp": 85,
+    "inputs": {
+      "gold_bar": 1,
+      "diamond": 1
+    },
+    "output": "diamond_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_diamond_amulet",
+    "name": "Diamond amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 43,
+    "xp": 100,
+    "inputs": {
+      "gold_bar": 1,
+      "diamond": 1
+    },
+    "output": "diamond_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "smelt_steel",
+    "name": "Steel bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 25,
+    "xp": 22.5,
+    "inputs": {
+      "steel_ore": 1
+    },
+    "output": "steel_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_pickaxe",
+    "name": "Steel pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 25,
+    "xp": 67.5,
+    "inputs": {
+      "steel_bar": 2
+    },
+    "output": "steel_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_hatchet",
+    "name": "Steel hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 25,
+    "xp": 67.5,
+    "inputs": {
+      "steel_bar": 2
+    },
+    "output": "steel_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_dagger",
+    "name": "Steel dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 21,
+    "xp": 30.5,
+    "inputs": {
+      "steel_bar": 1
+    },
+    "output": "steel_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_sword",
+    "name": "Steel sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 24,
+    "xp": 55.0,
+    "inputs": {
+      "steel_bar": 2
+    },
+    "output": "steel_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_helm",
+    "name": "Steel helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 23,
+    "xp": 30.5,
+    "inputs": {
+      "steel_bar": 1
+    },
+    "output": "steel_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_legs",
+    "name": "Steel greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 26,
+    "xp": 48.8,
+    "inputs": {
+      "steel_bar": 2
+    },
+    "output": "steel_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_body",
+    "name": "Steel cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 29,
+    "xp": 67.1,
+    "inputs": {
+      "steel_bar": 3
+    },
+    "output": "steel_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_shield",
+    "name": "Steel shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 27,
+    "xp": 45.8,
+    "inputs": {
+      "steel_bar": 2
+    },
+    "output": "steel_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_arrowheads",
+    "name": "Steel arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 22,
+    "xp": 28.5,
+    "inputs": {
+      "steel_bar": 1
+    },
+    "output": "steel_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_steel_arrows",
+    "name": "Steel arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 20,
+    "xp": 37.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "steel_arrowhead": 15
+    },
+    "output": "steel_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_steel_hide_coif",
+    "name": "Steel hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 22,
+    "xp": 30,
+    "inputs": {
+      "wolf_hide": 1,
+      "steel_bar": 1
+    },
+    "output": "steel_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_steel_hide_vambraces",
+    "name": "Steel hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 24,
+    "xp": 38,
+    "inputs": {
+      "wolf_hide": 1,
+      "steel_bar": 1
+    },
+    "output": "steel_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_steel_hide_boots",
+    "name": "Steel hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 26,
+    "xp": 46,
+    "inputs": {
+      "wolf_hide": 1,
+      "steel_bar": 1
+    },
+    "output": "steel_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_steel_hide_legs",
+    "name": "Steel hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 28,
+    "xp": 54,
+    "inputs": {
+      "wolf_hide": 2,
+      "steel_bar": 1
+    },
+    "output": "steel_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_steel_hide_body",
+    "name": "Steel hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 30,
+    "xp": 62,
+    "inputs": {
+      "wolf_hide": 3,
+      "steel_bar": 2
+    },
+    "output": "steel_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "smelt_cinder",
+    "name": "Cinder bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 35,
+    "xp": 32.5,
+    "inputs": {
+      "cinder_ore": 1
+    },
+    "output": "cinder_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_pickaxe",
+    "name": "Cinder pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 35,
+    "xp": 82.5,
+    "inputs": {
+      "cinder_bar": 2
+    },
+    "output": "cinder_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_hatchet",
+    "name": "Cinder hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 35,
+    "xp": 82.5,
+    "inputs": {
+      "cinder_bar": 2
+    },
+    "output": "cinder_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_dagger",
+    "name": "Cinder dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 31,
+    "xp": 39.5,
+    "inputs": {
+      "cinder_bar": 1
+    },
+    "output": "cinder_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_sword",
+    "name": "Cinder sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 34,
+    "xp": 70.0,
+    "inputs": {
+      "cinder_bar": 2
+    },
+    "output": "cinder_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_helm",
+    "name": "Cinder helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 33,
+    "xp": 39.5,
+    "inputs": {
+      "cinder_bar": 1
+    },
+    "output": "cinder_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_legs",
+    "name": "Cinder greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 36,
+    "xp": 63.2,
+    "inputs": {
+      "cinder_bar": 2
+    },
+    "output": "cinder_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_body",
+    "name": "Cinder cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 39,
+    "xp": 86.9,
+    "inputs": {
+      "cinder_bar": 3
+    },
+    "output": "cinder_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_shield",
+    "name": "Cinder shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 37,
+    "xp": 59.2,
+    "inputs": {
+      "cinder_bar": 2
+    },
+    "output": "cinder_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_arrowheads",
+    "name": "Cinder arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 32,
+    "xp": 36.5,
+    "inputs": {
+      "cinder_bar": 1
+    },
+    "output": "cinder_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_cinder_arrows",
+    "name": "Cinder arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 30,
+    "xp": 48.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "cinder_arrowhead": 15
+    },
+    "output": "cinder_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_cinder_hide_coif",
+    "name": "Cinder hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 32,
+    "xp": 39,
+    "inputs": {
+      "ogre_hide": 1,
+      "cinder_bar": 1
+    },
+    "output": "cinder_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cinder_hide_vambraces",
+    "name": "Cinder hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 34,
+    "xp": 47,
+    "inputs": {
+      "ogre_hide": 1,
+      "cinder_bar": 1
+    },
+    "output": "cinder_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cinder_hide_boots",
+    "name": "Cinder hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 36,
+    "xp": 55,
+    "inputs": {
+      "ogre_hide": 1,
+      "cinder_bar": 1
+    },
+    "output": "cinder_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cinder_hide_legs",
+    "name": "Cinder hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 38,
+    "xp": 63,
+    "inputs": {
+      "ogre_hide": 2,
+      "cinder_bar": 1
+    },
+    "output": "cinder_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cinder_hide_body",
+    "name": "Cinder hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 40,
+    "xp": 71,
+    "inputs": {
+      "ogre_hide": 3,
+      "cinder_bar": 2
+    },
+    "output": "cinder_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "smelt_gloom",
+    "name": "Gloom bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 45,
+    "xp": 42.5,
+    "inputs": {
+      "gloom_ore": 1
+    },
+    "output": "gloom_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_pickaxe",
+    "name": "Gloom pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 45,
+    "xp": 97.5,
+    "inputs": {
+      "gloom_bar": 2
+    },
+    "output": "gloom_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_hatchet",
+    "name": "Gloom hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 45,
+    "xp": 97.5,
+    "inputs": {
+      "gloom_bar": 2
+    },
+    "output": "gloom_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_dagger",
+    "name": "Gloom dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 41,
+    "xp": 48.5,
+    "inputs": {
+      "gloom_bar": 1
+    },
+    "output": "gloom_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_sword",
+    "name": "Gloom sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 44,
+    "xp": 85.0,
+    "inputs": {
+      "gloom_bar": 2
+    },
+    "output": "gloom_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_helm",
+    "name": "Gloom helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 43,
+    "xp": 48.5,
+    "inputs": {
+      "gloom_bar": 1
+    },
+    "output": "gloom_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_legs",
+    "name": "Gloom greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 46,
+    "xp": 77.6,
+    "inputs": {
+      "gloom_bar": 2
+    },
+    "output": "gloom_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_body",
+    "name": "Gloom cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 49,
+    "xp": 106.7,
+    "inputs": {
+      "gloom_bar": 3
+    },
+    "output": "gloom_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_shield",
+    "name": "Gloom shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 47,
+    "xp": 72.8,
+    "inputs": {
+      "gloom_bar": 2
+    },
+    "output": "gloom_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_arrowheads",
+    "name": "Gloom arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 42,
+    "xp": 44.5,
+    "inputs": {
+      "gloom_bar": 1
+    },
+    "output": "gloom_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_gloom_arrows",
+    "name": "Gloom arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 40,
+    "xp": 59.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "gloom_arrowhead": 15
+    },
+    "output": "gloom_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_gloom_hide_coif",
+    "name": "Gloom hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 42,
+    "xp": 48,
+    "inputs": {
+      "stalker_hide": 1,
+      "gloom_bar": 1
+    },
+    "output": "gloom_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_gloom_hide_vambraces",
+    "name": "Gloom hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 44,
+    "xp": 56,
+    "inputs": {
+      "stalker_hide": 1,
+      "gloom_bar": 1
+    },
+    "output": "gloom_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_gloom_hide_boots",
+    "name": "Gloom hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 46,
+    "xp": 64,
+    "inputs": {
+      "stalker_hide": 1,
+      "gloom_bar": 1
+    },
+    "output": "gloom_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_gloom_hide_legs",
+    "name": "Gloom hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 48,
+    "xp": 72,
+    "inputs": {
+      "stalker_hide": 2,
+      "gloom_bar": 1
+    },
+    "output": "gloom_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_gloom_hide_body",
+    "name": "Gloom hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 50,
+    "xp": 80,
+    "inputs": {
+      "stalker_hide": 3,
+      "gloom_bar": 2
+    },
+    "output": "gloom_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "smelt_emberite",
+    "name": "Emberite bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 55,
+    "xp": 52.5,
+    "inputs": {
+      "emberite_ore": 1
+    },
+    "output": "emberite_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_pickaxe",
+    "name": "Emberite pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 55,
+    "xp": 112.5,
+    "inputs": {
+      "emberite_bar": 2
+    },
+    "output": "emberite_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_hatchet",
+    "name": "Emberite hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 55,
+    "xp": 112.5,
+    "inputs": {
+      "emberite_bar": 2
+    },
+    "output": "emberite_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_dagger",
+    "name": "Emberite dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 51,
+    "xp": 57.5,
+    "inputs": {
+      "emberite_bar": 1
+    },
+    "output": "emberite_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_sword",
+    "name": "Emberite sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 54,
+    "xp": 100.0,
+    "inputs": {
+      "emberite_bar": 2
+    },
+    "output": "emberite_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_helm",
+    "name": "Emberite helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 53,
+    "xp": 57.5,
+    "inputs": {
+      "emberite_bar": 1
+    },
+    "output": "emberite_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_legs",
+    "name": "Emberite greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 56,
+    "xp": 92.0,
+    "inputs": {
+      "emberite_bar": 2
+    },
+    "output": "emberite_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_body",
+    "name": "Emberite cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 59,
+    "xp": 126.5,
+    "inputs": {
+      "emberite_bar": 3
+    },
+    "output": "emberite_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_shield",
+    "name": "Emberite shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 57,
+    "xp": 86.2,
+    "inputs": {
+      "emberite_bar": 2
+    },
+    "output": "emberite_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_arrowheads",
+    "name": "Emberite arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 52,
+    "xp": 52.5,
+    "inputs": {
+      "emberite_bar": 1
+    },
+    "output": "emberite_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_emberite_arrows",
+    "name": "Emberite arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 50,
+    "xp": 70.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "emberite_arrowhead": 15
+    },
+    "output": "emberite_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_emberite_hide_coif",
+    "name": "Emberite hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 52,
+    "xp": 57,
+    "inputs": {
+      "drake_hide": 1,
+      "emberite_bar": 1
+    },
+    "output": "emberite_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberite_hide_vambraces",
+    "name": "Emberite hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 54,
+    "xp": 65,
+    "inputs": {
+      "drake_hide": 1,
+      "emberite_bar": 1
+    },
+    "output": "emberite_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberite_hide_boots",
+    "name": "Emberite hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 56,
+    "xp": 73,
+    "inputs": {
+      "drake_hide": 1,
+      "emberite_bar": 1
+    },
+    "output": "emberite_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberite_hide_legs",
+    "name": "Emberite hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 58,
+    "xp": 81,
+    "inputs": {
+      "drake_hide": 2,
+      "emberite_bar": 1
+    },
+    "output": "emberite_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberite_hide_body",
+    "name": "Emberite hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 60,
+    "xp": 89,
+    "inputs": {
+      "drake_hide": 3,
+      "emberite_bar": 2
+    },
+    "output": "emberite_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "smelt_voidsteel",
+    "name": "Voidsteel bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 65,
+    "xp": 62.5,
+    "inputs": {
+      "voidsteel_ore": 1
+    },
+    "output": "voidsteel_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_pickaxe",
+    "name": "Voidsteel pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 65,
+    "xp": 127.5,
+    "inputs": {
+      "voidsteel_bar": 2
+    },
+    "output": "voidsteel_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_hatchet",
+    "name": "Voidsteel hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 65,
+    "xp": 127.5,
+    "inputs": {
+      "voidsteel_bar": 2
+    },
+    "output": "voidsteel_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_dagger",
+    "name": "Voidsteel dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 61,
+    "xp": 66.5,
+    "inputs": {
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_sword",
+    "name": "Voidsteel sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 64,
+    "xp": 115.0,
+    "inputs": {
+      "voidsteel_bar": 2
+    },
+    "output": "voidsteel_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_helm",
+    "name": "Voidsteel helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 63,
+    "xp": 66.5,
+    "inputs": {
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_legs",
+    "name": "Voidsteel greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 66,
+    "xp": 106.4,
+    "inputs": {
+      "voidsteel_bar": 2
+    },
+    "output": "voidsteel_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_body",
+    "name": "Voidsteel cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 69,
+    "xp": 146.3,
+    "inputs": {
+      "voidsteel_bar": 3
+    },
+    "output": "voidsteel_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_shield",
+    "name": "Voidsteel shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 67,
+    "xp": 99.8,
+    "inputs": {
+      "voidsteel_bar": 2
+    },
+    "output": "voidsteel_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_arrowheads",
+    "name": "Voidsteel arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 62,
+    "xp": 60.5,
+    "inputs": {
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_voidsteel_arrows",
+    "name": "Voidsteel arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 60,
+    "xp": 81.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "voidsteel_arrowhead": 15
+    },
+    "output": "voidsteel_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_voidsteel_hide_coif",
+    "name": "Voidsteel hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 62,
+    "xp": 66,
+    "inputs": {
+      "hound_hide": 1,
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_voidsteel_hide_vambraces",
+    "name": "Voidsteel hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 64,
+    "xp": 74,
+    "inputs": {
+      "hound_hide": 1,
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_voidsteel_hide_boots",
+    "name": "Voidsteel hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 66,
+    "xp": 82,
+    "inputs": {
+      "hound_hide": 1,
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_voidsteel_hide_legs",
+    "name": "Voidsteel hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 68,
+    "xp": 90,
+    "inputs": {
+      "hound_hide": 2,
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_voidsteel_hide_body",
+    "name": "Voidsteel hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 70,
+    "xp": 98,
+    "inputs": {
+      "hound_hide": 3,
+      "voidsteel_bar": 2
+    },
+    "output": "voidsteel_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "smelt_starsteel",
+    "name": "Starsteel bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 75,
+    "xp": 72.5,
+    "inputs": {
+      "starsteel_ore": 1
+    },
+    "output": "starsteel_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_pickaxe",
+    "name": "Starsteel pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 75,
+    "xp": 142.5,
+    "inputs": {
+      "starsteel_bar": 2
+    },
+    "output": "starsteel_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_hatchet",
+    "name": "Starsteel hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 75,
+    "xp": 142.5,
+    "inputs": {
+      "starsteel_bar": 2
+    },
+    "output": "starsteel_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_dagger",
+    "name": "Starsteel dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 71,
+    "xp": 75.5,
+    "inputs": {
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_sword",
+    "name": "Starsteel sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 74,
+    "xp": 130.0,
+    "inputs": {
+      "starsteel_bar": 2
+    },
+    "output": "starsteel_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_helm",
+    "name": "Starsteel helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 73,
+    "xp": 75.5,
+    "inputs": {
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_legs",
+    "name": "Starsteel greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 76,
+    "xp": 120.8,
+    "inputs": {
+      "starsteel_bar": 2
+    },
+    "output": "starsteel_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_body",
+    "name": "Starsteel cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 79,
+    "xp": 166.1,
+    "inputs": {
+      "starsteel_bar": 3
+    },
+    "output": "starsteel_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_shield",
+    "name": "Starsteel shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 77,
+    "xp": 113.2,
+    "inputs": {
+      "starsteel_bar": 2
+    },
+    "output": "starsteel_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_arrowheads",
+    "name": "Starsteel arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 72,
+    "xp": 68.5,
+    "inputs": {
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_starsteel_arrows",
+    "name": "Starsteel arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 70,
+    "xp": 92.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "starsteel_arrowhead": 15
+    },
+    "output": "starsteel_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_starsteel_hide_coif",
+    "name": "Starsteel hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 72,
+    "xp": 75,
+    "inputs": {
+      "harpy_hide": 1,
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starsteel_hide_vambraces",
+    "name": "Starsteel hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 74,
+    "xp": 83,
+    "inputs": {
+      "harpy_hide": 1,
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starsteel_hide_boots",
+    "name": "Starsteel hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 76,
+    "xp": 91,
+    "inputs": {
+      "harpy_hide": 1,
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starsteel_hide_legs",
+    "name": "Starsteel hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 78,
+    "xp": 99,
+    "inputs": {
+      "harpy_hide": 2,
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starsteel_hide_body",
+    "name": "Starsteel hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 80,
+    "xp": 107,
+    "inputs": {
+      "harpy_hide": 3,
+      "starsteel_bar": 2
+    },
+    "output": "starsteel_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "smelt_dawnsteel",
+    "name": "Dawnsteel bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 85,
+    "xp": 82.5,
+    "inputs": {
+      "dawnsteel_ore": 1
+    },
+    "output": "dawnsteel_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_pickaxe",
+    "name": "Dawnsteel pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 85,
+    "xp": 157.5,
+    "inputs": {
+      "dawnsteel_bar": 2
+    },
+    "output": "dawnsteel_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_hatchet",
+    "name": "Dawnsteel hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 85,
+    "xp": 157.5,
+    "inputs": {
+      "dawnsteel_bar": 2
+    },
+    "output": "dawnsteel_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_dagger",
+    "name": "Dawnsteel dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 81,
+    "xp": 84.5,
+    "inputs": {
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_sword",
+    "name": "Dawnsteel sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 84,
+    "xp": 145.0,
+    "inputs": {
+      "dawnsteel_bar": 2
+    },
+    "output": "dawnsteel_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_helm",
+    "name": "Dawnsteel helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 83,
+    "xp": 84.5,
+    "inputs": {
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_legs",
+    "name": "Dawnsteel greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 86,
+    "xp": 135.2,
+    "inputs": {
+      "dawnsteel_bar": 2
+    },
+    "output": "dawnsteel_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_body",
+    "name": "Dawnsteel cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 89,
+    "xp": 185.9,
+    "inputs": {
+      "dawnsteel_bar": 3
+    },
+    "output": "dawnsteel_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_shield",
+    "name": "Dawnsteel shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 87,
+    "xp": 126.8,
+    "inputs": {
+      "dawnsteel_bar": 2
+    },
+    "output": "dawnsteel_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_arrowheads",
+    "name": "Dawnsteel arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 82,
+    "xp": 76.5,
+    "inputs": {
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_dawnsteel_arrows",
+    "name": "Dawnsteel arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 80,
+    "xp": 103.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "dawnsteel_arrowhead": 15
+    },
+    "output": "dawnsteel_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_dawnsteel_hide_coif",
+    "name": "Dawnsteel hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 82,
+    "xp": 84,
+    "inputs": {
+      "magma_hide": 1,
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_dawnsteel_hide_vambraces",
+    "name": "Dawnsteel hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 84,
+    "xp": 92,
+    "inputs": {
+      "magma_hide": 1,
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_dawnsteel_hide_boots",
+    "name": "Dawnsteel hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 86,
+    "xp": 100,
+    "inputs": {
+      "magma_hide": 1,
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_dawnsteel_hide_legs",
+    "name": "Dawnsteel hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 88,
+    "xp": 108,
+    "inputs": {
+      "magma_hide": 2,
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_dawnsteel_hide_body",
+    "name": "Dawnsteel hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 90,
+    "xp": 116,
+    "inputs": {
+      "magma_hide": 3,
+      "dawnsteel_bar": 2
+    },
+    "output": "dawnsteel_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "smelt_aether",
+    "name": "Aether bar",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 95,
+    "xp": 92.5,
+    "inputs": {
+      "aether_ore": 1
+    },
+    "output": "aether_bar",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_pickaxe",
+    "name": "Aether pickaxe",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 95,
+    "xp": 172.5,
+    "inputs": {
+      "aether_bar": 2
+    },
+    "output": "aether_pickaxe",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_hatchet",
+    "name": "Aether hatchet",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 95,
+    "xp": 172.5,
+    "inputs": {
+      "aether_bar": 2
+    },
+    "output": "aether_hatchet",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_dagger",
+    "name": "Aether dagger",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 91,
+    "xp": 93.5,
+    "inputs": {
+      "aether_bar": 1
+    },
+    "output": "aether_dagger",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_sword",
+    "name": "Aether sword",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 94,
+    "xp": 160.0,
+    "inputs": {
+      "aether_bar": 2
+    },
+    "output": "aether_sword",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_helm",
+    "name": "Aether helm",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 93,
+    "xp": 93.5,
+    "inputs": {
+      "aether_bar": 1
+    },
+    "output": "aether_helm",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_legs",
+    "name": "Aether greaves",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 96,
+    "xp": 149.6,
+    "inputs": {
+      "aether_bar": 2
+    },
+    "output": "aether_legs",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_body",
+    "name": "Aether cuirass",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 99,
+    "xp": 205.7,
+    "inputs": {
+      "aether_bar": 3
+    },
+    "output": "aether_body",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_shield",
+    "name": "Aether shield",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 97,
+    "xp": 140.2,
+    "inputs": {
+      "aether_bar": 2
+    },
+    "output": "aether_shield",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_arrowheads",
+    "name": "Aether arrowheads x15",
+    "station": "anvil",
+    "skill": "smithing",
+    "reqLevel": 92,
+    "xp": 84.5,
+    "inputs": {
+      "aether_bar": 1
+    },
+    "output": "aether_arrowhead",
+    "qty": 15,
+    "tool": "hammer"
+  },
+  {
+    "id": "fletch_aether_arrows",
+    "name": "Aether arrows x15",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 90,
+    "xp": 114.0,
+    "inputs": {
+      "arrow_shaft": 15,
+      "aether_arrowhead": 15
+    },
+    "output": "aether_arrow",
+    "qty": 15
+  },
+  {
+    "id": "craft_aether_hide_coif",
+    "name": "Aether hide coif",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 92,
+    "xp": 93,
+    "inputs": {
+      "serpent_hide": 1,
+      "aether_bar": 1
+    },
+    "output": "aether_hide_coif",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_aether_hide_vambraces",
+    "name": "Aether hide vambraces",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 94,
+    "xp": 101,
+    "inputs": {
+      "serpent_hide": 1,
+      "aether_bar": 1
+    },
+    "output": "aether_hide_vambraces",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_aether_hide_boots",
+    "name": "Aether hide boots",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 96,
+    "xp": 109,
+    "inputs": {
+      "serpent_hide": 1,
+      "aether_bar": 1
+    },
+    "output": "aether_hide_boots",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_aether_hide_legs",
+    "name": "Aether hide chaps",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 98,
+    "xp": 117,
+    "inputs": {
+      "serpent_hide": 2,
+      "aether_bar": 1
+    },
+    "output": "aether_hide_legs",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_aether_hide_body",
+    "name": "Aether hide body",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 100,
+    "xp": 125,
+    "inputs": {
+      "serpent_hide": 3,
+      "aether_bar": 2
+    },
+    "output": "aether_hide_body",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "fletch_bogwillow_shortbow_u",
+    "name": "Bogwillow shortbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 30,
+    "xp": 40.5,
+    "inputs": {
+      "bogwillow_logs": 1
+    },
+    "output": "bogwillow_shortbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_bogwillow_shortbow",
+    "name": "Bogwillow shortbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 30,
+    "xp": 40.5,
+    "inputs": {
+      "bogwillow_shortbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "bogwillow_shortbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_bogwillow_longbow_u",
+    "name": "Bogwillow longbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 35,
+    "xp": 44.5,
+    "inputs": {
+      "bogwillow_logs": 1
+    },
+    "output": "bogwillow_longbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_bogwillow_longbow",
+    "name": "Bogwillow longbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 35,
+    "xp": 44.5,
+    "inputs": {
+      "bogwillow_longbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "bogwillow_longbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_shafts_bogwillow",
+    "name": "Arrow shafts x30",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 30,
+    "xp": 16.0,
+    "inputs": {
+      "bogwillow_logs": 1
+    },
+    "output": "arrow_shaft",
+    "qty": 30,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_emberbark_shortbow_u",
+    "name": "Emberbark shortbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 45,
+    "xp": 52.5,
+    "inputs": {
+      "emberbark_logs": 1
+    },
+    "output": "emberbark_shortbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_emberbark_shortbow",
+    "name": "Emberbark shortbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 45,
+    "xp": 52.5,
+    "inputs": {
+      "emberbark_shortbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "emberbark_shortbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_emberbark_longbow_u",
+    "name": "Emberbark longbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 50,
+    "xp": 56.5,
+    "inputs": {
+      "emberbark_logs": 1
+    },
+    "output": "emberbark_longbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_emberbark_longbow",
+    "name": "Emberbark longbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 50,
+    "xp": 56.5,
+    "inputs": {
+      "emberbark_longbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "emberbark_longbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_shafts_emberbark",
+    "name": "Arrow shafts x30",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 45,
+    "xp": 19.0,
+    "inputs": {
+      "emberbark_logs": 1
+    },
+    "output": "arrow_shaft",
+    "qty": 30,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_gloomyew_shortbow_u",
+    "name": "Gloomyew shortbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 60,
+    "xp": 64.5,
+    "inputs": {
+      "gloomyew_logs": 1
+    },
+    "output": "gloomyew_shortbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_gloomyew_shortbow",
+    "name": "Gloomyew shortbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 60,
+    "xp": 64.5,
+    "inputs": {
+      "gloomyew_shortbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "gloomyew_shortbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_gloomyew_longbow_u",
+    "name": "Gloomyew longbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 65,
+    "xp": 68.5,
+    "inputs": {
+      "gloomyew_logs": 1
+    },
+    "output": "gloomyew_longbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_gloomyew_longbow",
+    "name": "Gloomyew longbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 65,
+    "xp": 68.5,
+    "inputs": {
+      "gloomyew_longbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "gloomyew_longbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_shafts_gloomyew",
+    "name": "Arrow shafts x30",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 60,
+    "xp": 22.0,
+    "inputs": {
+      "gloomyew_logs": 1
+    },
+    "output": "arrow_shaft",
+    "qty": 30,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_starelm_shortbow_u",
+    "name": "Starelm shortbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 75,
+    "xp": 76.5,
+    "inputs": {
+      "starelm_logs": 1
+    },
+    "output": "starelm_shortbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_starelm_shortbow",
+    "name": "Starelm shortbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 75,
+    "xp": 76.5,
+    "inputs": {
+      "starelm_shortbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "starelm_shortbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_starelm_longbow_u",
+    "name": "Starelm longbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 80,
+    "xp": 80.5,
+    "inputs": {
+      "starelm_logs": 1
+    },
+    "output": "starelm_longbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_starelm_longbow",
+    "name": "Starelm longbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 80,
+    "xp": 80.5,
+    "inputs": {
+      "starelm_longbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "starelm_longbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_shafts_starelm",
+    "name": "Arrow shafts x30",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 75,
+    "xp": 25.0,
+    "inputs": {
+      "starelm_logs": 1
+    },
+    "output": "arrow_shaft",
+    "qty": 30,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_dawnbirch_shortbow_u",
+    "name": "Dawnbirch shortbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 90,
+    "xp": 88.5,
+    "inputs": {
+      "dawnbirch_logs": 1
+    },
+    "output": "dawnbirch_shortbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_dawnbirch_shortbow",
+    "name": "Dawnbirch shortbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 90,
+    "xp": 88.5,
+    "inputs": {
+      "dawnbirch_shortbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "dawnbirch_shortbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_dawnbirch_longbow_u",
+    "name": "Dawnbirch longbow (unstrung)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 95,
+    "xp": 92.5,
+    "inputs": {
+      "dawnbirch_logs": 1
+    },
+    "output": "dawnbirch_longbow_u",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_dawnbirch_longbow",
+    "name": "Dawnbirch longbow",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 95,
+    "xp": 92.5,
+    "inputs": {
+      "dawnbirch_longbow_u": 1,
+      "bowstring": 1
+    },
+    "output": "dawnbirch_longbow",
+    "qty": 1
+  },
+  {
+    "id": "fletch_shafts_dawnbirch",
+    "name": "Arrow shafts x30",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 90,
+    "xp": 28.0,
+    "inputs": {
+      "dawnbirch_logs": 1
+    },
+    "output": "arrow_shaft",
+    "qty": 30,
+    "tool": "knife"
+  },
+  {
+    "id": "cut_moonstone",
+    "name": "Cut moonstone",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 48,
+    "xp": 90,
+    "inputs": {
+      "uncut_moonstone": 1
+    },
+    "output": "moonstone",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "craft_moonstone_ring",
+    "name": "Moonstone ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 50,
+    "xp": 100,
+    "inputs": {
+      "gold_bar": 1,
+      "moonstone": 1
+    },
+    "output": "moonstone_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_moonstone_amulet",
+    "name": "Moonstone amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 53,
+    "xp": 115,
+    "inputs": {
+      "gold_bar": 1,
+      "moonstone": 1
+    },
+    "output": "moonstone_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "cut_sunstone",
+    "name": "Cut sunstone",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 58,
+    "xp": 115,
+    "inputs": {
+      "uncut_sunstone": 1
+    },
+    "output": "sunstone",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "craft_sunstone_ring",
+    "name": "Sunstone ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 60,
+    "xp": 125,
+    "inputs": {
+      "gold_bar": 1,
+      "sunstone": 1
+    },
+    "output": "sunstone_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_sunstone_amulet",
+    "name": "Sunstone amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 63,
+    "xp": 140,
+    "inputs": {
+      "gold_bar": 1,
+      "sunstone": 1
+    },
+    "output": "sunstone_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "cut_starstone",
+    "name": "Cut starstone",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 68,
+    "xp": 140,
+    "inputs": {
+      "uncut_starstone": 1
+    },
+    "output": "starstone",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "craft_starstone_ring",
+    "name": "Starstone ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 70,
+    "xp": 150,
+    "inputs": {
+      "gold_bar": 1,
+      "starstone": 1
+    },
+    "output": "starstone_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_starstone_amulet",
+    "name": "Starstone amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 73,
+    "xp": 165,
+    "inputs": {
+      "gold_bar": 1,
+      "starstone": 1
+    },
+    "output": "starstone_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "cut_voidstone",
+    "name": "Cut voidstone",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 78,
+    "xp": 165,
+    "inputs": {
+      "uncut_voidstone": 1
+    },
+    "output": "voidstone",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "craft_voidstone_ring",
+    "name": "Voidstone ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 80,
+    "xp": 175,
+    "inputs": {
+      "gold_bar": 1,
+      "voidstone": 1
+    },
+    "output": "voidstone_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_voidstone_amulet",
+    "name": "Voidstone amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 83,
+    "xp": 190,
+    "inputs": {
+      "gold_bar": 1,
+      "voidstone": 1
+    },
+    "output": "voidstone_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "cut_dawnstone",
+    "name": "Cut dawnstone",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 88,
+    "xp": 190,
+    "inputs": {
+      "uncut_dawnstone": 1
+    },
+    "output": "dawnstone",
+    "qty": 1,
+    "tool": "chisel"
+  },
+  {
+    "id": "craft_dawnstone_ring",
+    "name": "Dawnstone ring",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 90,
+    "xp": 200,
+    "inputs": {
+      "gold_bar": 1,
+      "dawnstone": 1
+    },
+    "output": "dawnstone_ring",
+    "qty": 1,
+    "tool": "ring_mould"
+  },
+  {
+    "id": "craft_dawnstone_amulet",
+    "name": "Dawnstone amulet",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 93,
+    "xp": 215,
+    "inputs": {
+      "gold_bar": 1,
+      "dawnstone": 1
+    },
+    "output": "dawnstone_amulet",
+    "qty": 1,
+    "tool": "amulet_mould"
+  },
+  {
+    "id": "craft_linen_hat",
+    "name": "Linen hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 1,
+    "xp": 13,
+    "inputs": {
+      "linen_cloth": 1
+    },
+    "output": "linen_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_linen_gloves",
+    "name": "Linen gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 2,
+    "xp": 21,
+    "inputs": {
+      "linen_cloth": 1
+    },
+    "output": "linen_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_linen_slippers",
+    "name": "Linen slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 3,
+    "xp": 25,
+    "inputs": {
+      "linen_cloth": 1
+    },
+    "output": "linen_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_linen_robe_bottom",
+    "name": "Linen robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 5,
+    "xp": 37,
+    "inputs": {
+      "linen_cloth": 2
+    },
+    "output": "linen_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_linen_robe_top",
+    "name": "Linen robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 7,
+    "xp": 49,
+    "inputs": {
+      "linen_cloth": 3
+    },
+    "output": "linen_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wool_hat",
+    "name": "Wool hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 9,
+    "xp": 20,
+    "inputs": {
+      "wool_cloth": 1
+    },
+    "output": "wool_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wool_gloves",
+    "name": "Wool gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 11,
+    "xp": 28,
+    "inputs": {
+      "wool_cloth": 1
+    },
+    "output": "wool_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wool_slippers",
+    "name": "Wool slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 12,
+    "xp": 32,
+    "inputs": {
+      "wool_cloth": 1
+    },
+    "output": "wool_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wool_robe_bottom",
+    "name": "Wool robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 14,
+    "xp": 44,
+    "inputs": {
+      "wool_cloth": 2
+    },
+    "output": "wool_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wool_robe_top",
+    "name": "Wool robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 16,
+    "xp": 56,
+    "inputs": {
+      "wool_cloth": 3
+    },
+    "output": "wool_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cotton_hat",
+    "name": "Cotton hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 19,
+    "xp": 28,
+    "inputs": {
+      "cotton_cloth": 1
+    },
+    "output": "cotton_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cotton_gloves",
+    "name": "Cotton gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 21,
+    "xp": 36,
+    "inputs": {
+      "cotton_cloth": 1
+    },
+    "output": "cotton_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cotton_slippers",
+    "name": "Cotton slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 22,
+    "xp": 40,
+    "inputs": {
+      "cotton_cloth": 1
+    },
+    "output": "cotton_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cotton_robe_bottom",
+    "name": "Cotton robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 24,
+    "xp": 52,
+    "inputs": {
+      "cotton_cloth": 2
+    },
+    "output": "cotton_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_cotton_robe_top",
+    "name": "Cotton robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 26,
+    "xp": 64,
+    "inputs": {
+      "cotton_cloth": 3
+    },
+    "output": "cotton_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_spidersilk_hat",
+    "name": "Spidersilk hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 29,
+    "xp": 36,
+    "inputs": {
+      "spidersilk_cloth": 1
+    },
+    "output": "spidersilk_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_spidersilk_gloves",
+    "name": "Spidersilk gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 31,
+    "xp": 44,
+    "inputs": {
+      "spidersilk_cloth": 1
+    },
+    "output": "spidersilk_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_spidersilk_slippers",
+    "name": "Spidersilk slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 32,
+    "xp": 48,
+    "inputs": {
+      "spidersilk_cloth": 1
+    },
+    "output": "spidersilk_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_spidersilk_robe_bottom",
+    "name": "Spidersilk robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 34,
+    "xp": 60,
+    "inputs": {
+      "spidersilk_cloth": 2
+    },
+    "output": "spidersilk_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_spidersilk_robe_top",
+    "name": "Spidersilk robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 36,
+    "xp": 72,
+    "inputs": {
+      "spidersilk_cloth": 3
+    },
+    "output": "spidersilk_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wraithcloth_hat",
+    "name": "Wraithcloth hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 39,
+    "xp": 44,
+    "inputs": {
+      "wraithcloth_cloth": 1
+    },
+    "output": "wraithcloth_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wraithcloth_gloves",
+    "name": "Wraithcloth gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 41,
+    "xp": 52,
+    "inputs": {
+      "wraithcloth_cloth": 1
+    },
+    "output": "wraithcloth_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wraithcloth_slippers",
+    "name": "Wraithcloth slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 42,
+    "xp": 56,
+    "inputs": {
+      "wraithcloth_cloth": 1
+    },
+    "output": "wraithcloth_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wraithcloth_robe_bottom",
+    "name": "Wraithcloth robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 44,
+    "xp": 68,
+    "inputs": {
+      "wraithcloth_cloth": 2
+    },
+    "output": "wraithcloth_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_wraithcloth_robe_top",
+    "name": "Wraithcloth robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 46,
+    "xp": 80,
+    "inputs": {
+      "wraithcloth_cloth": 3
+    },
+    "output": "wraithcloth_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberweave_hat",
+    "name": "Emberweave hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 49,
+    "xp": 52,
+    "inputs": {
+      "emberweave_cloth": 1
+    },
+    "output": "emberweave_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberweave_gloves",
+    "name": "Emberweave gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 51,
+    "xp": 60,
+    "inputs": {
+      "emberweave_cloth": 1
+    },
+    "output": "emberweave_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberweave_slippers",
+    "name": "Emberweave slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 52,
+    "xp": 64,
+    "inputs": {
+      "emberweave_cloth": 1
+    },
+    "output": "emberweave_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberweave_robe_bottom",
+    "name": "Emberweave robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 54,
+    "xp": 76,
+    "inputs": {
+      "emberweave_cloth": 2
+    },
+    "output": "emberweave_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_emberweave_robe_top",
+    "name": "Emberweave robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 56,
+    "xp": 88,
+    "inputs": {
+      "emberweave_cloth": 3
+    },
+    "output": "emberweave_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_frostsilk_hat",
+    "name": "Frostsilk hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 59,
+    "xp": 60,
+    "inputs": {
+      "frostsilk_cloth": 1
+    },
+    "output": "frostsilk_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_frostsilk_gloves",
+    "name": "Frostsilk gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 61,
+    "xp": 68,
+    "inputs": {
+      "frostsilk_cloth": 1
+    },
+    "output": "frostsilk_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_frostsilk_slippers",
+    "name": "Frostsilk slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 62,
+    "xp": 72,
+    "inputs": {
+      "frostsilk_cloth": 1
+    },
+    "output": "frostsilk_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_frostsilk_robe_bottom",
+    "name": "Frostsilk robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 64,
+    "xp": 84,
+    "inputs": {
+      "frostsilk_cloth": 2
+    },
+    "output": "frostsilk_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_frostsilk_robe_top",
+    "name": "Frostsilk robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 66,
+    "xp": 96,
+    "inputs": {
+      "frostsilk_cloth": 3
+    },
+    "output": "frostsilk_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_stormsilk_hat",
+    "name": "Stormsilk hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 69,
+    "xp": 68,
+    "inputs": {
+      "stormsilk_cloth": 1
+    },
+    "output": "stormsilk_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_stormsilk_gloves",
+    "name": "Stormsilk gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 71,
+    "xp": 76,
+    "inputs": {
+      "stormsilk_cloth": 1
+    },
+    "output": "stormsilk_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_stormsilk_slippers",
+    "name": "Stormsilk slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 72,
+    "xp": 80,
+    "inputs": {
+      "stormsilk_cloth": 1
+    },
+    "output": "stormsilk_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_stormsilk_robe_bottom",
+    "name": "Stormsilk robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 74,
+    "xp": 92,
+    "inputs": {
+      "stormsilk_cloth": 2
+    },
+    "output": "stormsilk_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_stormsilk_robe_top",
+    "name": "Stormsilk robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 76,
+    "xp": 104,
+    "inputs": {
+      "stormsilk_cloth": 3
+    },
+    "output": "stormsilk_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_duskweave_hat",
+    "name": "Duskweave hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 79,
+    "xp": 76,
+    "inputs": {
+      "duskweave_cloth": 1
+    },
+    "output": "duskweave_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_duskweave_gloves",
+    "name": "Duskweave gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 81,
+    "xp": 84,
+    "inputs": {
+      "duskweave_cloth": 1
+    },
+    "output": "duskweave_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_duskweave_slippers",
+    "name": "Duskweave slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 82,
+    "xp": 88,
+    "inputs": {
+      "duskweave_cloth": 1
+    },
+    "output": "duskweave_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_duskweave_robe_bottom",
+    "name": "Duskweave robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 84,
+    "xp": 100,
+    "inputs": {
+      "duskweave_cloth": 2
+    },
+    "output": "duskweave_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_duskweave_robe_top",
+    "name": "Duskweave robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 86,
+    "xp": 112,
+    "inputs": {
+      "duskweave_cloth": 3
+    },
+    "output": "duskweave_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starweave_hat",
+    "name": "Starweave hat",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 89,
+    "xp": 84,
+    "inputs": {
+      "starweave_cloth": 1
+    },
+    "output": "starweave_hat",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starweave_gloves",
+    "name": "Starweave gloves",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 91,
+    "xp": 92,
+    "inputs": {
+      "starweave_cloth": 1
+    },
+    "output": "starweave_gloves",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starweave_slippers",
+    "name": "Starweave slippers",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 92,
+    "xp": 96,
+    "inputs": {
+      "starweave_cloth": 1
+    },
+    "output": "starweave_slippers",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starweave_robe_bottom",
+    "name": "Starweave robe bottom",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 94,
+    "xp": 108,
+    "inputs": {
+      "starweave_cloth": 2
+    },
+    "output": "starweave_robe_bottom",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "craft_starweave_robe_top",
+    "name": "Starweave robe top",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 96,
+    "xp": 120,
+    "inputs": {
+      "starweave_cloth": 3
+    },
+    "output": "starweave_robe_top",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "grill_carp",
+    "name": "Cooked mirecarp",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 24,
+    "xp": 58,
+    "inputs": {
+      "raw_carp": 1
+    },
+    "output": "cooked_carp",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_eel",
+    "name": "Cooked bogeel",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 40,
+    "xp": 84,
+    "inputs": {
+      "raw_eel": 1
+    },
+    "output": "cooked_eel",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_bass",
+    "name": "Cooked deepbass",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 48,
+    "xp": 97,
+    "inputs": {
+      "raw_bass": 1
+    },
+    "output": "cooked_bass",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_lobster",
+    "name": "Cooked reef lobster",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 57,
+    "xp": 111,
+    "inputs": {
+      "raw_lobster": 1
+    },
+    "output": "cooked_lobster",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_swordfish",
+    "name": "Cooked swordfish",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 67,
+    "xp": 127,
+    "inputs": {
+      "raw_swordfish": 1
+    },
+    "output": "cooked_swordfish",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_shark",
+    "name": "Cooked gloomshark",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 77,
+    "xp": 143,
+    "inputs": {
+      "raw_shark": 1
+    },
+    "output": "cooked_shark",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_manta",
+    "name": "Cooked manta",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 87,
+    "xp": 159,
+    "inputs": {
+      "raw_manta": 1
+    },
+    "output": "cooked_manta",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "grill_lanternfish",
+    "name": "Cooked lanternfish",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 97,
+    "xp": 175,
+    "inputs": {
+      "raw_lanternfish": 1
+    },
+    "output": "cooked_lanternfish",
+    "qty": 1,
+    "grill": true
+  },
+  {
+    "id": "cook_carp_wrap",
+    "name": "Carp & cabbage wrap",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 36,
+    "xp": 162,
+    "inputs": {
+      "cooked_carp": 1,
+      "marshcabbage": 1
+    },
+    "output": "carp_wrap",
+    "qty": 1
+  },
+  {
+    "id": "cook_pumpkin_soup",
+    "name": "Gloompumpkin soup",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 42,
+    "xp": 189,
+    "inputs": {
+      "gloompumpkin": 2,
+      "bog_onion": 1
+    },
+    "output": "pumpkin_soup",
+    "qty": 1
+  },
+  {
+    "id": "cook_eel_pie",
+    "name": "Bogeel pie",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 46,
+    "xp": 207,
+    "inputs": {
+      "cooked_eel": 1,
+      "gloompumpkin": 1,
+      "hearthwheat": 2
+    },
+    "output": "eel_pie",
+    "qty": 1
+  },
+  {
+    "id": "cook_bass_plate",
+    "name": "Deepbass & beet plate",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 52,
+    "xp": 234,
+    "inputs": {
+      "cooked_bass": 1,
+      "emberbeet": 1,
+      "mirepotato": 1
+    },
+    "output": "bass_plate",
+    "qty": 1
+  },
+  {
+    "id": "cook_squash_mash",
+    "name": "Moonsquash mash",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 58,
+    "xp": 261,
+    "inputs": {
+      "moonsquash": 2,
+      "mirepotato": 1
+    },
+    "output": "squash_mash",
+    "qty": 1
+  },
+  {
+    "id": "cook_lobster_roll",
+    "name": "Lobster roll",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 62,
+    "xp": 279,
+    "inputs": {
+      "cooked_lobster": 1,
+      "hearth_loaf": 1,
+      "firepepper": 1
+    },
+    "output": "lobster_roll",
+    "qty": 1
+  },
+  {
+    "id": "cook_swordfish_steak",
+    "name": "Spicy swordfish steak",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 70,
+    "xp": 315,
+    "inputs": {
+      "cooked_swordfish": 1,
+      "firepepper": 1,
+      "starberry": 1
+    },
+    "output": "swordfish_steak",
+    "qty": 1
+  },
+  {
+    "id": "cook_berry_tart",
+    "name": "Starberry tart",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 74,
+    "xp": 333,
+    "inputs": {
+      "starberry": 2,
+      "hearthwheat": 2
+    },
+    "output": "berry_tart",
+    "qty": 1
+  },
+  {
+    "id": "cook_shark_curry",
+    "name": "Gloomshark curry",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 80,
+    "xp": 360,
+    "inputs": {
+      "cooked_shark": 1,
+      "firepepper": 2,
+      "sunmelon": 1
+    },
+    "output": "shark_curry",
+    "qty": 1
+  },
+  {
+    "id": "cook_lotus_tea",
+    "name": "Voidlotus tea",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 88,
+    "xp": 396,
+    "inputs": {
+      "voidlotus": 2,
+      "marshmint": 1
+    },
+    "output": "lotus_tea",
+    "qty": 1
+  },
+  {
+    "id": "cook_manta_feast",
+    "name": "Manta feast",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 92,
+    "xp": 414,
+    "inputs": {
+      "cooked_manta": 1,
+      "voidlotus": 1,
+      "sunmelon": 1
+    },
+    "output": "manta_feast",
+    "qty": 1
+  },
+  {
+    "id": "cook_bloom_cake",
+    "name": "Dawnbloom cake",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 96,
+    "xp": 432,
+    "inputs": {
+      "dawnbloom": 2,
+      "hearthwheat": 2,
+      "sunmelon": 1
+    },
+    "output": "bloom_cake",
+    "qty": 1
+  },
+  {
+    "id": "cook_lantern_platter",
+    "name": "Lanternfish platter",
+    "station": "range",
+    "skill": "cooking",
+    "reqLevel": 99,
+    "xp": 446,
+    "inputs": {
+      "cooked_lanternfish": 1,
+      "dawnbloom": 1,
+      "voidlotus": 1,
+      "starberry": 1
+    },
+    "output": "lantern_platter",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_gauntlets",
+    "name": "Bronze gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 4,
+    "xp": 12.5,
+    "inputs": {
+      "bronze_bar": 1
+    },
+    "output": "bronze_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_bronze_boots",
+    "name": "Bronze boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 5,
+    "xp": 12.5,
+    "inputs": {
+      "bronze_bar": 1
+    },
+    "output": "bronze_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_gauntlets",
+    "name": "Iron gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 19,
+    "xp": 25,
+    "inputs": {
+      "iron_bar": 1
+    },
+    "output": "iron_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_iron_boots",
+    "name": "Iron boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 20,
+    "xp": 25,
+    "inputs": {
+      "iron_bar": 1
+    },
+    "output": "iron_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_gauntlets",
+    "name": "Steel gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 24,
+    "xp": 30.5,
+    "inputs": {
+      "steel_bar": 1
+    },
+    "output": "steel_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_steel_boots",
+    "name": "Steel boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 25,
+    "xp": 30.5,
+    "inputs": {
+      "steel_bar": 1
+    },
+    "output": "steel_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_gauntlets",
+    "name": "Cinder gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 34,
+    "xp": 39.5,
+    "inputs": {
+      "cinder_bar": 1
+    },
+    "output": "cinder_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_cinder_boots",
+    "name": "Cinder boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 35,
+    "xp": 39.5,
+    "inputs": {
+      "cinder_bar": 1
+    },
+    "output": "cinder_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_gauntlets",
+    "name": "Gloom gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 44,
+    "xp": 48.5,
+    "inputs": {
+      "gloom_bar": 1
+    },
+    "output": "gloom_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_gloom_boots",
+    "name": "Gloom boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 45,
+    "xp": 48.5,
+    "inputs": {
+      "gloom_bar": 1
+    },
+    "output": "gloom_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_gauntlets",
+    "name": "Emberite gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 54,
+    "xp": 57.5,
+    "inputs": {
+      "emberite_bar": 1
+    },
+    "output": "emberite_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_emberite_boots",
+    "name": "Emberite boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 55,
+    "xp": 57.5,
+    "inputs": {
+      "emberite_bar": 1
+    },
+    "output": "emberite_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_gauntlets",
+    "name": "Voidsteel gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 64,
+    "xp": 66.5,
+    "inputs": {
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_voidsteel_boots",
+    "name": "Voidsteel boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 65,
+    "xp": 66.5,
+    "inputs": {
+      "voidsteel_bar": 1
+    },
+    "output": "voidsteel_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_gauntlets",
+    "name": "Starsteel gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 74,
+    "xp": 75.5,
+    "inputs": {
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_starsteel_boots",
+    "name": "Starsteel boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 75,
+    "xp": 75.5,
+    "inputs": {
+      "starsteel_bar": 1
+    },
+    "output": "starsteel_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_gauntlets",
+    "name": "Dawnsteel gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 84,
+    "xp": 84.5,
+    "inputs": {
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_dawnsteel_boots",
+    "name": "Dawnsteel boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 85,
+    "xp": 84.5,
+    "inputs": {
+      "dawnsteel_bar": 1
+    },
+    "output": "dawnsteel_boots",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_gauntlets",
+    "name": "Aether gauntlets",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 94,
+    "xp": 93.5,
+    "inputs": {
+      "aether_bar": 1
+    },
+    "output": "aether_gauntlets",
+    "qty": 1
+  },
+  {
+    "id": "smith_aether_boots",
+    "name": "Aether boots",
+    "station": "anvil",
+    "tool": "hammer",
+    "skill": "smithing",
+    "reqLevel": 95,
+    "xp": 93.5,
+    "inputs": {
+      "aether_bar": 1
+    },
+    "output": "aether_boots",
+    "qty": 1
+  },
+  {
+    "id": "sew_essence_bag_small",
+    "name": "Small essence bag",
+    "station": "workbench",
+    "skill": "runecrafting",
+    "reqLevel": 20,
+    "xp": 60,
+    "inputs": {
+      "runic_cloth": 3
+    },
+    "output": "essence_bag_small",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "sew_essence_bag_medium",
+    "name": "Medium essence bag",
+    "station": "workbench",
+    "skill": "runecrafting",
+    "reqLevel": 35,
+    "xp": 110,
+    "inputs": {
+      "runic_cloth": 4,
+      "essence_bag_small": 1
+    },
+    "output": "essence_bag_medium",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "sew_essence_bag_large",
+    "name": "Large essence bag",
+    "station": "workbench",
+    "skill": "runecrafting",
+    "reqLevel": 50,
+    "xp": 170,
+    "inputs": {
+      "runic_cloth": 5,
+      "essence_bag_medium": 1
+    },
+    "output": "essence_bag_large",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "sew_essence_bag_huge",
+    "name": "Huge essence bag",
+    "station": "workbench",
+    "skill": "runecrafting",
+    "reqLevel": 65,
+    "xp": 250,
+    "inputs": {
+      "runic_cloth": 6,
+      "essence_bag_large": 1
+    },
+    "output": "essence_bag_huge",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "sew_essence_bag_colossal",
+    "name": "Colossal essence bag",
+    "station": "workbench",
+    "skill": "runecrafting",
+    "reqLevel": 80,
+    "xp": 350,
+    "inputs": {
+      "runic_cloth": 7,
+      "essence_bag_huge": 1
+    },
+    "output": "essence_bag_colossal",
+    "qty": 1,
+    "tool": "needle"
+  },
+  {
+    "id": "sew_quiver_1",
+    "name": "Scout quiver",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 10,
+    "xp": 90,
+    "inputs": {
+      "ranger_hide": 5
+    },
+    "output": "quiver_1",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "sew_quiver_2",
+    "name": "Ranger quiver",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 40,
+    "xp": 240,
+    "inputs": {
+      "ranger_hide": 8,
+      "quiver_1": 1
+    },
+    "output": "quiver_2",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "sew_quiver_3",
+    "name": "Master quiver",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 75,
+    "xp": 520,
+    "inputs": {
+      "ranger_hide": 12,
+      "quiver_2": 1
+    },
+    "output": "quiver_3",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_pole_thorn",
+    "name": "Rough staff pole (Thornwood)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 1,
+    "xp": 40,
+    "inputs": {
+      "logs": 2
+    },
+    "output": "staffpole_1",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_pole_oak",
+    "name": "Rough staff pole (Greyoak)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 15,
+    "xp": 60,
+    "inputs": {
+      "oak_logs": 2
+    },
+    "output": "staffpole_1",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_pole_bogwillow",
+    "name": "Strong staff pole (Bogwillow)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 30,
+    "xp": 105,
+    "inputs": {
+      "bogwillow_logs": 2
+    },
+    "output": "staffpole_2",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_pole_emberbark",
+    "name": "Sturdy staff pole (Emberbark)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 45,
+    "xp": 150,
+    "inputs": {
+      "emberbark_logs": 2
+    },
+    "output": "staffpole_3",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_pole_gloomyew",
+    "name": "Sturdy staff pole (Gloomyew)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 60,
+    "xp": 197,
+    "inputs": {
+      "gloomyew_logs": 2
+    },
+    "output": "staffpole_3",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_pole_starelm",
+    "name": "Fine staff pole (Starelm)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 75,
+    "xp": 242,
+    "inputs": {
+      "starelm_logs": 2
+    },
+    "output": "staffpole_4",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "fletch_pole_dawnbirch",
+    "name": "Grand staff pole (Dawnbirch)",
+    "station": "workbench",
+    "skill": "fletching",
+    "reqLevel": 90,
+    "xp": 288,
+    "inputs": {
+      "dawnbirch_logs": 2
+    },
+    "output": "staffpole_5",
+    "qty": 1,
+    "tool": "knife"
+  },
+  {
+    "id": "melt_glass",
+    "name": "Molten glass",
+    "station": "furnace",
+    "skill": "smithing",
+    "reqLevel": 1,
+    "xp": 6,
+    "inputs": {
+      "sand": 1
+    },
+    "output": "molten_glass",
+    "qty": 1
+  },
+  {
+    "id": "craft_orb_1",
+    "name": "Clear glass orb",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 3,
+    "xp": 25,
+    "inputs": {
+      "molten_glass": 2
+    },
+    "output": "orb_u_1",
+    "qty": 1
+  },
+  {
+    "id": "craft_orb_2",
+    "name": "Bright glass orb",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 22,
+    "xp": 80,
+    "inputs": {
+      "molten_glass": 4
+    },
+    "output": "orb_u_2",
+    "qty": 1
+  },
+  {
+    "id": "craft_orb_3",
+    "name": "Shiny glass orb",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 45,
+    "xp": 160,
+    "inputs": {
+      "molten_glass": 6
+    },
+    "output": "orb_u_3",
+    "qty": 1
+  },
+  {
+    "id": "craft_orb_4",
+    "name": "Gleaming glass orb",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 68,
+    "xp": 280,
+    "inputs": {
+      "molten_glass": 8
+    },
+    "output": "orb_u_4",
+    "qty": 1
+  },
+  {
+    "id": "craft_orb_5",
+    "name": "Radiant glass orb",
+    "station": "furnace",
+    "skill": "crafting",
+    "reqLevel": 88,
+    "xp": 440,
+    "inputs": {
+      "molten_glass": 10
+    },
+    "output": "orb_u_5",
+    "qty": 1
+  },
+  {
+    "id": "attach_staff_air",
+    "name": "Gale staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 5,
+    "xp": 30,
+    "inputs": {
+      "staffpole_1": 1,
+      "orb_air_1": 1
+    },
+    "output": "staff_air",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 1
+    },
+    "xp2": {
+      "magic": 20
+    }
+  },
+  {
+    "id": "attach_staff_water",
+    "name": "Tide staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 5,
+    "xp": 30,
+    "inputs": {
+      "staffpole_1": 1,
+      "orb_water_1": 1
+    },
+    "output": "staff_water",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 1
+    },
+    "xp2": {
+      "magic": 20
+    }
+  },
+  {
+    "id": "attach_staff_earth",
+    "name": "Stone staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 5,
+    "xp": 30,
+    "inputs": {
+      "staffpole_1": 1,
+      "orb_earth_1": 1
+    },
+    "output": "staff_earth",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 1
+    },
+    "xp2": {
+      "magic": 20
+    }
+  },
+  {
+    "id": "attach_staff_fire",
+    "name": "Ember staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 5,
+    "xp": 30,
+    "inputs": {
+      "staffpole_1": 1,
+      "orb_fire_1": 1
+    },
+    "output": "staff_fire",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 1
+    },
+    "xp2": {
+      "magic": 20
+    }
+  },
+  {
+    "id": "attach_battlestaff_air",
+    "name": "Battle air staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 25,
+    "xp": 90,
+    "inputs": {
+      "staffpole_2": 1,
+      "orb_air_2": 1
+    },
+    "output": "battlestaff_air",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 20
+    },
+    "xp2": {
+      "magic": 70
+    }
+  },
+  {
+    "id": "attach_battlestaff_water",
+    "name": "Battle water staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 25,
+    "xp": 90,
+    "inputs": {
+      "staffpole_2": 1,
+      "orb_water_2": 1
+    },
+    "output": "battlestaff_water",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 20
+    },
+    "xp2": {
+      "magic": 70
+    }
+  },
+  {
+    "id": "attach_battlestaff_earth",
+    "name": "Battle earth staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 25,
+    "xp": 90,
+    "inputs": {
+      "staffpole_2": 1,
+      "orb_earth_2": 1
+    },
+    "output": "battlestaff_earth",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 20
+    },
+    "xp2": {
+      "magic": 70
+    }
+  },
+  {
+    "id": "attach_battlestaff_fire",
+    "name": "Battle fire staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 25,
+    "xp": 90,
+    "inputs": {
+      "staffpole_2": 1,
+      "orb_fire_2": 1
+    },
+    "output": "battlestaff_fire",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 20
+    },
+    "xp2": {
+      "magic": 70
+    }
+  },
+  {
+    "id": "attach_archstaff_air",
+    "name": "Arch air staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 48,
+    "xp": 180,
+    "inputs": {
+      "staffpole_3": 1,
+      "orb_air_3": 1
+    },
+    "output": "archstaff_air",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 45
+    },
+    "xp2": {
+      "magic": 150
+    }
+  },
+  {
+    "id": "attach_archstaff_water",
+    "name": "Arch water staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 48,
+    "xp": 180,
+    "inputs": {
+      "staffpole_3": 1,
+      "orb_water_3": 1
+    },
+    "output": "archstaff_water",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 45
+    },
+    "xp2": {
+      "magic": 150
+    }
+  },
+  {
+    "id": "attach_archstaff_earth",
+    "name": "Arch earth staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 48,
+    "xp": 180,
+    "inputs": {
+      "staffpole_3": 1,
+      "orb_earth_3": 1
+    },
+    "output": "archstaff_earth",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 45
+    },
+    "xp2": {
+      "magic": 150
+    }
+  },
+  {
+    "id": "attach_archstaff_fire",
+    "name": "Arch fire staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 48,
+    "xp": 180,
+    "inputs": {
+      "staffpole_3": 1,
+      "orb_fire_3": 1
+    },
+    "output": "archstaff_fire",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 45
+    },
+    "xp2": {
+      "magic": 150
+    }
+  },
+  {
+    "id": "attach_stormstaff_air",
+    "name": "Storm air staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 70,
+    "xp": 300,
+    "inputs": {
+      "staffpole_4": 1,
+      "orb_air_4": 1
+    },
+    "output": "stormstaff_air",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 70
+    },
+    "xp2": {
+      "magic": 260
+    }
+  },
+  {
+    "id": "attach_stormstaff_water",
+    "name": "Storm water staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 70,
+    "xp": 300,
+    "inputs": {
+      "staffpole_4": 1,
+      "orb_water_4": 1
+    },
+    "output": "stormstaff_water",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 70
+    },
+    "xp2": {
+      "magic": 260
+    }
+  },
+  {
+    "id": "attach_stormstaff_earth",
+    "name": "Storm earth staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 70,
+    "xp": 300,
+    "inputs": {
+      "staffpole_4": 1,
+      "orb_earth_4": 1
+    },
+    "output": "stormstaff_earth",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 70
+    },
+    "xp2": {
+      "magic": 260
+    }
+  },
+  {
+    "id": "attach_stormstaff_fire",
+    "name": "Storm fire staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 70,
+    "xp": 300,
+    "inputs": {
+      "staffpole_4": 1,
+      "orb_fire_4": 1
+    },
+    "output": "stormstaff_fire",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 70
+    },
+    "xp2": {
+      "magic": 260
+    }
+  },
+  {
+    "id": "attach_starstaff_air",
+    "name": "Star air staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 90,
+    "xp": 480,
+    "inputs": {
+      "staffpole_5": 1,
+      "orb_air_5": 1
+    },
+    "output": "starstaff_air",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 90
+    },
+    "xp2": {
+      "magic": 420
+    }
+  },
+  {
+    "id": "attach_starstaff_water",
+    "name": "Star water staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 90,
+    "xp": 480,
+    "inputs": {
+      "staffpole_5": 1,
+      "orb_water_5": 1
+    },
+    "output": "starstaff_water",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 90
+    },
+    "xp2": {
+      "magic": 420
+    }
+  },
+  {
+    "id": "attach_starstaff_earth",
+    "name": "Star earth staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 90,
+    "xp": 480,
+    "inputs": {
+      "staffpole_5": 1,
+      "orb_earth_5": 1
+    },
+    "output": "starstaff_earth",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 90
+    },
+    "xp2": {
+      "magic": 420
+    }
+  },
+  {
+    "id": "attach_starstaff_fire",
+    "name": "Star fire staff",
+    "station": "workbench",
+    "skill": "crafting",
+    "reqLevel": 90,
+    "xp": 480,
+    "inputs": {
+      "staffpole_5": 1,
+      "orb_fire_5": 1
+    },
+    "output": "starstaff_fire",
+    "qty": 1,
+    "req2": {
+      "skill": "magic",
+      "level": 90
+    },
+    "xp2": {
+      "magic": 420
+    }
+  }
 ]

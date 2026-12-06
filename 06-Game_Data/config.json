@@ -62,13 +62,17 @@
   "stock": [],
   "npcName": "Marla Quillfeather",
   "x": 124,
-  "y": 130
+  "y": 130,
+  "guildSellRate": 0.9
  },
  "autosaveSeconds": 10,
  "storage": {
-  "baseSlots": 40,
+  "bagSlots": 60,
+  "bags": 5,
+  "oldBaseSlots": 40,
+  "baseSlots": 300,
   "slotsPerUpgrade": 8,
-  "maxSlots": 160,
+  "maxSlots": 420,
   "upgradeBaseCost": 500,
   "upgradeCostStep": 250,
   "communitySlots": 250,
@@ -205,7 +209,7 @@
     "beard": 7029795,
     "scale": 1.0
    },
-   "greeting": "Howdy! I keep your nets and rods. I buy fish.",
+   "greeting": "Howdy! I keep your nets, rods and bait. I buy fish.",
    "sells": [
     "small_net",
     "fine_net",
@@ -215,7 +219,12 @@
     "angler_legs",
     "angler_body",
     "angler_gauntlets",
-    "angler_helm"
+    "angler_helm",
+    "bait_worm",
+    "bait_cricket",
+    "bait_minnow",
+    "bait_squid",
+    "bait_glow"
    ],
    "buys": [
     "small_net",
@@ -238,13 +247,23 @@
     "angler_legs",
     "angler_body",
     "angler_gauntlets",
-    "angler_helm"
+    "angler_helm",
+    "bait_worm",
+    "bait_cricket",
+    "bait_minnow",
+    "bait_squid",
+    "bait_glow"
    ],
    "stores": [
     "small_net",
     "fine_net",
     "fishing_rod",
-    "harpoon"
+    "harpoon",
+    "bait_worm",
+    "bait_cricket",
+    "bait_minnow",
+    "bait_squid",
+    "bait_glow"
    ],
    "storesTools": [
     "small_net",
@@ -1533,6 +1552,42 @@
     "name": "Little Hollow King",
     "monster": "hollow_king",
     "chance": 300
+   },
+   {
+    "id": "mp_burrow_hare",
+    "name": "Burrow Bunny",
+    "monster": "burrow_hare",
+    "chance": 45
+   },
+   {
+    "id": "mp_mire_moth",
+    "name": "Mothlet",
+    "monster": "mire_moth",
+    "chance": 70
+   },
+   {
+    "id": "mp_swamp_wyrm",
+    "name": "Wyrmling",
+    "monster": "swamp_wyrm",
+    "chance": 120
+   },
+   {
+    "id": "mp_frost_troll",
+    "name": "Frosty Mini",
+    "monster": "frost_troll",
+    "chance": 170
+   },
+   {
+    "id": "mp_void_wisp",
+    "name": "Wisp Wee",
+    "monster": "void_wisp",
+    "chance": 230
+   },
+   {
+    "id": "mp_eclipse_seraph",
+    "name": "Little Seraph",
+    "monster": "eclipse_seraph",
+    "chance": 320
    }
   ]
  },
@@ -1605,5 +1660,5408 @@
     "level": 80
    }
   ]
+ },
+ "quiver": {
+  "hide": "ranger_hide",
+  "odds": 40,
+  "tiers": [
+   {
+    "id": "quiver_1",
+    "pct": 25,
+    "level": 10
+   },
+   {
+    "id": "quiver_2",
+    "pct": 40,
+    "level": 40
+   },
+   {
+    "id": "quiver_3",
+    "pct": 60,
+    "level": 75
+   }
+  ]
+ },
+ "quests": {
+  "friendlyFaces": {
+   "id": "friendly_faces",
+   "name": "Friendly Faces",
+   "giver": "Marla Quillfeather",
+   "kind": "meet",
+   "requires": null,
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Meet all the Guild Masters and go back to Marla.",
+   "reward": "All shops open, {gold} Gold, {points} Quest points",
+   "intro": "Hello, new hero! Please say hello to all the Guild Masters in town. Then come back to me.",
+   "busy": "Keep going! Talk to each Guild Master once.",
+   "ready": "You met everyone. Thank you, friend!",
+   "done": "You are a friend to all. My shop is open to you!",
+   "start": "Say hello to every Guild Master.",
+   "finish": "All shops are open.",
+   "listTitle": "Guild Master's checklist",
+   "gold": 500,
+   "points": 2,
+   "npcs": [
+    "mage",
+    "slayer",
+    "miner",
+    "woodcutter",
+    "farmer",
+    "fisher",
+    "stylist",
+    "capemaster",
+    "guildmaster",
+    "smith",
+    "cook",
+    "firetender",
+    "fletcher",
+    "crafter"
+   ]
+  },
+  "toolsOfTheTrade": {
+   "id": "tools_of_the_trade",
+   "name": "Tools of the Trade",
+   "giver": "Marla Quillfeather",
+   "kind": "bring",
+   "requires": "friendly_faces",
+   "difficulty": "Easy",
+   "length": "Medium",
+   "task": "Make a small gift for each skill Guild Master and give or show it to them.",
+   "reward": "750 Gold, {points} Quest points",
+   "intro": "The Guild Masters like new heroes who can really work! Make one small thing for each of them and hand it over. Then come back to me.",
+   "busy": "Keep going! Visit each Guild Master with their gift.",
+   "ready": "Everyone is happy. Well done, friend!",
+   "done": "You know the tools of every trade!",
+   "start": "Visit each skill Guild Master with a gift.",
+   "finish": "",
+   "listTitle": "Gifts to give",
+   "gold": 750,
+   "points": 2,
+   "steps": [
+    {
+     "npc": "woodcutter",
+     "item": "logs",
+     "text": "Give Elowen 1 Logs (chop a tree)"
+    },
+    {
+     "npc": "miner",
+     "item": "tin_ore",
+     "text": "Give Brokk 1 Tin ore (mine a tin rock)"
+    },
+    {
+     "npc": "smith",
+     "item": "bronze_bar",
+     "text": "Give Magnus 1 Bronze bar (smelt copper and tin)"
+    },
+    {
+     "npc": "fisher",
+     "item": "raw_shrimp",
+     "text": "Give Cletus 1 Raw shrimp (fish with a net)"
+    },
+    {
+     "npc": "cook",
+     "item": "cooked_shrimp",
+     "text": "Give Pip 1 Cooked shrimp (cook it on a range)"
+    },
+    {
+     "npc": "fletcher",
+     "item": "arrow_shaft",
+     "text": "Give Robin 1 Arrow shaft (fletch logs)"
+    },
+    {
+     "npc": "farmer",
+     "item": "mirepotato",
+     "text": "Give Fergus 1 Mirepotato (grow it on a farm plot)"
+    },
+    {
+     "npc": "firetender",
+     "item": "ash",
+     "text": "Give Ember 1 Ash (burn a log, then pick up the ash)"
+    },
+    {
+     "npc": "crafter",
+     "item": "leather_body",
+     "show": true,
+     "text": "Show Tilda a Leather body (craft one from hide)"
+    },
+    {
+     "npc": "mage",
+     "item": "air_rune",
+     "qty": 5,
+     "show": true,
+     "text": "Show Zephyr 5 Air runes (bind them at an altar)"
+    }
+   ]
+  },
+  "pouch_that_clinks": {
+   "id": "pouch_that_clinks",
+   "name": "The Pouch That Clinks",
+   "giverNpc": "miner",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find the first two Ironvow pins for Brokk.",
+   "gold": 800,
+   "points": 3,
+   "clear": [
+    "ironvow_pin"
+   ],
+   "startSay": [
+    "Hello, friend. Hear that clink? It comes from my pouch.",
+    "Long ago I led a crew of eleven. They went away, and I never knew why.",
+    "Each one left a small iron pin at a camp stone. I want those pins.",
+    "Please find two for me. First, ask Bram about the Book of the Lost."
+   ],
+   "busy": "Keep looking, friend. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "guildmaster",
+     "text": "Ask Bram about the Book of the Lost.",
+     "say": [
+      "Ah, the Book of the Lost. Brokk is brave to ask.",
+      "It names eleven miners. Each one left a pin at a camp stone.",
+      "Two camps are near. One is in Sunmeadow Downs. One is on the Saltwind Coast.",
+      "Walk to the middle of each land. Look for a gold glow."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone on the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "miner",
+     "item": "ironvow_pin",
+     "qty": 2,
+     "text": "Give Brokk the 2 Ironvow pins.",
+     "say": [
+      "Ironvow pins. Real ones. I know that mark well.",
+      "Thank you, friend. Dain and Ulla are home. Nine are still lost."
+     ]
+    }
+   ],
+   "giver": "Brokk the Mining Dwarf",
+   "kind": "story",
+   "reward": "800 Gold, {points} Quest points",
+   "intro": "Hello, friend. Hear that clink? It comes from my pouch.",
+   "ready": "",
+   "done": "Brokk smiles. Thank you, friend.",
+   "start": "Find the first two Ironvow pins for Brokk.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b46e28",
+   "tag": "Bk"
+  },
+  "names_in_the_book": {
+   "id": "names_in_the_book",
+   "name": "Names in the Book",
+   "giverNpc": "miner",
+   "requires": "pouch_that_clinks",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find two more pins. Magnus and the road will help.",
+   "gold": 1500,
+   "points": 3,
+   "clear": [
+    "ironvow_pin"
+   ],
+   "startSay": [
+    "Two pins are home. Thank you, friend.",
+    "Nine camps are left. They are farther away now.",
+    "Magnus knows iron better than anyone. Ask him about my pins."
+   ],
+   "busy": "One more step, friend. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "smith",
+     "text": "Ask Magnus about Ironvow iron.",
+     "say": [
+      "Ironvow iron! I know that grey shine.",
+      "The old guild made pins that never rust.",
+      "Try Emberleaf Jungle and Ironback Badlands next. Bandits roam there."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "miner",
+     "item": "ironvow_pin",
+     "qty": 2,
+     "text": "Give Brokk the 2 Ironvow pins.",
+     "say": [
+      "Four pins now. Rurik and Hilda are home.",
+      "Seven camps are left. The road gets hard from here."
+     ]
+    }
+   ],
+   "giver": "Brokk the Mining Dwarf",
+   "kind": "story",
+   "reward": "1500 Gold, {points} Quest points",
+   "intro": "Two pins are home. Thank you, friend.",
+   "ready": "",
+   "done": "Brokk smiles. Thank you, friend.",
+   "start": "Find two more pins. Magnus and the road will help.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b46e28",
+   "tag": "Bk"
+  },
+  "the_long_road": {
+   "id": "the_long_road",
+   "name": "The Long Road",
+   "giverNpc": "miner",
+   "requires": "names_in_the_book",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Walk the long road to three far camps.",
+   "gold": 2500,
+   "points": 4,
+   "clear": [
+    "ironvow_pin"
+   ],
+   "startSay": [
+    "Four pins are home. Seven camps are left.",
+    "The road is long and hard now. Pack food and stay careful.",
+    "Vex lost a crew too. She will give you wise words."
+   ],
+   "busy": "The road is long, friend. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "slayer",
+     "text": "Ask Vex about the long road.",
+     "say": [
+      "Brokk sent you. Good. He needs a friend.",
+      "I lost a crew once. We do not speak of it.",
+      "Hollow things walk that road. Eat well, and watch your health."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "miner",
+     "item": "ironvow_pin",
+     "qty": 3,
+     "text": "Give Brokk the 3 Ironvow pins.",
+     "say": [
+      "Seven pins now. Tor, Sigga and Grim are home.",
+      "You walked far, friend. Rest now. The next road is worse."
+     ]
+    }
+   ],
+   "giver": "Brokk the Mining Dwarf",
+   "kind": "story",
+   "reward": "2500 Gold, {points} Quest points",
+   "intro": "Four pins are home. Seven camps are left.",
+   "ready": "",
+   "done": "Brokk smiles. Thank you, friend.",
+   "start": "Walk the long road to three far camps.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b46e28",
+   "tag": "Bk"
+  },
+  "what_the_stone_sang": {
+   "id": "what_the_stone_sang",
+   "name": "What the Stone Sang",
+   "giverNpc": "miner",
+   "requires": "the_long_road",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Follow a humming stone to three more camps.",
+   "gold": 4000,
+   "points": 4,
+   "clear": [
+    "ironvow_pin"
+   ],
+   "startSay": [
+    "Seven pins are home. Four camps are left.",
+    "Rune stones sing when I stand near them. I never told Zephyr.",
+    "Tell him now. He may know what the song means."
+   ],
+   "busy": "Listen for the song, friend. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "mage",
+     "text": "Tell Zephyr about the singing stones.",
+     "say": [
+      "Singing stones? My dear friend, how odd!",
+      "Rune stones hum when a great door is near.",
+      "Find a hum stone in Mistmarsh. Bring it to me, if you dare."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the singing stone in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "singing_stone",
+     "found": "The ground hums. You found a singing stone!"
+    },
+    {
+     "id": "s3",
+     "type": "show",
+     "npc": "mage",
+     "item": "singing_stone",
+     "qty": 1,
+     "text": "Show Zephyr the singing stone.",
+     "say": [
+      "It hums! Just like the deep halls.",
+      "It sings loudest toward the Stormcrag Highlands.",
+      "Keep it safe. Finish Brokk's camps first."
+     ]
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Gemstone Gulch.",
+     "spot": {
+      "x": 32,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Gloomwood Depths.",
+     "spot": {
+      "x": 160,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s6",
+     "type": "find",
+     "text": "Find the camp stone in Ashfall Wastes.",
+     "spot": {
+      "x": 224,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "A gold glow! You found an Ironvow pin in the camp stone."
+    },
+    {
+     "id": "s7",
+     "type": "give",
+     "npc": "miner",
+     "item": "ironvow_pin",
+     "qty": 3,
+     "text": "Give Brokk the 3 Ironvow pins.",
+     "say": [
+      "Ten pins! Bera, Orm and Edda are home.",
+      "One camp is left. It was my own home."
+     ]
+    }
+   ],
+   "giver": "Brokk the Mining Dwarf",
+   "kind": "story",
+   "reward": "4000 Gold, {points} Quest points",
+   "intro": "Seven pins are home. Four camps are left.",
+   "ready": "",
+   "done": "Brokk smiles. Thank you, friend.",
+   "start": "Follow a humming stone to three more camps.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b46e28",
+   "tag": "Bk"
+  },
+  "properly": {
+   "id": "properly",
+   "name": "Properly",
+   "giverNpc": "miner",
+   "requires": "what_the_stone_sang",
+   "difficulty": "Master",
+   "length": "Long",
+   "task": "Find the last pin, then let the stone sing for Brokk.",
+   "gold": 7500,
+   "points": 6,
+   "items": [
+    [
+     "voidsteel_pickaxe",
+     1
+    ]
+   ],
+   "clear": [
+    "ironvow_pin",
+    "singing_stone"
+   ],
+   "startSay": [
+    "Ten pins are home. One camp is left.",
+    "It is in the Stormcrag Highlands. It was my own home.",
+    "My feet will not take me there. Will you go?",
+    "Take the stone too. I want to hear it sing."
+   ],
+   "busy": "Almost there, friend. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "ironvow_pin",
+     "found": "The camp stone shines. The last Ironvow pin is yours!"
+    },
+    {
+     "id": "s2",
+     "type": "give",
+     "npc": "miner",
+     "item": "ironvow_pin",
+     "qty": 1,
+     "text": "Give Brokk the last Ironvow pin.",
+     "say": [
+      "Eleven pins. Eleven names. Kell is home too.",
+      "Now hold up the stone. Let me hear it."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "show",
+     "npc": "miner",
+     "item": "singing_stone",
+     "qty": 1,
+     "text": "Hold the singing stone up for Brokk.",
+     "say": [
+      "It sings! I hear them, friend. All eleven.",
+      "They are not gone. They sing from far below.",
+      "That is what I heard long ago. It was a hello.",
+      "I will listen, and I will do it properly. Thank you."
+     ]
+    }
+   ],
+   "giver": "Brokk the Mining Dwarf",
+   "kind": "story",
+   "reward": "7500 Gold, {points} Quest points, Voidsteel pickaxe",
+   "intro": "Ten pins are home. One camp is left.",
+   "ready": "",
+   "done": "Brokk smiles. Thank you, friend.",
+   "start": "Find the last pin, then let the stone sing for Brokk.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b46e28",
+   "tag": "Bk"
+  },
+  "the_leaning_oaks": {
+   "id": "the_leaning_oaks",
+   "name": "Twenty Old Oaks",
+   "giverNpc": "woodcutter",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 oak marks. Ask Magnus first.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "oak_mark"
+   ],
+   "startSay": [
+    "Hello, friend. See the old oaks? They all lean the same way.",
+    "I carve a bark disc by each one. I need twenty discs.",
+    "Ask Magnus for a true ruler first. Then find two oak marks."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "smith",
+     "text": "Ask Magnus for a true ruler.",
+     "say": [
+      "A ruler? Aye, I have one that never bends.",
+      "Measure each oak from the same spot. Do it twice."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "woodcutter",
+     "item": "oak_mark",
+     "qty": 2,
+     "text": "Give Elowen the 2 Oak marks.",
+     "say": [
+      "Two marks. Real ones. Thank you, friend.",
+      "Eighteen oaks are left to count."
+     ]
+    }
+   ],
+   "giver": "Elowen the Woodcutting Elf",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hello, friend. See the old oaks? They all lean the same way.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 oak marks. Ask Magnus first.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28b428",
+   "tag": "El"
+  },
+  "the_leaning_oaks_2": {
+   "id": "the_leaning_oaks_2",
+   "name": "Which Way They Lean",
+   "giverNpc": "woodcutter",
+   "requires": "the_leaning_oaks",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more marks. Cletus will help.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "oak_mark"
+   ],
+   "startSay": [
+    "Two marks are home. The oaks lean to the north-west.",
+    "The farther oaks lean harder. I must see them too.",
+    "Ask Cletus. He has rowed every shore."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "fisher",
+     "text": "Ask Cletus about the shore oaks.",
+     "say": [
+      "The oaks? They lean at me when I fish. Rude.",
+      "Look at the jungle and the badlands. Bandits lurk there."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "woodcutter",
+     "item": "oak_mark",
+     "qty": 2,
+     "text": "Give Elowen the 2 Oak marks.",
+     "say": [
+      "Four marks! The lean is clear now.",
+      "Hard roads are next. Be careful."
+     ]
+    }
+   ],
+   "giver": "Elowen the Woodcutting Elf",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two marks are home. The oaks lean to the north-west.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more marks. Cletus will help.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28b428",
+   "tag": "El"
+  },
+  "the_leaning_oaks_3": {
+   "id": "the_leaning_oaks_3",
+   "name": "Roots Under Stone",
+   "giverNpc": "woodcutter",
+   "requires": "the_leaning_oaks_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 marks. Zephyr will help.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "oak_mark"
+   ],
+   "startSay": [
+    "Four marks. The lean grows. Something pulls the roots.",
+    "Zephyr hears roots hum. Go and ask him.",
+    "Then bring me three more marks."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "mage",
+     "text": "Ask Zephyr why roots hum.",
+     "say": [
+      "Roots hum, my dear friend! They sing to something below.",
+      "Look in the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "woodcutter",
+     "item": "oak_mark",
+     "qty": 3,
+     "text": "Give Elowen the 3 Oak marks.",
+     "say": [
+      "Seven marks. You walked far, friend.",
+      "One more road. It is the hardest."
+     ]
+    }
+   ],
+   "giver": "Elowen the Woodcutting Elf",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four marks. The lean grows. Something pulls the roots.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 marks. Zephyr will help.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28b428",
+   "tag": "El"
+  },
+  "the_leaning_oaks_4": {
+   "id": "the_leaning_oaks_4",
+   "name": "The Heart of the Wood",
+   "giverNpc": "woodcutter",
+   "requires": "the_leaning_oaks_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the Heartwood seed and the last mark.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "oak_mark",
+    "heartwood_seed"
+   ],
+   "startSay": [
+    "Seven marks. The oaks point at Stormcrag Highlands.",
+    "A seed grows there that leans like they do.",
+    "Bring it to Zephyr, then bring it to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the heartwood seed in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "heartwood_seed",
+     "found": "The ground leans. You found a Heartwood seed!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "mage",
+     "item": "heartwood_seed",
+     "qty": 1,
+     "text": "Show the heartwood seed to Zephyr.",
+     "say": [
+      "A heartwood seed! It hums in my hand.",
+      "It wants to grow where the oaks point.",
+      "Show Elowen. She will know what to do."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "oak_mark",
+     "found": "A tree stump glows. You found an oak mark!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "woodcutter",
+     "item": "oak_mark",
+     "qty": 1,
+     "text": "Give Elowen the last oak mark.",
+     "say": [
+      "The last mark. Now the seed.",
+      "Hold it up. Let me see it."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "woodcutter",
+     "item": "heartwood_seed",
+     "qty": 1,
+     "text": "Hold up the heartwood seed for Elowen.",
+     "say": [
+      "The seed leans too! It points at the Wood.",
+      "We will plant it, and the oaks can rest.",
+      "I will count each ring. Thank you, friend."
+     ]
+    }
+   ],
+   "giver": "Elowen the Woodcutting Elf",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Dawnsteel hatchet",
+   "intro": "Seven marks. The oaks point at Stormcrag Highlands.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the Heartwood seed and the last mark.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "dawnsteel_hatchet",
+     1
+    ]
+   ],
+   "color": "#28b428",
+   "tag": "El"
+  },
+  "the_iron_key": {
+   "id": "the_iron_key",
+   "name": "Lantern Glass",
+   "giverNpc": "slayer",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 lantern shards. Ask Bram.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "lantern_shard"
+   ],
+   "startSay": [
+    "Brave one. I need you for a quiet job.",
+    "My old crew carried lanterns. Each one broke in the wild.",
+    "Ask Bram about the old jobs. Then find two shards."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "guildmaster",
+     "text": "Ask Bram about the old jobs.",
+     "say": [
+      "Vex's crew? I posted their last job myself.",
+      "It sent them to the coast and the downs. Start there."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "slayer",
+     "item": "lantern_shard",
+     "qty": 2,
+     "text": "Give Vex the 2 Lantern shards.",
+     "say": [
+      "Two shards. Thank you. I feel the old glow.",
+      "Nine are left."
+     ]
+    }
+   ],
+   "giver": "Vex the Slayer Master",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Brave one. I need you for a quiet job.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 lantern shards. Ask Bram.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ff2828",
+   "tag": "V"
+  },
+  "the_iron_key_2": {
+   "id": "the_iron_key_2",
+   "name": "The Lost Crew",
+   "giverNpc": "slayer",
+   "requires": "the_iron_key",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more shards. Magnus helps.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "lantern_shard"
+   ],
+   "startSay": [
+    "Two shards. My hands shake. Thank you.",
+    "The next shards lie in wild lands.",
+    "Magnus can shape glass and iron. Ask him."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "smith",
+     "text": "Ask Magnus about the shards.",
+     "say": [
+      "Glass and iron? Aye. Lantern shards are rare.",
+      "Try the jungle and the badlands. Bandits roam there."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 6,
+     "text": "Beat 6 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "slayer",
+     "item": "lantern_shard",
+     "qty": 2,
+     "text": "Give Vex the 2 Lantern shards.",
+     "say": [
+      "Four shards. The dark thins.",
+      "Hard roads are next."
+     ]
+    }
+   ],
+   "giver": "Vex the Slayer Master",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two shards. My hands shake. Thank you.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more shards. Magnus helps.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ff2828",
+   "tag": "V"
+  },
+  "the_iron_key_3": {
+   "id": "the_iron_key_3",
+   "name": "Hollow Roads",
+   "giverNpc": "slayer",
+   "requires": "the_iron_key_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 shards. Elowen helps.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "lantern_shard"
+   ],
+   "startSay": [
+    "Four shards. The crew is almost whole in my mind.",
+    "Ask Elowen where the old trails ran.",
+    "Then find three more shards."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "woodcutter",
+     "text": "Ask Elowen about the old trails.",
+     "say": [
+      "The crew's trail ran through the desert and the moor.",
+      "The tundra too. Pack warm clothes."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 5,
+     "text": "Beat 5 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "slayer",
+     "item": "lantern_shard",
+     "qty": 3,
+     "text": "Give Vex the 3 Lantern shards.",
+     "say": [
+      "Seven shards. You carried my crew home.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Vex the Slayer Master",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four shards. The crew is almost whole in my mind.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 shards. Elowen helps.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ff2828",
+   "tag": "V"
+  },
+  "the_iron_key_4": {
+   "id": "the_iron_key_4",
+   "name": "The Last Lantern",
+   "giverNpc": "slayer",
+   "requires": "the_iron_key_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the old key and the last shard.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "lantern_shard",
+    "iron_key_old"
+   ],
+   "startSay": [
+    "Seven shards. Now the key, the Iron Key.",
+    "It lies where the crew fell. Mistmarsh holds it.",
+    "Show it to Zephyr. Then bring it to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the old iron key in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "iron_key_old",
+     "found": "Something cold in the mud. You found the old key!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "mage",
+     "item": "iron_key_old",
+     "qty": 1,
+     "text": "Show the old iron key to Zephyr.",
+     "say": [
+      "An iron key. It hums with old runes.",
+      "It opens a door in the Hub. Maybe more.",
+      "Take it back to Vex. She earned this."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "lantern_shard",
+     "found": "A faint glint. You found a lantern shard!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "slayer",
+     "item": "lantern_shard",
+     "qty": 1,
+     "text": "Give Vex the last lantern shard.",
+     "say": [
+      "The last shard. Now the key.",
+      "Show me, brave one."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "slayer",
+     "item": "iron_key_old",
+     "qty": 1,
+     "text": "Hold up the old iron key for Vex.",
+     "say": [
+      "The Iron Key. After all these years.",
+      "The crew did not die for nothing.",
+      "I will light a lantern. Thank you, brave one."
+     ]
+    }
+   ],
+   "giver": "Vex the Slayer Master",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Ring of Dawn",
+   "intro": "Seven shards. Now the key, the Iron Key.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the old key and the last shard.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "ring_of_dawn",
+     1
+    ]
+   ],
+   "color": "#ff2828",
+   "tag": "V"
+  },
+  "three_pots_of_gold": {
+   "id": "three_pots_of_gold",
+   "name": "A Lucky Start",
+   "giverNpc": "farmer",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 gold clovers. Ask Pip first.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "gold_clover"
+   ],
+   "startSay": [
+    "Hello! Poor Fergus here. Poorest leprechaun in the basin.",
+    "My deed needs three witnesses. I need lucky clovers too.",
+    "Ask Pip to sign first. Then find two gold clovers."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "cook",
+     "text": "Ask Pip to be a witness.",
+     "say": [
+      "A witness? Aye! I will sign with my best spoon.",
+      "Check the downs and the coast for clovers."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "farmer",
+     "item": "gold_clover",
+     "qty": 2,
+     "text": "Give Fergus the 2 Gold clovers.",
+     "say": [
+      "Two clovers! Ha! Maybe I am not so poor.",
+      "Keep walking, friend."
+     ]
+    }
+   ],
+   "giver": "Fergus the Farming Leprechaun",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hello! Poor Fergus here. Poorest leprechaun in the basin.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 gold clovers. Ask Pip first.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b4ff28",
+   "tag": "F"
+  },
+  "three_pots_of_gold_2": {
+   "id": "three_pots_of_gold_2",
+   "name": "Three Witnesses",
+   "giverNpc": "farmer",
+   "requires": "three_pots_of_gold",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more clovers. Ask Tilda.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "gold_clover"
+   ],
+   "startSay": [
+    "Two clovers! Lucky you. One witness signed.",
+    "Tilda is next. She mends all things.",
+    "Then find two more clovers."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "crafter",
+     "text": "Ask Tilda to be a witness.",
+     "say": [
+      "Fergus owes me three buttons! But I will sign.",
+      "Try the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "farmer",
+     "item": "gold_clover",
+     "qty": 2,
+     "text": "Give Fergus the 2 Gold clovers.",
+     "say": [
+      "Four clovers. The pots are close, I feel it.",
+      "Tilda signed. Good."
+     ]
+    }
+   ],
+   "giver": "Fergus the Farming Leprechaun",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two clovers! Lucky you. One witness signed.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more clovers. Ask Tilda.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b4ff28",
+   "tag": "F"
+  },
+  "three_pots_of_gold_3": {
+   "id": "three_pots_of_gold_3",
+   "name": "Gold at the Rainbow's End",
+   "giverNpc": "farmer",
+   "requires": "three_pots_of_gold_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 clovers. Ask Bram.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "gold_clover"
+   ],
+   "startSay": [
+    "Four clovers. Two witnesses have signed.",
+    "Last, Bram must see the clovers. He keeps records.",
+    "Then find three more clovers."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "guildmaster",
+     "text": "Show Bram the clovers.",
+     "say": [
+      "Fergus signs his deed at last? I will watch.",
+      "Walk to the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "farmer",
+     "item": "gold_clover",
+     "qty": 3,
+     "text": "Give Fergus the 3 Gold clovers.",
+     "say": [
+      "Seven clovers! Bram signed too.",
+      "Three witnesses, ha! One more thing."
+     ]
+    }
+   ],
+   "giver": "Fergus the Farming Leprechaun",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four clovers. Two witnesses have signed.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 clovers. Ask Bram.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b4ff28",
+   "tag": "F"
+  },
+  "three_pots_of_gold_4": {
+   "id": "three_pots_of_gold_4",
+   "name": "The Founders Deed",
+   "giverNpc": "farmer",
+   "requires": "three_pots_of_gold_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the deed and the last clover.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "gold_clover",
+    "founders_deed"
+   ],
+   "startSay": [
+    "Seven clovers! Now the deed itself.",
+    "It is hidden in Gloomwood Depths. I think.",
+    "Show it to Bram, then bring it to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the founders deed in Gloomwood Depths.",
+     "spot": {
+      "x": 160,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "founders_deed",
+     "found": "A scroll in the roots. You found the Founders deed!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "guildmaster",
+     "item": "founders_deed",
+     "qty": 1,
+     "text": "Show the founders deed to Bram.",
+     "say": [
+      "The Founders deed. It is real, and whole.",
+      "Three witnesses signed it. It stands.",
+      "Take it to Fergus. Take your time."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "gold_clover",
+     "found": "A bright flash. You found a gold clover!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "farmer",
+     "item": "gold_clover",
+     "qty": 1,
+     "text": "Give Fergus the last gold clover.",
+     "say": [
+      "The last clover. Now the deed.",
+      "Show it to me, friend."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "farmer",
+     "item": "founders_deed",
+     "qty": 1,
+     "text": "Hold up the founders deed for Fergus.",
+     "say": [
+      "The deed! It is mine, all mine. Ha!",
+      "Three pots of gold lie under my farm.",
+      "One is yours, friend. I will not pay twice!"
+     ]
+    }
+   ],
+   "giver": "Fergus the Farming Leprechaun",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Harvester top",
+   "intro": "Seven clovers! Now the deed itself.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the deed and the last clover.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "harvester_body",
+     1
+    ]
+   ],
+   "color": "#b4ff28",
+   "tag": "F"
+  },
+  "past_the_last_buoy": {
+   "id": "past_the_last_buoy",
+   "name": "Seventeen Boots",
+   "giverNpc": "fisher",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 buoy ropes. Ask Pip first.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "buoy_rope"
+   ],
+   "startSay": [
+    "Howdy, friend. I told seventeen tales of my lost boot.",
+    "Sixteen are lies. The true one is under the sea.",
+    "I need old buoy ropes. Ask Pip for a good stew first."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "cook",
+     "text": "Ask Pip for a good stew.",
+     "say": [
+      "A stew for the road? Aye, a big pot of it.",
+      "Eat well, then walk the coast and the downs."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "fisher",
+     "item": "buoy_rope",
+     "qty": 2,
+     "text": "Give Cletus the 2 Buoy ropes.",
+     "say": [
+      "Two ropes! The tide is kind to me.",
+      "Back to the shore!"
+     ]
+    }
+   ],
+   "giver": "Cletus the Fishing Hillbilly",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Howdy, friend. I told seventeen tales of my lost boot.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 buoy ropes. Ask Pip first.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28ffff",
+   "tag": "C"
+  },
+  "past_the_last_buoy_2": {
+   "id": "past_the_last_buoy_2",
+   "name": "Ropes and Buoys",
+   "giverNpc": "fisher",
+   "requires": "past_the_last_buoy",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more ropes. Ask Robin.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "buoy_rope"
+   ],
+   "startSay": [
+    "Two ropes! Now my boat is strong.",
+    "The old sailors left ropes inland too.",
+    "Ask Robin. She sees far."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "fletcher",
+     "text": "Ask Robin where ropes lie.",
+     "say": [
+      "Ropes? I saw old ones near the jungle.",
+      "The badlands too. Bring a bow, just in case."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "fisher",
+     "item": "buoy_rope",
+     "qty": 2,
+     "text": "Give Cletus the 2 Buoy ropes.",
+     "say": [
+      "Four ropes! The boat sits tight.",
+      "Now, the dark water."
+     ]
+    }
+   ],
+   "giver": "Cletus the Fishing Hillbilly",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two ropes! Now my boat is strong.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more ropes. Ask Robin.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28ffff",
+   "tag": "C"
+  },
+  "past_the_last_buoy_3": {
+   "id": "past_the_last_buoy_3",
+   "name": "The Dark Water",
+   "giverNpc": "fisher",
+   "requires": "past_the_last_buoy_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 ropes. Ask Ember.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "buoy_rope"
+   ],
+   "startSay": [
+    "Four ropes. The boat is ready to row.",
+    "The sea is dark. Ask Ember for a flame that never dies.",
+    "Then find three more ropes."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "firetender",
+     "text": "Ask Ember for a flame.",
+     "say": [
+      "A flame for the deep? It must never go out.",
+      "The desert, the moor and the tundra hold ropes."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "fisher",
+     "item": "buoy_rope",
+     "qty": 3,
+     "text": "Give Cletus the 3 Buoy ropes.",
+     "say": [
+      "Seven ropes! You are a true angler.",
+      "One last row."
+     ]
+    }
+   ],
+   "giver": "Cletus the Fishing Hillbilly",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four ropes. The boat is ready to row.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 ropes. Ask Ember.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28ffff",
+   "tag": "C"
+  },
+  "past_the_last_buoy_4": {
+   "id": "past_the_last_buoy_4",
+   "name": "Past the Last Buoy",
+   "giverNpc": "fisher",
+   "requires": "past_the_last_buoy_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the lantern and the last rope.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "buoy_rope",
+    "shaft_lantern"
+   ],
+   "startSay": [
+    "Seven ropes. A shaft lies past the last buoy.",
+    "I need a shaft lantern. Mistmarsh holds one.",
+    "Show it to Ember, then to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the shaft lantern in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "shaft_lantern",
+     "found": "A dim glow in the reeds. You found a shaft lantern!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "firetender",
+     "item": "shaft_lantern",
+     "qty": 1,
+     "text": "Show the shaft lantern to Ember.",
+     "say": [
+      "A shaft lantern! I will light it for you.",
+      "The First Flame lights this, and it stays lit.",
+      "Row out with Cletus. Be brave."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "buoy_rope",
+     "found": "A salty tug. You found a buoy rope!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "fisher",
+     "item": "buoy_rope",
+     "qty": 1,
+     "text": "Give Cletus the last buoy rope.",
+     "say": [
+      "The last rope. Now the lantern.",
+      "Show me, friend."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "fisher",
+     "item": "shaft_lantern",
+     "qty": 1,
+     "text": "Hold up the shaft lantern for Cletus.",
+     "say": [
+      "We rowed past the last buoy. And we saw it.",
+      "A shaft, deep and old, and my boot was there.",
+      "The true tale! Now I have eighteen. Thank you."
+     ]
+    }
+   ],
+   "giver": "Cletus the Fishing Hillbilly",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Angler top",
+   "intro": "Seven ropes. A shaft lies past the last buoy.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the lantern and the last rope.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "angler_body",
+     1
+    ]
+   ],
+   "color": "#28ffff",
+   "tag": "C"
+  },
+  "the_book_of_faces": {
+   "id": "the_book_of_faces",
+   "name": "Torn Pages",
+   "giverNpc": "stylist",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 face pages. Ask Quill.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "face_page"
+   ],
+   "startSay": [
+    "Hello, dear. A page is torn from my Book of Faces.",
+    "The missing face matters. I need the pages back.",
+    "Ask Quill about old faces. Then find two pages."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "capemaster",
+     "text": "Ask Quill about old faces.",
+     "say": [
+      "Old faces? My hall holds a face for every cape.",
+      "Look in the downs and on the coast for pages."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "stylist",
+     "item": "face_page",
+     "qty": 2,
+     "text": "Give Poppy the 2 Face pages.",
+     "say": [
+      "Two pages. Thank you, dear.",
+      "The book grows."
+     ]
+    }
+   ],
+   "giver": "Poppy the Stylist",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hello, dear. A page is torn from my Book of Faces.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 face pages. Ask Quill.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ff6eff",
+   "tag": "Po"
+  },
+  "the_book_of_faces_2": {
+   "id": "the_book_of_faces_2",
+   "name": "Faces Far Away",
+   "giverNpc": "stylist",
+   "requires": "the_book_of_faces",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more pages. Ask Tilda.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "face_page"
+   ],
+   "startSay": [
+    "Two pages! Good. The faces smile again.",
+    "More pages lie in the wild.",
+    "Ask Tilda. She knows cloth and thread."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "crafter",
+     "text": "Ask Tilda about the thread.",
+     "say": [
+      "Torn pages? I can mend them, if you find them.",
+      "Try the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "stylist",
+     "item": "face_page",
+     "qty": 2,
+     "text": "Give Poppy the 2 Face pages.",
+     "say": [
+      "Four pages. I see old smiles.",
+      "A harder road next."
+     ]
+    }
+   ],
+   "giver": "Poppy the Stylist",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two pages! Good. The faces smile again.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more pages. Ask Tilda.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ff6eff",
+   "tag": "Po"
+  },
+  "the_book_of_faces_3": {
+   "id": "the_book_of_faces_3",
+   "name": "A Face Once Known",
+   "giverNpc": "stylist",
+   "requires": "the_book_of_faces_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 pages. Ask Bram.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "face_page"
+   ],
+   "startSay": [
+    "Four pages. The book feels warmer.",
+    "Ask Bram who has gone missing.",
+    "Then find three more pages."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "guildmaster",
+     "text": "Ask Bram who has gone missing.",
+     "say": [
+      "One hero never came back from the old road.",
+      "Look in the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "stylist",
+     "item": "face_page",
+     "qty": 3,
+     "text": "Give Poppy the 3 Face pages.",
+     "say": [
+      "Seven pages. The book is nearly whole.",
+      "One face left."
+     ]
+    }
+   ],
+   "giver": "Poppy the Stylist",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four pages. The book feels warmer.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 pages. Ask Bram.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ff6eff",
+   "tag": "Po"
+  },
+  "the_book_of_faces_4": {
+   "id": "the_book_of_faces_4",
+   "name": "The Missing Face",
+   "giverNpc": "stylist",
+   "requires": "the_book_of_faces_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the mirror shard and the last page.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "face_page",
+    "mirror_shard"
+   ],
+   "startSay": [
+    "Seven pages. One face is still missing.",
+    "A mirror shard shows it. Mistmarsh keeps the shard.",
+    "Show it to Quill, then to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the mirror shard in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "mirror_shard",
+     "found": "Something shines in the mud. You found a mirror shard!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "capemaster",
+     "item": "mirror_shard",
+     "qty": 1,
+     "text": "Show the mirror shard to Quill.",
+     "say": [
+      "A mirror shard! It shows a hero from long ago.",
+      "Poppy once styled that face. Tell her the name.",
+      "The hall will keep a place for it."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "face_page",
+     "found": "A page flutters. You found a face page!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "stylist",
+     "item": "face_page",
+     "qty": 1,
+     "text": "Give Poppy the last face page.",
+     "say": [
+      "The last page. Now the mirror.",
+      "Show me, dear."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "stylist",
+     "item": "mirror_shard",
+     "qty": 1,
+     "text": "Hold up the mirror shard for Poppy.",
+     "say": [
+      "That face. It was my teacher's face.",
+      "I forgot it. The mirror gave it back.",
+      "I will paint it into the book. Thank you, dear."
+     ]
+    }
+   ],
+   "giver": "Poppy the Stylist",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Amulet of Stars",
+   "intro": "Seven pages. One face is still missing.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the mirror shard and the last page.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "amulet_of_star",
+     1
+    ]
+   ],
+   "color": "#ff6eff",
+   "tag": "Po"
+  },
+  "the_blank_cape": {
+   "id": "the_blank_cape",
+   "name": "Silver Thread",
+   "giverNpc": "capemaster",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 cape threads. Ask Poppy.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "cape_thread"
+   ],
+   "startSay": [
+    "Welcome, hero. My hall holds every cape ever woven.",
+    "One cape has no skill. I need silver thread to mend it.",
+    "Ask Poppy about faces on the cape. Then find two threads."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "stylist",
+     "text": "Ask Poppy about the cape.",
+     "say": [
+      "A cape with no face? I know that cape.",
+      "Look on the coast and the downs for thread."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "capemaster",
+     "item": "cape_thread",
+     "qty": 2,
+     "text": "Give Quill the 2 Cape threads.",
+     "say": [
+      "Two threads. Silver and true.",
+      "The cape wakes."
+     ]
+    }
+   ],
+   "giver": "Quill the Cape Keeper",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Welcome, hero. My hall holds every cape ever woven.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 cape threads. Ask Poppy.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#2828b4",
+   "tag": "Q"
+  },
+  "the_blank_cape_2": {
+   "id": "the_blank_cape_2",
+   "name": "The Hall of Masters",
+   "giverNpc": "capemaster",
+   "requires": "the_blank_cape",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more threads. Ask Vex.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "cape_thread"
+   ],
+   "startSay": [
+    "Two threads. Lovely work, hero.",
+    "The cape wants more. It warms near strong heroes.",
+    "Ask Vex. She knows the Wardens."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "slayer",
+     "text": "Ask Vex about the Wardens.",
+     "say": [
+      "Wardens wore that cape long ago.",
+      "The jungle and badlands hide old thread."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "capemaster",
+     "item": "cape_thread",
+     "qty": 2,
+     "text": "Give Quill the 2 Cape threads.",
+     "say": [
+      "Four threads. It glows more.",
+      "A hard road now."
+     ]
+    }
+   ],
+   "giver": "Quill the Cape Keeper",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two threads. Lovely work, hero.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more threads. Ask Vex.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#2828b4",
+   "tag": "Q"
+  },
+  "the_blank_cape_3": {
+   "id": "the_blank_cape_3",
+   "name": "Cape of Nothing",
+   "giverNpc": "capemaster",
+   "requires": "the_blank_cape_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 threads. Ask Tilda.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "cape_thread"
+   ],
+   "startSay": [
+    "Four threads. The cape glows a little.",
+    "Ask Tilda to stitch a test square.",
+    "Then find three more threads."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "crafter",
+     "text": "Ask Tilda to stitch a square.",
+     "say": [
+      "I will stitch it, but I need more thread.",
+      "Try the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "capemaster",
+     "item": "cape_thread",
+     "qty": 3,
+     "text": "Give Quill the 3 Cape threads.",
+     "say": [
+      "Seven threads. Tilda smiles.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Quill the Cape Keeper",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four threads. The cape glows a little.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 threads. Ask Tilda.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#2828b4",
+   "tag": "Q"
+  },
+  "the_blank_cape_4": {
+   "id": "the_blank_cape_4",
+   "name": "The Blank Cape",
+   "giverNpc": "capemaster",
+   "requires": "the_blank_cape_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the Blank cape and the last thread.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "cape_thread",
+    "blank_cape"
+   ],
+   "startSay": [
+    "Seven threads. The cape lies in Mistmarsh, I fear.",
+    "Find it. Show it to Tilda, then to me.",
+    "Take care. It is cold there."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the blank cape in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "blank_cape",
+     "found": "It is warm in your hand. You found the Blank cape!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "crafter",
+     "item": "blank_cape",
+     "qty": 1,
+     "text": "Show the blank cape to Tilda.",
+     "say": [
+      "The Blank cape! It is so warm.",
+      "I can mend it with your thread. Careful, now.",
+      "Show Quill. He should see it first."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cape_thread",
+     "found": "A silver glint. You found cape thread!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "capemaster",
+     "item": "cape_thread",
+     "qty": 1,
+     "text": "Give Quill the last cape thread.",
+     "say": [
+      "The last thread. Now the cape.",
+      "Show me, hero."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "capemaster",
+     "item": "blank_cape",
+     "qty": 1,
+     "text": "Hold up the blank cape for Quill.",
+     "say": [
+      "The Blank cape. After all this time.",
+      "It needs no skill. It needs a good hero.",
+      "It hangs in the hall now, for you. Thank you."
+     ]
+    }
+   ],
+   "giver": "Quill the Cape Keeper",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Ring of the Void",
+   "intro": "Seven threads. The cape lies in Mistmarsh, I fear.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the Blank cape and the last thread.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "ring_of_void",
+     1
+    ]
+   ],
+   "color": "#2828b4",
+   "tag": "Q"
+  },
+  "the_leather_bag": {
+   "id": "the_leather_bag",
+   "name": "Slips From Nowhere",
+   "giverNpc": "guildmaster",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 job slips. Ask Vex.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "job_slip"
+   ],
+   "startSay": [
+    "Welcome, hero. Jobs appear in my bag. Nobody wrote them.",
+    "Each slip is signed with a mark. I do not know it.",
+    "Ask Vex about it. Then find two job slips."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "slayer",
+     "text": "Ask Vex about the marks.",
+     "say": [
+      "That mark? I saw it on my crew's last note.",
+      "Look on the coast and the downs."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "guildmaster",
+     "item": "job_slip",
+     "qty": 2,
+     "text": "Give Bram the 2 Job slips.",
+     "say": [
+      "Two slips. Same ink, same hand.",
+      "The board will wait."
+     ]
+    }
+   ],
+   "giver": "Bram the Guildmaster",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Welcome, hero. Jobs appear in my bag. Nobody wrote them.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 job slips. Ask Vex.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#6e6eff",
+   "tag": "Br"
+  },
+  "the_leather_bag_2": {
+   "id": "the_leather_bag_2",
+   "name": "Who Is Hiring",
+   "giverNpc": "guildmaster",
+   "requires": "the_leather_bag",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more slips. Ask Quill.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "job_slip"
+   ],
+   "startSay": [
+    "Two slips. The same hand wrote them both.",
+    "It writes jobs for far places.",
+    "Ask Quill about old writing. Then find two more."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "capemaster",
+     "text": "Ask Quill about old writing.",
+     "say": [
+      "That hand is in my hall's oldest book.",
+      "Try the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "guildmaster",
+     "item": "job_slip",
+     "qty": 2,
+     "text": "Give Bram the 2 Job slips.",
+     "say": [
+      "Four slips. The hand is old.",
+      "A hard road next."
+     ]
+    }
+   ],
+   "giver": "Bram the Guildmaster",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two slips. The same hand wrote them both.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more slips. Ask Quill.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#6e6eff",
+   "tag": "Br"
+  },
+  "the_leather_bag_3": {
+   "id": "the_leather_bag_3",
+   "name": "The Hand That Writes",
+   "giverNpc": "guildmaster",
+   "requires": "the_leather_bag_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 slips. Ask Zephyr.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "job_slip"
+   ],
+   "startSay": [
+    "Four slips. The jobs grow darker.",
+    "Ask Zephyr if runes wrote them.",
+    "Then find three more slips."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "mage",
+     "text": "Ask Zephyr about runes.",
+     "say": [
+      "Runes? No. But it hums like one, dear friend.",
+      "Look in the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "guildmaster",
+     "item": "job_slip",
+     "qty": 3,
+     "text": "Give Bram the 3 Job slips.",
+     "say": [
+      "Seven slips. You are a true hero.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Bram the Guildmaster",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four slips. The jobs grow darker.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 slips. Ask Zephyr.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#6e6eff",
+   "tag": "Br"
+  },
+  "the_leather_bag_4": {
+   "id": "the_leather_bag_4",
+   "name": "The Leather Bag",
+   "giverNpc": "guildmaster",
+   "requires": "the_leather_bag_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the old bag and the last slip.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "job_slip",
+    "leather_bag_old"
+   ],
+   "startSay": [
+    "Seven slips. The bag itself is old.",
+    "The first bag lies in Mistmarsh, I think.",
+    "Show it to Zephyr, then to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the old leather bag in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "leather_bag_old",
+     "found": "Old leather in the reeds. You found the old bag!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "mage",
+     "item": "leather_bag_old",
+     "qty": 1,
+     "text": "Show the old leather bag to Zephyr.",
+     "say": [
+      "The old bag! It hums, like it wants to speak.",
+      "It was made to help, not to harm.",
+      "Bring it to Bram. He must hear it."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "job_slip",
+     "found": "A paper rustles. You found a job slip!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "guildmaster",
+     "item": "job_slip",
+     "qty": 1,
+     "text": "Give Bram the last job slip.",
+     "say": [
+      "The last slip. Now the bag.",
+      "Show me, hero."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "guildmaster",
+     "item": "leather_bag_old",
+     "qty": 1,
+     "text": "Hold up the old leather bag for Bram.",
+     "say": [
+      "The first bag. It posts jobs for those in need.",
+      "Someone long ago made it to help heroes.",
+      "I will keep it safe. Thank you, hero."
+     ]
+    }
+   ],
+   "giver": "Bram the Guildmaster",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Dawnsteel sword",
+   "intro": "Seven slips. The bag itself is old.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the old bag and the last slip.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "dawnsteel_sword",
+     1
+    ]
+   ],
+   "color": "#6e6eff",
+   "tag": "Br"
+  },
+  "the_grey_metal": {
+   "id": "the_grey_metal",
+   "name": "A Sliver of Grey",
+   "giverNpc": "smith",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 grey slivers. Ask Brokk.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "grey_sliver"
+   ],
+   "startSay": [
+    "Hmm. Hello. This grey sliver will not melt.",
+    "I have burned it for ten years. It stays cold.",
+    "Ask Brokk about grey ore. Then find two slivers."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "miner",
+     "text": "Ask Brokk about grey ore.",
+     "say": [
+      "Grey ore? Aye, I know the shine. Cold as stone.",
+      "Try the downs and the coast."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "smith",
+     "item": "grey_sliver",
+     "qty": 2,
+     "text": "Give Magnus the 2 Grey slivers.",
+     "say": [
+      "Two slivers. Hmm. Cold, still.",
+      "Good work."
+     ]
+    }
+   ],
+   "giver": "Magnus the Master Smith",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hmm. Hello. This grey sliver will not melt.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 grey slivers. Ask Brokk.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b4ffb4",
+   "tag": "M"
+  },
+  "the_grey_metal_2": {
+   "id": "the_grey_metal_2",
+   "name": "The Cold Forge",
+   "giverNpc": "smith",
+   "requires": "the_grey_metal",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more slivers. Ask Ember.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "grey_sliver"
+   ],
+   "startSay": [
+    "Two slivers. They are all alike. Odd.",
+    "More lie in wild lands. Ask Ember about heat.",
+    "Then find two more."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "firetender",
+     "text": "Ask Ember about heat.",
+     "say": [
+      "Heat? The First Flame cannot melt it either.",
+      "Try the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "smith",
+     "item": "grey_sliver",
+     "qty": 2,
+     "text": "Give Magnus the 2 Grey slivers.",
+     "say": [
+      "Four slivers. The forge hums.",
+      "Hard road now."
+     ]
+    }
+   ],
+   "giver": "Magnus the Master Smith",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two slivers. They are all alike. Odd.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more slivers. Ask Ember.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b4ffb4",
+   "tag": "M"
+  },
+  "the_grey_metal_3": {
+   "id": "the_grey_metal_3",
+   "name": "Metal That Will Not Melt",
+   "giverNpc": "smith",
+   "requires": "the_grey_metal_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 slivers. Ask Zephyr.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "grey_sliver"
+   ],
+   "startSay": [
+    "Four slivers. My forge hums when they come near.",
+    "Ask Zephyr about the hum.",
+    "Then find three more."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "mage",
+     "text": "Ask Zephyr about the hum.",
+     "say": [
+      "It hums like a rune, my dear friend!",
+      "Look in the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "smith",
+     "item": "grey_sliver",
+     "qty": 3,
+     "text": "Give Magnus the 3 Grey slivers.",
+     "say": [
+      "Seven slivers. I can feel the shape.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Magnus the Master Smith",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four slivers. My forge hums when they come near.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 slivers. Ask Zephyr.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b4ffb4",
+   "tag": "M"
+  },
+  "the_grey_metal_4": {
+   "id": "the_grey_metal_4",
+   "name": "The Perfect Blade",
+   "giverNpc": "smith",
+   "requires": "the_grey_metal_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the anvil chip and the last sliver.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "grey_sliver",
+    "cold_anvil"
+   ],
+   "startSay": [
+    "Seven slivers. An anvil chip lies in Mistmarsh.",
+    "Show it to Ember, then to me.",
+    "I will forge one perfect blade."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the cold anvil chip in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "cold_anvil",
+     "found": "A chunk of cold iron. You found an anvil chip!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "firetender",
+     "item": "cold_anvil",
+     "qty": 1,
+     "text": "Show the cold anvil chip to Ember.",
+     "say": [
+      "An anvil chip! Cold as ice, and still glowing.",
+      "This is the heart of the grey metal.",
+      "Take it to Magnus. He has waited long."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "grey_sliver",
+     "found": "A cold gleam. You found a grey sliver!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "smith",
+     "item": "grey_sliver",
+     "qty": 1,
+     "text": "Give Magnus the last grey sliver.",
+     "say": [
+      "The last sliver. Now the chip.",
+      "Show me, hero."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "smith",
+     "item": "cold_anvil",
+     "qty": 1,
+     "text": "Hold up the cold anvil chip for Magnus.",
+     "say": [
+      "The grey metal! It forges with a cold fire.",
+      "I have made ten thousand blades. This is the one.",
+      "It is not perfect. It is yours. Thank you."
+     ]
+    }
+   ],
+   "giver": "Magnus the Master Smith",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Blacksmith top",
+   "intro": "Seven slivers. An anvil chip lies in Mistmarsh.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the anvil chip and the last sliver.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "blacksmith_body",
+     1
+    ]
+   ],
+   "color": "#b4ffb4",
+   "tag": "M"
+  },
+  "the_forty_year_stew": {
+   "id": "the_forty_year_stew",
+   "name": "A Pinch of Spice",
+   "giverNpc": "cook",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 stew spices. Ask Fergus.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "stew_spice"
+   ],
+   "startSay": [
+    "Hello, dear! My stew has simmered for forty years.",
+    "It needs spice from the wild. I need to taste it.",
+    "Ask Fergus for his best herbs. Then find two spices."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "farmer",
+     "text": "Ask Fergus for herbs.",
+     "say": [
+      "Herbs? I have the best in the basin! Not free.",
+      "Try the downs and the coast for spice."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "cook",
+     "item": "stew_spice",
+     "qty": 2,
+     "text": "Give Pip the 2 Stew spices.",
+     "say": [
+      "Two spices! Yum!",
+      "The pot sings."
+     ]
+    }
+   ],
+   "giver": "Pip the Cooking Chef",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hello, dear! My stew has simmered for forty years.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 stew spices. Ask Fergus.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#6eb46e",
+   "tag": "Pi"
+  },
+  "the_forty_year_stew_2": {
+   "id": "the_forty_year_stew_2",
+   "name": "Salt and Smoke",
+   "giverNpc": "cook",
+   "requires": "the_forty_year_stew",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more spices. Ask Ember.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "stew_spice"
+   ],
+   "startSay": [
+    "Two spices! The stew smells grand.",
+    "Ember keeps my fire kind. Ask her for coals.",
+    "Then find two more spices."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "firetender",
+     "text": "Ask Ember for coals.",
+     "say": [
+      "Coals? Take a warm one. It will not go out.",
+      "Spice grows in the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "cook",
+     "item": "stew_spice",
+     "qty": 2,
+     "text": "Give Pip the 2 Stew spices.",
+     "say": [
+      "Four spices. The stew glows.",
+      "A hard road next."
+     ]
+    }
+   ],
+   "giver": "Pip the Cooking Chef",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two spices! The stew smells grand.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more spices. Ask Ember.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#6eb46e",
+   "tag": "Pi"
+  },
+  "the_forty_year_stew_3": {
+   "id": "the_forty_year_stew_3",
+   "name": "The Pot Below",
+   "giverNpc": "cook",
+   "requires": "the_forty_year_stew_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 spices. Ask Cletus.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "stew_spice"
+   ],
+   "startSay": [
+    "Four spices. The stew bubbles with joy.",
+    "Ask Cletus for a fine fish.",
+    "Then find three more spices."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "fisher",
+     "text": "Ask Cletus for a fish.",
+     "say": [
+      "A fine fish? I caught one this big! No, bigger.",
+      "The desert, the moor and the tundra hold spice."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "cook",
+     "item": "stew_spice",
+     "qty": 3,
+     "text": "Give Pip the 3 Stew spices.",
+     "say": [
+      "Seven spices. Almost ready!",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Pip the Cooking Chef",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four spices. The stew bubbles with joy.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 spices. Ask Cletus.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#6eb46e",
+   "tag": "Pi"
+  },
+  "the_forty_year_stew_4": {
+   "id": "the_forty_year_stew_4",
+   "name": "The Forty-Year Stew",
+   "giverNpc": "cook",
+   "requires": "the_forty_year_stew_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the old ladle and the last spice.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "stew_spice",
+    "old_ladle"
+   ],
+   "startSay": [
+    "Seven spices. A ladle lies in Mistmarsh.",
+    "It is the ladle that first stirred the pot.",
+    "Show it to Ember, then to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the old ladle in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "old_ladle",
+     "found": "Something heavy in the mud. You found the old ladle!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "firetender",
+     "item": "old_ladle",
+     "qty": 1,
+     "text": "Show the old ladle to Ember.",
+     "say": [
+      "An old ladle! It still holds the heat of the first pot.",
+      "It stirs best with love, and a little salt.",
+      "Take it to Pip. She will cry."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "stew_spice",
+     "found": "A sweet smell. You found some stew spice!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "cook",
+     "item": "stew_spice",
+     "qty": 1,
+     "text": "Give Pip the last stew spice.",
+     "say": [
+      "The last spice. Now the ladle.",
+      "Show me, dear."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "cook",
+     "item": "old_ladle",
+     "qty": 1,
+     "text": "Hold up the old ladle for Pip.",
+     "say": [
+      "The ladle! Now I can taste the stew.",
+      "Forty years, and it is perfect. Try some!",
+      "You are the first to taste it. Thank you, dear."
+     ]
+    }
+   ],
+   "giver": "Pip the Cooking Chef",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Chef top",
+   "intro": "Seven spices. A ladle lies in Mistmarsh.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the old ladle and the last spice.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "chef_body",
+     1
+    ]
+   ],
+   "color": "#6eb46e",
+   "tag": "Pi"
+  },
+  "the_quiet_fire": {
+   "id": "the_quiet_fire",
+   "name": "Cold Coals",
+   "giverNpc": "firetender",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 ember coals. Ask Pip.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "ember_coal"
+   ],
+   "startSay": [
+    "Hello, friend. The First Flame has gone quiet.",
+    "It glows, but gives no heat. I am afraid.",
+    "Ask Pip if her stove is cold too. Then find two coals."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "cook",
+     "text": "Ask Pip about her stove.",
+     "say": [
+      "My stove? It is cold! I thought it was me.",
+      "Try the downs and the coast for coals."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "firetender",
+     "item": "ember_coal",
+     "qty": 2,
+     "text": "Give Ember the 2 Ember coals.",
+     "say": [
+      "Two coals. Thank you.",
+      "The flame stirs."
+     ]
+    }
+   ],
+   "giver": "Ember the Fire Keeper",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hello, friend. The First Flame has gone quiet.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 ember coals. Ask Pip.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ffb46e",
+   "tag": "Em"
+  },
+  "the_quiet_fire_2": {
+   "id": "the_quiet_fire_2",
+   "name": "The Quiet Flame",
+   "giverNpc": "firetender",
+   "requires": "the_quiet_fire",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more coals. Ask Magnus.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "ember_coal"
+   ],
+   "startSay": [
+    "Two coals. Still cold, but they glow.",
+    "Ask Magnus if his forge is quiet too.",
+    "Then find two more coals."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "smith",
+     "text": "Ask Magnus about the forge.",
+     "say": [
+      "My forge is quiet too. Odd, odd.",
+      "Coals lie in the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "cinder_imp"
+     ],
+     "n": 5,
+     "text": "Beat 5 cinder imps."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "firetender",
+     "item": "ember_coal",
+     "qty": 2,
+     "text": "Give Ember the 2 Ember coals.",
+     "say": [
+      "Four coals. It flickers more.",
+      "Harder roads next."
+     ]
+    }
+   ],
+   "giver": "Ember the Fire Keeper",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two coals. Still cold, but they glow.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more coals. Ask Magnus.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ffb46e",
+   "tag": "Em"
+  },
+  "the_quiet_fire_3": {
+   "id": "the_quiet_fire_3",
+   "name": "Embers in the Dark",
+   "giverNpc": "firetender",
+   "requires": "the_quiet_fire_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 coals. Ask Zephyr.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "ember_coal"
+   ],
+   "startSay": [
+    "Four coals. The flame flickers a little.",
+    "Ask Zephyr if it is a rune.",
+    "Then find three more coals."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "mage",
+     "text": "Ask Zephyr about runes.",
+     "say": [
+      "A quiet fire? It may be a sleeping rune.",
+      "Look in the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "firetender",
+     "item": "ember_coal",
+     "qty": 3,
+     "text": "Give Ember the 3 Ember coals.",
+     "say": [
+      "Seven coals. It almost sings.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Ember the Fire Keeper",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four coals. The flame flickers a little.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 coals. Ask Zephyr.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#ffb46e",
+   "tag": "Em"
+  },
+  "the_quiet_fire_4": {
+   "id": "the_quiet_fire_4",
+   "name": "The First Spark",
+   "giverNpc": "firetender",
+   "requires": "the_quiet_fire_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the First Spark and the last coal.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "ember_coal",
+    "first_spark"
+   ],
+   "startSay": [
+    "Seven coals. The First Spark fell in Mistmarsh.",
+    "Show it to Zephyr, then to me.",
+    "It may wake the Flame."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the first spark in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "first_spark",
+     "found": "A cold spark in the mist. You found the First Spark!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "mage",
+     "item": "first_spark",
+     "qty": 1,
+     "text": "Show the first spark to Zephyr.",
+     "say": [
+      "The First Spark! It is cold, yet it hums.",
+      "It remembers the Flame. It wants to go home.",
+      "Take it to Ember. Be gentle."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Ashfall Wastes.",
+     "spot": {
+      "x": 224,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "ember_coal",
+     "found": "A dim glow. You found an ember coal!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "firetender",
+     "item": "ember_coal",
+     "qty": 1,
+     "text": "Give Ember the last ember coal.",
+     "say": [
+      "The last coal. Now the spark.",
+      "Show me, friend."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "firetender",
+     "item": "first_spark",
+     "qty": 1,
+     "text": "Hold up the first spark for Ember.",
+     "say": [
+      "The spark! It touches the Flame.",
+      "The fire roars! It is warm again!",
+      "It will burn for you, always. Thank you, friend."
+     ]
+    }
+   ],
+   "giver": "Ember the Fire Keeper",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Pyro top",
+   "intro": "Seven coals. The First Spark fell in Mistmarsh.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the First Spark and the last coal.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "pyro_body",
+     1
+    ]
+   ],
+   "color": "#ffb46e",
+   "tag": "Em"
+  },
+  "the_unfired_arrow": {
+   "id": "the_unfired_arrow",
+   "name": "Grey Feathers",
+   "giverNpc": "fletcher",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 reed feathers. Ask Elowen.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "reed_feather"
+   ],
+   "startSay": [
+    "Hello, friend. I have one arrow I never fired.",
+    "It needs grey feathers from the marsh birds.",
+    "Ask Elowen for good wood. Then find two feathers."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "woodcutter",
+     "text": "Ask Elowen for good wood.",
+     "say": [
+      "Good wood? Ash is best. Straight and light.",
+      "Try the downs and the coast for feathers."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "fletcher",
+     "item": "reed_feather",
+     "qty": 2,
+     "text": "Give Robin the 2 Reed feathers.",
+     "say": [
+      "Two feathers. Soft as dawn.",
+      "The arrow wakes."
+     ]
+    }
+   ],
+   "giver": "Robin the Fletching Ranger",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hello, friend. I have one arrow I never fired.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 reed feathers. Ask Elowen.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28ff6e",
+   "tag": "R"
+  },
+  "the_unfired_arrow_2": {
+   "id": "the_unfired_arrow_2",
+   "name": "The Marsh Edge",
+   "giverNpc": "fletcher",
+   "requires": "the_unfired_arrow",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more feathers. Ask Zephyr.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "reed_feather"
+   ],
+   "startSay": [
+    "Two feathers. Soft and true.",
+    "The wind has a plan. Ask Zephyr what it is.",
+    "Then find two more feathers."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "mage",
+     "text": "Ask Zephyr about the wind.",
+     "say": [
+      "The wind? It whispers, my dear friend.",
+      "Feathers lie in the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "fletcher",
+     "item": "reed_feather",
+     "qty": 2,
+     "text": "Give Robin the 2 Reed feathers.",
+     "say": [
+      "Four feathers. It will fly true.",
+      "A harder road now."
+     ]
+    }
+   ],
+   "giver": "Robin the Fletching Ranger",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two feathers. Soft and true.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more feathers. Ask Zephyr.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28ff6e",
+   "tag": "R"
+  },
+  "the_unfired_arrow_3": {
+   "id": "the_unfired_arrow_3",
+   "name": "A Hundred Paces",
+   "giverNpc": "fletcher",
+   "requires": "the_unfired_arrow_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 feathers. Ask Vex.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "reed_feather"
+   ],
+   "startSay": [
+    "Four feathers. The wind is kind today.",
+    "Ask Vex where the arrow should fly.",
+    "Then find three more feathers."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "slayer",
+     "text": "Ask Vex where to aim.",
+     "say": [
+      "Aim at what scares you. That is what I do.",
+      "Look in the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "fletcher",
+     "item": "reed_feather",
+     "qty": 3,
+     "text": "Give Robin the 3 Reed feathers.",
+     "say": [
+      "Seven feathers. It is nearly ready.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Robin the Fletching Ranger",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four feathers. The wind is kind today.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 feathers. Ask Vex.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28ff6e",
+   "tag": "R"
+  },
+  "the_unfired_arrow_4": {
+   "id": "the_unfired_arrow_4",
+   "name": "The Unfired Arrow",
+   "giverNpc": "fletcher",
+   "requires": "the_unfired_arrow_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the arrow and the last feather.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "reed_feather",
+    "unfired_arrow"
+   ],
+   "startSay": [
+    "Seven feathers. The arrow itself fell in Mistmarsh.",
+    "Show it to Vex, then to me.",
+    "Then I will know where to aim."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the unfired arrow in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "unfired_arrow",
+     "found": "A shaft in the reeds. You found the unfired arrow!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "slayer",
+     "item": "unfired_arrow",
+     "qty": 1,
+     "text": "Show the unfired arrow to Vex.",
+     "say": [
+      "The unfired arrow. It has waited long.",
+      "Some arrows are kept for one true shot.",
+      "Bring it to Robin. She knows the mark."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "reed_feather",
+     "found": "A soft grey drift. You found a reed feather!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "fletcher",
+     "item": "reed_feather",
+     "qty": 1,
+     "text": "Give Robin the last reed feather.",
+     "say": [
+      "The last feather. Now the arrow.",
+      "Show me, friend."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "fletcher",
+     "item": "unfired_arrow",
+     "qty": 1,
+     "text": "Hold up the unfired arrow for Robin.",
+     "say": [
+      "The arrow. It flies at last.",
+      "It hit the one leaf I never dared to hit.",
+      "It was only the wind. Thank you, friend."
+     ]
+    }
+   ],
+   "giver": "Robin the Fletching Ranger",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Archer top",
+   "intro": "Seven feathers. The arrow itself fell in Mistmarsh.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the arrow and the last feather.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "archer_body",
+     1
+    ]
+   ],
+   "color": "#28ff6e",
+   "tag": "R"
+  },
+  "the_patchwork_cloak": {
+   "id": "the_patchwork_cloak",
+   "name": "Squares of Cloth",
+   "giverNpc": "crafter",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 cloth squares. Ask Poppy.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "cloth_square"
+   ],
+   "startSay": [
+    "Hello, dear. My great cloak needs one last square.",
+    "I want it to be yours. First we gather squares.",
+    "Ask Poppy for fine colours. Then find two squares."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "stylist",
+     "text": "Ask Poppy for fine colours.",
+     "say": [
+      "Colours? Take my best reds and blues.",
+      "Try the downs and the coast for squares."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "crafter",
+     "item": "cloth_square",
+     "qty": 2,
+     "text": "Give Tilda the 2 Cloth squares.",
+     "say": [
+      "Two squares. Neat and bright.",
+      "The cloak grows."
+     ]
+    }
+   ],
+   "giver": "Tilda the Crafting Seamstress",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "Hello, dear. My great cloak needs one last square.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 cloth squares. Ask Poppy.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28b4b4",
+   "tag": "T"
+  },
+  "the_patchwork_cloak_2": {
+   "id": "the_patchwork_cloak_2",
+   "name": "Stitches and Threads",
+   "giverNpc": "crafter",
+   "requires": "the_patchwork_cloak",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more squares. Ask Quill.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "cloth_square"
+   ],
+   "startSay": [
+    "Two squares. They fit! Good stitching.",
+    "Ask Quill for old cloth from the hall.",
+    "Then find two more squares."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "capemaster",
+     "text": "Ask Quill for old cloth.",
+     "say": [
+      "Old cloth? The hall has a bolt of it.",
+      "Squares lie in the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "crafter",
+     "item": "cloth_square",
+     "qty": 2,
+     "text": "Give Tilda the 2 Cloth squares.",
+     "say": [
+      "Four squares. It fits like a dream.",
+      "A hard road next."
+     ]
+    }
+   ],
+   "giver": "Tilda the Crafting Seamstress",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two squares. They fit! Good stitching.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more squares. Ask Quill.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28b4b4",
+   "tag": "T"
+  },
+  "the_patchwork_cloak_3": {
+   "id": "the_patchwork_cloak_3",
+   "name": "Every Hero Leaves Some",
+   "giverNpc": "crafter",
+   "requires": "the_patchwork_cloak_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 squares. Ask Brokk.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "cloth_square"
+   ],
+   "startSay": [
+    "Four squares. The cloak is growing, dear.",
+    "Ask Brokk for a gem button.",
+    "Then find three more squares."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "miner",
+     "text": "Ask Brokk for a gem button.",
+     "say": [
+      "A gem button? I have one, right here.",
+      "The desert, the moor and the tundra hold squares."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "crafter",
+     "item": "cloth_square",
+     "qty": 3,
+     "text": "Give Tilda the 3 Cloth squares.",
+     "say": [
+      "Seven squares. Almost done, dear.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Tilda the Crafting Seamstress",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four squares. The cloak is growing, dear.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 squares. Ask Brokk.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#28b4b4",
+   "tag": "T"
+  },
+  "the_patchwork_cloak_4": {
+   "id": "the_patchwork_cloak_4",
+   "name": "The Last Square",
+   "giverNpc": "crafter",
+   "requires": "the_patchwork_cloak_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the last square and one more.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "cloth_square",
+    "last_square"
+   ],
+   "startSay": [
+    "Seven squares. The last square is yours to find.",
+    "It lies in Stormcrag Highlands, and Mistmarsh.",
+    "Show it to Poppy, then to me."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the last square in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "last_square",
+     "found": "A square that shines. You found the last square!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "stylist",
+     "item": "last_square",
+     "qty": 1,
+     "text": "Show the last square to Poppy.",
+     "say": [
+      "The last square! It carries your road in its threads.",
+      "Poppy sees every face that wore it.",
+      "Take it to Tilda. She is waiting."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cloth_square",
+     "found": "A bright rag. You found a cloth square!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "crafter",
+     "item": "cloth_square",
+     "qty": 1,
+     "text": "Give Tilda the last cloth square.",
+     "say": [
+      "The last cloth. Now the square.",
+      "Show me, dear."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "crafter",
+     "item": "last_square",
+     "qty": 1,
+     "text": "Hold up the last square for Tilda.",
+     "say": [
+      "The last square. It fits like it was made for you.",
+      "Every hero leaves a stitch. Here is yours.",
+      "The cloak is whole. Thank you, dear."
+     ]
+    }
+   ],
+   "giver": "Tilda the Crafting Seamstress",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Tailor top",
+   "intro": "Seven squares. The last square is yours to find.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the last square and one more.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "tailor_body",
+     1
+    ]
+   ],
+   "color": "#28b4b4",
+   "tag": "T"
+  },
+  "the_ninth_door": {
+   "id": "the_ninth_door",
+   "name": "Runes on Paper",
+   "giverNpc": "mage",
+   "requires": "tools_of_the_trade",
+   "difficulty": "Easy",
+   "length": "Short",
+   "task": "Find 2 cosmic scraps. Ask Elowen.",
+   "gold": 700,
+   "points": 3,
+   "clear": [
+    "cosmic_scrap"
+   ],
+   "startSay": [
+    "My dear friend! A cold draught blows in the Hub.",
+    "It comes from a wall with no door. I need scraps of rune paper.",
+    "Ask Elowen about the wind. Then find two scraps."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "woodcutter",
+     "text": "Ask Elowen about the wind.",
+     "say": [
+      "The wind? It smells of old stone, not wood.",
+      "Scraps lie on the downs and the coast."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunmeadow Downs.",
+     "spot": {
+      "x": 224,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the camp stone in the Saltwind Coast.",
+     "spot": {
+      "x": 224,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "mage",
+     "item": "cosmic_scrap",
+     "qty": 2,
+     "text": "Give Zephyr the 2 Cosmic scraps.",
+     "say": [
+      "Two scraps! Splendid, my dear!",
+      "The rune wakes."
+     ]
+    }
+   ],
+   "giver": "Zephyr the Rune Mage",
+   "kind": "story",
+   "reward": "700 Gold, {points} Quest points",
+   "intro": "My dear friend! A cold draught blows in the Hub.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 cosmic scraps. Ask Elowen.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b428b4",
+   "tag": "Z"
+  },
+  "the_ninth_door_2": {
+   "id": "the_ninth_door_2",
+   "name": "The Cold Draught",
+   "giverNpc": "mage",
+   "requires": "the_ninth_door",
+   "difficulty": "Medium",
+   "length": "Medium",
+   "task": "Find 2 more scraps. Ask Brokk.",
+   "gold": 1400,
+   "points": 3,
+   "clear": [
+    "cosmic_scrap"
+   ],
+   "startSay": [
+    "Two scraps! Ha! The draught grows.",
+    "Ask Brokk about stone walls.",
+    "Then find two more scraps."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "miner",
+     "text": "Ask Brokk about stone walls.",
+     "say": [
+      "A wall with no door? Stone remembers doors, aye.",
+      "Scraps lie in the jungle and the badlands."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Emberleaf Jungle.",
+     "spot": {
+      "x": 32,
+      "y": 96,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "basin_bandit"
+     ],
+     "n": 5,
+     "text": "Beat 5 basin bandits."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Ironback Badlands.",
+     "spot": {
+      "x": 160,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s5",
+     "type": "give",
+     "npc": "mage",
+     "item": "cosmic_scrap",
+     "qty": 2,
+     "text": "Give Zephyr the 2 Cosmic scraps.",
+     "say": [
+      "Four scraps. It hums more.",
+      "A hard road now."
+     ]
+    }
+   ],
+   "giver": "Zephyr the Rune Mage",
+   "kind": "story",
+   "reward": "1400 Gold, {points} Quest points",
+   "intro": "Two scraps! Ha! The draught grows.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 2 more scraps. Ask Brokk.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b428b4",
+   "tag": "Z"
+  },
+  "the_ninth_door_3": {
+   "id": "the_ninth_door_3",
+   "name": "Doors in the Dark",
+   "giverNpc": "mage",
+   "requires": "the_ninth_door_2",
+   "difficulty": "Hard",
+   "length": "Long",
+   "task": "Find 3 scraps. Ask Vex.",
+   "gold": 2400,
+   "points": 4,
+   "clear": [
+    "cosmic_scrap"
+   ],
+   "startSay": [
+    "Four scraps. The rune is whole, nearly.",
+    "Ask Vex what she knows of the Hub.",
+    "Then find three more scraps."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "slayer",
+     "text": "Ask Vex about the Hub.",
+     "say": [
+      "The Hub? I never go there. It hums at me.",
+      "Scraps lie in the desert, the moor and the tundra."
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "find",
+     "text": "Find the camp stone in Sunscar Desert.",
+     "spot": {
+      "x": 32,
+      "y": 160,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "monsters": [
+      "barrow_wight"
+     ],
+     "n": 4,
+     "text": "Beat 4 barrow wights."
+    },
+    {
+     "id": "s4",
+     "type": "find",
+     "text": "Find the camp stone in Barrowmoor.",
+     "spot": {
+      "x": 96,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s5",
+     "type": "find",
+     "text": "Find the camp stone in Frostpeak Tundra.",
+     "spot": {
+      "x": 96,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s6",
+     "type": "give",
+     "npc": "mage",
+     "item": "cosmic_scrap",
+     "qty": 3,
+     "text": "Give Zephyr the 3 Cosmic scraps.",
+     "say": [
+      "Seven scraps! The rune is whole.",
+      "One last road."
+     ]
+    }
+   ],
+   "giver": "Zephyr the Rune Mage",
+   "kind": "story",
+   "reward": "2400 Gold, {points} Quest points",
+   "intro": "Four scraps. The rune is whole, nearly.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find 3 scraps. Ask Vex.",
+   "finish": "",
+   "listTitle": "Steps",
+   "color": "#b428b4",
+   "tag": "Z"
+  },
+  "the_ninth_door_4": {
+   "id": "the_ninth_door_4",
+   "name": "The Ninth Door",
+   "giverNpc": "mage",
+   "requires": "the_ninth_door_3",
+   "difficulty": "Very hard",
+   "length": "Long",
+   "task": "Find the Ninth key and the last scrap.",
+   "gold": 4200,
+   "points": 6,
+   "clear": [
+    "cosmic_scrap",
+    "ninth_key"
+   ],
+   "startSay": [
+    "Seven scraps. A key lies in Mistmarsh.",
+    "It fits the ninth door. Show it to Vex, then me.",
+    "Take care, my dear friend."
+   ],
+   "busy": "Keep going. Do it properly.",
+   "stages": [
+    {
+     "id": "s1",
+     "type": "find",
+     "text": "Find the ninth key in Mistmarsh.",
+     "spot": {
+      "x": 224,
+      "y": 224,
+      "r": 3
+     },
+     "grant": "ninth_key",
+     "found": "A cold key in the mud. You found the Ninth key!"
+    },
+    {
+     "id": "s2",
+     "type": "show",
+     "npc": "slayer",
+     "item": "ninth_key",
+     "qty": 1,
+     "text": "Show the ninth key to Vex.",
+     "say": [
+      "A key with no lock. Hmm. It is cold.",
+      "It might open the thing Zephyr fears.",
+      "Take it to him. Stand close."
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "find",
+     "text": "Find the last camp stone in Stormcrag Highlands.",
+     "spot": {
+      "x": 32,
+      "y": 32,
+      "r": 3
+     },
+     "grant": "cosmic_scrap",
+     "found": "A pale scrap. You found a cosmic scrap!"
+    },
+    {
+     "id": "s4",
+     "type": "give",
+     "npc": "mage",
+     "item": "cosmic_scrap",
+     "qty": 1,
+     "text": "Give Zephyr the last cosmic scrap.",
+     "say": [
+      "The last scrap. Now the key.",
+      "Show me, my dear."
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "show",
+     "npc": "mage",
+     "item": "ninth_key",
+     "qty": 1,
+     "text": "Hold up the ninth key for Zephyr.",
+     "say": [
+      "The key fits! The ninth door opens.",
+      "Behind it is only a small, quiet room.",
+      "It holds a map. It was meant for you. Thank you."
+     ]
+    }
+   ],
+   "giver": "Zephyr the Rune Mage",
+   "kind": "story",
+   "reward": "4200 Gold, {points} Quest points, Arch air staff",
+   "intro": "Seven scraps. A key lies in Mistmarsh.",
+   "ready": "",
+   "done": "Thank you. I will not forget this.",
+   "start": "Find the Ninth key and the last scrap.",
+   "finish": "",
+   "listTitle": "Steps",
+   "items": [
+    [
+     "archstaff_air",
+     1
+    ]
+   ],
+   "color": "#b428b4",
+   "tag": "Z"
+  }
+ },
+ "competition": {
+  "timezone": "UTC",
+  "startDate": "2026-11-30"
  }
 }

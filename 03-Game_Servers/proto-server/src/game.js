@@ -1,9 +1,12 @@
 import { makeXpTable, levelForXp } from './xp.js';
+import { tcgMethods } from './tcg_game.js';
+import { storyMethods } from './story.js';
 import { attackRoll, resolveAttack, maxHit, stanceLevelBonus, STANCES } from './combat.js';
 import { addItem, removeItem, count, freeSlots, makeInventory } from './inventory.js';
 import { findPath, cheb } from './pathfind.js';
-import { isSafe, zoneName, SAFE, FLOOR_ORIGIN, MAZE, UNDER_Y, mulberry32 } from './world.js';
+import { isSafe, zoneName, SAFE, FLOOR_ORIGIN, FLOOR_MONSTERS, MAZE, UNDER_Y, mulberry32 } from './world.js';
 import { PERIODS, prevKey, rankOf, periodInfo, genTasks, repLevel, repNeed, perk } from './adventurers.js';
+import { weekInfo } from './competition.js';
 import { newStorage, normalizeStorage, setPin, checkPin, upgradeCost, applyUpgrade, moveToBox, moveFromBox, boxAdd, CHEST_STACK, PIN_RE } from './storage.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -13,7 +16,8 @@ const SLOTS = ['head', 'neck', 'back', 'body', 'legs', 'hands', 'feet', 'mainhan
 export class Game {
   // clock(): wall-clock ms used by farming so crops keep growing while players are offline (injectable for tests).
   // community: saved community chest { items }; onCommunity(community, logEntry) is called after every change (server persists it).
-  constructor(data, world, { rng = Math.random, clock = Date.now, community = null, onCommunity = null, directory = null } = {}) {
+  constructor(data, world, { rng = Math.random, clock = Date.now, community = null, onCommunity = null, directory = null, questGate = !process.env.NODE_TEST_CONTEXT && !process.env.RUNETISM_NO_QUEST_GATE } = {}) {
+    this.questGate = questGate; // shops stay closed until Friendly Faces is done (off by default inside `node --test`, so older tests keep working)
     this.directory = directory; // { get(name) -> saved character | null, search(prefix, limit) -> [names] } (file store now, a database later)
     this._petRng = mulberry32(20261119); // its own stream, so pet rolls never change combat or loot rolls
     this.data = data; this.world = world; this.rng = rng; this.clock = clock; this.onCommunity = onCommunity;
@@ -22,6 +26,7 @@ export class Game {
     this.cfg = data.config;
     this.xpTable = makeXpTable(this.cfg.xpCurve, this.cfg.maxLevel);
     this.t = 0; this.seq = 1;
+    this.tcgInit(); this.tcgRng = mulberry32(20261202); // cards have their own random stream
     this.modIndex = {}; for (const [list, kind] of [[data.slayerShop.upgrades.buffs, 'buff'], [data.slayerShop.upgrades.debuffs, 'debuff']]) for (const m of list) this.modIndex[m.id] = { ...m, kind };
     this.gModIndex = {}; for (const [list, kind] of [[data.guildShop.upgrades.buffs, 'buff'], [data.guildShop.upgrades.debuffs, 'debuff']]) for (const m of list) this.gModIndex[m.id] = { ...m, kind };
     this.players = new Map();
@@ -52,7 +57,7 @@ export class Game {
     for (const id of this.cfg.startKit) addItem(inv, this.data.items[id], 1);
     const skills = {};
     for (const [s, lvl] of Object.entries(this.cfg.startingSkills)) skills[s] = this.xpTable[lvl];
-    return { adv: this.normalizeAdv(), name, ver: 5, layout: 2, x: this.cfg.spawn.x, y: this.cfg.spawn.y, skills, inv, equip: {}, hp: 10, energy: this.cfg.run.energyMax, stance: 'accurate', run: true, storage: newStorage(this.cfg.storage), farm: this.newFarm(), npcStore: {}, slayer: this.newSlayer(), spell: null, guides: {}, ...(needsLook ? { look: null } : {}) };
+    return { adv: this.normalizeAdv(), name, ver: 5, layout: 2, x: this.cfg.spawn.x, y: this.cfg.spawn.y, skills, inv, equip: {}, hp: 10, energy: this.cfg.run.energyMax, stance: 'accurate', run: true, storage: newStorage(this.cfg.storage), farm: this.newFarm(), npcStore: {}, slayer: this.newSlayer(), spell: null, guides: {}, comp: null, compPrev: null, compBest: null, quests: {}, qp: 0, ...(needsLook ? { look: null } : {}) };
   }
 
   // Appearance is stored as palette indices only (never raw colours), so a client can't send anything odd.
@@ -67,6 +72,86 @@ export class Game {
     if (p.look !== null && !this.nearNpc(p, 'stylist')) return this.msg(p, 'Walk closer to Poppy.');
     p.look = look; this.touch(p); this.msg(p, p.fresh ? 'Looking good!' : 'You look great!'); p.fresh = false;
   }
+  // ---------- quests: a chain in config order; each one needs the one before it. 'meet' quests = say hello to NPCs; 'bring' quests = hand each NPC one item (or show them you trained a skill) ----------
+  questDefs() { return Object.values(this.cfg.quests); }
+  questDef(id) { return this.questDefs().find((d) => d.id === id) || null; }
+  questNeeds(d) { return d.kind === 'story' ? d.stages.map((x) => x.id) : d.kind === 'bring' ? d.steps.map((x) => x.npc) : d.npcs; }
+  questLocked(p, d) { const r = d.requires && p.quests[d.requires]; return !!d.requires && !(r && r.state === 2); }
+  // the quest Marla is on now: the first one that is not finished
+  questCurrent(p) { return this.questDefs().find((d) => d.kind !== 'story' && p.quests[d.id].state !== 2) || null; }
+  questPoints(quests) { return this.questDefs().reduce((a, d) => a + (quests[d.id] && quests[d.id].state === 2 ? d.points : 0), 0); }
+  normalizeQuests(raw) {
+    const out = {};
+    for (const d of this.questDefs()) {
+      const q = raw && raw[d.id], met = {};
+      if (q && q.met && typeof q.met === 'object') for (const id of this.questNeeds(d)) if (q.met[id] === true) met[id] = true;
+      const state = q && [1, 2].includes(q.state) ? q.state : 0;
+      const sd = d.kind === 'story';
+      out[d.id] = { state, met, ...(sd ? { prog: state === 2 ? d.stages.length : state === 1 && q && Number.isInteger(q.prog) ? clamp(q.prog, 0, d.stages.length - 1) : 0, kills: state === 1 && q && Number.isInteger(q.kills) && q.kills > 0 ? q.kills : 0 } : {}), ...(state === 2 && q && typeof q.at === 'string' && !isNaN(Date.parse(q.at)) ? { at: q.at } : {}) };
+    }
+    return out;
+  }
+  questView(p, d = this.questDefs()[0]) {
+    if (typeof d === 'string') d = this.questDef(d);
+    const q = p.quests[d.id], need = this.questNeeds(d), met = d.kind === 'story' ? need.slice(0, q.state === 2 ? need.length : q.prog) : need.filter((id) => q.met[id]);
+    if (d.kind === 'story') return { id: d.id, state: q.state, ready: false, locked: this.questLocked(p, d), met, total: need.length, qp: p.qp || 0, gate: this.questGate, story: true, ...this.storyView(p, d) };
+    return { id: d.id, state: q.state, ready: q.state === 1 && met.length === need.length, locked: this.questLocked(p, d), met, total: need.length, qp: p.qp || 0, gate: this.questGate };
+  }
+  questViews(p) { return this.questDefs().map((d) => this.questView(p, d)); }
+  questOpen(p, d = this.questCurrent(p) || this.questDefs()[0]) { p.send({ type: 'quest', ...this.questView(p, d) }); }
+  questStart(p, id) {
+    const d = (id && this.questDef(id)) || this.questCurrent(p); if (!d || d.kind === 'story') return; const q = p.quests[d.id];
+    if (q.state !== 0 || !this.nearShop(p)) return;
+    if (this.questLocked(p, d)) { this.msg(p, `First finish the quest ${this.questDef(d.requires).name}.`); return; }
+    q.state = 1; if (d.kind !== 'bring') for (const n of d.npcs) if (p.guides[n]) q.met[n] = true; // already said hello in the past
+    this.touch(p); this.msg(p, `Quest started: ${d.name}. ${d.start}`); this.questOpen(p, d);
+  }
+  // called each time you talk to an NPC
+  questMeet(p, npcId) {
+    for (const d of this.questDefs()) {
+      if (d.kind === 'story') continue; const q = p.quests[d.id]; if (q.state !== 1 || q.met[npcId] || !this.questNeeds(d).includes(npcId)) continue;
+      const n = this.npcs[npcId], first = n.name.split(' ')[0];
+      if (d.kind === 'bring') {
+        const st = d.steps.find((x) => x.npc === npcId);
+        if (st.item) { const n = st.qty || 1, nm = this.data.items[st.item].name; if (count(p.inv, st.item) < n) { this.msg(p, `${d.name}: ${first} wants ${st.show ? 'to see' : ''} ${n} ${nm}${st.show ? '' : '. Bring it back'}.`.replace('  ', ' ')); continue; } if (!st.show) { removeItem(p.inv, st.item, n); p.syncFull = true; } }
+        else if (!((p.skills[st.skill] || 0) > 0)) { this.msg(p, `${d.name}: ${first} wants to see you train ${this.data.skills[st.skill].name} first.`); continue; }
+      }
+      q.met[npcId] = true; this.touch(p); const v = this.questView(p, d);
+      this.msg(p, v.ready ? `${d.name}: all done! Go back to ${d.giver.split(' ')[0]}.` : `${d.name}: ${first} is happy. (${v.met.length}/${v.total})`);
+      p.syncFull = true; // refreshes the quest list on screen without popping the window open
+    }
+  }
+  questFinish(p, id) {
+    const d = (id && this.questDef(id)) || this.questCurrent(p); if (!d || d.kind === 'story' || !this.nearShop(p) || !this.questView(p, d).ready) return;
+    const q = p.quests[d.id]; q.state = 2; q.at = new Date(this.clock()).toISOString(); p.qp = this.questPoints(p.quests); this.giveItem(p, 'gold', d.gold); this.touch(p);
+    this.msg(p, `Quest done: ${d.name}! You won ${d.gold} Gold and ${d.points} Quest points.${d.finish ? ' ' + d.finish : ''}`); this.questOpen(p, d);
+  }
+  // ---------- Skill of the Week (see competition.js). Your XP gained in the week's skill is counted from when the week begins. ----------
+  compInfo() {
+    const now = this.clock(), c = this._ci; if (c && now >= c.startsAt && now < c.endsAt) return c;
+    return (this._ci = weekInfo(now, this.cfg.competition, Object.keys(this.data.skills)));
+  }
+  normalizeComp(raw) {
+    if (!raw || typeof raw !== 'object' || !Number.isInteger(raw.w) || !this.data.skills[raw.skill]) return null;
+    return { w: raw.w, skill: raw.skill, base: Number.isFinite(raw.base) && raw.base >= 0 ? raw.base : 0, gain: Number.isFinite(raw.gain) && raw.gain >= 0 ? Math.floor(raw.gain) : 0 };
+  }
+  normalizeCompBest(raw) { return raw && this.data.skills[raw.skill] && Number.isFinite(raw.gain) && raw.gain > 0 && Number.isInteger(raw.w) ? { w: raw.w, skill: raw.skill, gain: Math.floor(raw.gain) } : null; }
+  compTick(p) {
+    const ci = this.compInfo(); if (!ci.on) return;
+    if (!p.comp || p.comp.w !== ci.week) { // a new week: file away last week's result and start counting from the XP you have now
+      if (p.comp) { p.compPrev = { w: p.comp.w, skill: p.comp.skill, gain: p.comp.gain }; if (p.comp.gain > ((p.compBest || {}).gain || 0)) p.compBest = { ...p.compPrev }; }
+      p.comp = { w: ci.week, skill: ci.skill, base: p.skills[ci.skill] || 0, gain: 0 }; p.dirtySave = true; return;
+    }
+    const gain = Math.max(0, Math.floor((p.skills[p.comp.skill] || 0) - p.comp.base));
+    if (gain !== p.comp.gain) { p.comp.gain = gain; p.dirtySave = true; }
+  }
+  compView(p) {
+    const ci = this.compInfo(), now = this.clock(); if (!ci.on) return { on: false, opensIn: Math.max(0, ci.opensAt - now) };
+    const c = p.comp && p.comp.w === ci.week ? p.comp : { skill: ci.skill, gain: 0 }; let ahead = 0, n = 0;
+    for (const q of this.players.values()) if (q.comp && q.comp.w === ci.week) { n++; if (q.comp.gain > c.gain) ahead++; }
+    return { on: true, w: ci.week, skill: ci.skill, gain: c.gain, endsIn: Math.max(0, ci.endsAt - now), rank: ahead + 1, online: Math.max(1, n), number: ci.number, of: ci.of, round: ci.round, prev: p.compPrev || null, best: p.compBest || null };
+  }
+  shopsOpen(p) { if (!this.questGate || p.quests.friendly_faces.state === 2) return true; this.msg(p, 'Shops open when you finish the quest Friendly Faces. Talk to Marla.'); return false; }
   normalizeGuides(raw) { const o = {}; if (raw && typeof raw === 'object') for (const k of Object.keys(this.data.guides)) if (raw[k] === true) o[k] = true; return o; }
   newSlayer() { return { task: null, points: 0, streak: 0, done: 0, ration: 0, boons: [], unlocks: {}, mods: {}, pending: null }; }
   normalizeSlayer(raw) {
@@ -119,11 +204,11 @@ export class Game {
     sw(c.inv); if (c.storage) sw(c.storage.items); if (c.npcStore) for (const b of Object.values(c.npcStore)) if (b && b.marks) { b.gold = (b.gold || 0) + b.marks; delete b.marks; }
   }
   addPlayer(saved, send) {
-    const c = saved; if (!c.ver || c.ver < 5) this.migrateGold(c);
+    const c = saved; if (!c.ver || c.ver < 5) this.migrateGold(c); let qs;
     const p = {
       id: 'p' + this.seq++, name: c.name, x: c.x, y: c.y, skills: c.skills || {}, inv: c.inv, equip: c.equip || {},
       hp: c.hp, energy: c.energy ?? this.cfg.run.energyMax, stance: STANCES[c.stance] ? c.stance : 'accurate', run: c.run !== false, locks: this.normalizeLocks(c.locks), bags: this.normalizeBags(c.bags), ebag: Number.isInteger(c.ebag) && c.ebag > 0 ? Math.min(c.ebag, 28) : 0,
-      adv: this.normalizeAdv(c.adv), storage: normalizeStorage(c.storage, this.cfg.storage), farm: this.normalizeFarm(c.farm), chest: null, npcStore: this.normalizeNpcStore(c.npcStore), slayer: this.normalizeSlayer(c.slayer), look: c.look === null ? null : this.normalizeLook(c.look), lootbag: this.normalizeLootbag(c.lootbag), monsters: this.normalizeMonsters(c.monsters), achievements: this.normalizeAchievements(c.achievements), buried: this.normalizeBuried(c.buried), pets: this.normalizePets(c.pets), visited: this.normalizeVisited(c.visited), pet: (typeof c.pet === 'string' && this.normalizePets(c.pets).includes(c.pet)) ? c.pet : null, sessions: (Number.isInteger(c.sessions) ? c.sessions : 0) + 1, playMsBase: Number.isFinite(c.playMs) ? c.playMs : 0, sessionStart: this.clock(), sid: this.clock(), created: Number.isFinite(c.created) ? c.created : this.clock(), privacy: { profile: !c.privacy || c.privacy.profile !== false }, lastLookup: 0, guides: this.normalizeGuides(c.guides), spell: this.data.spells[c.spell] && this.data.spells[c.spell].type === 'combat' ? c.spell : null,
+      adv: this.normalizeAdv(c.adv), storage: normalizeStorage(c.storage, this.cfg.storage), farm: this.normalizeFarm(c.farm), chest: null, comp: this.normalizeComp(c.comp), tcg: this.normalizeTcg(c.tcg), compPrev: this.normalizeCompBest(c.compPrev), compBest: this.normalizeCompBest(c.compBest), quests: (qs = this.normalizeQuests(c.quests)), qp: this.questPoints(qs), npcStore: this.normalizeNpcStore(c.npcStore), slayer: this.normalizeSlayer(c.slayer), look: c.look === null ? null : this.normalizeLook(c.look), lootbag: this.normalizeLootbag(c.lootbag), monsters: this.normalizeMonsters(c.monsters), achievements: this.normalizeAchievements(c.achievements), buried: this.normalizeBuried(c.buried), pets: this.normalizePets(c.pets), visited: this.normalizeVisited(c.visited), pet: (typeof c.pet === 'string' && this.normalizePets(c.pets).includes(c.pet)) ? c.pet : null, sessions: (Number.isInteger(c.sessions) ? c.sessions : 0) + 1, playMsBase: Number.isFinite(c.playMs) ? c.playMs : 0, sessionStart: this.clock(), sid: this.clock(), created: Number.isFinite(c.created) ? c.created : this.clock(), privacy: { profile: !c.privacy || c.privacy.profile !== false }, lastLookup: 0, guides: this.normalizeGuides(c.guides), spell: this.data.spells[c.spell] && this.data.spells[c.spell].type === 'combat' ? c.spell : null,
       send, intent: null, path: null, pathKey: '', atkCd: 0, gather: null, crafting: null,
       fresh: c.look === null, lastHpTick: 0, moved: false, syncFull: true, dirtySave: false, lastChat: -10, lastTarget: null,
     };
@@ -147,16 +232,17 @@ export class Game {
 
   // Slot locks: { slotNumber: itemId }. A lock only counts while that same item still sits in that slot.
   normalizeLocks(raw) { const out = {}; if (raw && typeof raw === 'object') for (const [k, v] of Object.entries(raw)) if (Number.isInteger(+k) && +k >= 0 && +k < this.cfg.inventorySlots && typeof v === 'string') out[k] = v; return out; }
-  isLocked(p, slot) { const id = p.locks && p.locks[slot]; return !!id && !!p.inv[slot] && p.inv[slot].id === id; }
+  isLocked(p, slot) { if (p.inv[slot] && this.isQuestItem(p.inv[slot].id)) return true; const id = p.locks && p.locks[slot]; return !!id && !!p.inv[slot] && p.inv[slot].id === id; }
   lockSlot(p, slot) {
     if (!Number.isInteger(slot) || slot < 0 || slot >= this.cfg.inventorySlots || !p.inv[slot]) return;
     const name = this.data.items[p.inv[slot].id]?.name || 'item';
+    if (this.isQuestItem(p.inv[slot].id)) return this.msg(p, 'Quest items stay with you until the quest is done.');
     if (this.isLocked(p, slot)) { delete p.locks[slot]; this.msg(p, `${name} unlocked. It can be deposited again.`); }
     else { p.locks[slot] = p.inv[slot].id; this.msg(p, `${name} locked to this slot. It cannot be deposited.`); }
     this.touch(p);
   }
   serialize(p) {
-    return { adv: p.adv, name: p.name, ver: 5, layout: 2, x: p.x, y: p.y, skills: p.skills, inv: p.inv, equip: p.equip, hp: p.hp, energy: p.energy, stance: p.stance, run: p.run, locks: p.locks, storage: p.storage, bags: p.bags, ebag: p.ebag, farm: p.farm, npcStore: p.npcStore, slayer: p.slayer, spell: p.spell, guides: p.guides, look: p.look, lootbag: p.lootbag, privacy: p.privacy, lastSeen: this.clock(),
+    return { tcg: p.tcg, comp: p.comp, compPrev: p.compPrev, compBest: p.compBest, adv: p.adv, name: p.name, ver: 5, layout: 2, x: p.x, y: p.y, skills: p.skills, inv: p.inv, equip: p.equip, hp: p.hp, energy: p.energy, stance: p.stance, run: p.run, locks: p.locks, storage: p.storage, bags: p.bags, ebag: p.ebag, farm: p.farm, npcStore: p.npcStore, slayer: p.slayer, spell: p.spell, guides: p.guides, quests: p.quests, qp: p.qp || 0, look: p.look, lootbag: p.lootbag, privacy: p.privacy, lastSeen: this.clock(),
       total_hp: this.maxHp(p), monsters: p.monsters, achievements: p.achievements, buried: p.buried, sessions: p.sessions, playMs: this.playMsOf(p), created: p.created, pets: p.pets, pet: p.pet, visited: p.visited };
   }
 
@@ -176,6 +262,7 @@ export class Game {
     const into = m.dir === 'in'; if (!into && m.dir !== 'out') return;
     const src = into ? p.inv : bag.items; if (slot >= src.length || !src[slot]) return;
     const id = src[slot].id, def = this.data.items[id];
+    if (into && this.isQuestItem(id)) return this.msg(p, 'Quest items stay in your pack.');
     const have = into ? count(p.inv, id) : src[slot].qty;
     const want = m.all === true ? have : Number.isInteger(m.qty) && m.qty > 0 ? m.qty : into ? (def.stack ? src[slot].qty : 1) : have;
     let n = Math.min(want, have), moved = 0;
@@ -276,7 +363,7 @@ export class Game {
       achievements: { done: list.filter((x) => x.done).length, total: list.length, list },
       bones: Object.entries(c.buried || {}).map(([id, n]) => ({ id, name: this.data.items[id].name, xp: this.data.items[id].bury, buried: n })).sort((a, b) => b.xp - a.xp),
       bonesBuried: Object.values(c.buried || {}).reduce((a, b) => a + b, 0),
-      quests: { done: 0, total: 0, list: [] }, // no quests in the game yet; the field is here so the profile format will not change
+      quests: { done: this.questDefs().filter((d) => ((c.quests || {})[d.id] || {}).state === 2).length, total: this.questDefs().length, points: c.qp || 0, list: this.questDefs().map((d) => ({ id: d.id, name: d.name, state: ((c.quests || {})[d.id] || {}).state || 0 })) },
       pets: c.pets || [], guild: c.adv ? this.guildProfile(c) : null,
     };
   }
@@ -299,7 +386,7 @@ export class Game {
   }
 
   // ---------- helpers ----------
-  event(e) { this.events.push(e); }
+  event(e) { this.events.push(e); if (this.onEvent && (e.type === 'chat' || e.type === 'announce')) { try { this.onEvent(e); } catch { /* logging must never break the game */ } } }
   msg(p, text) { this.event({ type: 'msg', to: p.id, text }); }
   touch(p) { p.syncFull = true; p.dirtySave = true; }
   level(p, skill) { return levelForXp(this.xpTable, p.skills[skill] || 0); }
@@ -340,7 +427,7 @@ export class Game {
     if (!COMBAT) { const o = this.outfitPct(p, skill); if (o) amount *= 1 + o / 100; } // skilling outfit pieces: each adds its % more XP
     const before = this.level(p, skill);
     const pd = this.petBySkill()[skill]; if (pd && !p.pets.includes(pd.id) && this._petRng() < amount / (pd.xp || this.cfg.pets.xpPerChance)) this.givePet(p, pd);
-    p.skills[skill] = (p.skills[skill] || 0) + amount;
+    p.skills[skill] = (p.skills[skill] || 0) + amount; this.tcgXp(p, amount);
     const after = this.level(p, skill);
     this.event({ type: 'xp', to: p.id, skill, amount: Math.round(amount * 10) / 10 });
     if (after > before) {
@@ -414,6 +501,17 @@ export class Game {
     if (d.yield === 'rune_essence' && this.ebagRoom(p) > 0) { p.ebag++; return this.touch(p); }
     const b = this.bagForItem(d.yield); if (b && this.hasSBag(p, b.id) && addItem(p.bags[b.id], def, 1) === 0) { this.touch(p); this.sendSBag(p, b.id); }
   }
+  // fishing bait (Ammo slot): one bait is used per catch. It slightly raises the chance of a double catch, and very rarely lands the NEXT fish up the ladder (any tier, level or tool)
+  fishLadder() { if (!this._ladder) this._ladder = Object.values(this.data.nodes).filter((n) => n.skill === 'fishing').sort((a, b) => a.reqLevel - b.reqLevel).map((n) => n.yield); return this._ladder; }
+  baitCatch(p, d) {
+    const bd = p.equip.ammo && this.data.items[p.equip.ammo]; if (!bd || !bd.bait) return null;
+    if (!removeItem(p.inv, bd.id, 1)) { delete p.equip.ammo; p.syncFull = true; this.msg(p, 'You ran out of bait.'); return null; }
+    this.touch(p); let y = d.yield, extra = false;
+    if (this.rng() * 100 < bd.bait.next) { const L = this.fishLadder(), i = L.indexOf(y); if (i >= 0 && L[i + 1]) { y = L[i + 1]; this.event({ type: 'baitNext', to: p.id }); } }
+    if (this.rng() * 100 < bd.bait.double) extra = true;
+    if (count(p.inv, bd.id) < 1) { delete p.equip.ammo; p.syncFull = true; this.msg(p, 'That was your last bait.'); }
+    return { yield: y, extra };
+  }
   // the legendary part: a tiny chance, every time you gather, to find your skill's bag
   rollBag(p, itemId) {
     const b = typeof itemId === 'string' && this.data.items[itemId] ? this.bagForItem(itemId) : this.bagFor(itemId); if (!b || this.bagOwned(p, b.id) || this.rng() >= 1 / b.odds) return;
@@ -432,6 +530,8 @@ export class Game {
   ebagTiers() { return (this.cfg.essenceBags && this.cfg.essenceBags.tiers) || []; }
   ebagIn(p) { const t = this.ebagTiers().find((x) => count(p.inv, x.id) > 0); return t || null; } // the bag in your pack
   ebagAny(p, except = []) { return this.ebagTiers().some((t) => !except.includes(t.id) && (count(p.inv, t.id) > 0 || (p.storage && p.storage.items && p.storage.items.some((s) => s && s.id === t.id)))); }
+  // quivers: one per hero (in the pack, worn or kept in storage)
+  quiverAny(p, except = []) { const ids = ((this.cfg.quiver && this.cfg.quiver.tiers) || []).map((t) => t.id).filter((id) => !except.includes(id)); return ids.some((id) => count(p.inv, id) > 0 || p.equip.ammo === id || (p.storage && p.storage.items && p.storage.items.some((s) => s && s.id === id))); }
   sendEBag(p) { const t = this.ebagIn(p); if (t) p.send({ type: 'essenceBag', id: t.id, n: Math.min(p.ebag, t.cap), cap: t.cap }); }
   ebagOpen(p) { if (!this.ebagIn(p)) return this.msg(p, 'Keep the bag in your pack to use it.'); this.sendEBag(p); }
   ebagFill(p) {
@@ -504,11 +604,25 @@ export class Game {
       case 'plotBuy': this.plotBuy(p); break;
       case 'light': if (slotOk(m.slot)) this.startLight(p, m.slot); break;
       case 'useFire': if (typeof m.id === 'string') { const f = this.fires.find((x) => x.id === m.id); if (f) this.setIntent(p, { type: 'fire', id: f.id }); } break;
+      case 'questStart': this.questStart(p, typeof m.id === 'string' ? m.id : null); break;
+      case 'questFinish': this.questFinish(p, typeof m.id === 'string' ? m.id : null); break;
       case 'npc': if (typeof m.id === 'string' && this.npcs[m.id]) this.setIntent(p, { type: 'npc', id: m.id }); break;
       case 'npcBuy': if (typeof m.npc === 'string' && typeof m.item === 'string' && int(m.qty, 1, 100)) this.npcBuy(p, m.npc, m.item, m.qty); break;
       case 'npcSell': if (typeof m.npc === 'string' && slotOk(m.slot)) this.npcSell(p, m.npc, m.slot); break;
       case 'npcStore': this.npcStoreMove(p, m); break;
       case 'slayer': if (typeof m.action === 'string') this.slayerAction(p, m.action); break;
+      case 'tcgOpen': if (typeof m.cat === 'string') this.tcgOpen(p, m.cat, m.n || 1); break;
+      case 'tcgOpenOwned': if (typeof m.cat === 'string') this.tcgOpenOwned(p, m.cat, m.n || 1); break;
+      case 'tcgFav': if (typeof m.id === 'string') this.tcgFav(p, m.id); break;
+      case 'tcgShow': if (typeof m.id === 'string') this.tcgShow(p, m.id, m.v || ''); break;
+      case 'tcgSellMany': this.tcgSellMany(p, m.list); break;
+      case 'tcgSell': if (typeof m.key === 'string') this.tcgSell(p, m.key, m.n || 1); break;
+      case 'tcgSellDupes': this.tcgSellDupes(p, m.max); break;
+      case 'tcgAlt': if (typeof m.id === 'string') this.tcgAlt(p, m.id, m.n || 1); break;
+      case 'tcgShop': if (typeof m.id === 'string') this.tcgShop(p, m.kind, m.id); break;
+      case 'tcgCover': if (typeof m.cat === 'string') this.tcgCover(p, m.cat, m.style); break;
+      case 'questOpen': if (this.nearShop(p)) this.questOpen(p); break; // the shop window's "Quests" button
+      case 'shopNow': if (this.nearShop(p) && this.shopsOpen(p)) this.event({ type: 'openShop', to: p.id }); break; // the quest window's "Open shop" button
       case 'talk': if (this.shop) this.setIntent(p, { type: 'talk' }); break;
       case 'pickup': { const g = this.ground.find((x) => x.id === m.id); if (g) this.setIntent(p, { type: 'pickup', id: g.id }); break; }
       case 'stop': this.setIntent(p, null); break;
@@ -519,7 +633,7 @@ export class Game {
       case 'altar': if (typeof m.id === 'string' && this.world.props.some((q) => q.kind === 'altar' && q.altar === m.id)) this.setIntent(p, { type: 'altar', id: m.id, combo: typeof m.combo === 'string' && (this.cfg.combos || []).some((c) => c.id === m.combo && c.altars.includes(m.id)) ? m.combo : null }); break;
       case 'stance': if (STANCES[m.value]) { p.stance = m.value; this.touch(p); } break;
       case 'equip': if (slotOk(m.slot)) this.equip(p, m.slot); break;
-      case 'unequip': if (SLOTS.includes(m.slot)) this.unequip(p, m.slot); break;
+      case 'unequip': if (SLOTS.includes(m.slot) || m.slot === 'ammo') this.unequip(p, m.slot); break;
       case 'eat': if (slotOk(m.slot)) this.eat(p, m.slot); break;
       case 'bury': if (slotOk(m.slot)) this.bury(p, m.slot); break;
       case 'pet': if (m.id === null || (typeof m.id === 'string' && p.pets.includes(m.id))) { p.pet = m.id; p.syncFull = true; this.touch(p); } break;
@@ -555,17 +669,24 @@ export class Game {
   equip(p, slot) {
     const s = p.inv[slot]; if (!s) return;
     const def = this.data.items[s.id];
+    if (def.ammo === 'arrow' || def.ammo === 'bait') { // arrows and bait stay in the pack; this picks which one the Ammo slot uses first
+      if (this.level(p, def.reqSkill) < def.reqLevel) return this.msg(p, `You need level ${def.reqLevel} ${this.data.skills[def.reqSkill].name} to use those.`);
+      const cur = p.equip.ammo && this.data.items[p.equip.ammo];
+      if (cur && !cur.ammo) { if (this.giveItem(p, cur.id, 1) > 0) return this.msg(p, 'Your pack is full, so your quiver stays on.'); } // a worn quiver goes back in the pack
+      p.equip.ammo = def.id; this.msg(p, def.ammo === 'bait' ? `You will fish with ${def.name.toLowerCase()}.` : `You will shoot ${def.name.toLowerCase()} first.`); p.syncFull = true; this.touch(p); return;
+    }
     if (!def.slot) return this.msg(p, `You can't equip that.`);
     if (def.reqSkill && this.level(p, def.reqSkill) < def.reqLevel) return this.msg(p, `You need level ${def.reqLevel} ${this.data.skills[def.reqSkill].name} to equip that.`);
     if (def.capeAll && !Object.keys(this.data.skills).every((k) => this.level(p, k) >= 99)) return this.msg(p, 'You need level 99 in every skill to wear that.');
-    const old = p.equip[def.slot];
-    p.inv[slot] = old ? { id: old, qty: 1 } : null;
+    const old = p.equip[def.slot], oldIsArrow = old && this.data.items[old] && this.data.items[old].ammo; // a picked arrow type never left the pack
+    p.inv[slot] = old && !oldIsArrow ? { id: old, qty: 1 } : null;
     p.equip[def.slot] = def.id;
     p.syncFull = true;
     this.touch(p);
   }
   unequip(p, slot) {
     const id = p.equip[slot]; if (!id) return;
+    if (this.data.items[id] && this.data.items[id].ammo) { delete p.equip[slot]; p.syncFull = true; this.touch(p); return; } // arrows were only picked, not moved
     if (this.giveItem(p, id, 1) > 0) return this.msg(p, 'Your inventory is full.');
     delete p.equip[slot]; p.syncFull = true; this.touch(p);
   }
@@ -591,6 +712,7 @@ export class Game {
   }
   drop(p, slot) {
     const s = p.inv[slot]; if (!s) return;
+    if (this.isQuestItem(s.id)) return this.msg(p, 'You need this for your quest. Keep it safe.');
     if (this.data.items[s.id].bag) return this.msg(p, 'You cannot drop a legendary bag.');
     if (this.data.items[s.id].ebag) return this.msg(p, 'You cannot drop an essence bag.');
     p.inv[slot] = null;
@@ -601,6 +723,7 @@ export class Game {
   // ---------- shop ----------
   nearShop(p) { return this.shop && cheb(p.x, p.y, this.shop.x, this.shop.y) <= 3; }
   shopBuy(p, itemId, qty) {
+    if (!this.shopsOpen(p)) return;
     if (!this.nearShop(p)) return this.msg(p, 'You are too far from the shop.');
     if (!this.cfg.shop.stock.includes(itemId)) return;
     const def = this.data.items[itemId];
@@ -613,8 +736,9 @@ export class Game {
   }
   // Sell a chosen amount of one kind of item (from every pack slot that holds it, skipping slots you locked).
   shopSellItem(p, itemId, qty) {
+    if (!this.shopsOpen(p)) return;
     if (!this.nearShop(p)) return this.msg(p, 'You are too far from the shop.');
-    if (itemId === 'gold' || itemId === 'marks') return;
+    if (itemId === 'gold' || itemId === 'marks' || this.isQuestItem(itemId)) return this.isQuestItem(itemId) ? this.msg(p, 'Quest items cannot be sold.') : undefined;
     const def = this.data.items[itemId]; if (!def || def.bag || def.ebag) return;
     let left = qty, sold = 0;
     for (let i = p.inv.length - 1; i >= 0 && left > 0; i--) {
@@ -628,8 +752,10 @@ export class Game {
     this.touch(p);
   }
   shopSell(p, slot) {
+    if (!this.shopsOpen(p)) return;
     if (!this.nearShop(p)) return this.msg(p, 'You are too far from the shop.');
     const s = p.inv[slot]; if (!s || s.id === 'gold' || s.id === 'marks') return;
+    if (this.isQuestItem(s.id)) return this.msg(p, 'Quest items cannot be sold.');
     const def = this.data.items[s.id];
     const price = this.sellPrice(p, def) * s.qty;
     p.inv[slot] = null;
@@ -656,9 +782,11 @@ export class Game {
     if (!this.nearStation(p, r.station)) { p.crafting = null; return; }
     if (c.timer > 0) { c.timer--; return; }
     if (this.level(p, r.skill) < r.reqLevel) { p.crafting = null; return this.msg(p, `You need level ${r.reqLevel} ${this.data.skills[r.skill].name}.`); }
+    if (r.req2 && this.level(p, r.req2.skill) < r.req2.level) { p.crafting = null; return this.msg(p, `You also need level ${r.req2.level} ${this.data.skills[r.req2.skill].name}.`); }
     if (r.tool && !this.needTool(p, r.tool)) { p.crafting = null; return; }
     for (const [id, q] of Object.entries(r.inputs)) if (count(p.inv, id) < q) { p.crafting = null; return this.msg(p, `You are missing ${this.data.items[id].name}.`); }
     if (this.data.items[r.output].ebag && this.ebagAny(p, Object.keys(r.inputs))) { p.crafting = null; return this.msg(p, 'You can only have one essence bag.'); }
+    if (this.data.items[r.output].quiver && this.quiverAny(p, Object.keys(r.inputs))) { p.crafting = null; return this.msg(p, 'You can only have one quiver.'); }
     const trial = p.inv.map((s) => (s ? { ...s } : null));
     for (const [id, q] of Object.entries(r.inputs)) removeItem(trial, id, q, true);
     // grilled food can burn; the chance falls as Cooking rises (0% from 13 levels above the requirement)
@@ -666,7 +794,7 @@ export class Game {
     const outDef = this.data.items[burnt ? 'burnt_food' : r.output];
     if (addItem(trial, outDef, r.qty) > 0) { p.crafting = null; return this.msg(p, 'Your inventory is full.'); }
     p.inv = trial;
-    if (burnt) this.msg(p, `You accidentally burn the ${this.data.items[r.output].name.toLowerCase()}.`); else this.addXp(p, r.skill, r.xp);
+    if (burnt) this.msg(p, `You accidentally burn the ${this.data.items[r.output].name.toLowerCase()}.`); else { this.addXp(p, r.skill, r.xp); if (r.xp2) for (const [k, v] of Object.entries(r.xp2)) this.addXp(p, k, v); }
     this.event({ type: 'craft', id: p.id, recipe: r.id });
     if (!burnt) this.event({ type: 'crafted', to: p.id, skill: r.skill, item: r.output, qty: r.qty });
     this.touch(p);
@@ -697,11 +825,11 @@ export class Game {
   // ---------- main tick ----------
   tick() {
     this.t++;
-    for (const p of this.players.values()) this.tickPlayer(p);
+    for (const p of this.players.values()) { this.tickPlayer(p); this.compTick(p); }
     for (const m of this.monsters) this.tickMonster(m);
     if (this.monsters.some((m) => m.temp && !m.alive)) this.monsters = this.monsters.filter((m) => !(m.temp && !m.alive)); // admin-spawned monsters don't respawn
     for (const n of this.nodes) if (n.depleted && this.t >= n.respawnAt) n.depleted = false;
-    if (this.fires.some((f) => this.t >= f.expiresAt)) this.fires = this.fires.filter((f) => this.t < f.expiresAt);
+    if (this.fires.some((f) => this.t >= f.expiresAt)) { for (const f of this.fires) if (this.t >= f.expiresAt) this.dropGround('ash', 1, f.x, f.y, f.owner); this.fires = this.fires.filter((f) => this.t < f.expiresAt); } // a burnt-out fire leaves ash for whoever lit it
     this.ground = this.ground.filter((g) => g.despawnAt > this.t);
     this.broadcast();
     this.events = [];
@@ -709,6 +837,7 @@ export class Game {
 
   tickPlayer(p) {
     p.moved = false; p.ran = false;
+    if ((this.t + (parseInt(p.id.slice(1), 10) || 0)) % 5 === 0) this.storyTick(p);
     if ((this.t + (parseInt(p.id.slice(1), 10) || 0)) % 5 === 0) { const z = zoneName(p.x, p.y); if (!p.visited[z] && this.regionNames().includes(z)) { p.visited[z] = true; this.touch(p); this.checkAchievements(p); } }
     if ((this.t + (parseInt(p.id.slice(1), 10) || 0)) % 50 === 0) this.checkAchievements(p); // catches things like putting on a cape
     if (p.atkCd > 0) p.atkCd--;
@@ -732,7 +861,7 @@ export class Game {
         }
         case 'talk': {
           const r = this.moveToward(p, this.shop.x, this.shop.y, 2);
-          if (r === 'arrived') { this.event({ type: 'openShop', to: p.id }); p.intent = null; }
+          if (r === 'arrived') { p.intent = null; const cur = this.questCurrent(p), vv = cur && this.questView(p, cur); if (this.questGate && cur && (p.quests.friendly_faces.state !== 2 || (!vv.locked && vv.ready))) this.questOpen(p, cur); else this.event({ type: 'openShop', to: p.id }); }
           else if (r === 'blocked') { this.msg(p, `You can't reach that.`); p.intent = null; }
           break;
         }
@@ -753,7 +882,7 @@ export class Game {
         case 'npc': {
           const prop = this.world.props.find((q) => q.kind === 'npc' && q.npcId === it.id);
           const r = this.moveToward(p, prop.x, prop.y, 2);
-          if (r === 'arrived') { p.intent = null; const first = !p.guides[it.id]; p.guides[it.id] = true; if (first) p.dirtySave = true; if (this.npcs[it.id].role === 'slayer') this.sendSlayer(p, true, first); else if (this.npcs[it.id].role === 'guild') this.sendGuild(p, first); else if (this.npcs[it.id].role === 'stylist') p.send({ type: 'stylistOpen', id: it.id, first }); else p.send({ type: 'npcOpen', id: it.id, first }); }
+          if (r === 'arrived') { p.intent = null; const first = !p.guides[it.id]; p.guides[it.id] = true; if (first) p.dirtySave = true; this.questMeet(p, it.id); if (this.storyTalk(p, it.id)) { /* the story window shows instead */ } else if (this.npcs[it.id].role === 'slayer') this.sendSlayer(p, true, first); else if (this.npcs[it.id].role === 'guild') this.sendGuild(p, first); else if (this.npcs[it.id].role === 'stylist') p.send({ type: 'stylistOpen', id: it.id, first }); else p.send({ type: 'npcOpen', id: it.id, first }); }
           else if (r === 'blocked') { this.msg(p, `You can't reach that.`); p.intent = null; }
           break;
         }
@@ -826,11 +955,13 @@ export class Game {
     const lvl = this.level(p, d.skill);
     const chance = clamp(0.35 + (lvl - d.reqLevel) * 0.02 + (this.toolTier(p, d.tool) - 1) * 0.08, 0.35, 0.95); // better tools catch more
     if (this.rng() >= chance) return;
-    this.giveGathered(p, d);
+    const bt = d.skill === 'fishing' ? this.baitCatch(p, d) : null, got = bt ? bt.yield : d.yield;
+    this.giveGathered(p, bt ? { ...d, yield: got } : d);
+    if (bt && bt.extra && this.gatherRoom(p, { ...d, yield: got })) { this.giveGathered(p, { ...d, yield: got }); this.event({ type: 'baitDouble', to: p.id }); }
     this.addXp(p, d.skill, d.xp);
     this.rollBag(p, d.yield);
-    this.event({ type: 'gathered', to: p.id, skill: d.skill, item: d.yield, qty: 1 });
-    this.msg(p, `You ${d.verb === 'mine' ? 'mine' : d.verb === 'chop' ? 'chop' : 'catch'} some ${this.data.items[d.yield].name.toLowerCase()}.`);
+    this.event({ type: 'gathered', to: p.id, skill: d.skill, item: got, qty: bt && bt.extra ? 2 : 1 });
+    this.msg(p, `You ${d.verb === 'mine' ? 'mine' : d.verb === 'chop' ? 'chop' : 'catch'} ${bt && bt.extra ? 'two' : 'some'} ${this.data.items[got].name.toLowerCase()}${bt && bt.extra ? ' (bait bonus!)' : ''}.`);
     if (this.rng() < d.depleteChance) {
       n.depleted = true; n.respawnAt = this.t + d.respawnTicks;
       p.intent = null; p.gather = null;
@@ -841,6 +972,8 @@ export class Game {
   // ---- attack styles: a selected combat spell casts magic; a bow with arrows in the pack fires ranged; otherwise melee ----
   bestArrow(p, wpn) {
     if (!wpn || !wpn.ranged) return null;
+    const pick = p.equip.ammo && this.data.items[p.equip.ammo]; // the arrow you picked in the Ammo slot goes first
+    if (pick && pick.ammo === 'arrow' && count(p.inv, pick.id) > 0 && this.level(p, pick.reqSkill) >= pick.reqLevel) return pick;
     let best = null;
     for (const s of p.inv) { if (!s) continue; const d = this.data.items[s.id]; if (d.ammo === 'arrow' && this.level(p, d.reqSkill) >= d.reqLevel && (!best || d.rstr > best.rstr)) best = d; }
     return best;
@@ -856,7 +989,18 @@ export class Game {
     if (this.level(p, 'magic') < sp.level) return this.msg(p, `You need level ${sp.level} Magic to cast ${sp.name}.`);
     p.spell = id; this.touch(p); this.msg(p, `${sp.name} selected. You will cast it at whatever you attack.`);
   }
-  castItemSpell(p, id, slot) { const sp = this.data.spells[id]; if (sp && sp.type === 'alch') this.castAlch(p, sp, slot); else this.castEnchant(p, id, slot); }
+  castItemSpell(p, id, slot) { const sp = this.data.spells[id]; if (sp && sp.type === 'alch') this.castAlch(p, sp, slot); else if (sp && sp.type === 'charge') this.castCharge(p, sp, slot); else this.castEnchant(p, id, slot); }
+  // Charge Orb: an empty glass orb + elemental runes (8 x the orb's tier) -> a powered orb of that element and tier. Needs the Magic level of that tier's staff.
+  castCharge(p, sp, slot) {
+    const s = p.inv[slot]; if (!s) return; const d = this.data.items[s.id];
+    if (!d.orbTier) return this.msg(p, `${sp.name} only works on an empty glass orb.`);
+    if (this.level(p, 'magic') < Math.max(sp.level, d.reqLevel || 0)) return this.msg(p, `You need level ${d.reqLevel} Magic to charge that orb.`);
+    const t = d.orbTier, cost = { ...sp, runes: Object.fromEntries(Object.entries(sp.runes).map(([r, q]) => [r, q * t])) };
+    const miss = this.runesShort(p, cost); if (miss) return this.msg(p, `You need ${cost.runes[miss]} ${miss} runes.`);
+    const out = this.data.items[`orb_${sp.element}_${t}`]; this.spendRunes(p, cost); p.inv[slot] = { id: out.id, qty: 1 };
+    this.addXp(p, 'magic', sp.xp * t * t); this.msg(p, `You charge the orb. It becomes ${out.name}.`);
+    this.event({ type: 'shot', from: { x: p.x, y: p.y }, to: { x: p.x, y: p.y }, kind: 'enchant' }); this.touch(p);
+  }
   // High Alchemy: one item -> Gold (a bit more than Marla pays) + Magic XP, for one nature rune and some fire runes
   alchValue(d) { return Math.max(1, Math.floor(d.value * this.cfg.alchemy.payRate)); }
   castAlch(p, sp, slot) {
@@ -928,7 +1072,7 @@ export class Game {
     this._boostXp = bf.xp || 0;
     speed = Math.max(1, speed + (fx.speed || 0));
     p.atkCd = speed;
-    if (style === 'magic') { this.spendRunes(p, spell); this.touch(p); } else if (style === 'ranged') { removeItem(p.inv, arrow.id, 1); this.touch(p); }
+    if (style === 'magic') { this.spendRunes(p, spell); this.touch(p); } else if (style === 'ranged') { const qd = p.equip.ammo && this.data.items[p.equip.ammo], saved = !!(qd && qd.quiver && this.rng() * 100 < qd.quiver); if (!saved) removeItem(p.inv, arrow.id, 1); else this.event({ type: 'arrowSaved', to: p.id }); this.touch(p); }
     if (style !== 'melee') this.event({ type: 'shot', from: { x: p.x, y: p.y }, to: { x: m.x, y: m.y }, kind: style === 'ranged' ? 'arrow' : spell.element, ...(style === 'ranged' ? { arrow: arrow.id } : { spell: spell.id }) });
     if (m.target === null) m.target = p.id;
     else if (style !== 'melee' && m.target !== p.id) { const o = this.players.get(m.target); if (!o || cheb(m.x, m.y, o.x, o.y) > 1) m.target = p.id; } // shooting a monster that is not fighting anyone up close draws it toward you
@@ -971,6 +1115,13 @@ export class Game {
     this.event({ type: 'shot', from: { x: p.x, y: p.y }, to: { x: p.x, y: p.y }, kind: 'altar' }); this.touch(p);
   }
 
+  // Drop table: 1) does the table fire at all?  2) pick a category by its weight  3) pick an item in that category by its weight.
+  rollTable(def, rng = this.rng) {
+    const T = def.table; if (!T || rng() >= T.chance) return null;
+    const pickW = (list) => { let t = 0; for (const x of list) t += x.weight; let r = rng() * t; for (const x of list) { r -= x.weight; if (r < 0) return x; } return list[list.length - 1]; };
+    const cat = pickW(T.cats), e = pickW(cat.items); return { cat: cat.cat, item: e.item, qty: e.min + Math.floor(rng() * (e.max - e.min + 1)) };
+  }
+
   killMonster(m, killer) {
     const kfx = this.modFx(killer), kbf = this.boonFx(killer, m.def.id);
     m.alive = false; m.target = null; m.respawnAt = this.t + Math.max(1, Math.round(m.def.respawnTicks * (1 - (kbf.spawn || 0) / 100)));
@@ -982,10 +1133,12 @@ export class Game {
       if (l.item === 'gold') q = Math.max(1, Math.round(q * (1 + ((kfx.gold || 0) + (kbf.gold || 0)) / 100)));
       this.dropGround(l.item, q, m.x, m.y, killer.id); drops[l.item] = (drops[l.item] || 0) + q;
     }
+    for (let roll = 0; roll < 1 + (kbf.loot || 0); roll++) { const d = this.rollTable(m.def); if (d) { this.dropGround(d.item, d.qty, m.x, m.y, killer.id); drops[d.item] = (drops[d.item] || 0) + d.qty; } }
+    { const Q = this.cfg.quiver; if (Q && this.rng() * Q.odds < 1) { this.dropGround(Q.hide, 1, m.x, m.y, killer.id); drops[Q.hide] = (drops[Q.hide] || 0) + 1; this.event({ type: 'hideFound', to: killer.id }); } } // rare, from any monster
     this.event({ type: 'lootdrop', to: killer.id, monster: m.def.id, drops: Object.entries(drops).map(([id, qty]) => ({ id, qty })) }); // for the Lootbag kill tracker
     if (kbf.mend) killer.hp = Math.min(this.maxHp(killer), killer.hp + kbf.mend);
     this.msg(killer, `You defeat the ${m.def.name}.`);
-    this.recordKill(killer, m); this.advKill(killer, m.def.id);
+    this.recordKill(killer, m); this.advKill(killer, m.def.id); this.storyKill(killer, m);
     { const mp = this.petByMonster(m.def.id); if (mp && !killer.pets.includes(mp.id) && this._petRng() < 1 / mp.chance) this.givePet(killer, mp); }
     this.slayerKill(killer, m);
     this.checkAchievements(killer);
@@ -1051,6 +1204,7 @@ export class Game {
     const ranked = p.inv.map((s, i) => ({ s, i })).filter((o) => o.s)
       .sort((a, b) => this.data.items[b.s.id].value * b.s.qty - this.data.items[a.s.id].value * a.s.qty);
     ranked.slice(0, this.cfg.combat.protectedItemsOnDeath).forEach((o) => keep.add(o.i));
+    p.inv.forEach((s, i) => { if (s && this.isQuestItem(s.id)) keep.add(i); }); // quest items never drop
     p.inv.forEach((s, i) => { if (s && !keep.has(i)) { this.dropGround(s.id, s.qty, p.x, p.y, p.id); p.inv[i] = null; } });
     p.x = this.cfg.spawn.x; p.y = this.cfg.spawn.y; p.hp = this.maxHp(p);
     this.setIntent(p, null);
@@ -1096,6 +1250,7 @@ export class Game {
   nearNpc(p, id) { const prop = this.world.props.find((q) => q.kind === 'npc' && q.npcId === id); return !!prop && cheb(p.x, p.y, prop.x, prop.y) <= 3; }
   supplyNpc(p, id) { const n = this.npcs[id]; if (!n || n.role !== 'supply') return null; if (!this.nearNpc(p, id)) { this.msg(p, `Walk closer to ${n.name.split(' ')[0]}.`); return null; } return n; }
   npcBuy(p, id, itemId, qty) {
+    if (!this.shopsOpen(p)) return;
     const n = this.supplyNpc(p, id); if (!n || !n.sells.includes(itemId)) return;
     const def = this.data.items[itemId], cost = this.buyPrice(p, def) * qty;
     if (def.cape && def.reqSkill && this.level(p, def.reqSkill) < 99) return this.msg(p, `You need level 99 ${this.data.skills[def.reqSkill].name} for that cape.`);
@@ -1106,9 +1261,10 @@ export class Game {
     p.inv = trial; this.touch(p);
   }
   npcSell(p, id, slot) {
+    if (!this.shopsOpen(p)) return;
     const n = this.supplyNpc(p, id); if (!n) return;
     const s = p.inv[slot]; if (!s || !n.buys.includes(s.id)) return this.msg(p, "I don't buy that.");
-    const def = this.data.items[s.id], price = this.sellPrice(p, def) * s.qty;
+    const def = this.data.items[s.id], price = this.sellPrice(p, def, this.cfg.shop.guildSellRate) * s.qty;
     const trial = p.inv.map((x) => (x ? { ...x } : null)); trial[slot] = null;
     if (addItem(trial, this.data.items.gold, price) > 0) return this.msg(p, 'Your inventory is full.');
     p.inv = trial; this.msg(p, `You sell the ${def.name.toLowerCase()} for ${price} Gold.`); this.touch(p);
@@ -1143,7 +1299,7 @@ export class Game {
     const rat = SH.rations, un = SH.unlocks;
     const mods = (slot) => { const m = st.mods[slot]; return m ? { id: m.id, name: this.modIndex[m.id].name, rarity: this.modIndex[m.id].rarity, kind: this.modIndex[m.id].kind, desc: this.modIndex[m.id].desc } : null; };
     return {
-      task: t ? { ...t, name: mon(t.monster).name } : null, points: st.points, streak: st.streak, done: st.done, cancelCost: S.cancelCost,
+      task: t ? { ...t, name: mon(t.monster).name, floors: FLOOR_MONSTERS.map((r, i) => (r || []).some(([m]) => m === t.monster) ? i + 1 : 0).filter(Boolean) } : null, points: st.points, streak: st.streak, done: st.done, cancelCost: S.cancelCost,
       combat: this.combatLevel(p), rewards: S.rewards.map((r) => ({ ...r, name: this.data.items[r.id].name })), streakEvery: S.streakEvery,
       ration: { tier: st.ration, max: rat.maxTier, heal: this.data.items.slayer_ration.heal + st.ration * rat.healPerTier, nextHeal: this.data.items.slayer_ration.heal + (st.ration + 1) * rat.healPerTier, cost: st.ration < rat.maxTier ? rat.costs[st.ration] : null },
       boons: { active: st.boons, max: SH.boons.maxActive },
@@ -1345,7 +1501,7 @@ export class Game {
   guildStats(p) { const out = {}, now = this.nowMs(); for (const k of PERIODS) { const sx = p.adv.stats[k], pi = periodInfo(k, now); out[k] = { done: sx.done, best: sx.best, streak: sx.last === pi.key || sx.last === prevKey(k, now) ? sx.streak : 0 }; } return out; }
   priceMult(p) { const gt = this.data.guildTasks; return gt ? perk(gt, p.adv.xp) : { buy: 1, sell: 1 }; }
   buyPrice(p, def) { return Math.max(1, Math.round(def.value * this.priceMult(p).buy)); }
-  sellPrice(p, def) { return Math.max(1, Math.floor(def.value * this.cfg.shop.sellRate * this.priceMult(p).sell)); }
+  sellPrice(p, def, rate = this.cfg.shop.sellRate) { return Math.max(1, Math.floor(def.value * rate * this.priceMult(p).sell)); } // Marla pays 60%, High Alchemy 75%, the guild helpers 90%
 
   // ---------- storage chests ----------
   nearChest(p, kind) {
@@ -1356,7 +1512,7 @@ export class Game {
     const sc = this.cfg.storage;
     if (p.chest.kind === 'community') return { type: 'chest', kind: 'community', mode: 'open', slots: this.community.slots, items: this.community.items };
     const st = p.storage;
-    return { type: 'chest', kind: 'personal', mode: 'open', slots: st.slots, items: st.items, max: sc.maxSlots, upCost: upgradeCost(st, sc), upAdd: sc.slotsPerUpgrade };
+    return { type: 'chest', kind: 'personal', mode: 'open', slots: st.slots, items: st.items, max: sc.maxSlots, bagSlots: sc.bagSlots, upCost: upgradeCost(st, sc), upAdd: sc.slotsPerUpgrade };
   }
   sendChest(p) { if (p.chest && p.chest.unlocked) p.send(this.chestState(p)); }
   openChest(p, kind) {
@@ -1516,12 +1672,12 @@ export class Game {
     return {
       N: w.N, rows: w.rows, props: w.props, realm: w.realm, guilds: (w.realm.guilds && w.realm.guilds.buildings) || [], safe: SAFE, floors: FLOOR_ORIGIN, mazeSize: MAZE, underY: UNDER_Y,
       nodes: this.nodes.map((n) => ({ id: n.id, def: n.def.id, x: n.x, y: n.y })),
-      shop: { name: this.cfg.shop.npcName, stock: this.cfg.shop.stock },
+      shop: { name: this.cfg.shop.npcName, stock: this.cfg.shop.stock, sellRate: this.cfg.shop.sellRate, guildRate: this.cfg.shop.guildSellRate },
       prayerMagic: { base: this.cfg.combat.prayerMagicBase, per: this.cfg.combat.prayerMagicPerLevel },
       npcs: this.cfg.npcs.map(({ id, name, role, race, x, y, look, greeting, sells, buys, stores }) => ({ id, name, role, race, x, y, look, greeting, sells, buys, stores })),
       regions: ((this.data.regions && this.data.regions.regions) || []).map((r) => ({ id: r.id, name: r.name, cell: r.cell })), cell: (this.data.regions && this.data.regions.cell) || 64,
       achievements: this.data.achievements.map((a) => ({ id: a.id, name: a.name, desc: a.desc })), pets: (this.cfg.pets && this.cfg.pets.defs) || [], monsterPets: (this.cfg.pets && this.cfg.pets.monsterDefs) || [], altars: this.cfg.altars, combos: this.cfg.combos || [], guides: this.data.guides, appearance: this.data.appearance, farmPlots: w.farmPlots, farming: { start: this.cfg.farming.startPlots, max: this.cfg.farming.maxPlots },
-      tickMs: this.cfg.tickMs, xpTable: this.xpTable, inventorySlots: this.cfg.inventorySlots,
+      tickMs: this.cfg.tickMs, xpTable: this.xpTable, inventorySlots: this.cfg.inventorySlots, quests: this.cfg.quests, tcg: this.tcgInfo(),
       skillBags: { ...this.cfg.skillBags, list: this.bagDefs().map((b) => ({ ...b, accepts: [...this.bagAccepts(b)] })) }, slayerShop: this.data.slayerShop, guildShop: this.data.guildShop, ranks: this.data.ranks, lootbag: this.cfg.lootbag, rarity: this.cfg.rarity,
       defs: { items: this.data.items, skills: this.data.skills, recipes: this.data.recipes, monsters: this.data.monsters, nodes: this.data.nodes, crops: this.data.crops, spells: this.data.spells },
     };
@@ -1557,8 +1713,13 @@ export class Game {
       const events = this.events.filter((e) => !e.to || e.to === p.id);
       const me = { locks: Object.keys(p.locks || {}).filter((k) => this.isLocked(p, +k)).map(Number), hp: p.hp, maxHp: this.maxHp(p), energy: p.energy, run: p.run, stance: p.stance, busy: p.intent ? p.intent.type : p.crafting ? 'craft' : null };
       me.tk = p.crafting ? { k: 'craft', left: p.crafting.timer, of: 2, n: p.crafting.left, skill: (this.data.recipes[p.crafting.recipe] || {}).skill } : p.gather ? { k: 'gather', left: p.gather.timer, of: p.gather.of || 0 } : null;
-      if (p.syncFull) { const pm = this.priceMult(p); me.cha = { b: pm.buy, s: pm.sell }; me.fame = repLevel(this.data.guildTasks || { rep: { maxLevel: 1, xpCoef: 1 } }, p.adv.xp); me.fxp = p.adv.xp; me.gst = this.guildStats(p); me.inv = p.inv; me.equip = p.equip; me.skills = p.skills; me.spell = p.spell; me.farm = this.farmView(p); me.npcStore = p.npcStore; me.slayer = this.slayerView(p); me.lootbag = p.lootbag; me.privacy = p.privacy; me.pets = p.pets; me.pet = p.pet; me.ach = p.achievements; me.mons = p.monsters; me.acct = { created: p.created, sessions: p.sessions, playMs: this.playMsOf(p) }; p.syncFull = false; }
+      const fullSync = p.syncFull;
+      if (p.syncFull) { const pm = this.priceMult(p); me.cha = { b: pm.buy, s: pm.sell }; me.fame = repLevel(this.data.guildTasks || { rep: { maxLevel: 1, xpCoef: 1 } }, p.adv.xp); me.fxp = p.adv.xp; me.gst = this.guildStats(p); me.inv = p.inv; me.equip = p.equip; me.skills = p.skills; me.spell = p.spell; me.farm = this.farmView(p); me.npcStore = p.npcStore; me.quests = this.questViews(p); me.slayer = this.slayerView(p); me.lootbag = p.lootbag; me.privacy = p.privacy; me.pets = p.pets; me.pet = p.pet; me.ach = p.achievements; me.mons = p.monsters; me.acct = { created: p.created, sessions: p.sessions, playMs: this.playMsOf(p) }; p.syncFull = false; }
+      if (fullSync || this.t % 5 === 0) me.comp = this.compView(p);
+      if (fullSync || p.tcgDirty) { me.tcg = this.tcgView(p); p.tcgDirty = false; }
       p.send({ type: 'tick', t: this.t, players, monsters, depleted, fires, ground, events, me });
     }
   }
 }
+
+Object.assign(Game.prototype, tcgMethods, storyMethods);

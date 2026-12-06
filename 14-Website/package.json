@@ -1,6 +1,6 @@
 {
   "name": "runetism-website",
-  "version": "0.53.3",
+  "version": "0.74.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,10 +9,13 @@
   },
   "comment": "The android/ folder is already set up. Open it in Android Studio and build.",
   "dependencies": {
-    "@capacitor/android": "^8.6.2",
+    "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
-    "@capacitor/cli": "^8.6.2",
-    "@capacitor/core": "^8.6.2",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
     "@capacitor/push-notifications": "^8.1.3"
+  },
+  "overrides": {
+    "tar": "8.0.5"
   }
 }

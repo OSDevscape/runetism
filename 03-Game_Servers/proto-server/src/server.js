@@ -12,6 +12,8 @@ import { Game } from './game.js';
 import { FileStore } from './store.js';
 import { Moderation } from './moderation.js';
 import { Admin } from './admin.js';
+import { Logger } from './logger.js';
+import { AdminBridge } from './admin_bridge.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CLIENT_DIR = path.resolve(HERE, '../../../02-Game_Client/web-prototype');
@@ -20,7 +22,7 @@ const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 
 // adminNames: accounts that are admins (default "Bender", or ADMIN_NAMES=Name1,Name2). Their accounts can only be
 // CREATED from the host machine (loopback), so nobody else can claim the name on a shared server.
-export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE, '../saves'), rng, tickMs, adminNames, treatAllAsRemote = false, clock, cloudSync } = {}) {
+export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE, '../saves'), rng, tickMs, adminNames, treatAllAsRemote = false, clock, cloudSync, logDir, bridgeMs } = {}) {
   const data = loadData(dataDir);
   const world = buildWorld(data);
   const store = new FileStore(saveDir);
@@ -31,6 +33,7 @@ export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE
     onCommunity: (comm, entry) => { store.saveDoc('community', { v: 2, items: comm.items }); store.appendLog('community', entry); }, // shared chest: persisted on every change + audit trail
   });
   const mod = new Moderation(saveDir, adminNames || (process.env.ADMIN_NAMES ? process.env.ADMIN_NAMES.split(',').map((s) => s.trim()).filter(Boolean) : ['Bender']));
+  const logger = new Logger({ dir: logDir || null }); // log files are only written when a folder is given (the real server passes ./logs)
   const sessions = new Map(); // lower-case name -> { ws, p }
   const info = game.staticInfo();
 
@@ -57,7 +60,9 @@ export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE
     try { s.ws.close(code, String(reason).slice(0, 100)); } catch { /* already closing */ }
     return true;
   };
-  const admin = new Admin({ game, store, mod, sessions, kickKey, dir: saveDir });
+  const admin = new Admin({ game, store, mod, sessions, kickKey, dir: saveDir, logger });
+  game.onEvent = (e) => logger.chat(e); // public chat + announcements go to chat-DATE.log and the dashboard
+  const bridge = new AdminBridge({ cloud, admin, store, mod, logger, sessions, ...(bridgeMs ? { pollMs: bridgeMs, flushMs: bridgeMs } : {}) });
 
   wss.on('connection', (ws, req) => {
     const isLocal = !treatAllAsRemote && LOOPBACK.has(req.socket.remoteAddress);
@@ -96,7 +101,7 @@ export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE
           saveNow(key, true); game.removePlayer(existing.p); existing.ws.close(4000, 'Logged in elsewhere'); sessions.delete(key);
         }
         const saved = store.loadChar(name) || game.newCharacter(name, true);
-        const p = game.addPlayer(saved, send);
+        const p = game.addPlayer(saved, send); logger.info(`Login: ${name}${m.create ? ' (new account)' : ''}${existing ? ' (replaced an older session)' : ''}`);
         p.role = mod.roleOf(name); p.mutedUntil = mod.muteUntil(name); p.god = mod.isGod(name);
         session = { ws, p }; sessions.set(key, session);
         store.saveChar(name, game.serialize(p));
@@ -118,7 +123,7 @@ export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE
 
     ws.on('close', () => {
       if (session && sessions.get(key) === session) {
-        saveNow(key, true); game.removePlayer(session.p); sessions.delete(key);
+        saveNow(key, true); game.removePlayer(session.p); sessions.delete(key); logger.info(`Logout: ${session.p.name}`);
       }
     });
   });
@@ -128,11 +133,11 @@ export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE
 
   return new Promise((resolve) => {
     server.listen(port, () => {
-      const actual = server.address().port;
+      const actual = server.address().port; bridge.start(); logger.info(`Server started on port ${actual}`);
       resolve({
-        port: actual, game, store, sessions, mod, admin, cloud,
+        port: actual, game, store, sessions, mod, admin, cloud, logger, bridge,
         close: () => new Promise((r) => {
-          clearInterval(tickTimer); clearInterval(saveTimer);
+          clearInterval(tickTimer); clearInterval(saveTimer); bridge.stop();
           for (const k of [...sessions.keys()]) saveNow(k, true);
           for (const c of wss.clients) c.terminate();
           wss.close(() => server.close(() => r()));
@@ -145,7 +150,10 @@ export function createServer({ port = 8080, dataDir, saveDir = path.resolve(HERE
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const f of [path.resolve(HERE, '../.env'), path.resolve(process.cwd(), '.env')]) { try { process.loadEnvFile(f); console.log('Loaded settings from ' + f); break; } catch { /* no .env here */ } } // plain "npm start" now finds .env too (values already set win)
   const port = Number(process.env.PORT) || 8080;
-  const s = await createServer({ port, saveDir: process.env.SAVE_DIR || undefined });
+  process.on('uncaughtException', (e) => { console.error('CRASH (uncaught):', e); }); process.on('unhandledRejection', (e) => { console.error('Unhandled promise problem:', e); });
+  const logDir = process.env.LOG_DIR || path.resolve(HERE, '../logs');
+  const s = await createServer({ port, saveDir: process.env.SAVE_DIR || undefined, logDir }); s.logger.captureConsole(); // everything printed here is also kept in logs/server-DATE.log
+  console.log('Log files are kept in: ' + logDir);
   console.log(`Runetism server running: http://localhost:${s.port}`);
   console.log(s.cloud.enabled ? 'Online database (Supabase) sync: ON' : 'Online database (Supabase) sync: off (local save files only)');
   const push = PushWorker.fromEnv(process.env, { levelOf: (xp) => levelForXp(s.game.xpTable, xp), skillName: (id) => (s.game.data.skills[id] || {}).name || id });

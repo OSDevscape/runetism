@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#2a241a"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { makeHuman } from './art.js';
+const sets = window.SETS || [];
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1500, 900); document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x3a3122); sc.add(new THREE.HemisphereLight(0xffffff, 0x665544, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 1.4); dl.position.set(2, 4, 5); sc.add(dl);
+const cam = new THREE.PerspectiveCamera(30, 1500 / 900, 0.1, 100); cam.position.set(0, 1.0, 14); cam.lookAt(0, 0.95, 0);
+const p = new URLSearchParams(location.search), back = p.get('back') === '1', mode = p.get('m');
+const items = JSON.parse(decodeURIComponent(p.get('e')));
+items.forEach((eq, i) => { const h = makeHuman(eq); const col = i % 10, row = Math.floor(i / 10); h.position.set((col - 4.5) * 1.5, -row * 1.9, 0); if (back) h.rotation.y = Math.PI; sc.add(h); });
+r.render(sc, cam); window.DONE = 1;
+</script></body></html>

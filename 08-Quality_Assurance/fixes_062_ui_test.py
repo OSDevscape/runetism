@@ -18,7 +18,7 @@ with sync_playwright() as p:
     adm.screenshot(path=f'{out}/f1_admin_list.png')
     # 2. chest amounts
     def cmd(line): adm.fill('#aT', ''); adm.evaluate(f"window.__osd.ws.send(JSON.stringify({{type:'admin',line:{line!r}}}))"); adm.wait_for_timeout(600)
-    cmd(f'give {vname} raw_shrimp 12'); cmd(f'tele {vname} 30 36'); vic.wait_for_timeout(1500)
+    cmd(f'give {vname} raw_shrimp 12'); cmd(f'tele {vname} 126 132'); vic.wait_for_timeout(1500)
     sh = lambda: vic.evaluate("window.__osd.me.inv.filter(s=>s&&s.id==='raw_shrimp').length")
     base = sh(); assert base >= 12, base
     vic.evaluate("window.__osd.ws.send(JSON.stringify({type:'chest',kind:'personal'}))")

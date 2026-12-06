@@ -9,7 +9,12 @@
   "stylist",
   "capemaster",
   "shop",
-  "guildmaster"
+  "guildmaster",
+  "smith",
+  "cook",
+  "firetender",
+  "fletcher",
+  "crafter"
  ],
  "npcs": {
   "mage": {
@@ -868,6 +873,431 @@
       "Decide whether to write it."
      ],
      "rewards": "Fame; a friend in every shop in the Basin."
+    }
+   ]
+  },
+  "smith": {
+   "epithet": "Magnus Coalbraid, Master Smith of the Makers' Guild",
+   "age": "Fifty-one, and he counts every year like a hammer blow",
+   "origin": "Born in a charcoal-burners' camp in the Cinderpick Hills, outside Hollowmere",
+   "faction": "Makers' Guild (Smithing Hall)",
+   "voice": "Slow and steady, with a beat in it like a hammer on an anvil. He pauses between sentences, as if waiting for the metal to cool.",
+   "appearance": "Broad as a door and nearly as tall, with a leather apron scorched in a hundred places, a short grey beard, and forearms covered in tiny old burn-marks he calls his freckles. Always a little soot on his nose.",
+   "summary": "Magnus keeps the hammers, buys smithed bars, and teaches the Smithing Hall. He has made ten thousand blades and says he has never finished a perfect one.",
+   "background": [
+    "Magnus grew up among the charcoal burners of the Cinderpick Hills, where the whole camp lived by one rule: a fire that is tended well will feed you, and a fire that is hurried will burn you. He learned to read heat by colour before he learned to read letters. At nine he carried charcoal to the old Hollowmere forge, and the smith there, a patient woman with one white eyebrow, let him hold the tongs. He never really put them down again.",
+    "He became a master smith at thirty and joined the Makers' Guild when it opened its great stone house on the town square. The Guild gave him a hall of his own on the ground floor, with the best anvil in the basin and a forge that never goes cold. He has trained forty apprentices. Thirty-nine of them are working smiths today. The fortieth took up fishing with Cletus and, Magnus admits, seems happier.",
+    "Brokk Ironvow digs the ore and makes the plain tools, and for years the two did not speak: each thought the other had no right to the word 'smith'. It ended over a broken bellows and a shared pot of tea. Now Brokk sends Magnus the best of his iron, and Magnus sends Brokk his best advice, which Brokk pretends not to hear and always follows.",
+    "On the wall behind his anvil hangs one blade that is not for sale. It is plain, a little dull, and unfinished. Magnus calls it 'the Last Blow'. He says he will strike the final blow the day he makes something he cannot improve. Visitors find this sad. Magnus finds it hopeful. A smith with nothing left to learn, he says, should put down the hammer and take up knitting."
+   ],
+   "personality": [
+    "Patient and steady, and never hurried",
+    "Counts things: blows, bars, years, apprentices",
+    "Gentle with young smiths and fierce with bad metal",
+    "Believes a good tool is a promise"
+   ],
+   "goals": [
+    "Finish the Last Blow, someday, properly",
+    "Teach every child in Hollowmere to light a forge safely",
+    "Learn what the strange metal in his workshop really is"
+   ],
+   "fears": [
+    "That a hurried blade will one day hurt someone",
+    "That the forge will go cold on his watch"
+   ],
+   "secrets": [
+    "The Last Blow is made from a sliver of grey metal Brokk gave him, which will not take heat from any ordinary fire. He has never told Brokk he cannot work it.",
+    "He hums every night to the cooling anvil and swears the anvil hums back, a note lower.",
+    "He has quietly paid for every child's first hammer in Hollowmere for eleven years, and signs each gift 'from the guild'."
+   ],
+   "relationships": [
+    {
+     "who": "brokk",
+     "text": "Old rivals turned friends. Brokk sends him the best iron; Magnus sends back advice Brokk pretends not to hear."
+    },
+    {
+     "who": "ember",
+     "text": "Magnus trusts her with the heat of his forge. 'She can hear fire,' he says, 'and I can only read it.'"
+    },
+    {
+     "who": "tilda",
+     "text": "She stitches his aprons and mends his gloves, and scolds him when he forgets to wear them."
+    },
+    {
+     "who": "bram",
+     "text": "Bram posts Magnus's yearly smithing job on the board; Magnus makes a point of giving the prize himself."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Grey Metal",
+     "premise": "Magnus asks a hero to find out why one sliver of grey metal will not melt.",
+     "steps": [
+      "Carry the sliver to Brokk and hear his stern, short answer.",
+      "Ask Zephyr to test it for magic.",
+      "Return and try a very different kind of fire."
+     ],
+     "rewards": "A finely made weapon, and a hint about the Veyrani Deepworks."
+    },
+    {
+     "title": "First Hammers",
+     "premise": "The town's children want to learn to smith, and Magnus needs forty small hammers by the spring fair.",
+     "steps": [
+      "Gather bars from the Mining Guild.",
+      "Smith forty hammer heads with Magnus.",
+      "Fit each hammer with a haft from Elowen's lantern-oak."
+     ],
+     "rewards": "A decorated hammer; Magnus's thanks, which are rarer than gold."
+    },
+    {
+     "title": "The Last Blow",
+     "premise": "Magnus is ready to finish his unfinished blade, but only if a hero can show him something he cannot improve.",
+     "steps": [
+      "Craft your best smithed item.",
+      "Let him inspect it and say nothing for a very long minute.",
+      "Be there when he finally strikes the last blow."
+     ],
+     "rewards": "The Last Blow itself, perhaps, or a place at his anvil."
+    }
+   ]
+  },
+  "cook": {
+   "epithet": "Pip Saltwhistle, Chef of a Thousand Spoons",
+   "age": "Thirty-four, though she says she has cooked for a hundred",
+   "origin": "Raised above a noisy tavern kitchen in a river town far to the south",
+   "faction": "Makers' Guild (Cooking Hall)",
+   "voice": "Quick, warm and bubbling like a pot just before it boils. She tastes everything mid-sentence and announces the result.",
+   "appearance": "Small and round-cheeked, in a flour-dusted apron and a tall crooked hat. A wooden spoon is tucked behind each ear and a third is always in her hand. She smells of cinnamon and wood smoke.",
+   "summary": "Pip keeps the cooking tools, buys cooked food, and runs the Cooking Hall. She believes no hero fights well on an empty stomach.",
+   "background": [
+    "Pip's mother ran a tavern with eleven tables and one chimney, and Pip grew up in the kitchen with her chin level with the counter. By six she could tell a good stew from a bad one by the sound of it simmering. By ten she had invented three dishes and ruined four ovens. The tavern's regulars called her 'the Little Whistle', for the tune she whistled while she cooked.",
+    "She left home with a pack of pans and one rule from her mother: feed whoever is hungry, and ask questions afterwards. The road led her up the river and into the Mistmarsh, where a cold, hungry traveller shared the last of his bread with her. He turned out to be one of the Makers' Guild founders. A month later she had the keys to the Cooking Hall in Hollowmere, and she has not been hungry, or let anyone else be, since.",
+    "Her kitchen is the loudest place in the Guild. It is also the safest: nobody has ever left it hungry, hurt, or alone. Heroes bring her their catches, their harvests, and their burnt first attempts, and she tastes each one with great seriousness and the kindest honesty in the basin. 'Needs a little more time,' she says, and gives them a spoon of something better.",
+    "She keeps a small, battered book of recipes written in a cipher that only she can read. Her grandmother made it, and some pages, Pip admits, she has not yet worked out how to cook."
+   ],
+   "personality": [
+    "Warm, loud and endlessly curious about food",
+    "Cannot stand to see anyone hungry",
+    "Tastes everything, always, with great ceremony",
+    "Never throws food away; she rescues it"
+   ],
+   "goals": [
+    "Crack every recipe in her grandmother's cipher book",
+    "Cook one meal that makes every hero in Hollowmere sit at the same table",
+    "Taste a lanternfish prepared by a real Mistmarsh cook"
+   ],
+   "fears": [
+    "A silent kitchen",
+    "Serving someone a meal that makes them sad"
+   ],
+   "secrets": [
+    "There is a stewpot in the cellar that has simmered for forty years. She adds one spoonful of something new every night and has never once tasted the whole thing.",
+    "The last page of her grandmother's book is not a recipe at all. It is a short, kind letter, and Pip has never told anyone she read it.",
+    "She leaves a bowl out at the back door every night and it is always empty by morning. She has never seen who eats it."
+   ],
+   "relationships": [
+    {
+     "who": "cletus",
+     "text": "He brings her lanternfish and she brings him an audience. Both think they got the better of the deal."
+    },
+    {
+     "who": "fergus",
+     "text": "He sells her the best hearthwheat and bog onions, and swears each bag costs him a fortune. She always knows it does not."
+    },
+    {
+     "who": "ember",
+     "text": "Ember's flame cooks Pip's food best. The two share tea every evening in a companionable silence."
+    },
+    {
+     "who": "vex",
+     "text": "She sends him off every hunt with a packed meal, whether he wants it or not."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Forty-Year Stew",
+     "premise": "Pip wants a hero to help her taste the stew that has been simmering for forty years.",
+     "steps": [
+      "Bring one new ingredient from each of three skills.",
+      "Stir the pot while Pip whistles.",
+      "Share the first taste together."
+     ],
+     "rewards": "A unique food item that heals a lot; a Cooking title."
+    },
+    {
+     "title": "The Cipher Page",
+     "premise": "Pip is stuck on one recipe in her grandmother's book and needs help reading the cipher.",
+     "steps": [
+      "Ask Marla and Quill to look at the handwriting.",
+      "Match the symbols to the stamps on old spice tins.",
+      "Cook the dish and see what it is."
+     ],
+     "rewards": "A recipe nobody has made in sixty years."
+    },
+    {
+     "title": "The Empty Bowl",
+     "premise": "Someone is eating the bowl Pip leaves out. She wants to say thank you.",
+     "steps": [
+      "Watch the back door from dusk until dawn.",
+      "Follow the small prints to the marsh edge.",
+      "Leave a better meal and see who comes."
+     ],
+     "rewards": "A new friend of the town, and a cooking pet."
+    }
+   ]
+  },
+  "firetender": {
+   "epithet": "Ember Cindersong, Keeper of the First Flame",
+   "age": "Twenty-nine, but her eyes seem much older",
+   "origin": "Found as a baby beside the hearth of the old Hollowmere founders' hall, and raised by the town",
+   "faction": "Makers' Guild (Firemaking Hall)",
+   "voice": "Soft and crackling, with long pauses. She talks about fire the way other people talk about a sleeping cat.",
+   "appearance": "Slim, with a long copper braid singed at the tip and a red scarf she has never been seen without. Her hands are always warm, even in the coldest marsh wind.",
+   "summary": "Ember keeps the tinderboxes, teaches the Firemaking Hall, and tends the First Flame. Nobody has seen it go out.",
+   "background": [
+    "When the Hollowmere founders built their hall, they lit a hearth fire on the first night and swore it would never be allowed to go out. Generations of the town took turns feeding it. Twenty-nine years ago, on a stormy night, the keeper that night found a baby wrapped in a red cloth in front of the hearth. The fire, he swore, had grown warmer when the baby arrived. The town named her Ember and raised her together.",
+    "She grew up sleeping beside the hearth and learned the fire's moods the way other children learn their parents'. A sulking fire is small and low. A happy fire pops and sings. A hungry fire leans toward the wood pile. When the Makers' Guild opened its great house, Ember carried a spark from the First Flame across the square in a clay pot and lit the Guild forge with it.",
+    "Now she teaches Firemaking to heroes: how to choose dry wood, how to coax a spark, and above all how to respect a fire, because 'a fire is a guest, not a servant'. She will gladly light a fire for anyone cold, and she will gently take a tinderbox away from anyone careless.",
+    "People say the flames in Hollowmere burn a little warmer when Ember walks by. She says it is only because she asks them nicely."
+   ],
+   "personality": [
+    "Calm, patient and a little dreamy",
+    "Treats fire like a gentle friend",
+    "Warm to everyone, especially the frightened",
+    "Quiet, until someone says something unkind about fire"
+   ],
+   "goals": [
+    "Teach a hundred people to light a fire safely",
+    "Find the one who left her at the hearth, and say thank you",
+    "Light a flame that lasts on the coldest peak in the Stormcrag"
+   ],
+   "fears": [
+    "That the First Flame will go out while she is away",
+    "That she will be asked to choose between the Flame and a person"
+   ],
+   "secrets": [
+    "The red cloth she wears is the one she was found in. It is warm even in snow, and she has never washed it.",
+    "The First Flame hums a tune whenever she is near. She is certain it is a lullaby.",
+    "Once, in a dry summer, the flame crossed the whole square to her on its own and stopped at her feet. She has told nobody."
+   ],
+   "relationships": [
+    {
+     "who": "magnus",
+     "text": "She keeps his forge alive. 'The best-tempered fire in the basin,' she says, 'and he never says thank you.' He does, every night, in a hum."
+    },
+    {
+     "who": "pip",
+     "text": "Ember's flame cooks Pip's food best. They share tea every evening."
+    },
+    {
+     "who": "zephyr",
+     "text": "The mage studies how her fire answers her. Ember lets him watch, but never write it down."
+    },
+    {
+     "who": "cletus",
+     "text": "His stories are the only ones the fire stops crackling to hear."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Quiet Fire",
+     "premise": "The First Flame has gone strangely quiet, and Ember is afraid.",
+     "steps": [
+      "Gather three kinds of dry wood from the Woodcutting Guild.",
+      "Ask Magnus for coal from his forge.",
+      "Sit with Ember until the Flame sings again."
+     ],
+     "rewards": "A pet ember sprite; Ember's trust."
+    },
+    {
+     "title": "A Spark for the Stormcrag",
+     "premise": "Ember wants to carry a spark from the First Flame up the Stormcrag Highlands to light a beacon.",
+     "steps": [
+      "Build a safe lantern with Tilda.",
+      "Climb with Ember through the hills.",
+      "Light the beacon at dusk."
+     ],
+     "rewards": "A permanent beacon on the map; a Firemaking cape trim."
+    },
+    {
+     "title": "The Red Cloth",
+     "premise": "Ember wonders where the warm red cloth came from, and asks for help.",
+     "steps": [
+      "Show the cloth to Tilda, who knows every weave.",
+      "Follow the thread to a market in the Mistmarsh.",
+      "Bring back what you learn."
+     ],
+     "rewards": "A lore reveal about her family; a warm scarf."
+    }
+   ]
+  },
+  "fletcher": {
+   "epithet": "Robin Fletchwell, Ranger of the Marsh Edge",
+   "age": "Thirty-eight, and she is proud of every year",
+   "origin": "Born on a feather-trader's wagon that never stayed anywhere longer than a fortnight",
+   "faction": "Growers' Guild (Fletching Hall)",
+   "voice": "Bright and breezy, like a good tailwind. She laughs easily and always seems to be pointing at something far away.",
+   "appearance": "Lean and sun-browned, in a forest-green cloak mended in four different colours. A quiver of grey-fletched arrows at her back and a feather tucked in her hat that changes every week.",
+   "summary": "Robin keeps the knives, bows and arrows, and teaches the Fletching Hall. She can hit a leaf at a hundred paces and says it is mostly the wind.",
+   "background": [
+    "Robin was born on a feather-trader's wagon and learned to tell birds by their feathers before she could talk. She learned to shoot at seven, when a wolf came near the wagon in the night. She does not like to talk about that. She learned to fletch at eight, because a good arrow is a feather that has decided to go somewhere on purpose.",
+    "She wandered the whole basin as a young ranger, guarding trade wagons along the Mistmarsh edge. She earned a reputation for never losing a wagon and never shooting anything she did not have to. When the Growers' Guild opened its upper floor as a fletching hall, they invited her to teach, and she stayed because the oaks nearby smelled of every good thing.",
+    "Her arrows are the best in Hollowmere. Elowen cuts her the straightest branches, the river-birds give her their tail feathers when they moult, and Robin repays them with careful thanks. Every arrow carries a tiny mark under the fletching: a little green leaf. She says it is so she can find them again. The birds say it is so they know whose they are.",
+    "She teaches children first. 'Anyone can learn to shoot,' she says. 'Learning when not to is the real skill.'"
+   ],
+   "personality": [
+    "Cheerful, outdoorsy and impossible to rush",
+    "Fond of puns and bad rhymes",
+    "Teaches by letting students make small mistakes",
+    "Respects every living thing she aims near"
+   ],
+   "goals": [
+    "Make an arrow that flies true in any wind",
+    "Map every bird's nest in the basin, so none is ever hit",
+    "Teach an apprentice to love the quiet, not the shot"
+   ],
+   "fears": [
+    "That an arrow of hers will hurt someone who did not deserve it",
+    "Staying in one place too long"
+   ],
+   "secrets": [
+    "She deliberately misses one target every morning, to remind herself that she can.",
+    "One of her arrows has no leaf mark. She keeps it in a wooden tube under her bed and has never fired it.",
+    "She has been quietly leaving food at the marsh edge for something that has no name yet."
+   ],
+   "relationships": [
+    {
+     "who": "elowen",
+     "text": "Elowen cuts the straightest branches for her, and Robin repays her with careful thanks and one carved bird each season."
+    },
+    {
+     "who": "vex",
+     "text": "They respect each other and argue about whether a monster hunter should ever miss on purpose."
+    },
+    {
+     "who": "fergus",
+     "text": "He sells her the best feather-grass for bowstrings, at prices that make her laugh out loud."
+    },
+    {
+     "who": "tilda",
+     "text": "Tilda mends her cloak. It now has four colours and Tilda is proud of each patch."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Unfired Arrow",
+     "premise": "Robin shows a hero the one arrow she never fired and asks what it should be for.",
+     "steps": [
+      "Talk to three townsfolk about what they would aim at, if they could aim at anything.",
+      "Bring Robin a feather from each guild hall.",
+      "Choose where the arrow flies."
+     ],
+     "rewards": "A unique bow; a short lore reveal."
+    },
+    {
+     "title": "Nests of the Basin",
+     "premise": "Robin wants to count every nest before the spring hatching.",
+     "steps": [
+      "Climb with her through the Mistmarsh edge.",
+      "Mark each nest with a small green flag.",
+      "Return and tally the count with Elowen."
+     ],
+     "rewards": "A pet bird; a Fletching title."
+    },
+    {
+     "title": "The Wind-Run",
+     "premise": "A wind-run is a race: shoot a feather arrow through five hoops on a blustery day.",
+     "steps": [
+      "Fletch five of Robin's special arrows.",
+      "Learn to read the wind from the weathervane on the Guild roof.",
+      "Shoot the course."
+     ],
+     "rewards": "Hoops-and-feather trophy; a bow upgrade."
+    }
+   ]
+  },
+  "crafter": {
+   "epithet": "Tilda Thimblewick, Mender of Everything",
+   "age": "Sixty-three, and still threads a needle without glasses",
+   "origin": "Born in a tailor's shop in the market lanes of Hollowmere, the youngest of seven",
+   "faction": "Growers' Guild (Crafting Hall)",
+   "voice": "Brisk and motherly, in little bursts. She calls everyone 'my dear' and talks with pins between her teeth.",
+   "appearance": "Tiny and quick, with silver hair in a bun skewered by two knitting needles. A tape measure around her neck, a pincushion on her wrist, and spectacles pushed up on her forehead that she has never once worn.",
+   "summary": "Tilda keeps the needles, cloth and gems, and teaches the Crafting Hall. She has mended nearly everything in Hollowmere and remembers each repair.",
+   "background": [
+    "Tilda was born in her family's tailor shop in the market lanes of Hollowmere, the youngest of seven, which meant she wore a great many hand-me-downs and learned early to mend them. By twelve she could patch a cloak so well that the patch looked intentional. By twenty she was cutting capes for the town's heroes. By forty she had taught half the town to sew a button.",
+    "When the Growers' Guild opened its basement as a crafting hall, they asked her to run it. She said yes, on one condition: that every apprentice learns three things before they touch a gem or a bolt of cloth. How to mend. How to measure. How to say thank you to whoever's work they are fixing. Her classes are always full.",
+    "She has an eye for stones and for stitches, and a knack for noticing things that other people miss. She was the first to notice that a certain pale cloth turned up in the pockets of runecrafters, glowing faintly after a long day at the altars. She called it Runic cloth and sewed the first rune-essence bag from it, small enough for a child's pocket. Heroes now come from all over the basin to learn how.",
+    "She keeps a tiny drawer of lost buttons, each labelled with whose it was. Nobody has ever asked her why. She would tell them."
+   ],
+   "personality": [
+    "Brisk, caring and sharp-eyed",
+    "Cannot walk past a loose thread",
+    "Remembers every repair she has ever made",
+    "Gives straight advice wrapped in kind words"
+   ],
+   "goals": [
+    "Teach every child in Hollowmere to mend a hole",
+    "Finish the great patchwork cloak she has been sewing for thirty years",
+    "Learn the real name of the glowing cloth at the altars"
+   ],
+   "fears": [
+    "That something precious will be thrown away when it could have been mended",
+    "That her hands will one day stop being steady"
+   ],
+   "secrets": [
+    "The patchwork cloak holds one square from every hero she has ever outfitted, and she knows each one by heart.",
+    "She sewed a tiny hidden stitch shaped like a lantern into every piece she has ever made, so the town's things can always find their way home.",
+    "The Runic cloth hums a little when she works near the altars. She has never told the runecrafters it sounds like a lullaby."
+   ],
+   "relationships": [
+    {
+     "who": "poppy",
+     "text": "Poppy brings her gossip and ribbons; Tilda trades her buttons and scissors. They have never agreed on a colour in forty years."
+    },
+    {
+     "who": "quill",
+     "text": "Quill commissions the Guild's capes; Tilda hems each one by hand and signs the inside seam."
+    },
+    {
+     "who": "zephyr",
+     "text": "He brings her the cloth that glows at the altars and asks questions she politely does not answer."
+    },
+    {
+     "who": "magnus",
+     "text": "She mends his aprons and scolds him for forgetting his gloves."
+    }
+   ],
+   "quests": [
+    {
+     "title": "The Patchwork Cloak",
+     "premise": "Tilda needs one last square for the great patchwork cloak, and wants it to be yours.",
+     "steps": [
+      "Gather three unusual cloths from three guilds.",
+      "Stitch them together at her bench.",
+      "Wear the cloak once around the town square."
+     ],
+     "rewards": "A unique cape; your square is sewn into the cloak forever."
+    },
+    {
+     "title": "The Glowing Cloth",
+     "premise": "Tilda wants to find out where the Runic cloth really comes from.",
+     "steps": [
+      "Watch the altars with Zephyr for a full evening.",
+      "Follow the glow to the thread that carries it.",
+      "Bring a sample back to the Crafting Hall."
+     ],
+     "rewards": "A new rune-essence bag recipe; a Crafting title."
+    },
+    {
+     "title": "The Button Drawer",
+     "premise": "A single button in Tilda's drawer has no label. She asks a hero to find out whose it is.",
+     "steps": [
+      "Show the button to every shopkeeper in Hollowmere.",
+      "Piece together a story from their answers.",
+      "Return it to its owner."
+     ],
+     "rewards": "A small, sentimental gift; Tilda's lasting gratitude."
     }
    ]
   }

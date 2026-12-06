@@ -180,3 +180,14 @@ test('admin: addfame and resetjobs, plus other commands on offline players', asy
   assert.match(await adm.cmd('addfame Nobody 5'), /No account/);
   adm.ws.close(); await s.close();
 });
+
+test('admin: tcgcoins and tcgpack give card coins and packs (online and offline)', async () => {
+  const { s } = await fresh(); const adm = await join(s, 'Bender'); const v = await join(s, 'Vic'); const p = () => s.sessions.get('vic').p;
+  assert.match(await adm.cmd('tcgcoins Vic 400'), /now 1000/); assert.equal(p().tcg.credits, 1000); assert.match(await adm.cmd('tcgcoins Vic -50'), /now 950/); assert.match(await adm.cmd('tcgcoins Vic x'), /must be/);
+  assert.match(await adm.cmd('tcgpack Vic pets 3'), /gave 3 x Pet Pack/); assert.equal(p().tcg.packs.pets, 3); assert.match(await adm.cmd('tcgpack Vic Weapons'), /gave 1/); assert.equal(p().tcg.packs.weapons, 1);
+  assert.match(await adm.cmd('tcgpack Vic zzz'), /Unknown pack/);
+  v.ws.close(); await new Promise((r) => setTimeout(r, 250));
+  assert.match(await adm.cmd('tcgcoins Vic 10'), /offline - saved/); assert.match(await adm.cmd('tcgpack Vic items 2'), /offline - saved/);
+  const ch = s.store.loadChar('vic'); assert.equal(ch.tcg.credits, 960); assert.equal(ch.tcg.packs.items, 2); assert.equal(ch.tcg.packs.pets, 3);
+  adm.ws.close(); await s.close();
+});

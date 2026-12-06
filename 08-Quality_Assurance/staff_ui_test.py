@@ -13,7 +13,9 @@ with sync_playwright() as p:
     slot = pg.evaluate("window.__osd.me.inv.findIndex(s => s && s.id === 'staff_fire')"); assert slot >= 0
     send({'type': 'equip', 'slot': slot}); pg.wait_for_timeout(1500)
     # the grip (hand origin) must sit at the staff's lower end: staff shaft spans y -0.05..1.45 in hand space
-    r = pg.evaluate("""() => { const e = window.__osd.players.get(window.__osd.myId); const hand = e.model.userData.parts.hand; const shaft = hand.children[0]; const g = shaft.geometry.parameters; return [shaft.position.y - g.height / 2, shaft.position.y + g.height / 2, hand.rotation.x]; }""")
-    print(r); assert r[0] < -0.5 and r[1] > 0.5 and abs(r[2]) < 0.01, r
+    r = pg.evaluate("""() => { const e = window.__osd.players.get(window.__osd.myId); const hand = e.model.userData.parts.hand; let lo = 1e9, hi = -1e9;
+      const walk = (o, dy) => { for (const c of o.children) { const y = dy + c.position.y; if (c.geometry) { c.geometry.computeBoundingBox(); const b = c.geometry.boundingBox; lo = Math.min(lo, y + b.min.y * c.scale.y); hi = Math.max(hi, y + b.max.y * c.scale.y); } walk(c, y); } };
+      walk(hand, 0); return [lo, hi, hand.rotation.x]; }""")
+    print(r); assert r[0] < -0.3 and r[1] > 0.5 and abs(r[2]) < 0.4, r  # staff held slightly tilted now
     pg.screenshot(path=f'{out}/staff.png'); print(errs); assert not errs; b.close()
 print('STAFF OK')

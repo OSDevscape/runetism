@@ -5,13 +5,16 @@ import { addItem } from './inventory.js';
 // array of length `slots` holding null | { id, qty } (same shape as the inventory, so inventory.js is reused).
 export const PIN_RE = /^\d{4}$/;
 
-export function newStorage(cfg) { return { pin: null, slots: cfg.baseSlots, items: Array(cfg.baseSlots).fill(null) }; }
+export function newStorage(cfg) { return { pin: null, ver: 2, slots: cfg.baseSlots, items: Array(cfg.baseSlots).fill(null) }; }
 
 // Accepts whatever was saved (or nothing) and returns a valid storage object. Never trusts saved sizes blindly.
 export function normalizeStorage(raw, cfg) {
   const st = newStorage(cfg);
   if (!raw || typeof raw !== 'object') return st;
-  const slots = Number.isInteger(raw.slots) ? Math.max(cfg.baseSlots, Math.min(cfg.maxSlots, raw.slots)) : cfg.baseSlots;
+  // ver 2 = the 5-bag chest. Older chests had 40 slots + purchased upgrades: keep the purchased part on top of the new base.
+  let want = Number.isInteger(raw.slots) ? raw.slots : cfg.baseSlots;
+  if (raw.ver !== 2 && Number.isInteger(raw.slots) && cfg.oldBaseSlots) want = cfg.baseSlots + Math.max(0, raw.slots - cfg.oldBaseSlots);
+  const slots = Math.max(cfg.baseSlots, Math.min(cfg.maxSlots, want));
   st.slots = slots; st.items = Array(slots).fill(null);
   if (Array.isArray(raw.items)) raw.items.slice(0, slots).forEach((s, i) => { if (s && typeof s.id === 'string' && Number.isInteger(s.qty) && s.qty > 0) st.items[i] = { id: s.id, qty: s.qty }; });
   if (raw.pin && typeof raw.pin.salt === 'string' && typeof raw.pin.hash === 'string') st.pin = { salt: raw.pin.salt, hash: raw.pin.hash };

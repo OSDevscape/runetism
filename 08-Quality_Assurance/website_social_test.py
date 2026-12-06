@@ -40,16 +40,24 @@ try:
         assert not pg.is_visible('header nav a[href="#/maps"]')
         pg.click('#burger'); assert pg.is_visible('#menu')
         names = pg.evaluate("[...document.querySelectorAll('#menu a')].map(a => a.textContent)"); print(names)
-        assert names == ['Account', 'Calendar', 'Compare Players', 'Map', 'Wiki', 'Server stats'], names
+        assert names == ['Account', 'Server stats', 'Admin'], names
         pg.mouse.click(200, 700); assert pg.evaluate("document.getElementById('menu').hidden") is True
-        pg.click('#burger'); pg.click('#menu a[href="#/calendar"]'); pg.wait_for_selector('text=Competitions will be here'); assert pg.evaluate("document.getElementById('menu').hidden") is True
-        # bottom navigation bar: five tabs pinned to the bottom, the current page highlighted
-        tb = pg.evaluate("(() => { const r = document.getElementById('tabbar').getBoundingClientRect(); return [r.bottom, innerHeight, [...document.querySelectorAll('#tabbar a')].map(a => a.textContent.trim()), document.querySelector('#tabbar a.on')?.textContent.trim()]; })()"); print(tb)
-        assert tb[0] == tb[1] and tb[2] == ['Home', 'Friends', 'Profile', 'Account'] and tb[3] is None, 'Calendar is not a tab'
-        pg.click('#tabbar a[href="#/friends"]'); pg.wait_for_selector('.tabs'); assert pg.inner_text('#tabbar a.on') == 'Friends'
+        pg.click('#burger'); pg.click('#menu a[href="#/stats"]'); pg.wait_for_selector('#app h2, #app .card'); assert pg.evaluate("document.getElementById('menu').hidden") is True
+        # bottom navigation bar: Home | Profile | Wiki | More, the current page highlighted
+        tb = pg.evaluate("(() => { const r = document.getElementById('tabbar').getBoundingClientRect(); return [r.bottom, innerHeight, [...document.querySelectorAll('#tabbar a, #tabbar button')].map(a => a.textContent.trim()), document.querySelector('#tabbar .on')?.textContent.trim()]; })()"); print(tb)
+        assert tb[0] == tb[1] and tb[2] == ['Home', 'Profile', 'Wiki', 'More'], tb
+        pg.click('#tabbar a[href="#/wiki"]'); pg.wait_for_selector('#app h1, #app h2, #app .card'); assert pg.inner_text('#tabbar .on') == 'Wiki'
+        pg.click('#tabmore'); pg.wait_for_selector('.moreitem'); mi = pg.evaluate("[...document.querySelectorAll('.moreitem b')].map(b => b.textContent)"); assert mi == ['Competition', 'Compare Players', 'Map'], mi
+        pg.click('.sheetbg .shx'); pg.wait_for_timeout(400); assert pg.query_selector('.moreitem') is None, 'closed by the X'
+        pg.click('#tabmore'); pg.mouse.click(5, 5); pg.wait_for_timeout(400); assert pg.query_selector('.moreitem') is None, 'closed by tapping outside'
+        pg.click('#tabmore'); pg.wait_for_selector('.shgrab'); gb = pg.eval_on_selector('.shgrab', 'e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }')
+        pg.mouse.move(*gb); pg.mouse.down(); pg.mouse.move(gb[0], gb[1] + 30, steps=4); pg.mouse.up(); pg.wait_for_timeout(400); assert pg.query_selector('.moreitem') is not None, 'a short pull springs back'
+        gb = pg.eval_on_selector('.shgrab', 'e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }')
+        pg.mouse.move(*gb); pg.mouse.down(); pg.mouse.move(gb[0], gb[1] + 200, steps=8); pg.mouse.up(); pg.wait_for_timeout(500); assert pg.query_selector('.moreitem') is None, 'pulling the pill down closes the panel'
+        pg.click('#tabmore'); pg.click('.moreitem[href="#/competition"]'); pg.wait_for_selector('text=Past champions'); pg.wait_for_timeout(400); assert pg.inner_text('#tabbar .on') == 'More' and pg.query_selector('.moreitem') is None
         assert pg.get_attribute('#tabprofile', 'href') == '#/account', 'no character yet: Profile opens Account'
-        pg.click('#burger'); pg.click('#menu a[href="#/maps"]'); pg.wait_for_selector('.mapwrap, canvas'); assert pg.evaluate("document.querySelector('#tabbar a.on')") is None, 'Map is not a tab'
-        pg.click('#tabbar a[href="#/"]'); pg.wait_for_selector('table'); assert pg.inner_text('#tabbar a.on') == 'Home'
+        pg.click('#tabmore'); pg.click('.moreitem[href="#/maps"]'); pg.wait_for_selector('.mapwrap, canvas'); assert pg.inner_text('#tabbar .on') == 'More'
+        pg.click('#tabbar a[href="#/"]'); pg.wait_for_selector('table'); assert pg.inner_text('#tabbar .on') == 'Home'
         # account: save the character name
         pg.click('#burger'); pg.click('#menu a[href="#/account"]'); pg.wait_for_selector('#an'); pg.fill('#an', 'Bender'); pg.click('#af button'); pg.wait_for_selector('text=Found')
         assert pg.evaluate("JSON.parse(localStorage.getItem('runetism.web.v1')).account") == 'Bender'
@@ -57,9 +65,9 @@ try:
         import json as _j; meta = _j.loads(w[-1][4]); print(len(meta), meta[0]['id'], meta[0]['color']); assert len(meta) >= 10 and all(m['id'] and m['name'] and m['color'].startswith('#') and m['icon'].startswith('data:image/png') for m in meta), 'widget gets skill names, colours and icons'
         assert 'Runetism Skills' in pg.inner_text('#app')
         assert pg.get_attribute('#tabprofile', 'href') == '#/p/bender', 'Profile tab follows the account character'
-        pg.click('#tabprofile'); pg.wait_for_selector('.skgrid, .sk, h1'); assert pg.inner_text('#tabbar a.on') == 'Profile', 'own profile highlights Profile'
+        pg.click('#tabprofile'); pg.wait_for_selector('.skgrid, .sk, h1'); assert pg.inner_text('#tabbar .on') == 'Profile', 'own profile highlights Profile'
         # compare: player 1 defaults to the account character
-        pg.click('#burger'); pg.click('#menu a[href="#/compare"]'); pg.wait_for_selector('#cf'); assert pg.input_value('#ca') == 'Bender'
+        pg.click('#tabmore'); pg.click('.moreitem[href="#/compare"]'); pg.wait_for_selector('#cf'); assert pg.input_value('#ca') == 'Bender'
         pg.fill('#cb', 'Rex'); pg.click('#cf button'); pg.wait_for_selector('table.cmp'); t = pg.inner_text('#app'); print(t[:300])
         assert '+3,436' in t.replace(' ', ',') or '+3,345' in t, t[:400]   # total XP delta 12345-9000
         assert '+3,800' in t and '-600' in t, 'blade +3800 / mining -600'

@@ -1,12 +1,11 @@
-// Account, Calendar (placeholder) and My Friends pages.
+// Account, Competition (Skill of the Week) and My Friends pages.
 import * as soc from './social.js?v=3';
 import * as al from './alerts.js?v=2';
+import { sotwPage } from './sotw.js?v=3';
 
 export const homeTabs = (on) => `<div class="tabs"><a href="#/" class="${on === 'hi' ? 'on' : ''}">Hiscores</a><a href="#/friends" class="${on === 'fr' ? 'on' : ''}">My Friends</a></div>`;
 
-export function calendarPage(c) {
-  c.app.innerHTML = `<div class="card"><h2>Calendar</h2><p>Competitions will be here.</p><p class="muted">Coming soon: events and XP competitions with start and end dates.</p></div>`;
-}
+export function calendarPage(c) { sotwPage(c); } // More > Competition: Skill of the Week
 
 export async function friendsPage(c) {
   const { app, api, esc, nf, since, ago, data } = c, list = soc.follows(); let days = 7;

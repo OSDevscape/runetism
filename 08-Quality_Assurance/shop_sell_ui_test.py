@@ -15,6 +15,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { const c = document.getElementById('creator'); if (c && getComputedStyle(c).display !== 'none') document.getElementById('cOk').click(); }")
     send = lambda o: pg.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
     cmd = lambda l: (send({'type': 'admin', 'line': l}), pg.wait_for_timeout(350))
+    cmd('quest Bender done')  # shops stay shut until Friendly Faces is finished
     for _ in range(3): cmd('give Bender bronze_sword')
     cmd('give Bender raw_sardine'); cmd('give Bender gold 50')
     cmd('tele Bender 126 132'); pg.wait_for_timeout(1500); send({'type': 'chest', 'kind': 'personal'}); pg.wait_for_selector('#pinA', timeout=15000)

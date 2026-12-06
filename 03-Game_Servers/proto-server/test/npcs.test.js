@@ -47,7 +47,7 @@ test('leprechaun shop: buy only own stock, needs Gold and proximity; sell only w
   const poor = add('Poor'); stand(world, poor, 'farmer'); game.handle(poor, { type: 'npcBuy', npc: 'farmer', item: 'trowel', qty: 1 }); assert.equal(count(poor.inv, 'trowel'), 0, 'cannot afford');
   // selling
   give(game, p, 'mirepotato', 2); const m0 = count(p.inv, 'gold');
-  game.handle(p, { type: 'npcSell', npc: 'farmer', slot: p.inv.findIndex((s) => s && s.id === 'mirepotato') }); assert.equal(count(p.inv, 'mirepotato'), 1); assert.equal(count(p.inv, 'gold'), m0 + 3);
+  game.handle(p, { type: 'npcSell', npc: 'farmer', slot: p.inv.findIndex((s) => s && s.id === 'mirepotato') }); assert.equal(count(p.inv, 'mirepotato'), 1); assert.equal(count(p.inv, 'gold'), m0 + 5);
   game.handle(p, { type: 'npcSell', npc: 'farmer', slot: p.inv.findIndex((s) => s && s.id === 'bronze_dagger') }); assert.equal(count(p.inv, 'bronze_dagger'), 1, 'does not buy daggers');
   game.handle(p, { type: 'npcSell', npc: 'farmer', slot: p.inv.findIndex((s) => s && s.id === 'seed_potato') }); assert.equal(count(p.inv, 'seed_potato'), 0, 'whole seed stack sold');
   // fisher / miner stock

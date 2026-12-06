@@ -24,6 +24,6 @@ with sync_playwright() as p:
     slot = pg.evaluate("window.__osd.me.inv.findIndex(s => s && s.id === 'bone')")
     pg.click(f'#ig .slot[data-slot="{slot}"]', button='right'); pg.wait_for_timeout(300); assert 'Bury' in pg.inner_text('body')
     pg.keyboard.press('Escape'); pg.mouse.click(5, 5); pg.wait_for_timeout(200)
-    pg.click('#tabs button[data-t="skills"]'); pg.wait_for_timeout(400); assert 'Prayer' in pg.inner_text('#panel'); pg.screenshot(path=f'{out}/p2_skills.png')
+    pg.click('#tabs button[data-t="skills"]'); pg.wait_for_timeout(400); assert pg.locator('#panel [data-s="prayer"]').count() == 1; pg.screenshot(path=f'{out}/p2_skills.png')
     pg.click('#tabs button[data-t="magic"]'); pg.wait_for_timeout(400); t = pg.inner_text('#panel'); assert 'max hit' in t, t[:200]; print([l for l in t.split('\n') if 'max hit' in l][:2])
     assert not errs, errs; print('prayer ui ok'); b.close()

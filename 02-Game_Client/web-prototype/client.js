@@ -1,14 +1,18 @@
 import * as THREE from 'three';
-import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './art.js?v=46';
+import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './art.js?v=50';
 import { Plugins } from './plugins.js?v=11';
 import { tabIcon, TAB_NAMES, GRID } from './icons.js?v=1';
 import { skillIcon } from './skillicons.js?v=3';
 import { rankIcon } from './rankicons.js?v=1';
-import { openBestiary, closeBestiary, bestiaryOpen, petPic } from './bestiary.js?v=2';
-import './plugins_builtin.js?v=15';
+import { openBestiary, closeBestiary, bestiaryOpen, petPic } from './bestiary.js?v=7';
+import './plugins_builtin.js?v=19';
 import './plugin_discord.js?v=7';
-import './plugin_infobox.js?v=5';
+import './plugin_infobox.js?v=8';
 import './plugin_snapboxes.js?v=3';
+import './plugin_quests.js?v=5';
+import './plugin_competition.js?v=2';
+import './plugin_tcg.js?v=3';
+import { ADM, fillTemplate } from './admin_actions.js?v=1';
 
 // ================= settings (persisted) =================
 const DEFAULT_SETTINGS = { sens: 1.0, invertY: false, smooth: true, grid: true, zoomSpeed: 1.0, maxDist: 30, keys: { up: 'w', down: 's', left: 'a', right: 'd' } };
@@ -22,7 +26,7 @@ window.__osd = S; // handy for debugging / automated tests
 S.fireEvent = (ev) => onEvent(ev); // lets tests replay server events
 S.unlocksFor = (s) => unlocksFor(s);
 const $ = (id) => document.getElementById(id);
-const BUILD = '0.53.3'; document.title = 'Runetism';
+const BUILD = '0.90.0'; document.title = 'Runetism';
 $('ver').textContent = 'Runetism build ' + BUILD;
 document.querySelector('#login .sub').textContent = 'OSDevscape Games · build ' + BUILD;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,7 +56,7 @@ function buildWorld(info) {
   W = buildScene(info, scene);
   terrainY = W.terrainY; groundPlane = W.groundPlane;
   W.collidables.forEach((o) => collidables.push(o)); W.pickables.forEach((o) => pickables.push(o));
-  S.nodeMesh = W.nodeMesh; S.plots = W.plots; S.blocked = W.blocked; S.minimapBase = W.minimapBase;
+  S.questMark = W.questMark; if (S.me.quests) setQuestMark(); S.nodeMesh = W.nodeMesh; S.plots = W.plots; S.blocked = W.blocked; S.minimapBase = W.minimapBase;
   for (const l of W.labels) addLabel(l.key, esc(l.text), l.obj, l.h, 'sys');
 }
 
@@ -156,6 +160,7 @@ function onTick(m) {
     mesh.userData.pick = { kind: 'fire', id: f.id, name: 'Fire' }; pickables.push(mesh); S.fires.set(f.id, mesh);
   }
   for (const [id, mesh] of S.fires) if (!fs_.has(id)) { scene.remove(mesh); pickables.splice(pickables.indexOf(mesh), 1); S.fires.delete(id); }
+  if (m.me.quests) { setQuestMark(); if ($('questModal') && $('questModal').style.display === 'block') renderQuest(); }
   if (m.me.farm) { S.farmOff = m.me.farm.now - Date.now(); S.farmSig = null; }
   updateFarm();
   // ground
@@ -230,10 +235,10 @@ const STATION_NAME = { furnace: 'Furnace', anvil: 'Anvil', range: 'Range or fire
 function magicMax(sp) { const pm = S.info.prayerMagic || { base: 1, per: 0 }; let matk = 0; for (const id of Object.values((S.me && S.me.equip) || {})) matk += (S.info.defs.items[id] && S.info.defs.items[id].matk) || 0; return Math.max(1, Math.floor((sp.max + Math.floor(matk / 10)) * (pm.base + pm.per * lvl('prayer')))); }
 function unlocksFor(skill) {
   const D = S.info.defs, out = [], add = (lvl, icon, name, tag) => out.push({ lvl, icon, name, tag });
-  for (const r of Object.values(D.recipes)) if (r.skill === skill) add(r.reqLevel, r.output, r.name, `Make · ${STATION_NAME[r.station] || r.station}`);
+  for (const r of Object.values(D.recipes)) { if (r.skill === skill) add(r.reqLevel, r.output, r.name, `Make · ${STATION_NAME[r.station] || r.station}`); else if (r.xp2 && r.xp2[skill]) add(r.req2 && r.req2.skill === skill ? r.req2.level : r.reqLevel, r.output, r.name, `Attach orb · ${STATION_NAME[r.station] || r.station}`); }
   for (const i of Object.values(D.items)) { if (i.reqSkill === skill && i.reqLevel > 0 && (i.slot || i.ammo)) add(i.reqLevel, i.id, i.name, i.ammo ? 'Use as arrows' : 'Wear or hold'); if (skill === 'firemaking' && i.burn) add(i.burn.level, i.id, i.name, 'Burn'); }
   for (const n of Object.values(D.nodes)) if (n.skill === skill) add(n.reqLevel, n.yield, n.name, { mine: 'Mine', chop: 'Chop', net: 'Catch with a net', rod: 'Catch with a rod', harpoon: 'Catch with a harpoon' }[n.verb] || 'Gather');
-  if (skill === 'magic') for (const sp of Object.values(D.spells || {})) add(sp.level, sp.type === 'enchant' ? sp.gem : Object.keys(sp.runes)[0] + '_rune', sp.name, sp.type === 'enchant' ? 'Spell · enchant jewellery' : 'Spell · attack');
+  if (skill === 'magic') for (const sp of Object.values(D.spells || {})) add(sp.level, sp.type === 'enchant' ? sp.gem : sp.type === 'charge' ? 'orb_' + sp.element + '_1' : Object.keys(sp.runes)[0] + '_rune', sp.name, sp.type === 'enchant' ? 'Spell · enchant jewellery' : sp.type === 'charge' ? 'Spell · power an orb' : sp.type === 'alch' ? 'Spell · alchemy' : 'Spell · attack');
   if (skill === 'prayer') for (const i of Object.values(D.items)) if (i.bury) add(1, i.id, i.name, `Bury · ${i.bury} xp`);
   if (skill === 'farming') for (const c of Object.values(D.crops)) add(c.reqLevel, c.seed, c.name, 'Grow');
   if (skill === 'runecrafting') for (const a of S.info.altars || []) add(a.reqLevel, a.rune, a.name, 'Altar');
@@ -312,6 +317,11 @@ function onEvent(ev) {
     case 'xp': { xpBuf[ev.skill] = (xpBuf[ev.skill] || 0) + ev.amount; if (!xpBufT) xpBufT = setTimeout(flushXp, 0); break; }
     case 'achievement': toast('Achievement: ' + ev.name); chatLine(`<span class="lvl">Achievement unlocked: ${esc(ev.name)}</span>`); break;
     case 'fireworks': { const e = S.players.get(ev.id); if (e) startFireworks(e, ev.big, S.info.defs.skills[ev.skill].name, ev.level); break; }
+    case 'arrowSaved': if (ev.to === S.myId) toast('Your quiver saved an arrow!'); break;
+    case 'baitDouble': if (ev.to === S.myId) toast('Your bait caught a bonus fish!'); break;
+    case 'baitNext': if (ev.to === S.myId) toast('Wow! Your bait lured a bigger fish!'); break;
+    case 'qfound': if (ev.to === S.myId) { toast('You found a quest item!'); S.qfoundAt = now(); } break;
+    case 'hideFound': if (ev.to === S.myId) toast('You found ranger hide!'); break;
     case 'petFound': if (ev.id === S.myId) toast('You found a pet!'); break;
     case 'levelup': noteFresh(ev); toast(`${S.info.defs.skills[ev.skill].name} level ${ev.level}!`); chatLine(`<span class="lvl">Level up: ${esc(S.info.defs.skills[ev.skill].name)} is now ${ev.level}.</span>`); break;
     case 'msg': chatLine(`<span class="sys">${esc(ev.text)}</span>`); break;
@@ -343,6 +353,7 @@ function updateCamera(dt, focus) {
   cam.pitch = Math.max(0.3, Math.min(1.45, cam.pitch)); cam.dist = Math.max(3, Math.min(settings.maxDist, cam.dist));
   const k = settings.smooth ? Math.min(1, dt * 10) : 1;
   cam.sYaw += (cam.yaw - cam.sYaw) * k; cam.sPitch += (cam.pitch - cam.sPitch) * k; cam.sDist += (cam.dist - cam.sDist) * k;
+  { const cs = document.getElementById('compassSvg'); if (cs) cs.style.transform = `rotate(${cam.sYaw}rad)`; }
   const cp = Math.cos(cam.sPitch);
   const dir = new THREE.Vector3(Math.sin(cam.sYaw) * cp, Math.sin(cam.sPitch), Math.cos(cam.sYaw) * cp);
   let d = cam.sDist;
@@ -447,13 +458,24 @@ addEventListener('mouseup', (e) => {
   const p = pickAt(e.clientX, e.clientY); if (!p) return;
   if (d.b === 0) { const a = primaryOf(p); if (a) { a.run(); marker(p); } }
   else if (d.b === 2) {
-    const entries = []; const a = primaryOf(p); if (a && p.kind !== 'tile') entries.push({ label: a.text, fn: a.run });
-    if (p.kind === 'altar') for (const c of (S.info.combos || []).filter((c) => c.altars.includes(p.id))) { const other = c.altars.find((x) => x !== p.id); entries.push({ label: `Make ${c.name} runes (needs ${other} runes, level ${c.reqLevel})`, fn: () => send({ type: 'altar', id: p.id, combo: c.id }) }); }
-    if (p.kind !== 'tile') entries.push({ label: 'Examine', fn: () => examine(p) });
-    const t = pickGround(e.clientX, e.clientY); if (t) entries.push({ label: 'Walk here', fn: () => walkTo(t.x, t.y) });
+    const entries = ctxEntries(p, pickGround(e.clientX, e.clientY));
     entries.push({ label: 'Cancel', fn: () => {} }); showCtx(e.clientX, e.clientY, entries);
   }
 });
+// Loot a monster (or anyone) is standing on cannot be clicked, so it is listed in their right-click menu too.
+function lootUnder(p) {
+  if (!p || p.kind === 'tile' || p.kind === 'ground' || p.wx === undefined) return [];
+  const out = []; for (const m of S.ground.values()) if (Math.abs(m.position.x - p.wx) < 0.6 && Math.abs(m.position.z - p.wz) < 0.6) out.push(m.userData.pick); return out;
+}
+function ctxEntries(p, t) {
+  const entries = []; const a = primaryOf(p); if (a && p.kind !== 'tile') entries.push({ label: a.text, fn: a.run });
+  if (p.kind === 'altar') for (const c of (S.info.combos || []).filter((c) => c.altars.includes(p.id))) { const other = c.altars.find((x) => x !== p.id); entries.push({ label: `Make ${c.name} runes (needs ${other} runes, level ${c.reqLevel})`, fn: () => send({ type: 'altar', id: p.id, combo: c.id }) }); }
+  for (const g of lootUnder(p)) entries.push({ label: `Take ${g.name}`, fn: () => send({ type: 'pickup', id: g.id }) });
+  if (p.kind !== 'tile') entries.push({ label: 'Examine', fn: () => examine(p) });
+  if (t) entries.push({ label: 'Walk here', fn: () => walkTo(t.x, t.y) });
+  return entries;
+}
+S.ctxEntries = ctxEntries;
 function pickGround(cx, cy) { ndc.set((cx / VW()) * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const g = ray.intersectObject(groundPlane, false)[0]; return g ? { x: Math.round(g.point.x), y: Math.round(g.point.z) } : null; }
 canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.dist *= 1 + Math.sign(e.deltaY) * 0.1 * settings.zoomSpeed; }, { passive: false });
 
@@ -477,6 +499,10 @@ addEventListener('keydown', (e) => {
   held.add(e.key.toLowerCase());
 });
 $('minimap').addEventListener('click', toggleWorldMap);
+// compass: yaw 0 = looking North (up on the map); E = -PI/2, W = +PI/2, S = PI. Takes the shortest turn.
+function snapCam(y) { let d = (y - cam.yaw) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; cam.yaw += d; }
+$('compass').addEventListener('click', () => snapCam(0));
+$('compass').addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); showCtx(e.clientX, e.clientY, [['North', 0], ['East', -Math.PI / 2], ['South', Math.PI], ['West', Math.PI / 2]].map(([label, y]) => ({ label: 'Face ' + label, fn: () => snapCam(y) })).concat([{ label: 'Cancel', fn: () => {} }])); });
 $('worldmap').addEventListener('mousemove', (e) => { const r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) * 512 / r.width, y = (e.clientY - r.top) * 512 / r.height; const d = (S.mapDots || []).find((q) => Math.hypot(q.x - x, q.y - y) < 8); e.target.title = d ? d.name : ''; });
 addEventListener('keyup', (e) => { held.delete(e.key); held.delete(e.key.toLowerCase()); });
 addEventListener('blur', () => held.clear());
@@ -517,16 +543,9 @@ function buildTabs() {
   applyCollapsed();
 }
 // ---- Admin / Mod panel: every button just sends a slash-command line; the server decides if it is allowed ----
-const ADM = [
-  ['Moderation', 'mod', [['Kick', 'kick @ %r'], ['Timeout', 'timeout @ %m %r'], ['Mute', 'mute @ %m %r'], ['Unmute', 'unmute @'], ['Inspect', 'inspect @'], ['Go to', 'goto @'], ['Ban', 'ban @ %r', 1], ['Unban', 'unban @', 1]]],
-  ['XP & levels', 'admin', [['Set XP', 'setxp @ %s %v'], ['Add XP', 'addxp @ %s %v'], ['Set level', 'setlevel @ %s %v'], ['Reset skill', 'resetskill @ %s'], ['Set all lvls', 'setall @ %v'], ['Reset ALL', 'resetall @'], ['Heal', 'heal @']]],
-  ['Items', 'admin', [['Give', 'give @ %i %q'], ['Take', 'take @ %i %q'], ['Clear pack', 'clearinv @'], ['Clear gear', 'clearequip @']]],
-  ['World', 'admin', [['Bring', 'bring @'], ['Tele x,y', 'tele @ %x %y'], ['God on', 'god @ on'], ['God off', 'god @ off'], ['Add Fame', 'addfame @ %v'], ['Reset jobs', 'resetjobs @'], ['Spawn', 'spawn %mon %n'], ['Announce', 'announce %a'], ['Audit log', 'audit 15'], ['Reset PIN', 'resetpin @'], ['Slayer pts', 'slayerpoints @ %v'], ['Clear task', 'canceltask @'], ['Comm log', 'commlog 15'], ['Make mod', 'setrole @ mod'], ['Remove mod', 'setrole @ player']]],
-];
-const ADMIN_IDS = { r: 'aR', m: 'aM', s: 'aS', v: 'aV', i: 'aI', q: 'aQ', mon: 'aMon', n: 'aN', a: 'aA', x: 'aX', y: 'aY' };
 function runAdmin(tpl) {
   const val = (id) => ($(id) ? $(id).value.trim() : '');
-  const line = tpl.replace(/@/g, val('aT')).replace(/%(\w+)/g, (_, k) => val(ADMIN_IDS[k])).replace(/\s+/g, ' ').trim();
+  const line = fillTemplate(tpl, val('aT'), val);
   S.adminLog.push('> /' + line); send({ type: 'admin', line });
 }
 const playerNames = () => [...S.players.values()].map((e) => e.view && e.view.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
@@ -534,9 +553,15 @@ function refreshWho() { // keep the target list current as players come and go, 
   if (S.tab !== 'admin' || S.collapsed) return; const dl = $('aWho'); if (!dl) return; const names = playerNames(), sig = names.join('|');
   if (dl.dataset.sig !== sig) { dl.dataset.sig = sig; dl.innerHTML = names.map((n) => `<option value="${esc(n)}">`).join(''); }
 }
-const ITEM_CATS = ['Weapons', 'Armour', 'Jewellery', 'Tools', 'Ammo', 'Magic', 'Skilling materials', 'Food', 'Farming', 'Monster drops', 'Misc'];
+const ITEM_CATS = ['Weapons', 'Armour', 'Jewellery', 'Capes', 'Tools', 'Bags', 'Ammo', 'Magic', 'Skilling materials', 'Food', 'Farming', 'Monster drops', 'Misc'];
 function itemCat(d) {
   const id = d.id, SL = { head: 'Head', neck: 'Amulets', body: 'Body', legs: 'Legs', hands: 'Hands', feet: 'Feet', offhand: 'Shields', ring: 'Rings' };
+  if (d.cape || d.capeAll || d.slot === 'back') return ['Capes', d.capeAll ? 'Max cape' : 'Skill capes'];
+  if (d.tool) return ['Tools', ['pickaxe', 'hatchet'].includes(d.tool) ? 'Gathering' : ['net', 'rod', 'harpoon'].includes(d.tool) ? 'Fishing' : ['trowel', 'wcan'].includes(d.tool) ? 'Farming' : ['knife', 'needle', 'chisel', 'ring_mould', 'amulet_mould', 'hammer'].includes(d.tool) ? 'Artisan' : d.tool === 'tinderbox' ? 'Firemaking' : 'Other'];
+  if (d.bag || d.ebag) return ['Bags', 'Skill bags'];
+  if (d.slot === 'ammo' || d.quiver) return ['Ammo', 'Quivers']; if (d.bait || id.startsWith('bait_')) return ['Ammo', 'Bait'];
+  if (d.poweredOrb || d.orbTier || d.staffTier || id === 'runic_cloth') return ['Magic', 'Staff parts'];
+  if (/(^|_)hide$|_cloth$/.test(id)) return ['Skilling materials', 'Hides & cloth']; if (id === 'sand' || id === 'molten_glass') return ['Skilling materials', 'Glass']; if (id === 'ash') return ['Skilling materials', 'Ash']; if (id.startsWith('badge_') || id === 'marks') return ['Misc', 'Guild'];
   if (d.slot === 'mainhand') return d.ranged ? ['Weapons', 'Ranged (bows)'] : d.infinite ? ['Weapons', 'Magic (staves)'] : ['Weapons', 'Melee'];
   if (d.slot === 'ring' || d.slot === 'neck') return ['Jewellery', d.slot === 'ring' ? 'Rings (enchanted)' : 'Amulets (enchanted)'];
   if (d.slot) return ['Armour', `${/^(leather|studded)/.test(id) ? 'Leather' : 'Metal'} · ${SL[d.slot]}`];
@@ -545,12 +570,12 @@ function itemCat(d) {
   if (d.tool) return ['Tools', ['pickaxe', 'hatchet'].includes(d.tool) ? 'Gathering' : ['net', 'rod'].includes(d.tool) ? 'Fishing' : ['trowel', 'wcan'].includes(d.tool) ? 'Farming' : ['knife', 'needle', 'chisel', 'ring_mould', 'amulet_mould', 'hammer'].includes(d.tool) ? 'Artisan' : d.tool === 'tinderbox' ? 'Firemaking' : 'Other'];
   if (d.ammo) return ['Ammo', 'Arrows']; if (id.endsWith('_arrowhead') || id === 'arrow_shaft' || id === 'bowstring' || id.endsWith('_u')) return ['Ammo', 'Fletching parts'];
   if (d.rune) return ['Magic', 'Runes']; if (id === 'rune_essence') return ['Magic', 'Essence'];
-  if (/^uncut_/.test(id)) return ['Skilling materials', 'Gems (uncut)']; if (['sapphire', 'emerald', 'ruby', 'diamond'].includes(id)) return ['Skilling materials', 'Gems (cut)'];
+  if (/^uncut_/.test(id)) return ['Skilling materials', 'Gems (uncut)']; if (['sapphire', 'emerald', 'ruby', 'diamond', 'moonstone', 'sunstone', 'starstone', 'voidstone', 'dawnstone'].includes(id)) return ['Skilling materials', 'Gems (cut)'];
   if (id.endsWith('_ore')) return ['Skilling materials', 'Ores']; if (id.endsWith('_bar')) return ['Skilling materials', 'Bars']; if (id.endsWith('logs')) return ['Skilling materials', 'Logs'];
   if (id.startsWith('raw_') && id !== 'raw_boar_meat') return ['Food', 'Raw fish']; if (id === 'raw_boar_meat') return ['Food', 'Raw meat'];
   if (d.heal) return ['Food', id.startsWith('cooked_') ? 'Cooked' : 'Dishes']; if (id === 'burnt_food') return ['Food', 'Cooked'];
-  if (id.startsWith('seed_')) return ['Farming', 'Seeds']; if (['mirepotato', 'bog_onion', 'hearthwheat', 'sunberry', 'marshmint'].includes(id)) return ['Farming', 'Crops'];
-  if (['bone', 'hide'].includes(id) || (S.info.defs.items[id] && S.info.defs.items[id].bury)) return ['Monster drops', 'Drops']; if (id === 'gold') return ['Misc', 'Currency'];
+  if (id.startsWith('seed_')) return ['Farming', 'Seeds']; if (['mirepotato', 'bog_onion', 'hearthwheat', 'sunberry', 'marshmint', 'marshcabbage', 'gloompumpkin', 'emberbeet', 'moonsquash', 'firepepper', 'starberry', 'sunmelon', 'voidlotus', 'dawnbloom'].includes(id)) return ['Farming', 'Crops'];
+  if (['bone'].includes(id) || (S.info.defs.items[id] && S.info.defs.items[id].bury)) return ['Monster drops', 'Drops']; if (id === 'gold') return ['Misc', 'Currency'];
   return ['Misc', 'Other'];
 }
 function renderAdmin() {
@@ -565,6 +590,7 @@ function renderAdmin() {
     ${S.role === 'admin' ? `<div class="arow"><select id="aS">${opts(defs.skills)}</select><input id="aV" placeholder="XP/Lvl" size="7" value="99"></div>
     <div class="arow"><select id="aI">${itemOpts()}</select><input id="aQ" placeholder="Qty" size="4" value="1"></div>
     <div class="arow"><select id="aMon">${opts(defs.monsters)}</select><input id="aN" size="2" value="1"><input id="aX" size="2" placeholder="x"><input id="aY" size="2" placeholder="y"></div>
+    <div class="arow"><select id="aTP">${((S.info.tcg && S.info.tcg.packs) || []).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><input id="aTN" size="3" title="How many packs" value="1"><input id="aC" size="6" title="Card coins" placeholder="Coins" value="500"></div>
     <input id="aA" placeholder="Announcement text" maxlength="140">` : ''}
     ${ADM.filter(([, min]) => min === 'mod' || S.role === 'admin').map(([t, , bs]) => `<div class="asec">${t}</div><div class="abtns">${bs.filter((b) => !b[2] || S.role === 'admin').map(([n, tpl]) => `<button data-c="${esc(tpl)}">${n}</button>`).join('')}</div>`).join('')}
     <div id="aOut">${S.adminLog.slice(-40).map(esc).join('<br>')}</div></div>`;
@@ -582,16 +608,20 @@ function renderJournal() {
     const AL = S.info.achievements || [], got = S.me.ach || {}, nDone = AL.filter((x) => got[x.id]).length;
     const af = S.afilter || 'all'; const list = AL.filter((x) => af === 'all' || (af === 'done' ? got[x.id] : !got[x.id]));
     body = `<div class="mutep">Achievements (${nDone}/${AL.length})</div><div class="jf">${[['all', 'All'], ['done', 'Done'], ['todo', 'To do']].map(([k, n]) => `<button data-af="${k}" class="${af === k ? 'on' : ''}">${n}</button>`).join('')}</div>` + [...list].sort((x, y) => (got[y.id] ? 1 : 0) - (got[x.id] ? 1 : 0)).map((x) => `<div class="eqrow ach" style="opacity:${got[x.id] ? 1 : 0.45}" title="${esc(x.desc)}"><span>${got[x.id] ? '✔ ' : ''}${esc(x.name)}</span><span class="mutep">${esc(x.desc)}</span></div>`).join('');
+  } else if (jt === 'quests') {
+    const QV = S.me.quests || [], QD = S.info.quests || {}, defs = Object.values(QD), qp = (QV[0] && QV[0].qp) || 0, nDone = QV.filter((v) => v.state === 2).length;
+    body = `<div class="mutep">Quests (${nDone}/${defs.length}) · ${qp} Quest point${qp === 1 ? '' : 's'}</div>` + (defs.length ? defs.map((d) => { const v = QV.find((x) => x.id === d.id) || { state: 0 }, st = v.state === 2 ? '✔ Complete' : v.locked ? '🔒 Locked' : v.state === 1 ? 'In progress' : 'Not started'; return `<div class="eqrow ach" data-q="${esc(d.id)}" style="cursor:pointer;opacity:${v.locked ? 0.5 : 1}"><span>${esc(d.name)}</span><span class="mutep">${st}</span></div>`; }).join('') : '<div class="mutep">No quests yet.</div>');
   } else {
     const a = S.me.acct || {}, mons = S.me.mons || {}, kills = Object.values(mons).reduce((n, m) => n + (m.kc || 0), 0), kinds = Object.values(mons).filter((m) => m.kc > 0).length, ms = (a.playMs || 0) + (Date.now() - (S.acctAt || Date.now())), hrs = Math.floor(ms / 36e5), mins = Math.floor(ms / 6e4) % 60;
     let total = 0, txp = 0; for (const sk of Object.values(S.info.defs.skills)) { total += lvl(sk.id); txp += S.me.skills[sk.id] || 0; }
     const r = (k, v) => `<div class="prow"><span>${k}</span><b>${v}</b></div>`, AL = S.info.achievements || [], got = S.me.ach || {};
     body = `<div class="mutep">Account</div>` + r('Name', esc(S.name)) + r('Created', a.created ? new Date(a.created).toLocaleDateString() : '—') + r('Time played', `${hrs} h ${mins} min`) + r('Sessions', a.sessions || 1) +
       r('Total level', total) + r('Total XP', Math.floor(txp).toLocaleString()) + r('Monsters defeated', kills.toLocaleString()) + r('Monsters discovered', `${kinds} / ${Object.keys(S.info.defs.monsters).length}`) +
-      r('Achievements', `${AL.filter((x) => got[x.id]).length} / ${AL.length}`) + r('Pets found', `${(S.me.pets || []).length} / ${(S.info.pets || []).length + (S.info.monsterPets || []).length}`) + `<div class="mutep" style="margin-top:8px">Adventurers' Guild</div>` + `<div class="prow"><span>Rank</span>${rankHtml(S.me.fame || 1, 34)}</div>` + r('Fame', (S.me.fxp || 0).toLocaleString()) + guildStatsHtml(S.me.gst) + `<div class="mutep" style="margin-top:8px">Quests will appear here when they are added.</div>`;
+      r('Achievements', `${AL.filter((x) => got[x.id]).length} / ${AL.length}`) + r('Pets found', `${(S.me.pets || []).length} / ${(S.info.pets || []).length + (S.info.monsterPets || []).length}`) + `<div class="mutep" style="margin-top:8px">Adventurers' Guild</div>` + `<div class="prow"><span>Rank</span>${rankHtml(S.me.fame || 1, 34)}</div>` + r('Fame', (S.me.fxp || 0).toLocaleString()) + guildStatsHtml(S.me.gst) + '';
   }
-  $('panel').innerHTML = `<div class="jt"><button data-j="ach" class="${jt === 'ach' ? 'on' : ''}">Achievements</button><button data-j="acct" class="${jt === 'acct' ? 'on' : ''}">Account</button></div>` + body;
+  $('panel').innerHTML = `<div class="jt"><button data-j="ach" class="${jt === 'ach' ? 'on' : ''}">Achievements</button><button data-j="quests" class="${jt === 'quests' ? 'on' : ''}">Quests</button><button data-j="acct" class="${jt === 'acct' ? 'on' : ''}">Account</button></div>` + body;
   $('panel').querySelectorAll('[data-af]').forEach((b) => (b.onclick = () => { S.afilter = b.dataset.af; renderJournal(); }));
+  $('panel').querySelectorAll('[data-q]').forEach((b) => (b.onclick = () => openQuest(b.dataset.q)));
   $('panel').querySelectorAll('[data-j]').forEach((b) => (b.onclick = () => { S.jtab = b.dataset.j; renderJournal(); }));
 }
 function renderPanel() { ({ inventory: renderInv, equipment: renderEquip, skills: renderSkills, combat: renderCombat, magic: renderMagic, journal: renderJournal, settings: renderSettings, admin: renderAdmin, mod: renderAdmin })[S.tab](); }
@@ -606,7 +636,7 @@ function itemTip(id) {
   const d = S.info.defs.items[id]; let s = `<b>${esc(d.name)}</b><br>${esc(d.examine)}`;
   if (d.tool) s += `<br>Tool · equip it to hold it in your hand${d.tier ? ' · Tier ' + d.tier : ''}`;
   else if (d.slot) { const st = [['Atk', d.atk], ['Str', d.str], ['Def', d.def], ['Ranged atk', d.ratk], ['Ranged str', d.rstr], ['Magic atk', d.matk]].filter(([, v]) => v).map(([k, v]) => `${k} ${v}`); s += `<br>${st.join(' · ') || 'No bonuses'}${d.speed ? ' · Speed ' + d.speed : ''}${d.range ? ' · Range ' + d.range : ''}${d.infinite ? ' · Free ' + d.infinite + ' runes' : ''}${d.outfit ? `<br>+${d.outfitPct}% ${S.info.defs.skills[d.outfit].name} XP` : ''}${d.reqSkill ? `<br>Requires ${S.info.defs.skills[d.reqSkill].name} ${d.reqLevel}` : ''}`; }
-  if (d.ammo) s += `<br>Ammo · Strength ${d.rstr} · Requires Ranged ${d.reqLevel}`; if (d.enchantsTo) s += `<br>Enchant with Magic (${d.gem})`;
+    if (d.bait) s += `<br>Bait · Ammo slot · +${d.bait.double}% double catch · ${d.bait.next}% chance of a better fish · Fishing ${d.reqLevel}`; if (d.quiver) s += `<br>Ammo slot · saves ${d.quiver}% of your shot arrows`; if (d.ammo === 'arrow') s += `<br>Ammo · Strength ${d.rstr} · Requires Ranged ${d.reqLevel}`; if (d.enchantsTo) s += `<br>Enchant with Magic (${d.gem})`;
   if (d.heal) s += `<br>Heals ${d.id === 'slayer_ration' && S.me.slayer ? S.me.slayer.ration.heal + ' (+' + S.me.slayer.ration.tier + ')' : d.heal}`; if (d.burn) s += `<br>Burns ${Math.round((d.burn.ticks * S.tickMs) / 1000)}s · Firemaking ${d.burn.level}`; if (d.tier) s += `<br>Tool tier ${d.tier}`; s += `<br>Value ${d.value}`; return s;
 }
 function bindTip(el, html) {
@@ -626,20 +656,21 @@ function renderInv() {
     if (s) { d.draggable = true; d.ondragstart = (e) => { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; $('tip').style.display = 'none'; }; }
     if (!s) continue; d.innerHTML = slotHtml(s.id, s.qty); bindTip(d, itemTip(s.id));
     const def = S.info.defs.items[s.id];
-    d.onclick = () => { if (S.castArmed) { send({ type: 'cast', spell: S.castArmed, slot: i }); S.castArmed = null; return; } if (S.chest && S.chest.mode === 'open') send({ type: 'chestMove', dir: 'in', slot: i, qty: S.chestQty || undefined }); else if (def.bag) send({ type: 'sbagOpen', id: s.id }); else if (def.ebag) send({ type: 'ebagOpen' }); else if (def.slot) send({ type: 'equip', slot: i }); else if (def.heal) send({ type: 'eat', slot: i }); else if (def.burn) send({ type: 'light', slot: i }); else if (def.bury) send({ type: 'bury', slot: i }); else examine({ kind: 'ground', name: def.examine }); };
-    d.oncontextmenu = (e) => { e.preventDefault(); const en = []; if (def.bag) en.push({ label: 'Open', fn: () => send({ type: 'sbagOpen', id: s.id }) }); if (def.ebag) en.push({ label: 'Open', fn: () => send({ type: 'ebagOpen' }) }); if (def.slot) en.push({ label: 'Equip', fn: () => send({ type: 'equip', slot: i }) }); if (def.heal) en.push({ label: 'Eat', fn: () => send({ type: 'eat', slot: i }) }); if (def.burn) en.push({ label: 'Light', fn: () => send({ type: 'light', slot: i }) }); if (def.bury) en.push({ label: 'Bury', fn: () => send({ type: 'bury', slot: i }) });
+    d.onclick = () => { if (S.castArmed) { send({ type: 'cast', spell: S.castArmed, slot: i }); S.castArmed = null; return; } if (S.chest && S.chest.mode === 'open') send({ type: 'chestMove', dir: 'in', slot: i, qty: S.chestQty || undefined }); else if (def.bag) send({ type: 'sbagOpen', id: s.id }); else if (def.ebag) send({ type: 'ebagOpen' }); else if (def.slot || def.ammo) send({ type: 'equip', slot: i }); else if (def.heal) send({ type: 'eat', slot: i }); else if (def.burn) send({ type: 'light', slot: i }); else if (def.bury) send({ type: 'bury', slot: i }); else examine({ kind: 'ground', name: def.examine }); };
+    d.oncontextmenu = (e) => { e.preventDefault(); const en = []; if (def.bag) en.push({ label: 'Open', fn: () => send({ type: 'sbagOpen', id: s.id }) }); if (def.ebag) en.push({ label: 'Open', fn: () => send({ type: 'ebagOpen' }) }); if (def.slot || def.ammo) en.push({ label: 'Equip', fn: () => send({ type: 'equip', slot: i }) }); if (def.heal) en.push({ label: 'Eat', fn: () => send({ type: 'eat', slot: i }) }); if (def.burn) en.push({ label: 'Light', fn: () => send({ type: 'light', slot: i }) }); if (def.bury) en.push({ label: 'Bury', fn: () => send({ type: 'bury', slot: i }) });
       if (S.chest && S.chest.mode === 'open' && !isLocked(i)) en.unshift({ label: 'Deposit', fn: () => send({ type: 'chestMove', dir: 'in', slot: i, qty: S.chestQty || undefined }) });
       if (S.chest && S.chest.mode === 'open') en.push({ label: isLocked(i) ? 'Unlock slot' : 'Lock to slot', fn: () => send({ type: 'lockSlot', slot: i }) }); // only while a chest is open
       if (S.shopOpen && s.id !== 'gold' && s.id !== 'marks') en.push({ label: `Sell (${sellPrice(def) * s.qty})`, fn: () => send({ type: 'shopSell', slot: i }) });
       en.push({ label: 'Examine', fn: () => chatLine(`<span class="sys">${esc(def.examine)}</span>`) }, { label: 'Drop', fn: () => send({ type: 'drop', slot: i }) }); showCtx(e.clientX, e.clientY, en); };
   }
 }
-const EQ_ROWS = [['head', 'Head'], ['neck', 'Amulet'], ['back', 'Cape'], ['body', 'Body'], ['legs', 'Legs'], ['hands', 'Hands'], ['feet', 'Feet'], ['mainhand', 'Weapon'], ['offhand', 'Shield'], ['ring', 'Ring']];
+const EQ_ROWS = [['head', 'Head'], ['neck', 'Amulet'], ['back', 'Cape'], ['body', 'Body'], ['legs', 'Legs'], ['hands', 'Hands'], ['feet', 'Feet'], ['mainhand', 'Weapon'], ['offhand', 'Shield'], ['ring', 'Ring'], ['ammo', 'Ammo']];
 function renderEquip() {
   if (S.tab !== 'equipment') return;
   const tot = { atk: 0, str: 0, def: 0, ratk: 0, rstr: 0, matk: 0 };
-  let h = EQ_ROWS.map(([r, label]) => { const id = S.me.equip[r]; if (id) { const def = S.info.defs.items[id]; for (const k in tot) tot[k] += def[k] || 0; }
-    return `<div class="eqrow" data-r="${r}"><span class="k">${label}</span>${id ? `<span class="ico" style="width:26px;height:26px;background-image:url(${iconUrl(id)})"></span><span>${esc(itemName(id))}</span>` : '<span class="mutep">empty</span>'}</div>`; }).join('');
+  let h = EQ_ROWS.map(([r, label]) => { const id = S.me.equip[r]; if (id && r !== 'ammo') { const def = S.info.defs.items[id]; for (const k in tot) tot[k] += def[k] || 0; }
+    const aq = r === 'ammo' && id ? (S.info.defs.items[id].quiver ? ` · saves ${S.info.defs.items[id].quiver}%` : ` ×${(S.me.inv || []).reduce((a, x) => a + (x && x.id === id ? x.qty : 0), 0)}`) : '';
+    return `<div class="eqrow" data-r="${r}"><span class="k">${label}</span>${id ? `<span class="ico" style="width:26px;height:26px;background-image:url(${iconUrl(id)})"></span><span>${esc(itemName(id))}${aq}</span>` : '<span class="mutep">empty</span>'}</div>`; }).join('');
   h += `<div class="mutep">Melee — Attack ${tot.atk} · Strength ${tot.str}<br>Ranged — Attack ${tot.ratk} · Strength ${tot.rstr}<br>Magic — Attack ${tot.matk}<br>Defence ${tot.def}<br>Click an item to unequip it.</div>`;
   $('panel').innerHTML = h;
   $('panel').querySelectorAll('.eqrow').forEach((el) => el.onclick = () => send({ type: 'unequip', slot: el.dataset.r }));
@@ -677,13 +708,13 @@ function renderMagic() {
   const cost = (q) => Object.entries(q).map(([r, n]) => { const have = r === staff ? '∞' : invCount(r + '_rune'); const ok = r === staff || invCount(r + '_rune') >= n; return `<span style="color:${ok ? '#8fd18f' : '#e88'}">${n} ${r} (${have})</span>`; }).join(', ');
   const row = (x) => { const low = L < x.level, on = S.me.spell === x.id || S.castArmed === x.id;
     return `<div class="recipe ${low ? 'no' : ''}"><div><b>${esc(x.name)}</b> <small>Magic ${x.level}${low ? ' <span style="color:#e88">(too low)</span>' : ''} · ${x.xp} xp${x.type === 'combat' ? ' · max hit ' + magicMax(x) : ''}</small><small>${cost(x.runes)}</small></div><div><button class="btn ${on ? 'primary' : ''}" data-sp="${x.id}" ${low ? 'disabled' : ''}>${x.type === 'combat' ? (S.me.spell === x.id ? 'Selected' : 'Select') : (S.castArmed === x.id ? 'Pick item…' : 'Cast')}</button></div></div>`; };
-  const mt = S.mtab || 'combat', types = { combat: 'Attack', enchant: 'Enchant', alch: 'Alchemy' };
-  const note = { combat: '', enchant: '<div class="mutep">Cast, then click gem jewellery in your Pack.</div>', alch: '<div class="mutep">Cast, then click any item in your Pack. It turns into Gold and trains Magic.</div>' }[mt];
+  const mt = S.mtab || 'combat', types = { combat: 'Attack', enchant: 'Enchant', alch: 'Alchemy', charge: 'Orbs' };
+  const note = { combat: '', enchant: '<div class="mutep">Cast, then click gem jewellery in your Pack.</div>', alch: '<div class="mutep">Cast, then click any item in your Pack. It turns into Gold and trains Magic.</div>', charge: '<div class="mutep">Cast, then click an empty glass orb in your Pack. It costs 8 runes times the orb\'s tier, and a bigger orb needs more Magic. Then use the powered orb with a staff pole at the workbench.</div>' }[mt];
   const stopBtn = `<button class="btn" id="spClear" style="width:100%;margin-bottom:5px" ${S.me.spell ? '' : 'disabled'}>Stop Casting</button>`;
   $('panel').innerHTML = `<div class="sjt">${Object.entries(types).map(([k, n]) => `<button data-mt="${k}" class="${mt === k ? 'on' : ''}">${n}</button>`).join('')}</div>` + stopBtn + note + sp.filter((x) => x.type === mt).sort((p, q) => p.level - q.level).map(row).join('') +
     `<div class="mutep">Get runes by mining Rune essence and binding it at an altar. Zephyr's portal leads to the Rune Hub.</div>`;
   $('panel').querySelectorAll('[data-mt]').forEach((b) => (b.onclick = () => { S.mtab = b.dataset.mt; renderMagic(); }));
-  $('panel').querySelectorAll('button[data-sp]').forEach((b) => b.onclick = () => { const x = S.info.defs.spells[b.dataset.sp]; if (x.type === 'combat') send({ type: 'spell', id: x.id }); else { S.castArmed = S.castArmed === x.id ? null : x.id; if (S.castArmed) { S.tab = 'inventory'; buildTabs(); renderPanel(); toast(x.type === 'alch' ? `${x.name}: click the item to turn into Gold` : `${x.name}: click a ${x.gem} ring or amulet`); } else renderMagic(); } });
+  $('panel').querySelectorAll('button[data-sp]').forEach((b) => b.onclick = () => { const x = S.info.defs.spells[b.dataset.sp]; if (x.type === 'combat') send({ type: 'spell', id: x.id }); else { S.castArmed = S.castArmed === x.id ? null : x.id; if (S.castArmed) { S.tab = 'inventory'; buildTabs(); renderPanel(); toast(x.type === 'alch' ? `${x.name}: click the item to turn into Gold` : x.type === 'charge' ? `${x.name}: click an empty glass orb` : `${x.name}: click a ${x.gem} ring or amulet`); } else renderMagic(); } });
   if ($('spClear')) $('spClear').onclick = () => send({ type: 'spell', id: null });
 }
 function renderCombat() {
@@ -745,6 +776,84 @@ function renderCraft() {
   }).join('');
   $('craftBody').querySelectorAll('button[data-r]').forEach((b) => b.onclick = () => { send({ type: 'craft', recipe: b.dataset.r, count: +b.dataset.n }); $('craftModal').querySelector('.x').click(); }); // the window closes once the action starts
 }
+// ---- quests (Marla). Marker over her head follows the quest she is on: red ! = can start, blue dots = in progress, green arrow = go back to her ----
+const questCfgs = () => Object.values(S.info.quests);
+const isStoryQ = (id) => { const c = S.info && S.info.quests && questCfgs().find((x) => x.id === id); return !!c && c.kind === 'story'; };
+const questNow = () => (S.me.quests || []).find((q) => q.state !== 2 && !isStoryQ(q.id)) || null; // Marla's chain; story quests are told by their own NPC
+// Where a story step points. Camp stones: their tile. Talk / hand-in steps: the NPC, or the way to them (house door, then stairs, then the NPC).
+const inkFor = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11 < 110 ? '#fff' : '#000'; }; // readable letters on any marker colour
+const GROWS = { up: 0, ground: 1, basement: 2 };
+function guildAtC(x, y) {
+  const R = S.info.realm && S.info.realm.guilds && S.info.realm.guilds.region; if (!R) return null;
+  for (let bi = 0; bi < (S.info.guilds || []).length; bi++) for (const fl of Object.keys(GROWS)) { const ox = R.x0 + bi * R.colStep, oy = R.y0 + GROWS[fl] * R.rowStep; if (x >= ox && y >= oy && x < ox + R.w && y < oy + R.h) return { bi, fl }; }
+  return null;
+}
+const floorOfC = (x, y) => { const F = S.info.floors || []; for (let i = 0; i < F.length; i++) if (x >= F[i][0] && y >= F[i][1] && x < F[i][0] + 32 && y < F[i][1] + 32) return i + 1; return 0; };
+// which part of the world a tile is in: s = surface, g = a guild room, d = a Deep Halls floor, r = the Rune Realm
+const zoneOf = (x, y) => { const g = guildAtC(x, y); if (g) return { k: 'g', bi: g.bi, fl: g.fl }; if (y >= 256) { const f = floorOfC(x, y); return f ? { k: 'd', f } : { k: 'r' }; } return { k: 's' }; };
+const sameZone = (a, b) => a.k === b.k && (a.k === 'g' ? a.bi === b.bi && a.fl === b.fl : a.k === 'd' ? a.f === b.f : true);
+// t = { x, y, label } -> the thing to head for NOW: t itself when you are in its part of the world, else the door / stairs / rope / portal that leads there
+function routeTo(t, px, pz) {
+  const here = zoneOf(px, pz), there = zoneOf(t.x, t.y), props = S.info.props || [], L = t.label;
+  const P = (id, label) => { const o = props.find((q) => q.id === id); return o ? { x: o.x, y: o.y, label } : null; };
+  if (sameZone(here, there)) return t;
+  if (here.k === 's') {
+    if (there.k === 'g') { const d = S.info.guilds[there.bi].door; return { x: d.x + (d.face === 'e' ? 1 : -1), y: d.y, label: L + ' (door)' }; }
+    if (there.k === 'd') return P('down0', L + ' (stairs down)');
+    return there.k === 'r' ? P('town_portal', L + ' (portal)') : t;
+  }
+  if (here.k === 'g') return there.k === 'g' && there.bi === here.bi || here.fl !== 'ground' ? P(`g${here.bi}_${here.fl}_st`, L + ' (stairs)') : P(`g${here.bi}_out`, 'Way out');
+  if (here.k === 'd') { if (there.k === 'd') return P(there.f > here.f ? `down${here.f}` : `up${here.f}`, L + (there.f > here.f ? ' (stairs down)' : ' (stairs up)')); return here.f > 1 ? P(`rope${here.f}`, 'Rope out') : P('up1', 'Stairs out'); }
+  let best = null, bd = 40; for (const q of props) if (String(q.id || '').startsWith('from_')) { const d = Math.hypot(q.x - px, q.y - pz); if (d < bd) { bd = d; best = q; } }
+  return best ? { x: best.x, y: best.y, label: 'Portal to the hub' } : P('hub_out', 'Portal to town');
+}
+// of the places a monster lives, the nearest one in this part of the world, else the fewest floors away
+function pickHunt(spots, px, pz) {
+  const here = zoneOf(px, pz), fh = here.k === 'd' ? here.f : 0; let best = null, bc = 1e9;
+  for (const s of spots) { const cost = Math.abs(s.f - fh) * 1000 + Math.hypot(s.x - px, s.y - pz); if (cost < bc) { bc = cost; best = s; } }
+  return best;
+}
+// one marker per running story line, in that NPC's own colour and letters
+const questSpots = () => {
+  const out = [], me = S.myId && S.players.get(S.myId); if (!me) return out; const px = me.mesh.position.x, pz = me.mesh.position.z;
+  for (const q of S.me.quests || []) {
+    if (q.state !== 1 || !q.stage) continue; const cf = questCfgs().find((x) => x.id === q.id); if (!cf) continue; const st = q.stage; let base = null, shape = 'dia';
+    if (st.spot) base = { x: st.spot.x, y: st.spot.y, label: 'Camp stone' };
+    else if (st.npc) { const n = (S.info.npcs || []).find((x) => x.id === st.npc); if (n) { base = { x: n.x, y: n.y, label: n.name.split(' ')[0] }; shape = 'dot'; } }
+    else if (st.hunt && st.hunt.length) { const h = pickHunt(st.hunt, px, pz); if (h) { base = { x: h.x, y: h.y, label: st.huntName || 'Monsters' }; shape = 'sq'; } }
+    const t = base && routeTo(base, px, pz); if (!t) continue;
+    out.push({ x: t.x, y: t.y, label: t.label, id: q.id, col: cf.color || '#ffd24a', tag: cf.tag || cf.giver[0], who: cf.giver.split(' ')[0], round: shape === 'dot', sq: shape === 'sq' });
+  }
+  return out;
+};
+S.questSpots = questSpots;
+// a story NPC talks: pages you click through (Next / Close)
+function qsayOpen(m) {
+  S.qsay = { ...m, i: 0 }; let el = $('qsayModal'); if (!el) { el = document.createElement('div'); el.className = 'modal'; el.id = 'qsayModal'; document.getElementById('hud').appendChild(el); } el.style.display = 'block'; qsayRender();
+}
+function qsayRender() {
+  const s = S.qsay, el = $('qsayModal'); if (!s || !el) return; const last = s.i >= s.lines.length - 1;
+  el.innerHTML = `<span class="x">✕</span><h3>${esc(s.name)}</h3><div class="mutep">${esc(s.title)}</div><p id="qsayText" style="min-height:3.6em;margin:10px 0">${esc(s.lines[s.i])}</p><div class="mutep">${s.i + 1} / ${s.lines.length}</div><div style="margin-top:6px"><button class="btn primary" id="qsayNext">${last ? 'Close' : 'Next'}</button></div>`;
+  el.querySelector('.x').onclick = () => { el.style.display = 'none'; };
+  $('qsayNext').onclick = () => { if (last) el.style.display = 'none'; else { s.i++; qsayRender(); } };
+}
+function setQuestMark() { const q = questNow(); if (S.questMark) S.questMark.set(!q || q.locked ? null : q.state === 0 ? 'start' : (q.ready ? 'done' : 'busy')); }
+function openQuest(id) { S.questShow = id || null; let m = $('questModal'); if (!m) { m = document.createElement('div'); m.className = 'modal wide'; m.id = 'questModal'; m.innerHTML = '<span class="x">✕</span><div id="questBody"></div>'; document.getElementById('hud').appendChild(m); m.querySelector('.x').onclick = () => { m.style.display = 'none'; }; } m.style.display = 'block'; renderQuest(); }
+function renderQuest() {
+  const views = S.me.quests; if (!views) return; const cfgs = questCfgs(), q = views.find((v) => v.id === S.questShow) || questNow() || views[views.length - 1], cfg = cfgs.find((c) => c.id === q.id), body = $('questBody'), met = new Set(q.met);
+  const steps = cfg.kind === 'story' ? cfg.stages.map((x) => ({ id: x.id, text: x.text })) : cfg.kind === 'bring' ? cfg.steps.map((x) => ({ id: x.npc, text: x.text })) : cfg.npcs.map((id) => { const n = S.info.npcs.find((x) => x.id === id); return { id, text: 'Meet ' + (n ? n.name : id) }; });
+  const list = steps.map((x) => `<div>${met.has(x.id) ? '☑' : '☐'} ${esc(x.text)}</div>`).join('');
+  const pre = cfg.requires && cfgs.find((c) => c.id === cfg.requires);
+  const story = cfg.kind === 'story', state = q.locked ? 'Locked' : q.state === 0 ? 'Not started' : q.state === 1 ? (q.ready ? 'Ready: tell Marla' : 'In progress') : 'Complete';
+  const say = q.locked ? `Finish the quest ${pre ? pre.name : 'before this one'} first.` : q.state === 0 ? (story ? 'Talk to ' + cfg.giver.split(' ')[0] + ' to begin.' : cfg.intro) : q.state === 1 ? (story ? 'Now: ' + q.step : q.ready ? cfg.ready : cfg.busy) : cfg.done;
+  body.innerHTML = `<h3>${esc(cfg.name)}</h3><div class="mutep">${esc(cfg.giver)} · ${esc(cfg.difficulty)} · ${esc(cfg.length)} · <b>${state}</b></div>
+    <p>${esc(say)}</p>
+    <div class="mutep">Reward: ${esc(cfg.reward.replace('{gold}', cfg.gold).replace('{points}', cfg.points))}</div>
+    <div style="margin:6px 0"><b>${esc(cfg.listTitle)}</b> (${q.met.length}/${q.total})${list}</div>
+    <div>${q.locked || story ? '' : q.state === 0 ? '<button class="btn primary" id="qGo">Start quest</button>' : q.ready ? '<button class="btn primary" id="qGo">Finish quest</button>' : ''}${views[0].state === 2 ? '<button class="btn" id="qShop">Open shop</button>' : ''}</div>`;
+  if ($('qGo')) $('qGo').onclick = () => send({ type: q.state === 0 ? 'questStart' : 'questFinish', id: q.id });
+  if ($('qShop')) $('qShop').onclick = () => { $('questModal').style.display = 'none'; send({ type: 'shopNow' }); };
+}
 function openShop() { S.shopOpen = true; $('shopModal').style.display = 'block'; renderShop(); }
 // ---- shop tiles + item detail panel ----
 // A shop shows only icon + name tiles. Click a tile to see stats, level, description and price.
@@ -779,7 +888,7 @@ function renderItemPanel() {
 $('itemModal').querySelector('.x').addEventListener('click', () => { S.itemPanel = null; $('itemModal').style.display = 'none'; });
 function renderShop() {
   if (!S.shopOpen) return;
-  $('shopBody').innerHTML = `<h3>${esc(S.info.shop.name)}'s Goods</h3><div class="mutep">You have <b style="color:var(--gold)">${invCount('gold')}</b> Gold. I pay 60% of an item's value. Pick an amount and press Sell.</div>` +
+  $('shopBody').innerHTML = `<h3>${esc(S.info.shop.name)}'s Goods <button class="btn" id="shopQuests" style="float:right;margin-right:26px">Quests${questNow() && !questNow().locked && questNow().state === 0 ? ' !' : ''}</button></h3><div class="mutep">You have <b style="color:var(--gold)">${invCount('gold')}</b> Gold. I pay 60% of an item's value. Pick an amount and press Sell.</div>` +
     (S.info.shop.stock.length ? '' : '<div class="mutep" style="margin-top:8px">I have nothing for sale right now. The helpers around town sell tools, staffs and runes. I still buy things from you!</div>') +
     shopTiles(S.info.shop.stock, 'shop');
   // what Marla will buy from your pack: one row per kind of item, with an amount control
@@ -838,17 +947,34 @@ function renderChest() {
     setTimeout(() => $('pinA') && $('pinA').focus(), 0); return;
   }
   const items = ch.items, used = items.filter(Boolean).length; const comm = ch.kind === 'community';
+  const BS = ch.bagSlots || 0, nb = BS ? Math.ceil(ch.slots / BS) : 1; if (!(S.chestBag >= 0 && S.chestBag < nb)) S.chestBag = 0; if (ch.kind !== 'personal') S.chestBag = 0;
+  const bagLo = BS && ch.kind === 'personal' ? S.chestBag * BS : 0, bagHi = BS && ch.kind === 'personal' ? Math.min(ch.slots, bagLo + BS) : ch.slots;
+  const bagTabs = BS && ch.kind === 'personal' && nb > 1 ? `<div class="cbags">${Array.from({ length: nb }, (_, k) => { const lo = k * BS, hi = Math.min(ch.slots, lo + BS), u = items.slice(lo, hi).filter(Boolean).length; return `<button class="btn ${k === S.chestBag ? 'primary' : ''}" data-bag="${k}" title="${u} / ${hi - lo} used">${lo >= 300 ? 'Extra ' + (k - 4) : 'Bag ' + (k + 1)}<small>${u}/${hi - lo}</small></button>`; }).join('')}</div>` : '';
   const cell = (s, i, dir) => `<div class="slot${dir === 'in' && isLocked(i) ? ' locked' : ''}" data-dir="${dir}" data-i="${i}">${s ? slotHtml(s.id, s.qty) : ''}</div>`;
   body.innerHTML = `<h3>${title} <small style="color:var(--mute)">${used} / ${ch.slots} slots</small></h3>
-    <div class="cqty">Click amount: ${[[1, '1'], [10, '10'], [100, '100'], [0, 'All']].map(([q, n]) => `<button class="btn ${S.chestQty === q ? 'primary' : ''}" data-q="${q}">${n}</button>`).join('')}
+    <div class="cqty">Click amount: ${[[1, '1'], [10, '10'], ['x', 'X'], [100, '100'], [0, 'All']].map(([q, n]) => `<button class="btn ${(q === 'x' ? S.chestMode === 'x' : S.chestMode !== 'x' && S.chestQty === q) ? 'primary' : ''}" data-q="${q}">${n}</button>`).join('')}${S.chestMode === 'x' ? `<input id="chX" class="chx" type="number" min="1" max="99999999" value="${S.chestX || 1}" title="How many to move per click">` : ''}
     ${!comm ? (ch.upCost == null ? '<span class="mutep">Maximum size reached</span>' : `<button class="btn" id="chestBuy" ${invCount('gold') >= ch.upCost ? '' : 'disabled'}>+${ch.upAdd} slots · ${ch.upCost} Gold</button>`) : '<span class="mutep">Shared by everyone. No upgrades.</span>'}</div>
     <div class="mutep">Click or drag items between the chest and your pack. Drop on a slot to place it there.</div>
-    <div class="cgrid" id="cgrid">${items.map((s, i) => cell(s, i, 'out')).join('')}</div>
-    <div class="mutep">Your pack</div><div class="cgrid pack">${S.me.inv.map((s, i) => cell(s, i, 'in')).join('')}</div>
+    ${bagTabs}<div class="cgrid" id="cgrid">${items.slice(bagLo, bagHi).map((s, k) => cell(s, bagLo + k, 'out')).join('')}</div>
+    <div class="mutep" id="packLbl">Your pack <small>(drop chest items here)</small></div><div class="cgrid pack">${S.me.inv.map((s, i) => cell(s, i, 'in')).join('')}</div>
     <div class="cdep"><button class="cic${S.chestNoted ? ' on' : ''}" id="chNoted" title="Noted: take items out as notes (one slot, any amount)" style="background-image:url(${iconUrl('ui_noted')})"></button><button class="cic" id="depEq" title="Deposit all equipped items" style="background-image:url(${iconUrl('ui_deposit_equipped')})"></button><button class="cic" id="depInv" title="Deposit all inventory" style="background-image:url(${iconUrl('ui_backpack')})"></button></div>`;
   $('chNoted').onclick = () => { S.chestNoted = !S.chestNoted; renderChest(); };
   $('depInv').onclick = () => send({ type: 'chestDepositAll', what: 'inventory' }); $('depEq').onclick = () => send({ type: 'chestDepositAll', what: 'equipped' });
-  body.querySelectorAll('.cqty [data-q]').forEach((b) => (b.onclick = () => { S.chestQty = +b.dataset.q; renderChest(); }));
+  body.querySelectorAll('.cqty [data-q]').forEach((b) => (b.onclick = () => { if (b.dataset.q === 'x') { S.chestMode = 'x'; S.chestQty = S.chestX || 1; } else { S.chestMode = null; S.chestQty = +b.dataset.q; } renderChest(); if (b.dataset.q === 'x' && $('chX')) { $('chX').focus(); $('chX').select(); } }));
+  if ($('chX')) { const cx = $('chX'); cx.addEventListener('keydown', (e) => e.stopPropagation()); cx.oninput = () => { const v = Math.max(1, Math.min(99999999, Math.floor(+cx.value) || 1)); S.chestX = v; S.chestQty = v; }; cx.onblur = () => { cx.value = S.chestX || 1; }; }
+  body.querySelectorAll('.cbags [data-bag]').forEach((b) => (b.onclick = () => { S.chestBag = +b.dataset.bag; renderChest(); }));
+  // drop an item on a Bag tab: it goes to the first free slot of THAT bag (from the pack or from another bag)
+  body.querySelectorAll('.cbags [data-bag]').forEach((b) => {
+    const k = +b.dataset.bag; b.ondragover = (e) => { e.preventDefault(); b.classList.add('over'); }; b.ondragleave = () => b.classList.remove('over');
+    b.ondrop = (e) => { e.preventDefault(); b.classList.remove('over'); let f; try { f = JSON.parse(e.dataTransfer.getData('text/plain')); } catch { return; } if (!f || !f.d) return;
+      const lo = k * BS, hi = Math.min(ch.slots, lo + BS); if (f.d === 'out' && f.i >= lo && f.i < hi) return;
+      let to = -1; for (let i = lo; i < hi; i++) if (!items[i]) { to = i; break; }
+      if (to < 0) { chatLine(`<span class="sys">${esc(b.textContent.replace(/\d+\/\d+$/, ''))} is full.</span>`); return; }
+      if (f.d === 'in') send({ type: 'chestMove', dir: 'in', slot: f.i, to }); else send({ type: 'chestSwap', from: f.i, to }); };
+  });
+  // drop a chest item on "Your pack": it goes to the first free pack slot
+  { const pl = $('packLbl'); if (pl) { pl.ondragover = (e) => { e.preventDefault(); pl.classList.add('over'); }; pl.ondragleave = () => pl.classList.remove('over');
+    pl.ondrop = (e) => { e.preventDefault(); pl.classList.remove('over'); let f; try { f = JSON.parse(e.dataTransfer.getData('text/plain')); } catch { return; } if (f && f.d === 'out') send({ type: 'chestMove', dir: 'out', slot: f.i, noted: S.chestNoted ? true : undefined }); }; } }
   if ($('chestBuy')) $('chestBuy').onclick = () => send({ type: 'chestBuy' });
   body.querySelectorAll('.slot').forEach((el) => { // drag & drop: any slot to any slot; items stay where dropped
     const i0 = +el.dataset.i, d0 = el.dataset.dir;
@@ -887,7 +1013,7 @@ function groupStore(ids) {
 }
 const toolHave = (t) => { const d = S.me.equip.mainhand && S.info.defs.items[S.me.equip.mainhand]; return !!(d && d.tool === t); }; // a tool counts only while it is equipped
 const buyCost = (d) => Math.max(1, Math.round(d.value * ((S.me.cha || {}).b || 1)));
-const sellPrice = (d) => Math.max(1, Math.floor(d.value * 0.6 * ((S.me.cha || {}).s || 1)));
+const sellPrice = (d, rate = 0.6) => Math.max(1, Math.floor(d.value * rate * ((S.me.cha || {}).s || 1))); // Marla 60%, the guild helpers pay more (guildRate)
 function renderNpc() {
   const id = S.npcOpen; if (!id) return; const npc = S.info.npcs.find((n) => n.id === id); const m = $('npcModal'); m.style.display = 'block'; const tab = S.npcTab || 'shop';
   const marks = invCount('gold'); const row = (d, right) => `<div class="recipe"><div style="display:flex;gap:8px;align-items:center"><span class="ico" style="width:28px;height:28px;background-image:url(${iconUrl(d.id)})"></span><div><b>${esc(d.name)}</b><small>${esc(d.examine)}</small></div></div><div style="white-space:nowrap">${right}</div></div>`;
@@ -895,7 +1021,7 @@ function renderNpc() {
   if (tab === 'shop') {
     h += '<div class="mutep">For sale · click an item to see it</div>' + shopTiles(npc.sells, 'npc');
     const mine = S.me.inv.map((s, i) => (s && npc.buys.includes(s.id) ? { s, i } : null)).filter(Boolean);
-    h += '<div class="mutep">I will buy (from your pack)</div>' + (mine.length ? mine.map(({ s, i }) => { const d = S.info.defs.items[s.id]; return row(d, `<button class="btn" data-sell="${i}">Sell${s.qty > 1 ? ' ' + s.qty : ''} · ${sellPrice(d) * s.qty}</button>`); }).join('') : '<div class="mutep">Nothing in your pack that I buy.</div>');
+    h += '<div class="mutep">I will buy (from your pack)</div>' + (mine.length ? mine.map(({ s, i }) => { const d = S.info.defs.items[s.id]; return row(d, `<button class="btn" data-sell="${i}">Sell${s.qty > 1 ? ' ' + s.qty : ''} · ${sellPrice(d, S.info.shop.guildRate || 0.9) * s.qty}</button>`); }).join('') : '<div class="mutep">Nothing in your pack that I buy.</div>');
   } else {
     const bank = (S.me.npcStore || {})[id] || {}, kept = (i) => bank[i] || 0;
     const groups = groupStore(npc.stores);
@@ -1121,6 +1247,7 @@ $('plotModal').querySelector('.x').addEventListener('click', () => closePlot());
 function closePlot() { S.plotOpen = null; $('plotModal').style.display = 'none'; }
 function refreshModals() { if (S.itemPanel) renderItemPanel(); if (S.bag) renderBag(); if (S.ebag) renderEBag(); if (S.guild) renderGuild(); renderCraft(); renderShop(); if (S.npcOpen) renderNpc(); if (S.chest && S.chest.mode === 'open') renderChest(); if (S.plotOpen !== null) renderPlot(); }
 $('shopModal').querySelector('.x').addEventListener('click', () => (S.shopOpen = false));
+$('shopBody').addEventListener('click', (e) => { if (e.target.closest('#shopQuests')) { $('shopModal').style.display = 'none'; S.shopOpen = false; send({ type: 'questOpen' }); } }); // the shop's Quests button
 $('craftModal').querySelector('.x').addEventListener('click', () => (craftStation = null));
 
 // ================= login / network =================
@@ -1146,6 +1273,8 @@ function connect(create) {
     } else if (m.type === 'adminResult') { S.adminLog.push(...m.lines); for (const l of m.lines) chatLine(`<span class="adm">${esc(l)}</span>`); if ((S.tab === 'admin' || S.tab === 'mod') && !S.collapsed) renderAdmin(); }
     else if (m.type === 'chest') { if (m.mode === 'closed') closeChestUi(false); else { S.chest = m; renderChest(); } }
     else if (m.type === 'stylistOpen') { if (m.first && !noGuide(m.id)) openGuide(m.id, true); else openCreator(false); }
+    else if (m.type === 'qsay') qsayOpen(m);
+    else if (m.type === 'quest') { const { type, ...v } = m; S.me.quests = (S.me.quests || []).map((x) => (x.id === v.id ? v : x)); setQuestMark(); openQuest(v.id); }
     else if (m.type === 'npcOpen') { S.npcOpen = m.id; S.npcTab = 'shop'; renderNpc(); if (m.first && !noGuide(m.id)) openGuide(m.id, true); }
     else if (m.type === 'stairsMenu') { S.stairs = m; renderStairs(); }
     else if (m.type === 'skillBag') { S.ebag = null; S.bag = { id: m.id, slots: m.slots }; renderBag(); }
@@ -1210,7 +1339,7 @@ function frame() {
     if (W) { W.wtex.offset.set(animT * 0.02, animT * 0.012); for (const f of W.anim || []) f(animT); }
     for (let i = markers.length - 1; i >= 0; i--) { const mk = markers[i], a = (t - mk.t) / 650; if (a >= 1) { scene.remove(mk.sp); markers.splice(i, 1); } else { mk.sp.material.opacity = 1 - a; mk.sp.scale.setScalar(0.6 + a * 0.25); } }
     updateCamera(dt, focus);
-    const myFl = (S.myId && S.players.get(S.myId)) ? floorOf(S.players.get(S.myId).mesh.position.x, S.players.get(S.myId).mesh.position.z) : 0;
+    const myFl = (S.myId && S.players.get(S.myId)) ? floorOf(S.players.get(S.myId).mesh.position.x, S.players.get(S.myId).mesh.position.z) : 0; S.myFloor = typeof myFl === 'number' ? myFl : 0;
     { const me2 = S.myId && S.players.get(S.myId); clipToFloor(me2 ? guildRoomAt(me2.mesh.position.x, me2.mesh.position.z) : null); }
     for (const m of S.monsters.values()) m.mesh.visible = floorOf(m.mesh.position.x, m.mesh.position.z) === myFl;
     for (const [k, l] of labels) { const p = (l.obj.visible === false || floorOf(l.obj.position.x, l.obj.position.z) !== myFl) ? null : screenOf(l.obj, l.height); if (!p) l.el.style.display = 'none'; else { l.el.style.display = 'block'; l.el.style.left = p.x + 'px'; l.el.style.top = p.y + 'px'; } }
@@ -1300,6 +1429,7 @@ function drawWorldMap() {
   S.mapDots = [];
   for (const p of S.players.values()) { if (p.id === S.myId) continue; const x = p.mesh.position.x, z = p.mesh.position.z; if ((z >= U ? 2 : 1) !== layer) continue;
     const dx = x * k, dy = (z - y0) * k; c.fillStyle = '#5cf'; c.strokeStyle = '#06203a'; c.lineWidth = 1.5; c.beginPath(); c.arc(dx, dy, 4, 0, 7); c.fill(); c.stroke(); S.mapDots.push({ x: dx, y: dy, name: (p.view && p.view.name) || 'Adventurer' }); }
+  questSpots().forEach((sp, i) => { if ((sp.y >= U ? 2 : 1) !== layer) return; const X = (sp.x + 0.5) * k + (i % 3) * 7 - 7, Y = (sp.y - y0 + 0.5) * k - Math.floor(i / 3) * 4; c.fillStyle = sp.col; c.strokeStyle = '#000'; c.lineWidth = 2; c.beginPath(); if (sp.round) c.arc(X, Y, 7, 0, 6.3); else if (sp.sq) c.rect(X - 6, Y - 6, 12, 12); else { c.moveTo(X, Y - 8); c.lineTo(X + 6, Y); c.lineTo(X, Y + 8); c.lineTo(X - 6, Y); c.closePath(); } c.fill(); c.stroke(); c.fillStyle = inkFor(sp.col); c.font = 'bold 8px sans-serif'; c.textAlign = 'center'; c.fillText(sp.tag, X, Y + 3); });
   const me = S.myId && S.players.get(S.myId); const px = me ? me.mesh.position.x : undefined, pz = me ? me.mesh.position.z : undefined;
   if (px !== undefined && (pz >= U ? 2 : 1) === layer) { c.fillStyle = '#fff'; c.strokeStyle = '#f00'; c.lineWidth = 2; c.beginPath(); c.arc(px * k, (pz - y0) * k, 5, 0, 7); c.fill(); c.stroke(); }
   for (const b of document.querySelectorAll('#mapLayers button')) b.classList.toggle('on', +b.dataset.l === layer);
@@ -1313,6 +1443,7 @@ function drawMinimap(focus) {
   for (const g of S.ground.values()) dot(g.position.x, g.position.z, '#ff0', 1.5);
   const fl0 = floorOf(px, pz); for (const m of S.monsters.values()) if (floorOf(m.mesh.position.x, m.mesh.position.z) === fl0) dot(m.mesh.position.x, m.mesh.position.z, '#f33', 2.5);
   for (const p of S.players.values()) { if (p.id === S.myId) continue; if (floorOf(p.mesh.position.x, p.mesh.position.z) !== fl0) continue; dot(p.mesh.position.x, p.mesh.position.z, '#06203a', 4.2); dot(p.mesh.position.x, p.mesh.position.z, '#5cf', 3); }
+  if (focus) for (const sp of questSpots()) { let dx = (sp.x - px) * s, dz = (sp.y - pz) * s; const d = Math.hypot(dx, dz), lim = R - 7; if (d > lim) { dx = dx / d * lim; dz = dz / d * lim; } const X = R + dx, Y = R + dz; c.fillStyle = sp.col; c.strokeStyle = '#000'; c.lineWidth = 1.5; c.beginPath(); if (sp.round) c.arc(X, Y, 5, 0, 6.3); else if (sp.sq) c.rect(X - 5, Y - 5, 10, 10); else { c.moveTo(X, Y - 6); c.lineTo(X + 5, Y); c.lineTo(X, Y + 6); c.lineTo(X - 5, Y); c.closePath(); } c.fill(); c.stroke(); c.fillStyle = inkFor(sp.col); c.font = 'bold 7px sans-serif'; c.textAlign = 'center'; c.fillText(sp.tag, X, Y + 2.5); }
   if (focus) { dot(px, pz, '#000', 4.2); dot(px, pz, '#fff', 3); }
   c.restore();
 }

@@ -15,6 +15,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { const c = document.getElementById('creator'); if (c && getComputedStyle(c).display !== 'none') document.getElementById('cOk').click(); }")
     send = lambda o: pg.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
     cmd = lambda l: (send({'type': 'admin', 'line': l}), pg.wait_for_timeout(400))
+    cmd('quest Bender done')  # shops stay shut until Friendly Faces is finished
     inv = lambda: pg.evaluate('window.__osd.me.inv.map(s => s && s.id)')
     # a pickaxe in the pack does nothing until it is equipped
     rock = pg.evaluate('(() => { const n = window.__osd.info.nodes.filter(n => n.def === "copper_rock"); return n.sort((a, b) => Math.hypot(a.x-128, a.y-128) - Math.hypot(b.x-128, b.y-128))[0]; })()')
@@ -32,7 +33,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     if pg.is_visible('#guideModal'): pg.click('#guideBody #gClose')
     pg.click('#npcModal [data-tab="store"]'); pg.wait_for_selector('.stgrp'); groups = pg.evaluate("[...document.querySelectorAll('#npcBody .stgrp')].map(e => e.textContent)"); print(groups)
-    assert 'Runes' in groups and 'Linen robes' in groups, groups
+    assert 'Runes' in groups and 'Staves' in groups, groups
     pg.screenshot(path=f'{out}/t2_npc_store.png')
     print('page errors:', errs); assert not errs; b.close()
 print('TOOLS + NPC STORAGE OK')

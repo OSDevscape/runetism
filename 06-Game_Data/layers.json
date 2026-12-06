@@ -13,6 +13,10 @@
     [
      "reed_hopper",
      4
+    ],
+    [
+     "pond_strider",
+     4
     ]
    ]
   },
@@ -465,6 +469,10 @@
     [
      "rime_crawler",
      4
+    ],
+    [
+     "burrow_hare",
+     4
     ]
    ]
   },
@@ -481,6 +489,10 @@
     [
      "smoke_wisp",
      4
+    ],
+    [
+     "grub_swarm",
+     4
     ]
    ]
   },
@@ -497,6 +509,10 @@
     [
      "cinder_drake",
      4
+    ],
+    [
+     "fern_imp",
+     4
     ]
    ]
   },
@@ -529,6 +545,10 @@
     [
      "void_stalker",
      4
+    ],
+    [
+     "sand_creeper",
+     4
     ]
    ]
   },
@@ -545,6 +565,10 @@
     [
      "frost_banshee",
      4
+    ],
+    [
+     "chalk_brute",
+     4
     ]
    ]
   },
@@ -577,6 +601,10 @@
     [
      "blight_hound",
      4
+    ],
+    [
+     "hedge_wraith",
+     4
     ]
    ]
   },
@@ -593,6 +621,10 @@
     [
      "obsidian_guard",
      4
+    ],
+    [
+     "mire_moth",
+     4
     ]
    ]
   },
@@ -609,6 +641,10 @@
     [
      "thunder_hound",
      4
+    ],
+    [
+     "ridge_hunter",
+     4
     ]
    ]
   },
@@ -625,6 +661,10 @@
     [
      "crypt_lord",
      4
+    ],
+    [
+     "fog_specter",
+     4
     ]
    ]
   },
@@ -641,6 +681,14 @@
     [
      "obsidian_wyrm",
      4
+    ],
+    [
+     "cave_howler",
+     4
+    ],
+    [
+     "tin_golem",
+     4
     ]
    ]
   },
@@ -657,6 +705,10 @@
     [
      "night_gaunt",
      4
+    ],
+    [
+     "briar_ghoul",
+     4
     ]
    ]
   },
@@ -673,6 +725,10 @@
     [
      "magma_beast",
      4
+    ],
+    [
+     "swamp_wyrm",
+     4
     ]
    ]
   },
@@ -689,6 +745,18 @@
     [
      "plague_bearer",
      4
+    ],
+    [
+     "bog_stalker",
+     4
+    ],
+    [
+     "lava_mimic",
+     4
+    ],
+    [
+     "frost_troll",
+     4
     ]
    ]
   },
@@ -705,6 +773,10 @@
     [
      "soul_reaver",
      4
+    ],
+    [
+     "gloom_phantom",
+     4
     ]
    ]
   },
@@ -721,6 +793,10 @@
     [
      "bone_colossus",
      4
+    ],
+    [
+     "dune_wyrm",
+     4
     ]
    ]
   },
@@ -737,6 +813,14 @@
     [
      "ember_tyrant",
      4
+    ],
+    [
+     "storm_moth",
+     4
+    ],
+    [
+     "grave_revenant",
+     4
     ]
    ]
   },
@@ -753,6 +837,10 @@
     [
      "void_weaver",
      4
+    ],
+    [
+     "tide_reaver",
+     4
     ]
    ]
   },
@@ -769,6 +857,10 @@
     [
      "dread_knight",
      4
+    ],
+    [
+     "cinder_brute",
+     4
     ]
    ]
   },
@@ -785,6 +877,10 @@
     [
      "abyss_hunter",
      4
+    ],
+    [
+     "bone_howler",
+     4
     ]
    ]
   },
@@ -801,6 +897,14 @@
     [
      "abyss_serpent",
      4
+    ],
+    [
+     "void_wisp",
+     4
+    ],
+    [
+     "crystal_wyrm",
+     4
     ]
    ]
   },
@@ -816,6 +920,14 @@
     ],
     [
      "elder_wraith",
+     4
+    ],
+    [
+     "night_hunter",
+     4
+    ],
+    [
+     "doom_gaunt",
      4
     ]
    ]
@@ -837,6 +949,10 @@
     [
      "hollow_king",
      1
+    ],
+    [
+     "eclipse_seraph",
+     4
     ]
    ]
   }

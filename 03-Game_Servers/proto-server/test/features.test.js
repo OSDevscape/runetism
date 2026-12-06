@@ -71,13 +71,13 @@ test('personal chest: deposit/withdraw, stacking, partial qty, per-player instan
 
 test('personal chest: capacity, full inventory on withdraw, closes when you walk away', () => {
   const { game, add, run } = setup(); const p = add(); openPersonal(game, p);
-  p.storage.items.fill({ id: 'bone', qty: 1 }); // 40 full non-stack slots
+  p.storage.items.fill({ id: 'bone', qty: 1 }); // every chest slot full of non-stackables
   give(game, p, 'copper_ore'); game.handle(p, { type: 'chestMove', dir: 'in', slot: p.inv.findIndex((s) => s && s.id === 'copper_ore') });
   assert.equal(count(p.inv, 'copper_ore'), 1, 'storage full: item stays in inventory');
   p.inv = p.inv.map((s, i) => s || { id: 'bone', qty: 1 }); // fill inventory
-  game.handle(p, { type: 'chestMove', dir: 'out', slot: 0 }); assert.equal(count(p.storage.items, 'bone'), 40, 'inventory full: nothing withdrawn');
+  game.handle(p, { type: 'chestMove', dir: 'out', slot: 0 }); assert.equal(count(p.storage.items, 'bone'), sc.baseSlots, 'inventory full: nothing withdrawn');
   place(p, 30, 30); run(2); assert.equal(p.chest, null); assert.equal(last(p, 'chest').mode, 'closed');
-  game.handle(p, { type: 'chestMove', dir: 'out', slot: 0 }); assert.equal(count(p.storage.items, 'bone'), 40);
+  game.handle(p, { type: 'chestMove', dir: 'out', slot: 0 }); assert.equal(count(p.storage.items, 'bone'), sc.baseSlots);
 });
 
 test('personal chest: slot upgrades are incremental in size and cost, paid in Gold, capped', () => {

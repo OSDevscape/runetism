@@ -50,11 +50,13 @@ export function loadData(dir = DEFAULT_DATA_DIR) {
   for (const it of Object.values(items)) if (it.reqSkill) needSkill(it.reqSkill, `item ${it.id}`);
   for (const it of Object.values(items)) if (it.bury !== undefined && !(it.bury > 0)) errors.push(`item ${it.id}: bury must be a positive XP amount`);
   for (const m of Object.values(monsters)) for (const l of m.loot) needItem(l.item, `monster ${m.id}`);
+  for (const m of Object.values(monsters)) if (m.table) { if (!(m.table.chance > 0 && m.table.chance <= 1)) errors.push(`monster ${m.id}: table chance`); for (const c of m.table.cats) { if (!(c.weight > 0) || !c.items.length) errors.push(`monster ${m.id}: table category ${c.cat}`); for (const e of c.items) { needItem(e.item, `monster ${m.id} table`); if (!(e.weight > 0) || e.min < 1 || e.max < e.min) errors.push(`monster ${m.id}: table item ${e.item}`); } } }
   for (const n of Object.values(nodes)) { needItem(n.yield, `node ${n.id}`); needSkill(n.skill, `node ${n.id}`); }
   for (const r of Object.values(recipes)) {
     needSkill(r.skill, `recipe ${r.id}`); needItem(r.output, `recipe ${r.id}`);
     Object.keys(r.inputs).forEach((i) => needItem(i, `recipe ${r.id}`));
     if (!stations[r.station]) errors.push(`recipe ${r.id}: unknown station '${r.station}'`);
+    if (r.req2) needSkill(r.req2.skill, `recipe ${r.id}`); if (r.xp2) Object.keys(r.xp2).forEach((k) => needSkill(k, `recipe ${r.id}`));
     if (r.tool && !Object.values(items).some((i) => i.tool === r.tool)) errors.push(`recipe ${r.id}: no item provides tool '${r.tool}'`);
   }
   for (const cr of Object.values(crops)) { needItem(cr.seed, `crop ${cr.id}`); needItem(cr.produce, `crop ${cr.id}`); }
@@ -67,7 +69,7 @@ export function loadData(dir = DEFAULT_DATA_DIR) {
   for (const r of guildShop.rewards) needItem(r.id, 'guild shop reward');
   for (const sp of Object.values(spells)) {
     needSkill('magic', `spell ${sp.id}`); Object.keys(sp.runes).forEach((r) => { needItem(r + '_rune', `spell ${sp.id}`); });
-    if (sp.type === 'enchant') { needItem(sp.gem, `spell ${sp.id}`); } else if (sp.type === 'alch') { if (!(config.alchemy && config.alchemy.payRate > 0)) errors.push('config.alchemy.payRate is missing'); } else if (!(sp.max > 0)) errors.push(`spell ${sp.id}: needs max hit`);
+    if (sp.type === 'enchant') { needItem(sp.gem, `spell ${sp.id}`); } else if (sp.type === 'charge') { if (!sp.element) errors.push(`spell ${sp.id}: charge needs an element`); } else if (sp.type === 'alch') { if (!(config.alchemy && config.alchemy.payRate > 0)) errors.push('config.alchemy.payRate is missing'); } else if (!(sp.max > 0)) errors.push(`spell ${sp.id}: needs max hit`);
   }
   for (const it of Object.values(items)) {
     if (it.enchantsTo) needItem(it.enchantsTo, `item ${it.id}.enchantsTo`);
@@ -82,6 +84,25 @@ export function loadData(dir = DEFAULT_DATA_DIR) {
     for (const ch of gd.chapters) { needItem(ch.icon, `guide ${nid}.${ch.id}.icon`); for (const pg of ch.pages) for (const m of pg.matchAll(/\[(\w+)\]/g)) needItem(m[1], `guide ${nid}.${ch.id} icon`); }
   }
   if (config.farming.startPlots > config.farming.maxPlots) errors.push('farming: startPlots > maxPlots');
+  { const qs = Object.values(config.quests), seen = new Set();
+    for (const q of qs) {
+      if (q.kind === 'story') {
+        if (!config.npcs.some((n) => n.id === q.giverNpc)) errors.push(`quests: ${q.id} unknown giver ${q.giverNpc}`);
+        for (const st of q.stages) {
+          if (st.npc && !config.npcs.some((n) => n.id === st.npc)) errors.push(`quests: ${q.id}/${st.id} unknown npc ${st.npc}`);
+          for (const it of [st.item, st.grant]) if (it && !items[it]) errors.push(`quests: ${q.id}/${st.id} unknown item ${it}`);
+          for (const m of st.monsters || []) if (!monsters[m]) errors.push(`quests: ${q.id}/${st.id} unknown monster ${m}`);
+          if (st.type === 'find' && !st.spot) errors.push(`quests: ${q.id}/${st.id} needs a spot`);
+        }
+        for (const [id] of q.items || []) if (!items[id]) errors.push(`quests: ${q.id} unknown reward ${id}`);
+        seen.add(q.id); if (q.requires && !seen.has(q.requires)) errors.push(`quests: ${q.id} needs ${q.requires} first`); continue;
+      }
+      for (const id of q.kind === 'bring' ? q.steps.map((x) => x.npc) : q.npcs) if (!config.npcs.some((n) => n.id === id)) errors.push(`quests: unknown npc ${id}`);
+      if (q.kind === 'bring') for (const st of q.steps) { if (st.item && !items[st.item]) errors.push(`quests: unknown item ${st.item}`); if (st.skill && !skills[st.skill]) errors.push(`quests: unknown skill ${st.skill}`); if (!st.item && !st.skill) errors.push(`quests: step for ${st.npc} needs an item or a skill`); }
+      if (q.requires && !seen.has(q.requires)) errors.push(`quests: ${q.id} needs ${q.requires} first, which must come earlier in the list`);
+      seen.add(q.id);
+    } }
+  if (config.storage.bags * config.storage.bagSlots !== config.storage.baseSlots) errors.push('storage: bags x bagSlots must equal baseSlots');
   if (config.storage.baseSlots > config.storage.maxSlots) errors.push('storage: baseSlots > maxSlots');
   let ranks = null; try { ranks = readJson(dir, 'ranks.json'); } catch { ranks = null; }
   if (ranks) for (const r of ranks.ranks) for (const it of (r.reward.items || [])) if (!items[it.id]) errors.push(`ranks: rank ${r.n} gives unknown item '${it.id}'`);

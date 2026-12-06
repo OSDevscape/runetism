@@ -9,15 +9,20 @@ with sync_playwright() as p:
     pg.wait_for_function('window.__osd.myId && window.__osd.me.inv && window.__osd.me.inv.length', timeout=20000)
     pg.evaluate("() => { const c = document.getElementById('creator'); if (c && getComputedStyle(c).display !== 'none') document.getElementById('cOk').click(); }"); pg.wait_for_timeout(800)
     send = lambda o: pg.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
-    pos = lambda: pg.evaluate("(() => { const S = window.__osd, e = S.players.get(S.myId); return [Math.round(e.mesh.position.x), Math.round(e.mesh.position.z)] })()")
-    assert pg.evaluate('window.__osd.info.N') == 128
-    send({'type': 'admin', 'line': 'god Bender'}); send({'type': 'admin', 'line': 'tele Bender 48 52'}); pg.wait_for_timeout(1500); pg.screenshot(path=f'{out}/d1_gate.png')
-    send({'type': 'stairs', 'id': 'down0'}); pg.wait_for_function("window.__osd.players.get(window.__osd.myId).view.x >= 68", timeout=15000); pg.wait_for_timeout(1500)
-    print('floor1 at', pos(), pg.evaluate("window.__osd.zone")); pg.screenshot(path=f'{out}/d2_floor1.png')
-    send({'type': 'admin', 'line': 'tele Bender 79 18'}); pg.wait_for_timeout(1200); pg.screenshot(path=f'{out}/d3_centre.png')
-    send({'type': 'stairs', 'id': 'down1'}); pg.wait_for_function("window.__osd.players.get(window.__osd.myId).view.x >= 98", timeout=15000); pg.wait_for_timeout(1000); print('floor2 at', pos())
-    mons = pg.evaluate("[...window.__osd.monsters.values()].filter(m => m.view.x >= 98 && m.view.y < 30).map(m => m.def.id)"); print('floor2 monsters', set(mons)); assert len(mons) >= 8
-    pg.screenshot(path=f'{out}/d4_floor2.png')
-    send({'type': 'stairs', 'id': 'rope2'}); pg.wait_for_function("window.__osd.players.get(window.__osd.myId).view.x < 64", timeout=15000); print('after rope', pos()); assert pos() == [48, 52]
+    send = lambda o: pg.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
+    prop = lambda id: pg.evaluate('id => window.__osd.info.props.find(p => p.id === id)', id)
+    me = lambda: pg.evaluate("(() => { const v = window.__osd.players.get(window.__osd.myId).view; return [v.x, v.y] })()")
+    assert pg.evaluate('window.__osd.info.N') == 512
+    send({'type': 'admin', 'line': 'god Bender'})
+    for stair in ['down0', 'down1']:
+        s = prop(stair); assert s, stair
+        send({'type': 'admin', 'line': f"tele Bender {s['x']} {s['y'] - 1}"}); pg.wait_for_timeout(1200)
+        send({'type': 'stairs', 'id': stair}); d = s['dest']
+        pg.wait_for_function('d => { const v = window.__osd.players.get(window.__osd.myId).view; return v.x === d.x && v.y === d.y }', arg=d, timeout=15000)
+        print(stair, '->', me(), pg.evaluate('window.__osd.zone'))
+        pg.screenshot(path=f"{out}/d_{stair}.png")
+    r = prop('rope2'); send({'type': 'admin', 'line': f"tele Bender {r['x']} {r['y'] + 1}"}); pg.wait_for_timeout(1200)
+    send({'type': 'stairs', 'id': 'rope2'}); pg.wait_for_function('d => { const v = window.__osd.players.get(window.__osd.myId).view; return v.x === d.x && v.y === d.y }', arg=r['dest'], timeout=15000)
+    print('after rope', me(), pg.evaluate('window.__osd.zone'))
     print(errs); assert not errs; b.close()
 print('DUNGEON UI OK')

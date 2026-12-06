@@ -63,7 +63,7 @@ test('player lookup: online + offline profiles, privacy, search, abuse-proof', (
   assert.equal(pr.totalLevel, pr.skills.reduce((a, s) => a + s.level, 0)); assert.equal(pr.totalXp, pr.skills.reduce((a, s) => a + s.xp, 0)); assert.equal(pr.combat, game.combatLevel(hero));
   assert.deepEqual(pr.look, hero.look); assert.equal(pr.slayer.done, 3);
   assert.ok(pr.achievements.list.find((a) => a.id === 'tree_hugger').done && !pr.achievements.list.find((a) => a.id === 'master').done); assert.equal(pr.achievements.total, data.achievements.length);
-  assert.deepEqual(pr.quests, { done: 0, total: 0, list: [] }); assert.equal(pr.guild.rank, 1); assert.equal(pr.guild.stats.daily.done, 0); assert.ok(Array.isArray(pr.pets));
+  assert.deepEqual(pr.quests, { done: 0, total: game.questDefs().length, points: 0, list: game.questDefs().map((d) => ({ id: d.id, name: d.name, state: 0 })) }); assert.equal(pr.guild.rank, 1); assert.equal(pr.guild.stats.daily.done, 0); assert.ok(Array.isArray(pr.pets));
   assert.equal(JSON.stringify(pr).includes('lootbag'), false, 'no private data in the profile'); assert.equal(JSON.stringify(pr).includes('"inv"'), false);
   // offline player from the directory
   clk.t += 5000; saved.oldtimer = { ...game.serialize(hero), name: 'OldTimer', lastSeen: 12345 }; saved.oldtimer.skills = { mining: game.xpTable[30] };

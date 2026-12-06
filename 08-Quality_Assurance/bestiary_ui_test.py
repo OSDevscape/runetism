@@ -22,7 +22,7 @@ with sync_playwright() as p:
     m = pg.evaluate("(() => { const mo = [...window.__osd.monsters.entries()].find(([id, e]) => e.view.def === 'marsh_skitter'); return mo ? { id: mo[0] } : null; })()"); print('skitter', m); assert m
     pg.evaluate("o => window.__osd.ws.send(JSON.stringify(o))", {'type': 'attack', 'id': m['id']})
     pg.wait_for_function("Object.values(window.__osd.me.mons || {}).some(x => x.kc > 0)", timeout=40000)
-    pg.click('#tabs button[data-t=bestiary]'); pg.wait_for_timeout(800); t = pg.inner_text('#beastModal'); print(t.replace('\n', ' | ')[:300])
+    pg.click('#tabs button[data-t=bestiary]'); pg.wait_for_timeout(800); pg.click('#beastModal [data-b=marsh_skitter]'); pg.wait_for_timeout(300); t = pg.inner_text('#beastModal'); print(t.replace('\n', ' | ')[:300])
     assert 'Marsh Skitter' in t and 'Strengths' in t and 'Weaknesses' in t and 'Hitpoints' in t and '1 /' in t
     assert pg.is_visible('.bpic img'); pg.screenshot(path=f'{out}/b_known.png')
     assert not errs, errs[:5]; print('bestiary ui ok'); b.close()

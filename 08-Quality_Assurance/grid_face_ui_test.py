@@ -19,6 +19,7 @@ with sync_playwright() as p:
     print('tree', tree)
     nb = pg.evaluate("(t => { const S = window.__osd, N = S.info.N; for (const [dx, dy] of [[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,-1]]) { const x = t.x + dx, y = t.y + dy; if (!S.blocked[y * N + x]) return {x, y}; } })", tree); print('stand', nb)
     send({'type': 'admin', 'line': f"tele Face {nb['x']} {nb['y']}"}); pg.wait_for_timeout(1000)
+    send({'type': 'equip', 'slot': pg.evaluate('window.__osd.me.inv.findIndex(s => s && s.id === "bronze_hatchet")')}); pg.wait_for_timeout(500)  # tools only work while equipped
     nid = pg.evaluate("window.__osd.info.nodes.find(n => window.__osd.info.defs.nodes[n.def].verb === 'chop').id"); send({'type': 'gather', 'id': nid}); pg.wait_for_function("(() => { const S = window.__osd; const e = S.players.get(S.myId), n = S.info.nodes.find(n => S.info.defs.nodes[n.def].verb === 'chop'); return !e.moving && Math.hypot(e.mesh.position.x - n.x, e.mesh.position.z - n.y) < 1.6; })()", timeout=60000); pg.wait_for_timeout(1500)
     r = pg.evaluate("(() => { const S = window.__osd; const e = S.players.get(S.myId); return { rot: e.mesh.rotation.y, x: e.mesh.position.x, z: e.mesh.position.z, face: e.view.face } })()"); print(r); assert math.hypot(r['x'] - tree['x'], r['z'] - tree['y']) < 1.6, 'arrived next to tree'
     want = math.atan2(tree['x'] - r['x'], tree['y'] - r['z']); d = abs((r['rot'] - want + math.pi) % (2 * math.pi) - math.pi); print('angle error', d); assert r['face'] and d < 0.3

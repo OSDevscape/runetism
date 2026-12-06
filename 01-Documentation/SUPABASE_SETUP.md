@@ -60,3 +60,13 @@ Paste `07-Infrastructure/supabase/migrate_v4_to_v5.sql` into Supabase > SQL Edit
 
 ## Updating to schema v6 (0.43: phone push notifications)
 Paste `07-Infrastructure/supabase/migrate_v5_to_v6.sql` into Supabase > SQL Editor > Run (safe to run again). Then follow `01-Documentation/PUSH_SETUP.md`.
+
+## Admin Dashboard (build 0.84.0)
+
+The website and Android app have an **Admin** page (menu, or `#/admin`) for game staff (admins and mods).
+
+1. In the Supabase SQL Editor run `07-Infrastructure/supabase/migrate_v11_to_v12.sql` (new installs: `schema.sql` already has it).
+2. Start the game server with `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` set. The server polls for dashboard requests every 2 seconds and uploads its logs every 3 seconds.
+3. Open the website, go to Admin, and sign in with your in-game staff name and password.
+
+Notes: the dashboard cannot use Go to / Bring / Tele / Spawn (they need a character standing in the world). Sessions last a limited time and expire by themselves. Five wrong passwords lock the name for 10 minutes. Passwords are checked by the game server and wiped from the database as soon as they are read.

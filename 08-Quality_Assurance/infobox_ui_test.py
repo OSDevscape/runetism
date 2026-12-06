@@ -32,9 +32,10 @@ with sync_playwright() as p:
     t = pg.inner_text('.pover[data-plugin="infobox:timer"]'); print(t); assert 'Action timer' in t and 'Next action' in t and '4 ticks' in t, t
     pg.evaluate("clearInterval(window.__tki); window.__osd.me.tk = null"); pg.wait_for_timeout(1300)
     assert pg.evaluate("getComputedStyle(document.querySelector('.pover[data-plugin=\"infobox:timer\"]')).display") == 'none'
-    # slayer box
-    pg.evaluate("window.__sli = setInterval(() => { window.__osd.me.slayer = { ...window.__osd.me.slayer, task: { monster: 'x', name: 'Marsh Skitter', total: 30, left: 12 }, streak: 2, points: 5 }; }, 50)"); pg.wait_for_timeout(1500)
-    t = pg.inner_text('.pover[data-plugin="infobox:slayer"]'); print(t); assert 'Marsh Skitter' in t and '30' in t and '12' in t, t
+    # slayer box: hidden with no job, on by default
+    assert pg.evaluate("getComputedStyle(document.querySelector('.pover[data-plugin=\"infobox:slayer\"]')).display") == 'none'
+    pg.evaluate("window.__sli = setInterval(() => { window.__osd.me.slayer = { ...window.__osd.me.slayer, task: { monster: 'x', name: 'Marsh Skitter', floors: [1, 4], total: 30, left: 12 }, streak: 2, points: 5 }; }, 50)"); pg.wait_for_timeout(1500)
+    t = pg.inner_text('.pover[data-plugin="infobox:slayer"]'); print(t); assert 'Marsh Skitter' in t and '30' in t and '12' in t and 'Dungeon floor' in t and '1, 4' in t and 'You are on' in t and 'Outside' in t, t
     # guild box: real server reply, tabs
     pg.wait_for_function("document.querySelector('.pover[data-plugin=\"infobox:guild\"] [data-tab]')", timeout=15000)
     t = pg.inner_text('.pover[data-plugin="infobox:guild"]'); print(t); assert 'Daily' in t and 'Weekly' in t and 'Monthly' in t and 'Resets in' in t, t

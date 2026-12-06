@@ -16,4 +16,4 @@ with sync_playwright() as p:
     print('unlocked', before, '->', after, 'of', total); assert after > before + 100
     pg.click('#tabs button[data-t=journal]'); pg.wait_for_timeout(400)
     n = pg.evaluate("document.querySelectorAll('#panel .eqrow').length"); print('rows', n); assert n >= total
-    pg.screenshot(path=f'{out}/ach.png'); pg.click('[data-j=acct]'); pg.wait_for_timeout(300); t = pg.inner_text('#panel'); assert 'Time played' in t and 'Sessions' in t and 'Monsters discovered' in t, t; pg.screenshot(path=f'{out}/acct.png'); assert not errs, errs; print('achievements ui ok'); b.close()
+    pg.screenshot(path=f'{out}/ach.png'); pg.click('[data-j=quests]'); pg.wait_for_timeout(300); qt = pg.inner_text('#panel'); assert 'Friendly Faces' in qt and 'Quest point' in qt, qt; pg.click('[data-j=acct]'); pg.wait_for_timeout(300); t = pg.inner_text('#panel'); assert 'Time played' in t and 'Sessions' in t and 'Monsters discovered' in t, t; pg.screenshot(path=f'{out}/acct.png'); assert not errs, errs; print('achievements ui ok'); b.close()

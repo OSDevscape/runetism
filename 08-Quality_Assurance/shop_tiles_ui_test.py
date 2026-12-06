@@ -11,6 +11,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { const c = document.getElementById('creator'); if (c && getComputedStyle(c).display !== 'none') document.getElementById('cOk').click(); }")
     send = lambda o: pg.evaluate('o => window.__osd.ws.send(JSON.stringify(o))', o)
     cmd = lambda l: (send({'type': 'admin', 'line': l}), pg.wait_for_timeout(450))
+    cmd('quest Bender done')  # shops stay shut until Friendly Faces is finished
     n = pg.evaluate('window.__osd.info.npcs.find(x=>x.sells && x.sells.length>5)'); print('npc', n['id'], len(n['sells']))
     cmd(f'tele Bender {n["x"]} {n["y"]+1}'); cmd('give Bender gold 5000')
     send({'type': 'npc', 'id': n['id']}); pg.wait_for_selector('#npcBody .shoptile, #npcModal .shoptile', timeout=8000)
