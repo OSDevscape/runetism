@@ -1,0 +1,252 @@
+{
+ "assets": {
+  "DRAFT_copper_rock": {
+   "file": "../wip/copper_rock.glb",
+   "kind": "rock",
+   "root": "copper_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 372,
+   "nodes": [
+    "copper_rock",
+    "live",
+    "dead",
+    "rock",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#7b6a60",
+    "stone_dark": "#64564e",
+    "gravel": "#534841",
+    "ore": "#e07a3a",
+    "crack": "#1e1a18"
+   },
+   "emissive": {
+    "ore": [
+     "#e07a3a",
+     0.3
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "liveTris": 220,
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "shape": "ore_rock",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   }
+  },
+  "NEW_copper_rock": {
+   "file": "copper_rock.glb",
+   "kind": "rock",
+   "root": "copper_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 492,
+   "nodes": [
+    "copper_rock",
+    "live",
+    "dead",
+    "rock",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#7b6a60",
+    "stone_dark": "#675950",
+    "gravel": "#564a43",
+    "ore": "#e07a3a",
+    "crack": "#2a2420"
+   },
+   "emissive": {
+    "ore": [
+     "#e07a3a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "shape": "ore_rock",
+   "build": "measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   }
+  },
+  "DRAFT_grey_oak": {
+   "file": "../wip/grey_oak.glb",
+   "kind": "tree",
+   "root": "grey_oak",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 424,
+   "nodes": [
+    "grey_oak",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#5e4b38",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#2e1d0f",
+    "leaf": "#4f7d3a",
+    "leaf_2": "#5a8c44",
+    "leaf_3": "#436f33"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "liveTris": 228,
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]"
+  },
+  "NEW_grey_oak": {
+   "file": "grey_oak.glb",
+   "kind": "tree",
+   "root": "grey_oak",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 774,
+   "nodes": [
+    "grey_oak",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#5e4b38",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#382d21",
+    "leaf": "#4f7d3a",
+    "leaf_2": "#6a9a4a",
+    "leaf_3": "#3f6630"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "measured from refs/ref_oak_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]"
+  }
+ }
+}

@@ -1,0 +1,4209 @@
+{
+ "lane": "fg-npcs-world",
+ "fps": 30,
+ "assets": {
+  "copper_rock": {
+   "file": "copper_rock.glb",
+   "kind": "rock",
+   "root": "copper_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2664,
+   "nodes": [
+    "copper_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#7b6a60",
+    "stone_dark": "#675950",
+    "gravel": "#564a43",
+    "ore": "#e07a3a"
+   },
+   "emissive": {
+    "ore": [
+     "#e07a3a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 371,
+    "chunk_2": 278,
+    "chunk_3a": 304,
+    "chunk_3b": 171,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 338
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "tin_rock": {
+   "file": "tin_rock.glb",
+   "kind": "rock",
+   "root": "tin_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2737,
+   "nodes": [
+    "tin_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#8d9298",
+    "stone_dark": "#767a7f",
+    "gravel": "#62666a",
+    "ore": "#e8eef4"
+   },
+   "emissive": {
+    "ore": [
+     "#e8eef4",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 345,
+    "chunk_2": 351,
+    "chunk_3a": 162,
+    "chunk_3b": 184,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 493
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "iron_rock": {
+   "file": "iron_rock.glb",
+   "kind": "rock",
+   "root": "iron_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2747,
+   "nodes": [
+    "iron_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#5c4a44",
+    "stone_dark": "#4d3e39",
+    "gravel": "#40332f",
+    "ore": "#b05a3a"
+   },
+   "emissive": {
+    "ore": [
+     "#b05a3a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 451,
+    "chunk_2": 211,
+    "chunk_3a": 403,
+    "chunk_3b": 160,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 320
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "gold_rock": {
+   "file": "gold_rock.glb",
+   "kind": "rock",
+   "root": "gold_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2664,
+   "nodes": [
+    "gold_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#7a6a50",
+    "stone_dark": "#665943",
+    "gravel": "#554a38",
+    "ore": "#e3b341"
+   },
+   "emissive": {
+    "ore": [
+     "#e3b341",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 371,
+    "chunk_2": 278,
+    "chunk_3a": 304,
+    "chunk_3b": 171,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 338
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "steel_rock": {
+   "file": "steel_rock.glb",
+   "kind": "rock",
+   "root": "steel_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2737,
+   "nodes": [
+    "steel_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#b8c4d0"
+   },
+   "emissive": {
+    "ore": [
+     "#b8c4d0",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 345,
+    "chunk_2": 351,
+    "chunk_3a": 162,
+    "chunk_3b": 184,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 493
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "cinder_rock": {
+   "file": "cinder_rock.glb",
+   "kind": "rock",
+   "root": "cinder_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2747,
+   "nodes": [
+    "cinder_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#c2602a"
+   },
+   "emissive": {
+    "ore": [
+     "#c2602a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 451,
+    "chunk_2": 211,
+    "chunk_3a": 403,
+    "chunk_3b": 160,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 320
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "gloom_rock": {
+   "file": "gloom_rock.glb",
+   "kind": "rock",
+   "root": "gloom_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2664,
+   "nodes": [
+    "gloom_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#5a5a8a"
+   },
+   "emissive": {
+    "ore": [
+     "#5a5a8a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 371,
+    "chunk_2": 278,
+    "chunk_3a": 304,
+    "chunk_3b": 171,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 338
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "emberite_rock": {
+   "file": "emberite_rock.glb",
+   "kind": "rock",
+   "root": "emberite_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2737,
+   "nodes": [
+    "emberite_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#e8502a"
+   },
+   "emissive": {
+    "ore": [
+     "#e8502a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 345,
+    "chunk_2": 351,
+    "chunk_3a": 162,
+    "chunk_3b": 184,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 493
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "voidsteel_rock": {
+   "file": "voidsteel_rock.glb",
+   "kind": "rock",
+   "root": "voidsteel_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2747,
+   "nodes": [
+    "voidsteel_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#6a2a9a"
+   },
+   "emissive": {
+    "ore": [
+     "#6a2a9a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 451,
+    "chunk_2": 211,
+    "chunk_3a": 403,
+    "chunk_3b": 160,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 320
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "starsteel_rock": {
+   "file": "starsteel_rock.glb",
+   "kind": "rock",
+   "root": "starsteel_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2664,
+   "nodes": [
+    "starsteel_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#e8e07a"
+   },
+   "emissive": {
+    "ore": [
+     "#e8e07a",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 371,
+    "chunk_2": 278,
+    "chunk_3a": 304,
+    "chunk_3b": 171,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 338
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "dawnsteel_rock": {
+   "file": "dawnsteel_rock.glb",
+   "kind": "rock",
+   "root": "dawnsteel_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2737,
+   "nodes": [
+    "dawnsteel_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#ffa860"
+   },
+   "emissive": {
+    "ore": [
+     "#ffa860",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 345,
+    "chunk_2": 351,
+    "chunk_3a": 162,
+    "chunk_3b": 184,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 493
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "aether_rock": {
+   "file": "aether_rock.glb",
+   "kind": "rock",
+   "root": "aether_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2747,
+   "nodes": [
+    "aether_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a70",
+    "stone_dark": "#59595e",
+    "gravel": "#4a4a4e",
+    "ore": "#7ae8ff"
+   },
+   "emissive": {
+    "ore": [
+     "#7ae8ff",
+     0.25
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "ore_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_ore_rock.png",
+   "recolour": {
+    "ore": "fleck colour (his ROCK_FLECK / NEW_ROCK[1])",
+    "stone": "base (ROCK_BASE / NEW_ROCK[0])"
+   },
+   "trisPerNode": {
+    "rubble": 722,
+    "chunk_1": 451,
+    "chunk_2": 211,
+    "chunk_3a": 403,
+    "chunk_3b": 160,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 320
+   },
+   "reference": "refs/ref_ore_rock.png",
+   "gameReady": true
+  },
+  "sapphire_rock": {
+   "file": "sapphire_rock.glb",
+   "kind": "rock",
+   "root": "sapphire_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2334,
+   "nodes": [
+    "sapphire_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#3a6ad8",
+    "gem_light": "#4884ff"
+   },
+   "emissive": {
+    "gem": [
+     "#3a6ad8",
+     0.45
+    ],
+    "gem_light": [
+     "#3a6ad8",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 296,
+    "chunk_2": 352,
+    "chunk_3a": 136,
+    "chunk_3b": 178,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 292
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "emerald_rock": {
+   "file": "emerald_rock.glb",
+   "kind": "rock",
+   "root": "emerald_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2358,
+   "nodes": [
+    "emerald_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#2fa85a",
+    "gem_light": "#3ad270"
+   },
+   "emissive": {
+    "gem": [
+     "#2fa85a",
+     0.45
+    ],
+    "gem_light": [
+     "#2fa85a",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 296,
+    "chunk_2": 352,
+    "chunk_3a": 156,
+    "chunk_3b": 178,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 296
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "ruby_rock": {
+   "file": "ruby_rock.glb",
+   "kind": "rock",
+   "root": "ruby_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2392,
+   "nodes": [
+    "ruby_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#d03030",
+    "gem_light": "#ff3c3c"
+   },
+   "emissive": {
+    "gem": [
+     "#d03030",
+     0.45
+    ],
+    "gem_light": [
+     "#d03030",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 364,
+    "chunk_2": 206,
+    "chunk_3a": 170,
+    "chunk_3b": 160,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 412
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "diamond_rock": {
+   "file": "diamond_rock.glb",
+   "kind": "rock",
+   "root": "diamond_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2334,
+   "nodes": [
+    "diamond_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#dff0ff",
+    "gem_light": "#ffffff"
+   },
+   "emissive": {
+    "gem": [
+     "#dff0ff",
+     0.45
+    ],
+    "gem_light": [
+     "#dff0ff",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 296,
+    "chunk_2": 352,
+    "chunk_3a": 136,
+    "chunk_3b": 178,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 292
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "moonstone_rock": {
+   "file": "moonstone_rock.glb",
+   "kind": "rock",
+   "root": "moonstone_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2358,
+   "nodes": [
+    "moonstone_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#d8e8ff",
+    "gem_light": "#ffffff"
+   },
+   "emissive": {
+    "gem": [
+     "#d8e8ff",
+     0.45
+    ],
+    "gem_light": [
+     "#d8e8ff",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 296,
+    "chunk_2": 352,
+    "chunk_3a": 156,
+    "chunk_3b": 178,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 296
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "sunstone_rock": {
+   "file": "sunstone_rock.glb",
+   "kind": "rock",
+   "root": "sunstone_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2392,
+   "nodes": [
+    "sunstone_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#ffc030",
+    "gem_light": "#fff03c"
+   },
+   "emissive": {
+    "gem": [
+     "#ffc030",
+     0.45
+    ],
+    "gem_light": [
+     "#ffc030",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 364,
+    "chunk_2": 206,
+    "chunk_3a": 170,
+    "chunk_3b": 160,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 412
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "starstone_rock": {
+   "file": "starstone_rock.glb",
+   "kind": "rock",
+   "root": "starstone_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2334,
+   "nodes": [
+    "starstone_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#fff088",
+    "gem_light": "#ffffaa"
+   },
+   "emissive": {
+    "gem": [
+     "#fff088",
+     0.45
+    ],
+    "gem_light": [
+     "#fff088",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 296,
+    "chunk_2": 352,
+    "chunk_3a": 136,
+    "chunk_3b": 178,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 292
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "voidstone_rock": {
+   "file": "voidstone_rock.glb",
+   "kind": "rock",
+   "root": "voidstone_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2358,
+   "nodes": [
+    "voidstone_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#5a5a64",
+    "stone_dark": "#4b4b54",
+    "gem": "#8a30d0",
+    "gem_light": "#ac3cff"
+   },
+   "emissive": {
+    "gem": [
+     "#8a30d0",
+     0.45
+    ],
+    "gem_light": [
+     "#8a30d0",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 296,
+    "chunk_2": 352,
+    "chunk_3a": 156,
+    "chunk_3b": 178,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 296
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "dawnstone_rock": {
+   "file": "dawnstone_rock.glb",
+   "kind": "rock",
+   "root": "dawnstone_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2392,
+   "nodes": [
+    "dawnstone_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#6a6a72",
+    "stone_dark": "#59595f",
+    "gem": "#ffa0a0",
+    "gem_light": "#ffc8c8"
+   },
+   "emissive": {
+    "gem": [
+     "#ffa0a0",
+     0.45
+    ],
+    "gem_light": [
+     "#ffa0a0",
+     0.6
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "gem_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_gem_rock.png",
+   "recolour": {
+    "gem": "gem colour (his gem fleck table / NEW_ROCK[1])",
+    "stone": "base"
+   },
+   "trisPerNode": {
+    "rubble": 600,
+    "chunk_1": 364,
+    "chunk_2": 206,
+    "chunk_3a": 170,
+    "chunk_3b": 160,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 412
+   },
+   "reference": "refs/ref_gem_rock.png",
+   "gameReady": true
+  },
+  "essence_rock": {
+   "file": "essence_rock.glb",
+   "kind": "rock",
+   "root": "essence_rock",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2403,
+   "nodes": [
+    "essence_rock",
+    "live",
+    "dead",
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1",
+    "crack_1",
+    "crack_2",
+    "crack_3",
+    "rubble"
+   ],
+   "materials": {
+    "stone": "#8a86a0",
+    "stone_dark": "#6e6b80",
+    "glow": "#f4f0ff"
+   },
+   "emissive": {
+    "glow": [
+     "#b8a8ff",
+     1.0
+    ]
+   },
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "crack_1",
+     "crack_2",
+     "crack_3"
+    ]
+   },
+   "wear": [
+    "crack_1",
+    "crack_2",
+    "crack_3"
+   ],
+   "leaves": [
+    "rock",
+    "chunk_2",
+    "chunk_3a",
+    "chunk_3b",
+    "chunk_1"
+   ],
+   "shape": "essence_rock",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_essence_rock.png",
+   "note": "never depletes in his data (depleteChance 0); dead state supplied anyway",
+   "trisPerNode": {
+    "rubble": 480,
+    "chunk_1": 279,
+    "chunk_2": 289,
+    "chunk_3a": 235,
+    "chunk_3b": 137,
+    "crack_1": 120,
+    "crack_2": 240,
+    "crack_3": 120,
+    "rock": 503
+   },
+   "reference": "refs/ref_essence_rock.png",
+   "gameReady": true
+  },
+  "sand_pit": {
+   "file": "sand_pit.glb",
+   "kind": "rock",
+   "root": "sand_pit",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1640,
+   "nodes": [
+    "sand_pit",
+    "live",
+    "dead",
+    "rim",
+    "sand",
+    "sand_low"
+   ],
+   "materials": {
+    "sand": "#dcc486",
+    "sand_dark": "#b8a068",
+    "stone": "#8a8478",
+    "stone_dark": "#6a645c"
+   },
+   "emissive": {},
+   "clips": {},
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "shape": "sand_pit",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_sand_pit.png",
+   "note": "rim of stones is always shown (child of the root, not of live/dead)",
+   "trisPerNode": {
+    "sand_low": 120,
+    "sand": 320,
+    "rim": 1200
+   },
+   "reference": "refs/ref_sand_pit.png",
+   "gameReady": true
+  },
+  "thorn_tree": {
+   "file": "thorn_tree.glb",
+   "kind": "tree",
+   "root": "thorn_tree",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1959,
+   "nodes": [
+    "thorn_tree",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#6b4a2a",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#3a2817",
+    "leaf": "#2f7a34",
+    "leaf_2": "#3f8f40",
+    "leaf_3": "#245f2a"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_thorn_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]",
+   "trisPerNode": {
+    "stump": 420,
+    "leaf_1": 189,
+    "leaf_2": 235,
+    "leaf_3": 237,
+    "leaf_4": 188,
+    "leaf_5": 47,
+    "notch_1": 8,
+    "notch_2": 22,
+    "notch_3": 8,
+    "trunk": 605
+   },
+   "reference": "refs/ref_thorn_tree.png",
+   "gameReady": true
+  },
+  "grey_oak": {
+   "file": "grey_oak.glb",
+   "kind": "tree",
+   "root": "grey_oak",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2000,
+   "nodes": [
+    "grey_oak",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#5e4b38",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#382d21",
+    "leaf": "#4f7d3a",
+    "leaf_2": "#6a9a4a",
+    "leaf_3": "#3f6630"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_oak_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]",
+   "trisPerNode": {
+    "stump": 442,
+    "leaf_1": 200,
+    "leaf_2": 200,
+    "leaf_3": 200,
+    "leaf_4": 200,
+    "leaf_5": 200,
+    "notch_1": 10,
+    "notch_2": 8,
+    "notch_3": 8,
+    "trunk": 532
+   },
+   "reference": "refs/ref_oak_tree.png",
+   "gameReady": true
+  },
+  "bogwillow_tree": {
+   "file": "bogwillow_tree.glb",
+   "kind": "tree",
+   "root": "bogwillow_tree",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 2006,
+   "nodes": [
+    "bogwillow_tree",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#4a5a3a",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#28311f",
+    "leaf": "#5a7a4a",
+    "leaf_3": "#4a6a3c"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_willow_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]",
+   "trisPerNode": {
+    "stump": 450,
+    "leaf_1": 480,
+    "leaf_2": 36,
+    "leaf_3": 36,
+    "leaf_4": 30,
+    "leaf_5": 30,
+    "notch_1": 8,
+    "notch_2": 8,
+    "notch_3": 8,
+    "trunk": 920
+   },
+   "reference": "refs/ref_willow_tree.png",
+   "gameReady": true
+  },
+  "emberbark_tree": {
+   "file": "emberbark_tree.glb",
+   "kind": "tree",
+   "root": "emberbark_tree",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1976,
+   "nodes": [
+    "emberbark_tree",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#7a3a22",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#431f12",
+    "leaf": "#b04a2a",
+    "leaf_2": "#c85a30",
+    "leaf_3": "#9a3a22"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_maple_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]",
+   "trisPerNode": {
+    "stump": 420,
+    "leaf_1": 248,
+    "leaf_2": 248,
+    "leaf_3": 248,
+    "leaf_4": 62,
+    "leaf_5": 62,
+    "notch_1": 10,
+    "notch_2": 8,
+    "notch_3": 8,
+    "trunk": 662
+   },
+   "reference": "refs/ref_maple_tree.png",
+   "gameReady": true
+  },
+  "gloomyew_tree": {
+   "file": "gloomyew_tree.glb",
+   "kind": "tree",
+   "root": "gloomyew_tree",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1972,
+   "nodes": [
+    "gloomyew_tree",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#2a2038",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#17111e",
+    "leaf": "#3a2a5a",
+    "leaf_2": "#4a3a6a",
+    "leaf_3": "#2e2248"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_yew_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]",
+   "trisPerNode": {
+    "stump": 420,
+    "leaf_1": 198,
+    "leaf_2": 198,
+    "leaf_3": 164,
+    "leaf_4": 164,
+    "leaf_5": 66,
+    "notch_1": 10,
+    "notch_2": 8,
+    "notch_3": 8,
+    "trunk": 736
+   },
+   "reference": "refs/ref_yew_tree.png",
+   "gameReady": true
+  },
+  "starelm_tree": {
+   "file": "starelm_tree.glb",
+   "kind": "tree",
+   "root": "starelm_tree",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1972,
+   "nodes": [
+    "starelm_tree",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#8a8498",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#4b4853",
+    "leaf": "#c8c0e0",
+    "leaf_2": "#d8d0f0",
+    "leaf_3": "#b8b0d0",
+    "glow": "#f8f4ff"
+   },
+   "emissive": {
+    "glow": [
+     "#d8d0ff",
+     1.2
+    ]
+   },
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_magic_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]",
+   "trisPerNode": {
+    "stump": 420,
+    "leaf_1": 312,
+    "leaf_2": 160,
+    "leaf_3": 84,
+    "leaf_4": 84,
+    "leaf_5": 84,
+    "notch_1": 8,
+    "notch_2": 8,
+    "notch_3": 8,
+    "trunk": 804
+   },
+   "reference": "refs/ref_magic_tree.png",
+   "gameReady": true
+  },
+  "dawnbirch_tree": {
+   "file": "dawnbirch_tree.glb",
+   "kind": "tree",
+   "root": "dawnbirch_tree",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1971,
+   "nodes": [
+    "dawnbirch_tree",
+    "live",
+    "dead",
+    "sway",
+    "trunk",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "notch_1",
+    "notch_2",
+    "notch_3",
+    "stump"
+   ],
+   "materials": {
+    "wood": "#d8c8a8",
+    "wood_cut": "#d9b987",
+    "wood_dark": "#766e5c",
+    "leaf": "#ffd890",
+    "leaf_2": "#ffe8a8",
+    "leaf_3": "#f0c878",
+    "bark_mark": "#3a3028"
+   },
+   "emissive": {},
+   "clips": {
+    "sway": {
+     "frames": 90,
+     "seconds": 3.0,
+     "loop": true,
+     "animates": "sway"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead",
+     "notch_1",
+     "notch_2",
+     "notch_3"
+    ]
+   },
+   "wear": [
+    "notch_1",
+    "notch_2",
+    "notch_3"
+   ],
+   "leaves": [
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_birch_tree.png",
+   "wearRule": "stage n shows notch_1..n; leaves hidden by his rule [[],[leaf_5],[leaf_5,leaf_2],[leaf_5,leaf_2,leaf_3,leaf_4]]",
+   "trisPerNode": {
+    "stump": 420,
+    "leaf_1": 236,
+    "leaf_2": 236,
+    "leaf_3": 236,
+    "leaf_4": 58,
+    "leaf_5": 58,
+    "notch_1": 8,
+    "notch_2": 22,
+    "notch_3": 8,
+    "trunk": 689
+   },
+   "reference": "refs/ref_birch_tree.png",
+   "gameReady": true
+  },
+  "shrimp_spot": {
+   "file": "shrimp_spot.glb",
+   "kind": "spot",
+   "root": "shrimp_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "shrimp_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#cfe8ff",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#d0806a",
+    "fish_belly": "#f0c0a8",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#8fc4ff",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "net",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "trout_spot": {
+   "file": "trout_spot.glb",
+   "kind": "spot",
+   "root": "trout_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "trout_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#b6f2a8",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#7a8a6a",
+    "fish_belly": "#e0c8a0",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#58c24a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "rod",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "sardine_spot": {
+   "file": "sardine_spot.glb",
+   "kind": "spot",
+   "root": "sardine_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "sardine_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#cfe8ff",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#6a8aa0",
+    "fish_belly": "#d8e0e8",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#8fc4ff",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "net",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "pike_spot": {
+   "file": "pike_spot.glb",
+   "kind": "spot",
+   "root": "pike_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "pike_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#b6f2a8",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#4a6a3a",
+    "fish_belly": "#c8c890",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#58c24a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "rod",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "carp_spot": {
+   "file": "carp_spot.glb",
+   "kind": "spot",
+   "root": "carp_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "carp_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#b6f2a8",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#8a9a5a",
+    "fish_belly": "#c0c890",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#58c24a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "rod",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "eel_spot": {
+   "file": "eel_spot.glb",
+   "kind": "spot",
+   "root": "eel_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "eel_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#b6f2a8",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#4a5a4a",
+    "fish_belly": "#8a9a7a",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#58c24a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "rod",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "bass_spot": {
+   "file": "bass_spot.glb",
+   "kind": "spot",
+   "root": "bass_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "bass_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#b6f2a8",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#5a7a6a",
+    "fish_belly": "#b0c8b0",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#58c24a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "rod",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "lobster_spot": {
+   "file": "lobster_spot.glb",
+   "kind": "spot",
+   "root": "lobster_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "lobster_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#ffd08a",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#b04a3a",
+    "fish_belly": "#e08a70",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#e8902a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "harpoon",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "swordfish_spot": {
+   "file": "swordfish_spot.glb",
+   "kind": "spot",
+   "root": "swordfish_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "swordfish_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#ffd08a",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#5a7a9a",
+    "fish_belly": "#a8c0d8",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#e8902a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "harpoon",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "shark_spot": {
+   "file": "shark_spot.glb",
+   "kind": "spot",
+   "root": "shark_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "shark_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#ffd08a",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#6a7a88",
+    "fish_belly": "#c8d0d8",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#e8902a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "harpoon",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "manta_spot": {
+   "file": "manta_spot.glb",
+   "kind": "spot",
+   "root": "manta_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "manta_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#ffd08a",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#3a4a6a",
+    "fish_belly": "#98a8c8",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#e8902a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "harpoon",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "lanternfish_spot": {
+   "file": "lanternfish_spot.glb",
+   "kind": "spot",
+   "root": "lanternfish_spot",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1928,
+   "nodes": [
+    "lanternfish_spot",
+    "live",
+    "dead",
+    "ring",
+    "ripples",
+    "jump",
+    "fish",
+    "calm"
+   ],
+   "materials": {
+    "glow": "#ffd08a",
+    "foam": "#e8f4fa",
+    "water": "#9cc8e0",
+    "fish": "#3a6a8a",
+    "fish_belly": "#ffe890",
+    "fish_eye": "#1a1a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#e8902a",
+     0.8
+    ]
+   },
+   "clips": {
+    "jump": {
+     "frames": 60,
+     "seconds": 2.0,
+     "loop": true,
+     "animates": "jump"
+    }
+   },
+   "states": {
+    "live": "live",
+    "depleted": "dead",
+    "default": "live",
+    "hideAtStart": [
+     "dead"
+    ]
+   },
+   "tool": "harpoon",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fishing_spot.png",
+   "fishLength": 1.003,
+   "note": "origin = water surface (his code puts the group at y -0.2). The fish hides under the surface between leaps.",
+   "recolour": {
+    "glow": "tool tint (his net/rod/harpoon table)",
+    "fish": "catch colour"
+   },
+   "trisPerNode": {
+    "calm": 384,
+    "fish": 1012,
+    "ring": 266,
+    "ripples": 266
+   },
+   "reference": "refs/ref_fishing_spot.png",
+   "gameReady": true
+  },
+  "fire": {
+   "file": "fire.glb",
+   "kind": "fire",
+   "root": "fire",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1556,
+   "nodes": [
+    "fire",
+    "stones",
+    "logs",
+    "flames",
+    "tongues"
+   ],
+   "materials": {
+    "wood": "#6b4a2a",
+    "wood_cut": "#d9b27a",
+    "stone": "#6a645c",
+    "stone_dark": "#55504a",
+    "fire": "#e0402c",
+    "fire_hot": "#f07020",
+    "fire_core": "#f8c040"
+   },
+   "emissive": {
+    "fire": [
+     "#e0402c",
+     1.2
+    ],
+    "fire_hot": [
+     "#f07020",
+     1.4
+    ],
+    "fire_core": [
+     "#f8c040",
+     1.6
+    ]
+   },
+   "clips": {
+    "flicker": {
+     "frames": 15,
+     "seconds": 0.5,
+     "loop": true,
+     "animates": "flames"
+    }
+   },
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_fire.png (firegeo.py)",
+   "note": "flicker loops 0.5 s on the flames node (pivot at the ground).",
+   "trisPerNode": {
+    "tongues": 556,
+    "logs": 272,
+    "stones": 728
+   },
+   "reference": "refs/ref_fire.png",
+   "gameReady": true
+  },
+  "log_pile": {
+   "file": "log_pile.glb",
+   "kind": "prop",
+   "root": "log_pile",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1320,
+   "nodes": [
+    "log_pile",
+    "logs"
+   ],
+   "materials": {
+    "wood": "#6b4a2a",
+    "wood_cut": "#d9b27a"
+   },
+   "emissive": {},
+   "clips": {},
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_log_pile.png",
+   "trisPerNode": {
+    "logs": 1320
+   },
+   "reference": "refs/ref_log_pile.png",
+   "gameReady": true
+  },
+  "furnace": {
+   "file": "furnace.glb",
+   "kind": "station",
+   "root": "furnace",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1534,
+   "nodes": [
+    "furnace",
+    "body",
+    "flames",
+    "mouth"
+   ],
+   "materials": {
+    "stone": "#7a746c",
+    "stone_dark": "#5a554e",
+    "glow": "#ff7a1a",
+    "fire_hot": "#ffd060"
+   },
+   "emissive": {
+    "glow": [
+     "#ff5a00",
+     1.3
+    ],
+    "fire_hot": [
+     "#ffb030",
+     1.6
+    ]
+   },
+   "clips": {
+    "flicker": {
+     "frames": 18,
+     "seconds": 0.6,
+     "loop": true,
+     "animates": "flames"
+    }
+   },
+   "note": "stations have no depleted state",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_furnace.png",
+   "trisPerNode": {
+    "body": 984,
+    "mouth": 550
+   },
+   "reference": "refs/ref_furnace.png",
+   "gameReady": true
+  },
+  "anvil": {
+   "file": "anvil.glb",
+   "kind": "station",
+   "root": "anvil",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 920,
+   "nodes": [
+    "anvil",
+    "stump",
+    "iron"
+   ],
+   "materials": {
+    "wood": "#6a4a2a",
+    "wood_cut": "#b08a5a",
+    "metal": "#3a3d44",
+    "metal_trim": "#5a5e66"
+   },
+   "emissive": {},
+   "clips": {},
+   "note": "stations have no depleted state",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_anvil.png (iron = near-black pixels, stump = the rest)",
+   "trisPerNode": {
+    "iron": 480,
+    "stump": 440
+   },
+   "reference": "refs/ref_anvil.png",
+   "gameReady": true
+  },
+  "range": {
+   "file": "range.glb",
+   "kind": "station",
+   "root": "range",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1064,
+   "nodes": [
+    "range",
+    "body",
+    "flames",
+    "firebox"
+   ],
+   "materials": {
+    "stone_dark": "#2a2622",
+    "metal": "#3a3d44",
+    "glow": "#ff7a1a"
+   },
+   "emissive": {
+    "glow": [
+     "#ff5a00",
+     1.2
+    ]
+   },
+   "clips": {
+    "flicker": {
+     "frames": 18,
+     "seconds": 0.6,
+     "loop": true,
+     "animates": "flames"
+    }
+   },
+   "note": "stations have no depleted state",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_range.png",
+   "trisPerNode": {
+    "body": 888,
+    "firebox": 176
+   },
+   "reference": "refs/ref_range.png",
+   "gameReady": true
+  },
+  "workbench": {
+   "file": "workbench.glb",
+   "kind": "station",
+   "root": "workbench",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1558,
+   "nodes": [
+    "workbench",
+    "bench",
+    "tools"
+   ],
+   "materials": {
+    "wood": "#8a6a44",
+    "wood_dark": "#5a3d22",
+    "metal": "#c9ced6",
+    "leather": "#b0703e"
+   },
+   "emissive": {},
+   "clips": {},
+   "note": "stations have no depleted state",
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_workbench.png (top height, width, depth, rack height)",
+   "trisPerNode": {
+    "bench": 980,
+    "tools": 578
+   },
+   "reference": "refs/ref_workbench.png",
+   "gameReady": true
+  },
+  "crop_potato": {
+   "file": "crop_potato.glb",
+   "kind": "crop",
+   "root": "crop_potato",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4070,
+   "nodes": [
+    "crop_potato",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#b98b52",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_a.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1302,
+    "soil": 256,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1272
+   },
+   "reference": "refs/ref_crops_a.png",
+   "gameReady": true
+  },
+  "crop_onion": {
+   "file": "crop_onion.glb",
+   "kind": "crop",
+   "root": "crop_onion",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4076,
+   "nodes": [
+    "crop_onion",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#c9a3d4",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_a.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1294,
+    "soil": 264,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1278
+   },
+   "reference": "refs/ref_crops_a.png",
+   "gameReady": true
+  },
+  "crop_wheat": {
+   "file": "crop_wheat.glb",
+   "kind": "crop",
+   "root": "crop_wheat",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4114,
+   "nodes": [
+    "crop_wheat",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "stalk": "#9ac04a",
+    "stalk_ripe": "#e0c25a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_a.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1316,
+    "soil": 242,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1316
+   },
+   "reference": "refs/ref_crops_a.png",
+   "gameReady": true
+  },
+  "crop_tomato": {
+   "file": "crop_tomato.glb",
+   "kind": "crop",
+   "root": "crop_tomato",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4070,
+   "nodes": [
+    "crop_tomato",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#d9402e",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_a.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1310,
+    "soil": 248,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1272
+   },
+   "reference": "refs/ref_crops_a.png",
+   "gameReady": true
+  },
+  "crop_mint": {
+   "file": "crop_mint.glb",
+   "kind": "crop",
+   "root": "crop_mint",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4044,
+   "nodes": [
+    "crop_mint",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_b.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1246,
+    "soil": 312,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1246
+   },
+   "reference": "refs/ref_crops_b.png",
+   "gameReady": true
+  },
+  "crop_cabbage": {
+   "file": "crop_cabbage.glb",
+   "kind": "crop",
+   "root": "crop_cabbage",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 3750,
+   "nodes": [
+    "crop_cabbage",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#7ab86a",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_b.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1222,
+    "soil": 336,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 952
+   },
+   "reference": "refs/ref_crops_b.png",
+   "gameReady": true
+  },
+  "crop_pumpkin": {
+   "file": "crop_pumpkin.glb",
+   "kind": "crop",
+   "root": "crop_pumpkin",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 3998,
+   "nodes": [
+    "crop_pumpkin",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#d98a3a",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_b.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1246,
+    "soil": 312,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1200
+   },
+   "reference": "refs/ref_crops_b.png",
+   "gameReady": true
+  },
+  "crop_beet": {
+   "file": "crop_beet.glb",
+   "kind": "crop",
+   "root": "crop_beet",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4092,
+   "nodes": [
+    "crop_beet",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#a02a4a",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_b.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1304,
+    "soil": 254,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1294
+   },
+   "reference": "refs/ref_crops_b.png",
+   "gameReady": true
+  },
+  "crop_squash": {
+   "file": "crop_squash.glb",
+   "kind": "crop",
+   "root": "crop_squash",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4006,
+   "nodes": [
+    "crop_squash",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#d8e8c0",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_c.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1242,
+    "soil": 316,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1208
+   },
+   "reference": "refs/ref_crops_c.png",
+   "gameReady": true
+  },
+  "crop_pepper": {
+   "file": "crop_pepper.glb",
+   "kind": "crop",
+   "root": "crop_pepper",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4070,
+   "nodes": [
+    "crop_pepper",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#e8402a",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_c.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1308,
+    "soil": 250,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1272
+   },
+   "reference": "refs/ref_crops_c.png",
+   "gameReady": true
+  },
+  "crop_berry": {
+   "file": "crop_berry.glb",
+   "kind": "crop",
+   "root": "crop_berry",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4068,
+   "nodes": [
+    "crop_berry",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#f0e070",
+    "stalk": "#9ac04a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_c.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1314,
+    "soil": 244,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1270
+   },
+   "reference": "refs/ref_crops_c.png",
+   "gameReady": true
+  },
+  "crop_melon": {
+   "file": "crop_melon.glb",
+   "kind": "crop",
+   "root": "crop_melon",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 3750,
+   "nodes": [
+    "crop_melon",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#f0a830",
+    "stalk": "#9ac04a",
+    "crop_2": "#bb8325"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_c.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1222,
+    "soil": 336,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 952
+   },
+   "reference": "refs/ref_crops_c.png",
+   "gameReady": true
+  },
+  "crop_lotus": {
+   "file": "crop_lotus.glb",
+   "kind": "crop",
+   "root": "crop_lotus",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 1774,
+   "nodes": [
+    "crop_lotus",
+    "soil",
+    "pool",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#9a50d0",
+    "stalk": "#9ac04a",
+    "water": "#6aa0c0"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_d.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "pool": 92,
+    "ripe": 144,
+    "soil": 340,
+    "stage_1": 32,
+    "stage_2": 1126,
+    "stage_3": 40
+   },
+   "reference": "refs/ref_crops_d.png",
+   "gameReady": true
+  },
+  "crop_bloom": {
+   "file": "crop_bloom.glb",
+   "kind": "crop",
+   "root": "crop_bloom",
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "tris": 4070,
+   "nodes": [
+    "crop_bloom",
+    "soil",
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "materials": {
+    "soil": "#5a3d22",
+    "soil_dark": "#46301a",
+    "leaf": "#5fae4a",
+    "leaf_2": "#7cc45e",
+    "crop": "#ff9aa8",
+    "stalk": "#9ac04a",
+    "stalk_ripe": "#e0c25a"
+   },
+   "emissive": {},
+   "clips": {},
+   "stages": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "build": "smooth rebuild (lane fg-world-smooth): measured from refs/ref_crops_d.png (front view; the side assumed round)",
+   "note": "show soil + exactly one stage; his makeCrop(p, ripe): p<0.4 stage_1, p<0.75 stage_2, else stage_3; ripe -> ripe",
+   "hideAtStart": [
+    "stage_2",
+    "stage_3",
+    "ripe"
+   ],
+   "trisPerNode": {
+    "ripe": 1292,
+    "soil": 266,
+    "stage_1": 32,
+    "stage_2": 1208,
+    "stage_3": 1272
+   },
+   "reference": "refs/ref_crops_d.png",
+   "gameReady": true
+  }
+ },
+ "units": "1 unit = 1 tile, +Y up, front +Z (glTF); origin on the ground at the tile centre (fishing spots: water surface)",
+ "materialRule": "roughness 1, metalness 0, one material per colour ROLE; recolour by material name",
+ "build": "measured from turnaround sheets in lanes/fg-npcs-world/refs (QUALITY_BAR.md)",
+ "coverage": {
+  "nodes": [
+   "copper_rock",
+   "tin_rock",
+   "iron_rock",
+   "thorn_tree",
+   "grey_oak",
+   "shrimp_spot",
+   "trout_spot",
+   "sardine_spot",
+   "pike_spot",
+   "essence_rock",
+   "gold_rock",
+   "sapphire_rock",
+   "emerald_rock",
+   "ruby_rock",
+   "diamond_rock",
+   "steel_rock",
+   "cinder_rock",
+   "gloom_rock",
+   "emberite_rock",
+   "voidsteel_rock",
+   "starsteel_rock",
+   "dawnsteel_rock",
+   "aether_rock",
+   "bogwillow_tree",
+   "emberbark_tree",
+   "gloomyew_tree",
+   "starelm_tree",
+   "dawnbirch_tree",
+   "moonstone_rock",
+   "sunstone_rock",
+   "starstone_rock",
+   "voidstone_rock",
+   "dawnstone_rock",
+   "carp_spot",
+   "eel_spot",
+   "bass_spot",
+   "lobster_spot",
+   "swordfish_spot",
+   "shark_spot",
+   "manta_spot",
+   "lanternfish_spot",
+   "sand_pit"
+  ],
+  "stations": [
+   "furnace",
+   "anvil",
+   "range",
+   "workbench"
+  ],
+  "crops": [
+   "crop_potato",
+   "crop_onion",
+   "crop_wheat",
+   "crop_tomato",
+   "crop_mint",
+   "crop_cabbage",
+   "crop_pumpkin",
+   "crop_beet",
+   "crop_squash",
+   "crop_pepper",
+   "crop_berry",
+   "crop_melon",
+   "crop_lotus",
+   "crop_bloom"
+  ],
+  "extras": [
+   "fire",
+   "log_pile"
+  ]
+ },
+ "missing": [],
+ "look": "smooth shading, rounded forms (STYLE.md 2026-12-06); world node <= 1600 visible tris"
+}

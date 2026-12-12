@@ -1,0 +1,1 @@
+three r187 addons (GLTFLoader + its deps) fetched from cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm on 2026-12-06 by lane fg-held-gear, for loading .glb in the browser check. Import map: 'three' -> ref/.../web-prototype/vendor/three.module.js.

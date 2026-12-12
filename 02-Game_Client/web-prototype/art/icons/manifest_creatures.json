@@ -1,0 +1,505 @@
+{
+ "about": "Made by the icon lane's render_icons.py. Paths are relative to the art base (GLTF_ART.base). cards: '<kind>:<id>' (kind item|monster|pet|npc) -> portrait, alt = the alt-art pose.",
+ "cards": {
+  "monster:abyss_hunter": {
+   "normal": "cards/monsters/abyss_hunter.png",
+   "alt": "cards/monsters/abyss_hunter_alt.png"
+  },
+  "monster:abyss_serpent": {
+   "normal": "cards/monsters/abyss_serpent.png",
+   "alt": "cards/monsters/abyss_serpent_alt.png"
+  },
+  "monster:barrow_wight": {
+   "normal": "cards/monsters/barrow_wight.png",
+   "alt": "cards/monsters/barrow_wight_alt.png"
+  },
+  "monster:basalt_brute": {
+   "normal": "cards/monsters/basalt_brute.png",
+   "alt": "cards/monsters/basalt_brute_alt.png"
+  },
+  "monster:basin_bandit": {
+   "normal": "cards/monsters/basin_bandit.png",
+   "alt": "cards/monsters/basin_bandit_alt.png"
+  },
+  "monster:blight_hound": {
+   "normal": "cards/monsters/blight_hound.png",
+   "alt": "cards/monsters/blight_hound_alt.png"
+  },
+  "monster:bog_stalker": {
+   "normal": "cards/monsters/bog_stalker.png",
+   "alt": "cards/monsters/bog_stalker_alt.png"
+  },
+  "monster:bone_colossus": {
+   "normal": "cards/monsters/bone_colossus.png",
+   "alt": "cards/monsters/bone_colossus_alt.png"
+  },
+  "monster:bone_howler": {
+   "normal": "cards/monsters/bone_howler.png",
+   "alt": "cards/monsters/bone_howler_alt.png"
+  },
+  "monster:burrow_hare": {
+   "normal": "cards/monsters/burrow_hare.png",
+   "alt": "cards/monsters/burrow_hare_alt.png"
+  },
+  "monster:candle_wraith": {
+   "normal": "cards/monsters/candle_wraith.png",
+   "alt": "cards/monsters/candle_wraith_alt.png"
+  },
+  "monster:cave_howler": {
+   "normal": "cards/monsters/cave_howler.png",
+   "alt": "cards/monsters/cave_howler_alt.png"
+  },
+  "monster:cave_slime": {
+   "normal": "cards/monsters/cave_slime.png",
+   "alt": "cards/monsters/cave_slime_alt.png"
+  },
+  "monster:cellar_gnawer": {
+   "normal": "cards/monsters/cellar_gnawer.png",
+   "alt": "cards/monsters/cellar_gnawer_alt.png"
+  },
+  "monster:chalk_brute": {
+   "normal": "cards/monsters/chalk_brute.png",
+   "alt": "cards/monsters/chalk_brute_alt.png"
+  },
+  "monster:cinder_brute": {
+   "normal": "cards/monsters/cinder_brute.png",
+   "alt": "cards/monsters/cinder_brute_alt.png"
+  },
+  "monster:cinder_drake": {
+   "normal": "cards/monsters/cinder_drake.png",
+   "alt": "cards/monsters/cinder_drake_alt.png"
+  },
+  "monster:crypt_lord": {
+   "normal": "cards/monsters/crypt_lord.png",
+   "alt": "cards/monsters/crypt_lord_alt.png"
+  },
+  "monster:crypt_spider": {
+   "normal": "cards/monsters/crypt_spider.png",
+   "alt": "cards/monsters/crypt_spider_alt.png"
+  },
+  "monster:crystal_stalker": {
+   "normal": "cards/monsters/crystal_stalker.png",
+   "alt": "cards/monsters/crystal_stalker_alt.png"
+  },
+  "monster:crystal_wyrm": {
+   "normal": "cards/monsters/crystal_wyrm.png",
+   "alt": "cards/monsters/crystal_wyrm_alt.png"
+  },
+  "monster:doom_gaunt": {
+   "normal": "cards/monsters/doom_gaunt.png",
+   "alt": "cards/monsters/doom_gaunt_alt.png"
+  },
+  "monster:dread_knight": {
+   "normal": "cards/monsters/dread_knight.png",
+   "alt": "cards/monsters/dread_knight_alt.png"
+  },
+  "monster:dread_seraph": {
+   "normal": "cards/monsters/dread_seraph.png",
+   "alt": "cards/monsters/dread_seraph_alt.png"
+  },
+  "monster:dune_wyrm": {
+   "normal": "cards/monsters/dune_wyrm.png",
+   "alt": "cards/monsters/dune_wyrm_alt.png"
+  },
+  "monster:dusk_moth": {
+   "normal": "cards/monsters/dusk_moth.png",
+   "alt": "cards/monsters/dusk_moth_alt.png"
+  },
+  "monster:dusk_reaper": {
+   "normal": "cards/monsters/dusk_reaper.png",
+   "alt": "cards/monsters/dusk_reaper_alt.png"
+  },
+  "monster:eclipse_beast": {
+   "normal": "cards/monsters/eclipse_beast.png",
+   "alt": "cards/monsters/eclipse_beast_alt.png"
+  },
+  "monster:eclipse_seraph": {
+   "normal": "cards/monsters/eclipse_seraph.png",
+   "alt": "cards/monsters/eclipse_seraph_alt.png"
+  },
+  "monster:ember_knight": {
+   "normal": "cards/monsters/ember_knight.png",
+   "alt": "cards/monsters/ember_knight_alt.png"
+  },
+  "monster:fog_specter": {
+   "normal": "cards/monsters/fog_specter.png",
+   "alt": "cards/monsters/fog_specter_alt.png"
+  },
+  "monster:frost_troll": {
+   "normal": "cards/monsters/frost_troll.png",
+   "alt": "cards/monsters/frost_troll_alt.png"
+  },
+  "monster:gloom_bat": {
+   "normal": "cards/monsters/gloom_bat.png",
+   "alt": "cards/monsters/gloom_bat_alt.png"
+  },
+  "monster:gloom_phantom": {
+   "normal": "cards/monsters/gloom_phantom.png",
+   "alt": "cards/monsters/gloom_phantom_alt.png"
+  },
+  "monster:grave_revenant": {
+   "normal": "cards/monsters/grave_revenant.png",
+   "alt": "cards/monsters/grave_revenant_alt.png"
+  },
+  "monster:gravel_imp": {
+   "normal": "cards/monsters/gravel_imp.png",
+   "alt": "cards/monsters/gravel_imp_alt.png"
+  },
+  "monster:grub_swarm": {
+   "normal": "cards/monsters/grub_swarm.png",
+   "alt": "cards/monsters/grub_swarm_alt.png"
+  },
+  "monster:hedge_wraith": {
+   "normal": "cards/monsters/hedge_wraith.png",
+   "alt": "cards/monsters/hedge_wraith_alt.png"
+  },
+  "monster:hollow_ghoul": {
+   "normal": "cards/monsters/hollow_ghoul.png",
+   "alt": "cards/monsters/hollow_ghoul_alt.png"
+  },
+  "monster:hollow_king": {
+   "normal": "cards/monsters/hollow_king.png",
+   "alt": "cards/monsters/hollow_king_alt.png"
+  },
+  "monster:hollow_mimic": {
+   "normal": "cards/monsters/hollow_mimic.png",
+   "alt": "cards/monsters/hollow_mimic_alt.png"
+  },
+  "monster:ink_stalker": {
+   "normal": "cards/monsters/ink_stalker.png",
+   "alt": "cards/monsters/ink_stalker_alt.png"
+  },
+  "monster:iron_revenant": {
+   "normal": "cards/monsters/iron_revenant.png",
+   "alt": "cards/monsters/iron_revenant_alt.png"
+  },
+  "monster:lava_mimic": {
+   "normal": "cards/monsters/lava_mimic.png",
+   "alt": "cards/monsters/lava_mimic_alt.png"
+  },
+  "monster:magma_beast": {
+   "normal": "cards/monsters/magma_beast.png",
+   "alt": "cards/monsters/magma_beast_alt.png"
+  },
+  "monster:marsh_skitter": {
+   "normal": "cards/monsters/marsh_skitter.png",
+   "alt": "cards/monsters/marsh_skitter_alt.png"
+  },
+  "monster:mine_phantom": {
+   "normal": "cards/monsters/mine_phantom.png",
+   "alt": "cards/monsters/mine_phantom_alt.png"
+  },
+  "monster:mire_leech": {
+   "normal": "cards/monsters/mire_leech.png",
+   "alt": "cards/monsters/mire_leech_alt.png"
+  },
+  "monster:mire_moth": {
+   "normal": "cards/monsters/mire_moth.png",
+   "alt": "cards/monsters/mire_moth_alt.png"
+  },
+  "monster:mossback_troll": {
+   "normal": "cards/monsters/mossback_troll.png",
+   "alt": "cards/monsters/mossback_troll_alt.png"
+  },
+  "monster:mud_crawler": {
+   "normal": "cards/monsters/mud_crawler.png",
+   "alt": "cards/monsters/mud_crawler_alt.png"
+  },
+  "monster:night_gaunt": {
+   "normal": "cards/monsters/night_gaunt.png",
+   "alt": "cards/monsters/night_gaunt_alt.png"
+  },
+  "monster:obsidian_guard": {
+   "normal": "cards/monsters/obsidian_guard.png",
+   "alt": "cards/monsters/obsidian_guard_alt.png"
+  },
+  "monster:obsidian_wyrm": {
+   "normal": "cards/monsters/obsidian_wyrm.png",
+   "alt": "cards/monsters/obsidian_wyrm_alt.png"
+  },
+  "monster:pale_stalker": {
+   "normal": "cards/monsters/pale_stalker.png",
+   "alt": "cards/monsters/pale_stalker_alt.png"
+  },
+  "monster:pit_howler": {
+   "normal": "cards/monsters/pit_howler.png",
+   "alt": "cards/monsters/pit_howler_alt.png"
+  },
+  "monster:plague_bearer": {
+   "normal": "cards/monsters/plague_bearer.png",
+   "alt": "cards/monsters/plague_bearer_alt.png"
+  },
+  "monster:pond_strider": {
+   "normal": "cards/monsters/pond_strider.png",
+   "alt": "cards/monsters/pond_strider_alt.png"
+  },
+  "monster:reed_hopper": {
+   "normal": "cards/monsters/reed_hopper.png",
+   "alt": "cards/monsters/reed_hopper_alt.png"
+  },
+  "monster:ridge_ogre": {
+   "normal": "cards/monsters/ridge_ogre.png",
+   "alt": "cards/monsters/ridge_ogre_alt.png"
+  },
+  "monster:rime_crawler": {
+   "normal": "cards/monsters/rime_crawler.png",
+   "alt": "cards/monsters/rime_crawler_alt.png"
+  },
+  "monster:root_creeper": {
+   "normal": "cards/monsters/root_creeper.png",
+   "alt": "cards/monsters/root_creeper_alt.png"
+  },
+  "monster:rust_golem": {
+   "normal": "cards/monsters/rust_golem.png",
+   "alt": "cards/monsters/rust_golem_alt.png"
+  },
+  "monster:salt_revenant": {
+   "normal": "cards/monsters/salt_revenant.png",
+   "alt": "cards/monsters/salt_revenant_alt.png"
+  },
+  "monster:sand_creeper": {
+   "normal": "cards/monsters/sand_creeper.png",
+   "alt": "cards/monsters/sand_creeper_alt.png"
+  },
+  "monster:smoke_wisp": {
+   "normal": "cards/monsters/smoke_wisp.png",
+   "alt": "cards/monsters/smoke_wisp_alt.png"
+  },
+  "monster:star_phantom": {
+   "normal": "cards/monsters/star_phantom.png",
+   "alt": "cards/monsters/star_phantom_alt.png"
+  },
+  "monster:stone_beetle": {
+   "normal": "cards/monsters/stone_beetle.png",
+   "alt": "cards/monsters/stone_beetle_alt.png"
+  },
+  "monster:storm_harpy": {
+   "normal": "cards/monsters/storm_harpy.png",
+   "alt": "cards/monsters/storm_harpy_alt.png"
+  },
+  "monster:storm_moth": {
+   "normal": "cards/monsters/storm_moth.png",
+   "alt": "cards/monsters/storm_moth_alt.png"
+  },
+  "monster:swamp_wyrm": {
+   "normal": "cards/monsters/swamp_wyrm.png",
+   "alt": "cards/monsters/swamp_wyrm_alt.png"
+  },
+  "monster:thorn_wolf": {
+   "normal": "cards/monsters/thorn_wolf.png",
+   "alt": "cards/monsters/thorn_wolf_alt.png"
+  },
+  "monster:thornhide_boar": {
+   "normal": "cards/monsters/thornhide_boar.png",
+   "alt": "cards/monsters/thornhide_boar_alt.png"
+  },
+  "monster:thunder_hound": {
+   "normal": "cards/monsters/thunder_hound.png",
+   "alt": "cards/monsters/thunder_hound_alt.png"
+  },
+  "monster:tin_golem": {
+   "normal": "cards/monsters/tin_golem.png",
+   "alt": "cards/monsters/tin_golem_alt.png"
+  },
+  "monster:tomb_scarab": {
+   "normal": "cards/monsters/tomb_scarab.png",
+   "alt": "cards/monsters/tomb_scarab_alt.png"
+  },
+  "monster:tunnel_rat": {
+   "normal": "cards/monsters/tunnel_rat.png",
+   "alt": "cards/monsters/tunnel_rat_alt.png"
+  },
+  "monster:venom_weaver": {
+   "normal": "cards/monsters/venom_weaver.png",
+   "alt": "cards/monsters/venom_weaver_alt.png"
+  },
+  "monster:void_stalker": {
+   "normal": "cards/monsters/void_stalker.png",
+   "alt": "cards/monsters/void_stalker_alt.png"
+  },
+  "monster:void_weaver": {
+   "normal": "cards/monsters/void_weaver.png",
+   "alt": "cards/monsters/void_weaver_alt.png"
+  },
+  "monster:void_wisp": {
+   "normal": "cards/monsters/void_wisp.png",
+   "alt": "cards/monsters/void_wisp_alt.png"
+  },
+  "monster:web_lurker": {
+   "normal": "cards/monsters/web_lurker.png",
+   "alt": "cards/monsters/web_lurker_alt.png"
+  },
+  "monster:wraith_acolyte": {
+   "normal": "cards/monsters/wraith_acolyte.png",
+   "alt": "cards/monsters/wraith_acolyte_alt.png"
+  },
+  "pet:anvil_imp": {
+   "normal": "cards/pets/anvil_imp.png",
+   "alt": "cards/pets/anvil_imp_alt.png"
+  },
+  "pet:beaver": {
+   "normal": "cards/pets/beaver.png",
+   "alt": "cards/pets/beaver_alt.png"
+  },
+  "pet:chick": {
+   "normal": "cards/pets/chick.png",
+   "alt": "cards/pets/chick_alt.png"
+  },
+  "pet:ember_sprite": {
+   "normal": "cards/pets/ember_sprite.png",
+   "alt": "cards/pets/ember_sprite_alt.png"
+  },
+  "pet:halo": {
+   "normal": "cards/pets/halo.png",
+   "alt": "cards/pets/halo_alt.png"
+  },
+  "pet:heron": {
+   "normal": "cards/pets/heron.png",
+   "alt": "cards/pets/heron_alt.png"
+  },
+  "pet:mp_abyss_serpent": {
+   "normal": "cards/pets/mp_abyss_serpent.png",
+   "alt": "cards/pets/mp_abyss_serpent_alt.png"
+  },
+  "pet:mp_bone_colossus": {
+   "normal": "cards/pets/mp_bone_colossus.png",
+   "alt": "cards/pets/mp_bone_colossus_alt.png"
+  },
+  "pet:mp_burrow_hare": {
+   "normal": "cards/pets/mp_burrow_hare.png",
+   "alt": "cards/pets/mp_burrow_hare_alt.png"
+  },
+  "pet:mp_cave_slime": {
+   "normal": "cards/pets/mp_cave_slime.png",
+   "alt": "cards/pets/mp_cave_slime_alt.png"
+  },
+  "pet:mp_cellar_gnawer": {
+   "normal": "cards/pets/mp_cellar_gnawer.png",
+   "alt": "cards/pets/mp_cellar_gnawer_alt.png"
+  },
+  "pet:mp_cinder_drake": {
+   "normal": "cards/pets/mp_cinder_drake.png",
+   "alt": "cards/pets/mp_cinder_drake_alt.png"
+  },
+  "pet:mp_cinder_imp": {
+   "normal": "cards/pets/mp_cinder_imp.png",
+   "alt": "cards/pets/mp_cinder_imp_alt.png"
+  },
+  "pet:mp_crypt_spider": {
+   "normal": "cards/pets/mp_crypt_spider.png",
+   "alt": "cards/pets/mp_crypt_spider_alt.png"
+  },
+  "pet:mp_dread_knight": {
+   "normal": "cards/pets/mp_dread_knight.png",
+   "alt": "cards/pets/mp_dread_knight_alt.png"
+  },
+  "pet:mp_eclipse_seraph": {
+   "normal": "cards/pets/mp_eclipse_seraph.png",
+   "alt": "cards/pets/mp_eclipse_seraph_alt.png"
+  },
+  "pet:mp_ember_knight": {
+   "normal": "cards/pets/mp_ember_knight.png",
+   "alt": "cards/pets/mp_ember_knight_alt.png"
+  },
+  "pet:mp_frost_banshee": {
+   "normal": "cards/pets/mp_frost_banshee.png",
+   "alt": "cards/pets/mp_frost_banshee_alt.png"
+  },
+  "pet:mp_frost_troll": {
+   "normal": "cards/pets/mp_frost_troll.png",
+   "alt": "cards/pets/mp_frost_troll_alt.png"
+  },
+  "pet:mp_gloom_bat": {
+   "normal": "cards/pets/mp_gloom_bat.png",
+   "alt": "cards/pets/mp_gloom_bat_alt.png"
+  },
+  "pet:mp_hollow_king": {
+   "normal": "cards/pets/mp_hollow_king.png",
+   "alt": "cards/pets/mp_hollow_king_alt.png"
+  },
+  "pet:mp_magma_beast": {
+   "normal": "cards/pets/mp_magma_beast.png",
+   "alt": "cards/pets/mp_magma_beast_alt.png"
+  },
+  "pet:mp_marsh_skitter": {
+   "normal": "cards/pets/mp_marsh_skitter.png",
+   "alt": "cards/pets/mp_marsh_skitter_alt.png"
+  },
+  "pet:mp_mire_moth": {
+   "normal": "cards/pets/mp_mire_moth.png",
+   "alt": "cards/pets/mp_mire_moth_alt.png"
+  },
+  "pet:mp_mossback_troll": {
+   "normal": "cards/pets/mp_mossback_troll.png",
+   "alt": "cards/pets/mp_mossback_troll_alt.png"
+  },
+  "pet:mp_obsidian_guard": {
+   "normal": "cards/pets/mp_obsidian_guard.png",
+   "alt": "cards/pets/mp_obsidian_guard_alt.png"
+  },
+  "pet:mp_reed_hopper": {
+   "normal": "cards/pets/mp_reed_hopper.png",
+   "alt": "cards/pets/mp_reed_hopper_alt.png"
+  },
+  "pet:mp_smoke_wisp": {
+   "normal": "cards/pets/mp_smoke_wisp.png",
+   "alt": "cards/pets/mp_smoke_wisp_alt.png"
+  },
+  "pet:mp_stone_beetle": {
+   "normal": "cards/pets/mp_stone_beetle.png",
+   "alt": "cards/pets/mp_stone_beetle_alt.png"
+  },
+  "pet:mp_storm_harpy": {
+   "normal": "cards/pets/mp_storm_harpy.png",
+   "alt": "cards/pets/mp_storm_harpy_alt.png"
+  },
+  "pet:mp_swamp_wyrm": {
+   "normal": "cards/pets/mp_swamp_wyrm.png",
+   "alt": "cards/pets/mp_swamp_wyrm_alt.png"
+  },
+  "pet:mp_thorn_wolf": {
+   "normal": "cards/pets/mp_thorn_wolf.png",
+   "alt": "cards/pets/mp_thorn_wolf_alt.png"
+  },
+  "pet:mp_thornhide_boar": {
+   "normal": "cards/pets/mp_thornhide_boar.png",
+   "alt": "cards/pets/mp_thornhide_boar_alt.png"
+  },
+  "pet:mp_tunnel_rat": {
+   "normal": "cards/pets/mp_tunnel_rat.png",
+   "alt": "cards/pets/mp_tunnel_rat_alt.png"
+  },
+  "pet:mp_void_stalker": {
+   "normal": "cards/pets/mp_void_stalker.png",
+   "alt": "cards/pets/mp_void_stalker_alt.png"
+  },
+  "pet:mp_void_wisp": {
+   "normal": "cards/pets/mp_void_wisp.png",
+   "alt": "cards/pets/mp_void_wisp_alt.png"
+  },
+  "pet:owlet": {
+   "normal": "cards/pets/owlet.png",
+   "alt": "cards/pets/owlet_alt.png"
+  },
+  "pet:rocky": {
+   "normal": "cards/pets/rocky.png",
+   "alt": "cards/pets/rocky_alt.png"
+  },
+  "pet:rune_wisp": {
+   "normal": "cards/pets/rune_wisp.png",
+   "alt": "cards/pets/rune_wisp_alt.png"
+  },
+  "pet:skullbat": {
+   "normal": "cards/pets/skullbat.png",
+   "alt": "cards/pets/skullbat_alt.png"
+  },
+  "pet:sprout": {
+   "normal": "cards/pets/sprout.png",
+   "alt": "cards/pets/sprout_alt.png"
+  },
+  "pet:stitch": {
+   "normal": "cards/pets/stitch.png",
+   "alt": "cards/pets/stitch_alt.png"
+  }
+ }
+}
