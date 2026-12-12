@@ -1,0 +1,117 @@
+{
+ "plate_bronze": {
+  "front": 0.686,
+  "side": 0.822,
+  "back": 0.586
+ },
+ "plate_iron": {
+  "front": 0.629,
+  "side": 0.805,
+  "back": 0.64
+ },
+ "plate_steel": {
+  "front": 0.669,
+  "side": 0.835,
+  "back": 0.658
+ },
+ "plate_cinder": {
+  "front": 0.635,
+  "side": 0.769,
+  "back": 0.688
+ },
+ "plate_gloom": {
+  "front": 0.726,
+  "side": 0.806,
+  "back": 0.72
+ },
+ "plate_emberite": {
+  "front": 0.732,
+  "side": 0.804,
+  "back": 0.65
+ },
+ "plate_voidsteel": {
+  "front": 0.72,
+  "side": 0.781,
+  "back": 0.693
+ },
+ "plate_starsteel": {
+  "front": 0.686,
+  "side": 0.792,
+  "back": 0.704
+ },
+ "plate_dawnsteel": {
+  "front": 0.624,
+  "side": 0.811,
+  "back": 0.627
+ },
+ "plate_aether": {
+  "front": 0.673,
+  "side": 0.719,
+  "back": 0.574
+ },
+ "hide_leather": {
+  "front": 0.644,
+  "side": 0.737,
+  "back": 0.655
+ },
+ "hide_studded": {
+  "front": 0.615,
+  "side": 0.755,
+  "back": 0.662
+ },
+ "hide_claw": {
+  "front": 0.657,
+  "side": 0.761,
+  "back": 0.731
+ },
+ "cloth_linen": {
+  "front": 0.819,
+  "side": 0.814,
+  "back": 0.781
+ },
+ "cloth_emberweave": {
+  "front": 0.695,
+  "side": 0.81,
+  "back": 0.746
+ },
+ "cloth_duskweave": {
+  "front": 0.798,
+  "side": 0.809,
+  "back": 0.789
+ },
+ "outfit_lumberjack": {
+  "front": 0.67,
+  "side": 0.78,
+  "back": 0.657
+ },
+ "outfit_prospector": {
+  "front": 0.688,
+  "side": 0.855,
+  "back": 0.727
+ },
+ "outfit_angler": {
+  "front": 0.797,
+  "side": 0.808,
+  "back": 0.786
+ },
+ "outfit_blacksmith": {
+  "front": 0.671,
+  "side": 0.744,
+  "back": 0.69
+ },
+ "outfit_chef": {
+  "front": 0.617,
+  "side": 0.713,
+  "back": 0.629
+ },
+ "outfit_pyro": {
+  "front": 0.718,
+  "side": 0.744,
+  "back": 0.731
+ },
+ "outfit_harvester": {
+  "front": 0.793,
+  "side": 0.764,
+  "back": 0.743
+ }
+}

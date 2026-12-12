@@ -1,0 +1,431 @@
+{
+ "about": "All 42 pets (12 skill pets in config.json pets.defs + 30 monster pets in pets.monsterDefs), lane fg-monsters-beasts. One .glb per pet id (skill pets by their id, e.g. rocky; monster pets by mp_ id). Each row says its monster or skill.",
+ "clips": {
+  "idle": "2.0 s loop",
+  "walk": "0.8 s loop, in place",
+  "happy": "1.0 s loop (hops, wag, cheer)"
+ },
+ "fps": 30,
+ "units": "1 unit = 1 tile, ground y = 0, faces +Z, Y up; in-game size baked in (his SPEC scale for monsters; pets sized to a target extent)",
+ "materials": "flat MeshStandardMaterial per colour ROLE (roughness 1, metalness 0); eyes/glow/gem are emissive. Roles: fur|scale|flesh|wood|skin|cloth|metal (body), fur_dark (dark tone of the body: legs, belly, nose, smoke), accent (his accent colour), eyes, bone, glow, gem, metal_trim, leather, moss (beast-lane addition: plant green)",
+ "skinning": "one skinned mesh + armature per file; rigid per-part weights (serpent bodies blended at joints); clips are bone TRS only, in place",
+ "archetypes": {
+  "quad": "quadruped: root, body, neck, head, jaw, ear_l/r, leg_fl/fr/bl/br, tail_1..n (+wing_l/l2/r/r2, tent_n when his parts ask)",
+  "hare": "hopper: root, body, head, ear_l/r, leg_fl/fr/bl/br (hind legs big), tail_1",
+  "bug": "insect/spider/strider: root, body, head, leg_l1..l4/r1..r4, abdomen (spiders), antenna_l/r, wing_l/r (moths), orbit",
+  "serpent": "serpent/worm/leech: root, body (front), seg_1..n chain, head, jaw (wyrms), tent_n (barbels), wing_* (crystal wyrm)",
+  "flyer": "bat/bird/owl/heron: root, body, head, wing_l/l2/r/r2 (or wing_l/r stubs on owls), leg_l/r, tail_1",
+  "blob": "slime: root, body (squash/stretch by scale)",
+  "swarm": "root, body, grub_1..n (each pivots on itself)",
+  "chest": "mimic: root, body, lid (bites), tongue, leg_1..4, tent_n",
+  "floater": "wisp / tentacle floater: root, body, trail_1..4 or tent_1..6, orbit",
+  "plant": "root, body (trunk), head, vine_1..n",
+  "chibi": "pet biped: root, body, head, arm_l/r, leg_l/r (+tail_1, wing_*, orbit)"
+ },
+ "sizeTiles": "round(max(x, z) extent) incl. tails and wings; see bounds [x, y, z]",
+ "count": 12,
+ "items": {
+  "anvil_imp": {
+   "file": "anvil_imp.glb",
+   "name": "Clink the Imp",
+   "archetype": "imp",
+   "gait": "biped",
+   "scale": 0.45,
+   "bounds": [
+    0.596,
+    1.46,
+    0.813
+   ],
+   "tris": 3152,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "run": 0.6,
+    "walk": 1
+   },
+   "materials": [
+    "metal",
+    "iron",
+    "leather",
+    "skin",
+    "bone",
+    "glow",
+    "eyes",
+    "wood"
+   ],
+   "bones": 22,
+   "bytes": 245608,
+   "valid": true,
+   "hitTime": 0.38,
+   "skill": "smithing",
+   "sizeTiles": 1
+  },
+  "beaver": {
+   "file": "beaver.glb",
+   "name": "Chip the Beaver",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 0.55,
+   "bounds": [
+    0.551,
+    0.77,
+    1.934
+   ],
+   "tris": 1742,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "accent",
+    "eyes",
+    "bone"
+   ],
+   "bones": 27,
+   "bytes": 197696,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "chick": {
+   "file": "chick.glb",
+   "name": "Toast the Chick",
+   "archetype": "flyer",
+   "gait": "fly",
+   "scale": 0.6,
+   "bounds": [
+    1.07,
+    0.54,
+    0.873
+   ],
+   "tris": 2356,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "beak",
+    "legs",
+    "eyes",
+    "bone",
+    "brow"
+   ],
+   "bones": 26,
+   "bytes": 247556,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "ember_sprite": {
+   "file": "ember_sprite.glb",
+   "name": "Cinder Sprite",
+   "archetype": "floater",
+   "gait": "float",
+   "scale": 0.6,
+   "bounds": [
+    0.477,
+    0.776,
+    0.859
+   ],
+   "tris": 2508,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "mouth",
+    "flame",
+    "glow"
+   ],
+   "bones": 6,
+   "bytes": 137640,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "halo": {
+   "file": "halo.glb",
+   "name": "Halo",
+   "archetype": "floater",
+   "gait": "float",
+   "scale": 0.45,
+   "bounds": [
+    0.955,
+    0.819,
+    0.817
+   ],
+   "tris": 2500,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "eyes",
+    "mouth",
+    "glow",
+    "wing",
+    "tip"
+   ],
+   "bones": 6,
+   "bytes": 140608,
+   "valid": true,
+   "hitTime": 0.38,
+   "skill": "prayer",
+   "sizeTiles": 1
+  },
+  "heron": {
+   "file": "heron.glb",
+   "name": "Wade the Heron",
+   "archetype": "flyer",
+   "gait": "fly",
+   "scale": 0.7,
+   "bounds": [
+    2.284,
+    0.609,
+    1.182
+   ],
+   "tris": 2946,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "beak",
+    "legs",
+    "eyes",
+    "bone"
+   ],
+   "bones": 27,
+   "bytes": 287416,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "owlet": {
+   "file": "owlet.glb",
+   "name": "Fletch the Owlet",
+   "archetype": "flyer",
+   "gait": "fly",
+   "scale": 0.65,
+   "bounds": [
+    1.955,
+    0.612,
+    0.836
+   ],
+   "tris": 2956,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "beak",
+    "legs",
+    "eyes",
+    "bone"
+   ],
+   "bones": 26,
+   "bytes": 286120,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "rocky": {
+   "file": "rocky.glb",
+   "name": "Rocky",
+   "archetype": "rock",
+   "gait": "quad",
+   "scale": 0.7,
+   "bounds": [
+    0.828,
+    0.831,
+    1.173
+   ],
+   "tris": 1357,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "crystal"
+   ],
+   "bones": 28,
+   "bytes": 234692,
+   "valid": true,
+   "hitTime": 0.38,
+   "skill": "mining",
+   "sizeTiles": 1
+  },
+  "rune_wisp": {
+   "file": "rune_wisp.glb",
+   "name": "Rune Wisp",
+   "archetype": "floater",
+   "gait": "float",
+   "scale": 0.55,
+   "bounds": [
+    0.798,
+    0.633,
+    1.014
+   ],
+   "tris": 1520,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "mouth",
+    "glow"
+   ],
+   "bones": 9,
+   "bytes": 124388,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "skullbat": {
+   "file": "skullbat.glb",
+   "name": "Boney the Bat",
+   "archetype": "flyer",
+   "gait": "fly",
+   "scale": 0.8,
+   "bounds": [
+    1.873,
+    0.591,
+    0.859
+   ],
+   "tris": 2660,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "leather",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "socket"
+   ],
+   "bones": 27,
+   "bytes": 256276,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "sprout": {
+   "file": "sprout.glb",
+   "name": "Sprout",
+   "archetype": "plant",
+   "gait": "plant",
+   "scale": 0.6,
+   "bounds": [
+    0.655,
+    0.867,
+    0.559
+   ],
+   "tris": 2590,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "mouth",
+    "fur_lt"
+   ],
+   "bones": 13,
+   "bytes": 150628,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "stitch": {
+   "file": "stitch.glb",
+   "name": "Stitch",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 0.55,
+   "bounds": [
+    0.469,
+    0.957,
+    1.811
+   ],
+   "tris": 2012,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone"
+   ],
+   "bones": 27,
+   "bytes": 216832,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  }
+ }
+}

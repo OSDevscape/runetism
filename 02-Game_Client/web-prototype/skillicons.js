@@ -35,9 +35,10 @@ export const SKILL_ICONS = {
   n_guild: (x) => { circ(x, 12, 12, 9.5, '#1f4f7a'); circ(x, 12, 12, 7.5, '#e8d9a8', null); poly(x, [[12, 4.5], [14, 12], [12, 19.5], [10, 12]], '#c0392b', null); poly(x, [[4.5, 12], [12, 10], [19.5, 12], [12, 14]], '#2a2a2a', null); circ(x, 12, 12, 1.6, G); },
 };
 export const SKILL_NAMES = { adventurer: 'Adventurer', cape: 'Capes' };
+const HI = 4; // drawn as vectors at 4x (96px) so the icons stay crisp when scaled up
 const cache = {};
 export function skillIcon(id) {
   if (cache[id] !== undefined) return cache[id]; const f = SKILL_ICONS[id]; if (!f) return (cache[id] = '');
-  const cv = document.createElement('canvas'); cv.width = cv.height = 24; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.lineJoin = 'round'; x.lineCap = 'round'; f(x);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 24 * HI; const x = cv.getContext('2d'); x.scale(HI, HI); x.imageSmoothingEnabled = true; x.lineJoin = 'round'; x.lineCap = 'round'; f(x);
   return (cache[id] = cv.toDataURL());
 }

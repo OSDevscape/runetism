@@ -22,3 +22,16 @@ local.properties
 # Delivery zips and editor files
 Runetism-m1-v*.zip
 .DS_Store
+
+# Art kit (out/, shared/, tools/): working folders that are not committed
+/ref/
+/lanes/
+/work/
+/concepts/
+/review/
+/out/**/serve.py
+out/**/sheets/
+out/**/wip/
+shared/*.webp
+*.blend1
+__pycache__/

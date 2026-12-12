@@ -1,0 +1,624 @@
+{
+ "about": "NPC models (lane fg-npcs): one .glb per id, built as variants of the hero body, rig and hair. His look.scale is BAKED into each file (the dwarf is wide and short, the elf tall, the leprechaun small): no entry.scale, so only his 0.92 applies. Flat colour per role; skin/hair/shirt/pants/shoes/eyes come from his look, accent from look.hat.",
+ "clips": [
+  "idle",
+  "walk",
+  "run",
+  "attack",
+  "death"
+ ],
+ "fps": 30,
+ "count": 15,
+ "items": {
+  "mage": {
+   "file": "mage.glb",
+   "scaleBaked": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "colours": {
+    "skin": "#f0c8a0",
+    "hair": "#d8d8dc",
+    "shirt": "#4d3d70",
+    "pants": "#333366",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#4d5fa0",
+    "accent": "#e3b341",
+    "leather": "#4a3220",
+    "metal": "#8f96a3",
+    "metal_trim": "#e3b341",
+    "wood": "#6b4a2a",
+    "gem": "#7ad0ff",
+    "glow": "#9b6cf0",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4",
+    "hat": "#44486a"
+   },
+   "emissive": {
+    "glow": [
+     "#9b6cf0",
+     1.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6446,
+   "tris": 3883,
+   "bytes": 260932
+  },
+  "slayer": {
+   "file": "slayer.glb",
+   "scaleBaked": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "colours": {
+    "skin": "#9a6a46",
+    "hair": "#1c1c1c",
+    "shirt": "#5a1a22",
+    "pants": "#2a1a1a",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a0a0a",
+    "belt": "#4a3220",
+    "cloth": "#3a2f3c",
+    "accent": "#2a2230",
+    "leather": "#3a2a22",
+    "metal": "#6a6a72",
+    "metal_trim": "#4a4640",
+    "wood": "#8a5a2b",
+    "gem": "#7a1a1a",
+    "glow": "#ffcf6a",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4"
+   },
+   "emissive": {
+    "glow": [
+     "#ffcf6a",
+     1.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.7266,
+   "tris": 3503,
+   "bytes": 242240
+  },
+  "miner": {
+   "file": "miner.glb",
+   "scaleBaked": [
+    1.22,
+    0.82,
+    1.22
+   ],
+   "colours": {
+    "skin": "#c8946a",
+    "hair": "#a0a0aa",
+    "shirt": "#6a4a2a",
+    "pants": "#3a3026",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#6a4a3a",
+    "accent": "#c8a850",
+    "leather": "#3a2a1c",
+    "metal": "#8f96a3",
+    "metal_trim": "#8a8a92",
+    "wood": "#6a4a2a",
+    "gem": "#ffd24d",
+    "glow": "#ffd24d",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4"
+   },
+   "emissive": {
+    "glow": [
+     "#ffd24d",
+     1.4
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.3485,
+   "tris": 4124,
+   "bytes": 266588
+  },
+  "woodcutter": {
+   "file": "woodcutter.glb",
+   "scaleBaked": [
+    0.86,
+    1.14,
+    0.86
+   ],
+   "colours": {
+    "skin": "#f0d8b8",
+    "hair": "#e8e4d0",
+    "shirt": "#3a7a4a",
+    "pants": "#5a4a30",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#3a6a4a",
+    "accent": "#c9b060",
+    "leather": "#5a4030",
+    "metal": "#c8c8d0",
+    "metal_trim": "#e3b341",
+    "wood": "#7a5230",
+    "gem": "#7ad0ff",
+    "glow": "#7ad0ff",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4",
+    "cloth2": "#5a8a3a",
+    "leaf": "#6aa040"
+   },
+   "emissive": {
+    "glow": [
+     "#7ad0ff",
+     0.9
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.9094,
+   "tris": 4451,
+   "bytes": 349980
+  },
+  "farmer": {
+   "file": "farmer.glb",
+   "scaleBaked": [
+    0.78,
+    0.78,
+    0.78
+   ],
+   "colours": {
+    "skin": "#f0c8a0",
+    "hair": "#d9a05a",
+    "shirt": "#2f8a3a",
+    "pants": "#1f5a2a",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#2f8a3a",
+    "accent": "#2f8a3a",
+    "leather": "#3a2a1c",
+    "metal": "#5b8fb5",
+    "metal_trim": "#e3b341",
+    "wood": "#8a5a2b",
+    "gem": "#e3b341",
+    "glow": "#ffb347",
+    "strap": "#1f5a28",
+    "bone": "#e9e4d4"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.2827,
+   "tris": 4232,
+   "bytes": 274056
+  },
+  "fisher": {
+   "file": "fisher.glb",
+   "scaleBaked": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "colours": {
+    "skin": "#deb48a",
+    "hair": "#6b4a2a",
+    "shirt": "#a03030",
+    "pants": "#3a5a8a",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#3a6a9a",
+    "accent": "#e0c25a",
+    "leather": "#4a3220",
+    "metal": "#8f96a3",
+    "metal_trim": "#e8d8a0",
+    "wood": "#a07a4a",
+    "gem": "#7ad0ff",
+    "glow": "#ffb347",
+    "strap": "#2a4a6a",
+    "bone": "#e9e4d4",
+    "denim": "#3a6a9a"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6445,
+   "tris": 3815,
+   "bytes": 249424
+  },
+  "stylist": {
+   "file": "stylist.glb",
+   "scaleBaked": [
+    1,
+    1,
+    1
+   ],
+   "colours": {
+    "skin": "#f0c8a0",
+    "hair": "#e85a28",
+    "shirt": "#8a4ad8",
+    "pants": "#f0dcd0",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#f4eef0",
+    "accent": "#d86a8a",
+    "leather": "#6a3a3a",
+    "metal": "#d8d8e0",
+    "metal_trim": "#e3b341",
+    "wood": "#8a5a2b",
+    "gem": "#d86a8a",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4",
+    "ribbon": "#7ad0ff",
+    "glass": "#bfe8ff"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6446,
+   "tris": 4046,
+   "bytes": 364132
+  },
+  "capemaster": {
+   "file": "capemaster.glb",
+   "scaleBaked": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "colours": {
+    "skin": "#f0c8a0",
+    "hair": "#d8d8dc",
+    "shirt": "#7c1840",
+    "pants": "#333366",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#7a4a68",
+    "accent": "#e3b341",
+    "leather": "#3a2a1c",
+    "metal": "#8f96a3",
+    "metal_trim": "#e3b341",
+    "wood": "#6a4a2a",
+    "gem": "#7ad0ff",
+    "glow": "#9b6cf0",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4",
+    "cape": "#2a8a6a"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6446,
+   "tris": 3490,
+   "bytes": 252848
+  },
+  "shop": {
+   "file": "shop.glb",
+   "scaleBaked": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "colours": {
+    "skin": "#deb48a",
+    "hair": "#cfcfcf",
+    "shirt": "#7a7a80",
+    "pants": "#5a5a60",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#7a7a80",
+    "accent": "#8a8a90",
+    "leather": "#5a4030",
+    "metal": "#8f96a3",
+    "metal_trim": "#e3b341",
+    "wood": "#8a5a2b",
+    "gem": "#b0b0b8",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4",
+    "apron": "#4a7a3a",
+    "shawl": "#8a4a58",
+    "apple": "#c8301e",
+    "glass": "#bfe8ff"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6446,
+   "tris": 3254,
+   "bytes": 241720
+  },
+  "guildmaster": {
+   "file": "guildmaster.glb",
+   "scaleBaked": [
+    1.08,
+    1.08,
+    1.08
+   ],
+   "colours": {
+    "skin": "#deb48a",
+    "hair": "#8b6a3c",
+    "shirt": "#2f83d0",
+    "pants": "#333366",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#2a3a7a",
+    "accent": "#e0b84a",
+    "leather": "#3a3a52",
+    "metal": "#8f96a3",
+    "metal_trim": "#e3b341",
+    "wood": "#5a3a2a",
+    "gem": "#ffd24d",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.7759,
+   "tris": 3938,
+   "bytes": 287992
+  },
+  "smith": {
+   "file": "smith.glb",
+   "scaleBaked": [
+    1.1,
+    1.0,
+    1.1
+   ],
+   "colours": {
+    "skin": "#deb48a",
+    "hair": "#43341e",
+    "shirt": "#705040",
+    "pants": "#333366",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#7a4a30",
+    "accent": "#d8a060",
+    "leather": "#4a3220",
+    "metal": "#8a8a92",
+    "metal_trim": "#4a3a30",
+    "wood": "#8a5a2b",
+    "gem": "#7ad0ff",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6445,
+   "tris": 3472,
+   "bytes": 249816
+  },
+  "cook": {
+   "file": "cook.glb",
+   "scaleBaked": [
+    0.92,
+    0.92,
+    0.92
+   ],
+   "colours": {
+    "skin": "#f0c8a0",
+    "hair": "#d9b88a",
+    "shirt": "#f2f2f2",
+    "pants": "#4a4a58",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#f2f0e8",
+    "accent": "#d9402e",
+    "leather": "#4a3220",
+    "metal": "#8f96a3",
+    "metal_trim": "#fbfaf4",
+    "wood": "#a8763a",
+    "gem": "#7ad0ff",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4",
+    "trousers": "#4a4a52"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.5129,
+   "tris": 3286,
+   "bytes": 234832
+  },
+  "firetender": {
+   "file": "firetender.glb",
+   "scaleBaked": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "colours": {
+    "skin": "#deb48a",
+    "hair": "#c05a1a",
+    "shirt": "#d8602a",
+    "pants": "#3a2a24",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#c8501a",
+    "accent": "#ffb060",
+    "leather": "#3a2a1c",
+    "metal": "#8f96a3",
+    "metal_trim": "#6a6a72",
+    "wood": "#5a3a22",
+    "gem": "#ff7a30",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4"
+   },
+   "emissive": {
+    "glow": [
+     "#ffb347",
+     1.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6445,
+   "tris": 3763,
+   "bytes": 276676
+  },
+  "fletcher": {
+   "file": "fletcher.glb",
+   "scaleBaked": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "colours": {
+    "skin": "#f0c8a0",
+    "hair": "#7a4a30",
+    "shirt": "#3a7a3a",
+    "pants": "#5a4a30",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#3a5a3a",
+    "accent": "#c9913f",
+    "leather": "#5a3a22",
+    "metal": "#8f96a3",
+    "metal_trim": "#9a9a9a",
+    "wood": "#b08050",
+    "gem": "#7ad0ff",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.6445,
+   "tris": 4425,
+   "bytes": 378112
+  },
+  "crafter": {
+   "file": "crafter.glb",
+   "scaleBaked": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "colours": {
+    "skin": "#f0c8a0",
+    "hair": "#a0602a",
+    "shirt": "#8a5aa8",
+    "pants": "#3a2a4a",
+    "shoes": "#3a2a1c",
+    "eyes": "#2a2420",
+    "belt": "#4a3220",
+    "cloth": "#8a5a68",
+    "accent": "#e0c868",
+    "leather": "#4a3220",
+    "metal": "#d0d0d8",
+    "metal_trim": "#d0d0d8",
+    "wood": "#8a5a2b",
+    "gem": "#c0305a",
+    "glow": "#ffb347",
+    "strap": "#2e2119",
+    "bone": "#e9e4d4",
+    "tape": "#f0d060",
+    "bolt": "#4a8ac0",
+    "glass": "#bfe8ff"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "death"
+   ],
+   "heightTiles": 1.5622,
+   "tris": 4098,
+   "bytes": 303928
+  }
+ }
+}

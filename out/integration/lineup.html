@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>held lineup</title>
+<style>html,body{margin:0;background:#2a2520;color:#eee;font:11px system-ui,sans-serif;overflow:hidden}
+.lb{position:absolute;transform:translateX(-50%);white-space:nowrap;text-shadow:0 0 3px #000}</style>
+<!-- Every held item in a hand, laid out in a grid, to check which way each one points.
+     ?off=held draws HIS procedural items in the same slots (the reference for direction).
+     ?mode=weapon (equipped: mainhand/offhand/ammo) | tool (holdTool while gathering). ?yaw= camera turn, ?page=0.. -->
+<script type="importmap">{"imports":{
+  "three":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/vendor/three.module.js",
+  "three/addons/":"/tools/three-r187-addons/",
+  "/out/integration/art.js?v=50":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/art.js?v=50"
+}}</script>
+<script>const q = new URLSearchParams(location.search);
+window.GLTF_ART = { base: '/out/', off: (q.get('off') || '').split(',').filter(Boolean), extra: {} };
+// ?hero=<path from out/hero/> puts the items on the glTF hero (its hand bone) instead of his box body
+if (q.get('hero')) GLTF_ART.extra.hero = { hero: { file: q.get('hero') } };</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { makeHuman, holdTool, lookFor, whenArtReady } from '/out/integration/gltf_art.js';
+const q = new URLSearchParams(location.search), mode = q.get('mode') || 'weapon', COLS = +(q.get('cols') || 10), PER = +(q.get('per') || 30);
+const items = await fetch('/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/06-Game_Data/items.json').then((r) => r.json());
+const slot = Object.fromEntries(items.map((x) => [x.id, x.slot || null]));
+const held = (await fetch('/out/held/manifest.json').then((r) => r.json())).items;
+await whenArtReady();
+const TOOLISH = /pickaxe|hatchet|net|rod|harpoon|hammer|tinderbox|trowel|watering_can|knife|needle|chisel|mould/;
+let ids = Object.keys(held).filter((id) => mode === 'tool' ? (!slot[id] || TOOLISH.test(held[id].node)) : !!slot[id]);
+if (q.get('ids')) ids = ids.filter((id) => new RegExp(q.get('ids')).test(id));
+const page = +(q.get('page') || 0); window.ALL = ids.length; ids = ids.slice(page * PER, page * PER + PER);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a332a);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a4030, 1.8)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(6, 10, 8); scene.add(sun);
+const rows = Math.ceil(ids.length / COLS), SX = 1.7, SY = 2.3, people = [];
+ids.forEach((id, i) => {
+  const s = slot[id], eq = mode === 'weapon' ? { [s]: id } : {};
+  const m = makeHuman(eq, lookFor('lineup')); if (mode === 'tool') holdTool(m, id);
+  const g = new THREE.Group(); g.add(m); m.rotation.y = +(q.get('turn') || 0); /* turn=-1.5708: face left, seen from the side */ g.position.set((i % COLS - (COLS - 1) / 2) * SX, -Math.floor(i / COLS) * SY, 0); scene.add(g);
+  people.push([g, id]);
+});
+const yaw = +(q.get('yaw') ?? 0.9), W = +(q.get('w') || 1600), H = +(q.get('h') || 1000), half = Math.max(COLS * SX / 2 / (W / H), rows * SY / 2) + 0.4;
+const cam = new THREE.OrthographicCamera(-half * W / H, half * W / H, half, -half, 0.1, 100);
+const cy = -(rows - 1) * SY / 2 + 0.9; cam.position.set(Math.sin(yaw) * 30, cy + 4, Math.cos(yaw) * 30); cam.lookAt(0, cy, 0);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(W, H); document.body.appendChild(r.domElement);
+r.render(scene, cam);
+for (const [g, id] of people) { const p = g.position.clone(); p.y -= 0.15; p.project(cam);
+  const d = document.createElement('div'); d.className = 'lb'; d.textContent = id; d.style.left = (p.x + 1) / 2 * W + 'px'; d.style.top = (1 - p.y) / 2 * H + 'px'; document.body.appendChild(d); }
+if (q.get('save')) { // labels drawn into the canvas too, so the saved PNG names every item
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(r.domElement, 0, 0);
+  x.font = '14px system-ui'; x.fillStyle = '#fff'; x.textAlign = 'center';
+  for (const [g, id] of people) { const p = g.position.clone(); p.y -= 0.15; p.project(cam); x.fillText(id, (p.x + 1) / 2 * W, (1 - p.y) / 2 * H + 14); }
+  await fetch('/save/' + q.get('save') + '.png', { method: 'POST', body: c.toDataURL('image/png') }); }
+window.DONE = true;
+</script></body></html>

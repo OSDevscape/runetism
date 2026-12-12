@@ -41,7 +41,7 @@ function sleeveStyle(id) { const s = SL[id]; if (!s || !s.color) return ''; retu
 // ---- one card ----
 // o: { v:'' | 'f' | 'a', owned:true, count, sleeve, art, size:'s'|'m'|'l' }
 export function cardHtml(c, o = {}) {
-  const v = o.v || '', owned = o.owned !== false, show = owned || o.peek, img = show && o.art ? o.art(c) : '', glyph = (c.n || '?').trim().charAt(0).toUpperCase();
+  const v = o.v || '', owned = o.owned !== false, show = owned || o.peek, img = show && o.art ? o.art(c, v) : '', glyph = (c.n || '?').trim().charAt(0).toUpperCase();
   const art = !show ? '<div class="tc-q">?</div>' : img ? `<img src="${img}" alt="">` : `<div class="tc-g">${esc(glyph)}</div>`;
   return `<div class="tc r${c.r} k-${c.c} ${v === 'f' ? 'foil' : ''} ${v === 'a' ? 'alt' : ''} ${owned ? '' : 'locked'} ${o.size || ''} ${o.sleeve && o.sleeve !== 'none' ? 'sleeved' : ''}" style="${sleeveStyle(o.sleeve)}" data-card="${esc(c.id)}"><div class="tc-in">
     <div class="tc-h"><b>${show ? esc(c.n) : '???'}</b></div><div class="tc-art">${art}${v === 'a' ? '<i class="tc-rays"></i>' : ''}</div>

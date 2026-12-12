@@ -1,0 +1,1450 @@
+{
+ "about": "Held gear for every mainhand/offhand/ammo/tool item. Load file, clone the node named `node` (it sits at the file origin), clone its materials and set each material (named by role) colour from `colours`; glow also sets emissive. Add it to the `attach` bone with zero position/rotation.",
+ "count": 109,
+ "items": {
+  "bronze_pickaxe": {
+   "name": "Bronze pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8773a",
+    "metal_trim": "#7d5127",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "bronze_hatchet": {
+   "name": "Bronze hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8773a",
+    "metal_trim": "#7d5127",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "small_net": {
+   "name": "Small net",
+   "file": "tools.glb",
+   "node": "net",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#8a5a2b",
+    "leather": "#4a3220",
+    "cloth": "#7fb069"
+   },
+   "tris": 158
+  },
+  "hammer": {
+   "name": "Smith's hammer",
+   "file": "tools.glb",
+   "node": "hammer",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#8a8a92",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 100
+  },
+  "bronze_dagger": {
+   "name": "Bronze dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8773a",
+    "metal_trim": "#7d5127",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "bronze_sword": {
+   "name": "Bronze sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8773a",
+    "metal_trim": "#7d5127",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "iron_sword": {
+   "name": "Iron sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#8f96a3",
+    "metal_trim": "#61666f",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "bronze_shield": {
+   "name": "Bronze shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#b8773a",
+    "metal_trim": "#7d5127",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "wardens_edge": {
+   "name": "Warden's Edge",
+   "file": "blades.glb",
+   "node": "wardens_edge",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#9b6cf0",
+    "metal_trim": "#3a2e4a",
+    "leather": "#4a3220",
+    "glow": "#6a3cd0"
+   },
+   "tris": 148
+  },
+  "tinderbox": {
+   "name": "Tinderbox",
+   "file": "tools.glb",
+   "node": "tinderbox",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#9a9a9a",
+    "wood": "#4a3220",
+    "gem": "#8a8a92",
+    "glow": "#ffb347",
+    "accent": "#6a4a2a"
+   },
+   "tris": 62,
+   "grip": "palm (origin = bottom centre, +Y = top face)"
+  },
+  "iron_pickaxe": {
+   "name": "Iron pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#8f96a3",
+    "metal_trim": "#61666f",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "iron_hatchet": {
+   "name": "Iron hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#8f96a3",
+    "metal_trim": "#61666f",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "fine_net": {
+   "name": "Fine-mesh net",
+   "file": "tools.glb",
+   "node": "net",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#8a5a2b",
+    "leather": "#4a3220",
+    "cloth": "#d8d0b0"
+   },
+   "tris": 158
+  },
+  "fishing_rod": {
+   "name": "Fishing rod",
+   "file": "tools.glb",
+   "node": "fishing_rod",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#6a6a72",
+    "wood": "#a07a4a",
+    "leather": "#c9913f"
+   },
+   "tris": 98,
+   "tip": [
+    0,
+    1.23,
+    0
+   ]
+  },
+  "trowel": {
+   "name": "Farmer's trowel",
+   "file": "tools.glb",
+   "node": "trowel",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#c8c8d0",
+    "metal_trim": "#9a9a9a",
+    "wood": "#8a5a2b"
+   },
+   "tris": 86
+  },
+  "watering_can": {
+   "name": "Watering can",
+   "file": "tools.glb",
+   "node": "watering_can",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#5b8fb5",
+    "metal_trim": "#3e6a8a"
+   },
+   "tris": 188
+  },
+  "iron_dagger": {
+   "name": "Iron dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#8f96a3",
+    "metal_trim": "#61666f",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "iron_shield": {
+   "name": "Iron shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#8f96a3",
+    "metal_trim": "#61666f",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "knife": {
+   "name": "Knife",
+   "file": "tools.glb",
+   "node": "knife",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#dcdcdc",
+    "metal_trim": "#9a9a9a",
+    "wood": "#4a3220"
+   },
+   "tris": 60
+  },
+  "needle": {
+   "name": "Needle",
+   "file": "tools.glb",
+   "node": "needle",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#d0d0d8",
+    "cloth": "#e8d8a8"
+   },
+   "tris": 58
+  },
+  "chisel": {
+   "name": "Chisel",
+   "file": "tools.glb",
+   "node": "chisel",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8b8c0",
+    "metal_trim": "#9a9a9a",
+    "wood": "#8a5a2b"
+   },
+   "tris": 80
+  },
+  "ring_mould": {
+   "name": "Ring mould",
+   "file": "tools.glb",
+   "node": "ring_mould",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#6a6a72",
+    "metal_trim": "#4a4a52",
+    "accent": "#2a2a30"
+   },
+   "tris": 100,
+   "grip": "palm (origin = bottom centre, +Y = top face)"
+  },
+  "amulet_mould": {
+   "name": "Amulet mould",
+   "file": "tools.glb",
+   "node": "amulet_mould",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#6a6a72",
+    "metal_trim": "#4a4a52",
+    "accent": "#2a2a30"
+   },
+   "tris": 92,
+   "grip": "palm (origin = bottom centre, +Y = top face)"
+  },
+  "thorn_shortbow": {
+   "name": "Thornwood shortbow",
+   "file": "bows.glb",
+   "node": "shortbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#8a5a2b",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "thorn_longbow": {
+   "name": "Thornwood longbow",
+   "file": "bows.glb",
+   "node": "longbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#8a5a2b",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "oak_shortbow": {
+   "name": "Greyoak shortbow",
+   "file": "bows.glb",
+   "node": "shortbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#b08050",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "oak_longbow": {
+   "name": "Greyoak longbow",
+   "file": "bows.glb",
+   "node": "longbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#b08050",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "staff_air": {
+   "name": "Gale staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#cfe8f5",
+    "glow": "#cfe8f5",
+    "accent": "#9baeb8"
+   },
+   "tris": 232
+  },
+  "staff_water": {
+   "name": "Tide staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#3a7bd8",
+    "glow": "#3a7bd8",
+    "accent": "#2c5ca2"
+   },
+   "tris": 232
+  },
+  "staff_earth": {
+   "name": "Stone staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#8a6a3a",
+    "glow": "#8a6a3a",
+    "accent": "#68502c"
+   },
+   "tris": 232
+  },
+  "staff_fire": {
+   "name": "Ember staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#e8601c",
+    "accent": "#ae4815"
+   },
+   "tris": 232
+  },
+  "steel_pickaxe": {
+   "name": "Steel pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8c4d0",
+    "metal_trim": "#7d858d",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "steel_hatchet": {
+   "name": "Steel hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8c4d0",
+    "metal_trim": "#7d858d",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "steel_dagger": {
+   "name": "Steel dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8c4d0",
+    "metal_trim": "#7d858d",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "steel_sword": {
+   "name": "Steel sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#b8c4d0",
+    "metal_trim": "#7d858d",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "steel_shield": {
+   "name": "Steel shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#b8c4d0",
+    "metal_trim": "#7d858d",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "cinder_pickaxe": {
+   "name": "Cinder pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#c2602a",
+    "metal_trim": "#84411d",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "cinder_hatchet": {
+   "name": "Cinder hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#c2602a",
+    "metal_trim": "#84411d",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "cinder_dagger": {
+   "name": "Cinder dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#c2602a",
+    "metal_trim": "#84411d",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "cinder_sword": {
+   "name": "Cinder sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#c2602a",
+    "metal_trim": "#84411d",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "cinder_shield": {
+   "name": "Cinder shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#c2602a",
+    "metal_trim": "#84411d",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "gloom_pickaxe": {
+   "name": "Gloom pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#5a5a8a",
+    "metal_trim": "#3d3d5e",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "gloom_hatchet": {
+   "name": "Gloom hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#5a5a8a",
+    "metal_trim": "#3d3d5e",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "gloom_dagger": {
+   "name": "Gloom dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#5a5a8a",
+    "metal_trim": "#3d3d5e",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "gloom_sword": {
+   "name": "Gloom sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#5a5a8a",
+    "metal_trim": "#3d3d5e",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "gloom_shield": {
+   "name": "Gloom shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#5a5a8a",
+    "metal_trim": "#3d3d5e",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "emberite_pickaxe": {
+   "name": "Emberite pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8502a",
+    "metal_trim": "#9e361d",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "emberite_hatchet": {
+   "name": "Emberite hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8502a",
+    "metal_trim": "#9e361d",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "emberite_dagger": {
+   "name": "Emberite dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8502a",
+    "metal_trim": "#9e361d",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "emberite_sword": {
+   "name": "Emberite sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8502a",
+    "metal_trim": "#9e361d",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "emberite_shield": {
+   "name": "Emberite shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#e8502a",
+    "metal_trim": "#9e361d",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "voidsteel_pickaxe": {
+   "name": "Voidsteel pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#6a2a9a",
+    "metal_trim": "#481d69",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "voidsteel_hatchet": {
+   "name": "Voidsteel hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#6a2a9a",
+    "metal_trim": "#481d69",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "voidsteel_dagger": {
+   "name": "Voidsteel dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#6a2a9a",
+    "metal_trim": "#481d69",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "voidsteel_sword": {
+   "name": "Voidsteel sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#6a2a9a",
+    "metal_trim": "#481d69",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "voidsteel_shield": {
+   "name": "Voidsteel shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#6a2a9a",
+    "metal_trim": "#481d69",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "starsteel_pickaxe": {
+   "name": "Starsteel pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8e07a",
+    "metal_trim": "#9e9853",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "starsteel_hatchet": {
+   "name": "Starsteel hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8e07a",
+    "metal_trim": "#9e9853",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "starsteel_dagger": {
+   "name": "Starsteel dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8e07a",
+    "metal_trim": "#9e9853",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "starsteel_sword": {
+   "name": "Starsteel sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#e8e07a",
+    "metal_trim": "#9e9853",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "starsteel_shield": {
+   "name": "Starsteel shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#e8e07a",
+    "metal_trim": "#9e9853",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "dawnsteel_pickaxe": {
+   "name": "Dawnsteel pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#ffa860",
+    "metal_trim": "#ad7241",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "dawnsteel_hatchet": {
+   "name": "Dawnsteel hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#ffa860",
+    "metal_trim": "#ad7241",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "dawnsteel_dagger": {
+   "name": "Dawnsteel dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#ffa860",
+    "metal_trim": "#ad7241",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "dawnsteel_sword": {
+   "name": "Dawnsteel sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#ffa860",
+    "metal_trim": "#ad7241",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "dawnsteel_shield": {
+   "name": "Dawnsteel shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#ffa860",
+    "metal_trim": "#ad7241",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "aether_pickaxe": {
+   "name": "Aether pickaxe",
+   "file": "pick_hatchet.glb",
+   "node": "pickaxe",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#7ae8ff",
+    "metal_trim": "#539ead",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "aether_hatchet": {
+   "name": "Aether hatchet",
+   "file": "pick_hatchet.glb",
+   "node": "hatchet",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#7ae8ff",
+    "metal_trim": "#539ead",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 112
+  },
+  "aether_dagger": {
+   "name": "Aether dagger",
+   "file": "blades.glb",
+   "node": "dagger",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#7ae8ff",
+    "metal_trim": "#539ead",
+    "leather": "#4a3220"
+   },
+   "tris": 84
+  },
+  "aether_sword": {
+   "name": "Aether sword",
+   "file": "blades.glb",
+   "node": "sword",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#7ae8ff",
+    "metal_trim": "#539ead",
+    "leather": "#4a3220"
+   },
+   "tris": 120
+  },
+  "aether_shield": {
+   "name": "Aether shield",
+   "file": "shields.glb",
+   "node": "shield",
+   "attach": "attach_offhand",
+   "colours": {
+    "metal": "#7ae8ff",
+    "metal_trim": "#539ead",
+    "wood": "#6a4a2a",
+    "leather": "#4a3220"
+   },
+   "tris": 210
+  },
+  "bogwillow_shortbow": {
+   "name": "Bogwillow shortbow",
+   "file": "bows.glb",
+   "node": "shortbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a7a50",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "bogwillow_longbow": {
+   "name": "Bogwillow longbow",
+   "file": "bows.glb",
+   "node": "longbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a7a50",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "emberbark_shortbow": {
+   "name": "Emberbark shortbow",
+   "file": "bows.glb",
+   "node": "shortbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#b04a2a",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "emberbark_longbow": {
+   "name": "Emberbark longbow",
+   "file": "bows.glb",
+   "node": "longbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#b04a2a",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "gloomyew_shortbow": {
+   "name": "Gloomyew shortbow",
+   "file": "bows.glb",
+   "node": "shortbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#4a3a6a",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "gloomyew_longbow": {
+   "name": "Gloomyew longbow",
+   "file": "bows.glb",
+   "node": "longbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#4a3a6a",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "starelm_shortbow": {
+   "name": "Starelm shortbow",
+   "file": "bows.glb",
+   "node": "shortbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#c8c0e0",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "starelm_longbow": {
+   "name": "Starelm longbow",
+   "file": "bows.glb",
+   "node": "longbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#c8c0e0",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "dawnbirch_shortbow": {
+   "name": "Dawnbirch shortbow",
+   "file": "bows.glb",
+   "node": "shortbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#ffd890",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "dawnbirch_longbow": {
+   "name": "Dawnbirch longbow",
+   "file": "bows.glb",
+   "node": "longbow",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#ffd890",
+    "leather": "#4a3220",
+    "cloth": "#e8e0c8"
+   },
+   "tris": 148
+  },
+  "battlestaff_air": {
+   "name": "Battle air staff",
+   "file": "staves.glb",
+   "node": "battlestaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#8f96a3",
+    "wood": "#5a3a22",
+    "leather": "#4a3220",
+    "gem": "#cfe8f5",
+    "glow": "#cfe8f5",
+    "accent": "#9baeb8"
+   },
+   "tris": 288
+  },
+  "battlestaff_water": {
+   "name": "Battle water staff",
+   "file": "staves.glb",
+   "node": "battlestaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#8f96a3",
+    "wood": "#5a3a22",
+    "leather": "#4a3220",
+    "gem": "#3a7bd8",
+    "glow": "#3a7bd8",
+    "accent": "#2c5ca2"
+   },
+   "tris": 288
+  },
+  "battlestaff_earth": {
+   "name": "Battle earth staff",
+   "file": "staves.glb",
+   "node": "battlestaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#8f96a3",
+    "wood": "#5a3a22",
+    "leather": "#4a3220",
+    "gem": "#8a6a3a",
+    "glow": "#8a6a3a",
+    "accent": "#68502c"
+   },
+   "tris": 288
+  },
+  "battlestaff_fire": {
+   "name": "Battle fire staff",
+   "file": "staves.glb",
+   "node": "battlestaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#8f96a3",
+    "wood": "#5a3a22",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#e8601c",
+    "accent": "#ae4815"
+   },
+   "tris": 288
+  },
+  "archstaff_air": {
+   "name": "Arch air staff",
+   "file": "staves.glb",
+   "node": "archstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e3b341",
+    "wood": "#4a3a2e",
+    "leather": "#4a3220",
+    "gem": "#cfe8f5",
+    "glow": "#cfe8f5",
+    "accent": "#9baeb8"
+   },
+   "tris": 274
+  },
+  "archstaff_water": {
+   "name": "Arch water staff",
+   "file": "staves.glb",
+   "node": "archstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e3b341",
+    "wood": "#4a3a2e",
+    "leather": "#4a3220",
+    "gem": "#3a7bd8",
+    "glow": "#3a7bd8",
+    "accent": "#2c5ca2"
+   },
+   "tris": 274
+  },
+  "archstaff_earth": {
+   "name": "Arch earth staff",
+   "file": "staves.glb",
+   "node": "archstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e3b341",
+    "wood": "#4a3a2e",
+    "leather": "#4a3220",
+    "gem": "#8a6a3a",
+    "glow": "#8a6a3a",
+    "accent": "#68502c"
+   },
+   "tris": 274
+  },
+  "archstaff_fire": {
+   "name": "Arch fire staff",
+   "file": "staves.glb",
+   "node": "archstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e3b341",
+    "wood": "#4a3a2e",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#e8601c",
+    "accent": "#ae4815"
+   },
+   "tris": 274
+  },
+  "stormstaff_air": {
+   "name": "Storm air staff",
+   "file": "staves.glb",
+   "node": "stormstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#b8c4d0",
+    "wood": "#3a3a48",
+    "leather": "#4a3220",
+    "gem": "#cfe8f5",
+    "glow": "#cfe8f5",
+    "accent": "#9baeb8"
+   },
+   "tris": 276
+  },
+  "stormstaff_water": {
+   "name": "Storm water staff",
+   "file": "staves.glb",
+   "node": "stormstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#b8c4d0",
+    "wood": "#3a3a48",
+    "leather": "#4a3220",
+    "gem": "#3a7bd8",
+    "glow": "#3a7bd8",
+    "accent": "#2c5ca2"
+   },
+   "tris": 276
+  },
+  "stormstaff_earth": {
+   "name": "Storm earth staff",
+   "file": "staves.glb",
+   "node": "stormstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#b8c4d0",
+    "wood": "#3a3a48",
+    "leather": "#4a3220",
+    "gem": "#8a6a3a",
+    "glow": "#8a6a3a",
+    "accent": "#68502c"
+   },
+   "tris": 276
+  },
+  "stormstaff_fire": {
+   "name": "Storm fire staff",
+   "file": "staves.glb",
+   "node": "stormstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#b8c4d0",
+    "wood": "#3a3a48",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#e8601c",
+    "accent": "#ae4815"
+   },
+   "tris": 276
+  },
+  "starstaff_air": {
+   "name": "Star air staff",
+   "file": "staves.glb",
+   "node": "starstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e8e07a",
+    "wood": "#2e2a40",
+    "leather": "#4a3220",
+    "gem": "#cfe8f5",
+    "glow": "#cfe8f5",
+    "accent": "#9baeb8"
+   },
+   "tris": 222
+  },
+  "starstaff_water": {
+   "name": "Star water staff",
+   "file": "staves.glb",
+   "node": "starstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e8e07a",
+    "wood": "#2e2a40",
+    "leather": "#4a3220",
+    "gem": "#3a7bd8",
+    "glow": "#3a7bd8",
+    "accent": "#2c5ca2"
+   },
+   "tris": 222
+  },
+  "starstaff_earth": {
+   "name": "Star earth staff",
+   "file": "staves.glb",
+   "node": "starstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e8e07a",
+    "wood": "#2e2a40",
+    "leather": "#4a3220",
+    "gem": "#8a6a3a",
+    "glow": "#8a6a3a",
+    "accent": "#68502c"
+   },
+   "tris": 222
+  },
+  "starstaff_fire": {
+   "name": "Star fire staff",
+   "file": "staves.glb",
+   "node": "starstaff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal_trim": "#e8e07a",
+    "wood": "#2e2a40",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#e8601c",
+    "accent": "#ae4815"
+   },
+   "tris": 222
+  },
+  "staff_mist": {
+   "name": "Mist staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#3a7bd8",
+    "glow": "#9fc8e8",
+    "accent": "#cfe8f5"
+   },
+   "tris": 232
+  },
+  "staff_dust": {
+   "name": "Dust staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#8a6a3a",
+    "glow": "#c8b890",
+    "accent": "#cfe8f5"
+   },
+   "tris": 232
+  },
+  "staff_mud": {
+   "name": "Mud staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#8a6a3a",
+    "glow": "#6a5a40",
+    "accent": "#3a7bd8"
+   },
+   "tris": 232
+  },
+  "staff_smoke": {
+   "name": "Smoke staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#9a9a9a",
+    "accent": "#cfe8f5"
+   },
+   "tris": 232
+  },
+  "staff_steam": {
+   "name": "Steam staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#e8e8f0",
+    "accent": "#3a7bd8"
+   },
+   "tris": 232
+  },
+  "staff_lava": {
+   "name": "Lava staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#e8601c",
+    "glow": "#e8401c",
+    "accent": "#8a6a3a"
+   },
+   "tris": 232
+  },
+  "harpoon": {
+   "name": "Harpoon",
+   "file": "tools.glb",
+   "node": "harpoon",
+   "attach": "attach_mainhand",
+   "colours": {
+    "metal": "#c9ced6",
+    "metal_trim": "#7a7e86",
+    "wood": "#8a5a2b",
+    "leather": "#4a3220"
+   },
+   "tris": 110
+  },
+  "staff_chaos": {
+   "name": "Chaos staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#f2c811",
+    "glow": "#f2c811",
+    "accent": "#b6960d"
+   },
+   "tris": 232
+  },
+  "staff_wrath": {
+   "name": "Wrath staff",
+   "file": "staves.glb",
+   "node": "staff",
+   "attach": "attach_mainhand",
+   "colours": {
+    "wood": "#6a4a2a",
+    "leather": "#4a3220",
+    "gem": "#e8661a",
+    "glow": "#e8661a",
+    "accent": "#ae4c14"
+   },
+   "tris": 232
+  },
+  "quiver_1": {
+   "name": "Scout quiver",
+   "file": "quivers.glb",
+   "node": "quiver",
+   "attach": "attach_back",
+   "colours": {
+    "metal_trim": "#8a6a40",
+    "wood": "#b08050",
+    "leather": "#b07a3c",
+    "cloth": "#f2ece0"
+   },
+   "tris": 224,
+   "seat": {
+    "none": 0.057,
+    "plate": 0.016,
+    "hide": 0.02,
+    "cloth": 0.026,
+    "outfit": 0.012
+   }
+  },
+  "quiver_2": {
+   "name": "Ranger quiver",
+   "file": "quivers.glb",
+   "node": "quiver",
+   "attach": "attach_back",
+   "colours": {
+    "metal_trim": "#b8c4d0",
+    "wood": "#b08050",
+    "leather": "#4c8f5a",
+    "cloth": "#f2ece0"
+   },
+   "tris": 224,
+   "seat": {
+    "none": 0.057,
+    "plate": 0.016,
+    "hide": 0.02,
+    "cloth": 0.026,
+    "outfit": 0.012
+   }
+  },
+  "quiver_3": {
+   "name": "Master quiver",
+   "file": "quivers.glb",
+   "node": "quiver",
+   "attach": "attach_back",
+   "colours": {
+    "metal_trim": "#e3b341",
+    "wood": "#b08050",
+    "leather": "#6a4bc0",
+    "cloth": "#f2ece0"
+   },
+   "tris": 224,
+   "seat": {
+    "none": 0.057,
+    "plate": 0.016,
+    "hide": 0.02,
+    "cloth": 0.026,
+    "outfit": 0.012
+   }
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "about": "The player character for gltf_art.js (category 'hero', id 'hero'). Body parts are nodes body_<group>; a worn item's covers hide them (hide_groups.json). Recolour by material name: skin, hair, eyes, shirt, pants, shoes from his look; belt keeps its colour. Rest pose differs from bind pose on purpose (README). Hair styles are nodes hair_<NN>_<name> (NN = his hairStyles index; 7 Bald has none). Clips: README.",
+ "hero": {
+  "file": "hero.glb",
+  "hideGroups": "hide_groups.json",
+  "materials": [
+   "skin",
+   "hair",
+   "eyes",
+   "shirt",
+   "pants",
+   "shoes",
+   "belt"
+  ],
+  "attach": [
+   "attach_mainhand",
+   "attach_offhand",
+   "attach_back",
+   "attach_head"
+  ],
+  "hairStyles": {
+   "0": "hair_00_short",
+   "1": "hair_01_buzz_cut",
+   "2": "hair_02_long",
+   "3": "hair_03_ponytail",
+   "4": "hair_04_spiky",
+   "5": "hair_05_bun",
+   "6": "hair_06_mohawk",
+   "7": null,
+   "8": "hair_08_pigtails",
+   "9": "hair_09_curly",
+   "10": "hair_10_bob"
+  },
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "attack",
+   "chop",
+   "mine",
+   "bow",
+   "cast",
+   "fish",
+   "cook",
+   "death"
+  ],
+  "hairSources": {
+   "0": "hair/hair_00_short.json",
+   "2": "hair/hair_02_long.json",
+   "3": "hair/hair_03_ponytail.json",
+   "8": "hair/hair_08_pigtails.json"
+  }
+ }
+}

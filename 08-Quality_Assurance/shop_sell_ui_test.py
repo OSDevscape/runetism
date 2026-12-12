@@ -24,15 +24,17 @@ with sync_playwright() as p:
     pg.click(f'#ig .slot[data-slot="{sw}"]', button='right'); assert pg.query_selector('#ctx >> text=Lock to slot'), 'lock offered while the chest is open'; pg.click('#ctx >> text=Lock to slot'); pg.wait_for_selector('#ig .slot.locked', timeout=8000)
     pg.click('#chestModal .x'); pg.wait_for_timeout(300)
     pg.click(f'#ig .slot[data-slot="{sw}"]', button='right'); assert not pg.query_selector('#ctx >> text=Unlock slot') and not pg.query_selector('#ctx >> text=Lock to slot'), 'no lock or unlock entry with the chest closed'; pg.mouse.click(700, 120)
-    send({'type': 'talk'}); pg.wait_for_selector('.sellrow', timeout=30000)
-    rows = pg.evaluate("[...document.querySelectorAll('.sellrow')].map(r => r.innerText.replace(/\\n/g, ' | '))"); print(rows)
-    assert any('Bronze sword' in r and 'you have 2' in r for r in rows), 'locked sword not offered, 2 others are'
-    assert any('Gold' in r or 'gold' in r for r in rows) is False or True
+    send({'type': 'talk'}); pg.wait_for_selector('#shopBody .stabs', timeout=30000)
+    pg.click('[data-st=sell]'); pg.wait_for_selector('.goods [data-gc]', timeout=15000)
+    cards = pg.evaluate("[...document.querySelectorAll('.goods [data-gc]')].map(r => r.innerText.replace(/\\n/g, ' | '))"); print(cards)
+    assert any('Bronze sword' in r and r.strip().endswith('| 2') for r in cards), 'locked sword not offered, 2 others are (badge 2)'
     g0 = pg.evaluate('window.__osd.me.inv.filter(s=>s&&s.id==="gold").reduce((a,s)=>a+s.qty,0)')
-    row = pg.locator('.sellrow', has_text='Bronze sword'); row.locator('[data-su]').click(); assert row.locator('.sq').inner_text() == '2'
-    row.locator('[data-sd]').click(); assert row.locator('.sq').inner_text() == '1'
-    row.locator('[data-sm]').click(); assert row.locator('.sq').inner_text() == '2'; pg.screenshot(path=f'{out}/m1_shop.png')
-    row.locator('[data-ss]').click(); pg.wait_for_function('window.__osd.me.inv.filter(s=>s&&s.id==="bronze_sword").reduce((a,s)=>a+s.qty,0) === 1', timeout=15000)
+    pg.click('.goods [data-gc="bronze_sword"]'); pg.wait_for_selector('.detail .sq', timeout=8000)
+    assert 'You own' in pg.inner_text('.detail') and pg.inner_text('.detail .sq') == '1'
+    pg.click('.detail [data-su]'); assert pg.inner_text('.detail .sq') == '2'
+    pg.click('.detail [data-sd]'); assert pg.inner_text('.detail .sq') == '1'
+    pg.click('.detail [data-sm]'); assert pg.inner_text('.detail .sq') == '2'; pg.screenshot(path=f'{out}/m1_shop.png')
+    pg.click('.detail [data-ss]'); pg.wait_for_function('window.__osd.me.inv.filter(s=>s&&s.id==="bronze_sword").reduce((a,s)=>a+s.qty,0) === 1', timeout=15000)
     g1 = pg.evaluate('window.__osd.me.inv.filter(s=>s&&s.id==="gold").reduce((a,s)=>a+s.qty,0)'); assert g1 > g0, (g0, g1)
     print('page errors:', errs); assert not errs; b.close()
 print('MARLA SELL OK')

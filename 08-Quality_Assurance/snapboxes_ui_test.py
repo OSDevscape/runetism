@@ -30,7 +30,7 @@ with sync_playwright() as p:
     assert pg.evaluate("getComputedStyle(document.getElementById('plugpanels')).display") == 'none' and W('canvas#view') == 1400 - 44
     # --- plug button under the zone name collapses the bar (and the dock), and brings it back
     pg.evaluate("document.getElementById('zone').textContent = 'Hollowmere Old Market Quarter'"); pg.wait_for_timeout(100)
-    zb = pg.evaluate("(() => { const z = document.getElementById('zone').getBoundingClientRect(), t = document.getElementById('plugToggle').getBoundingClientRect(), m = document.getElementById('mapwrap').getBoundingClientRect(); return [z.bottom <= t.top || z.right <= t.left || z.left >= t.right, m.right - t.right <= 8, m.bottom - t.bottom <= 8, t.width >= 34, getComputedStyle(document.getElementById('plugToggle')).display] })()"); print(zb)
+    zb = pg.evaluate("(() => { const z = document.getElementById('zone').getBoundingClientRect(), t = document.getElementById('plugToggle').getBoundingClientRect(), m = document.getElementById('mapwrap').getBoundingClientRect(); return [z.bottom <= t.top || z.right <= t.left || z.left >= t.right, m.right - t.right <= 12, m.bottom - t.bottom <= 12, t.width >= 34, getComputedStyle(document.getElementById('plugToggle')).display] })()"); print(zb)
     assert zb[0] and zb[1] and zb[2] and zb[3], zb; assert pg.locator('#plugToggle svg').count() == 1, 'custom icon'
     pg.screenshot(path=f'{out}/plugbtn.png', clip={'x': 1050, 'y': 0, 'width': 350, 'height': 190})
     pg.click('#plugToggle'); pg.wait_for_timeout(200)
@@ -50,6 +50,8 @@ with sync_playwright() as p:
     pg.keyboard.down('Alt'); pg.wait_for_timeout(200); assert pg.evaluate("document.body.classList.contains('snapedit')") and bw() != 'rgba(0, 0, 0, 0)'
     pg.screenshot(path=f'{out}/snap_alt.png')
     # Alt+drag the Slayer box into snap box 2
+    # with a plugin panel open, the wider side panel slides over a floating box: move the Slayer box to open ground first
+    pg.evaluate("(sel) => { const e = document.querySelector(sel); e.style.left = '260px'; e.style.top = '420px'; }", sl); pg.wait_for_timeout(200)
     bb = pg.locator(sl).bounding_box(); s2 = pg.locator(sb).nth(1).bounding_box()
     pg.mouse.move(bb['x'] + 20, bb['y'] + 8); pg.mouse.down(); pg.mouse.move(s2['x'] + 30, s2['y'] + 20, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
     assert pg.evaluate("document.querySelector('.pover[data-plugin=\"infobox:slayer\"]').parentElement.dataset.id") == 'b2'

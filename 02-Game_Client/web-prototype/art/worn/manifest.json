@@ -1,0 +1,4865 @@
+{
+ "note": "Worn gear for the hero. Each item: the .glb file, the skinned mesh node in it, and the hex for every material role that mesh uses (materials are named by role; recolour by name). covers = hero body parts it hides. Amulets: when a body item is worn, show over[<that body item family>] instead of mesh (same roles).",
+ "skeleton": "shared/skeleton.json",
+ "materialDefaults": {
+  "roughness": 1,
+  "metalness": 0,
+  "flatShading": false
+ },
+ "items": {
+  "aether_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_aether",
+   "family": "plate",
+   "set": "aether",
+   "roles": {
+    "metal_trim": "#57a7b7",
+    "leather": "#4a3220",
+    "metal": "#7ae8ff",
+    "accent": "#8ff0ff",
+    "gem": "#ffffff"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "aether_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "aether",
+   "roles": {
+    "metal": "#7ae8ff",
+    "accent": "#8ff0ff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "aether_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "aether",
+   "roles": {
+    "metal": "#7ae8ff",
+    "metal_trim": "#57a7b7",
+    "accent": "#8ff0ff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "aether_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_wings",
+   "family": "plate",
+   "set": "aether",
+   "roles": {
+    "metal_trim": "#57a7b7",
+    "metal": "#7ae8ff",
+    "accent": "#8ff0ff"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "aether_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "aether_hide",
+   "roles": {
+    "accent": "#8ff0ff",
+    "leather": "#1a4a5a"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "aether_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "aether_hide",
+   "roles": {
+    "leather": "#1a4a5a",
+    "accent": "#8ff0ff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "aether_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "aether_hide",
+   "roles": {
+    "accent": "#8ff0ff",
+    "leather": "#1a4a5a"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "aether_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "aether_hide",
+   "roles": {
+    "leather": "#1a4a5a",
+    "metal_trim": "#0f2c36",
+    "accent": "#8ff0ff"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "aether_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "aether_hide",
+   "roles": {
+    "leather": "#1a4a5a",
+    "accent": "#8ff0ff",
+    "metal_trim": "#0f2c36"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "aether_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "aether",
+   "roles": {
+    "metal": "#7ae8ff",
+    "leather": "#4a3220",
+    "accent": "#8ff0ff",
+    "metal_trim": "#57a7b7"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "amulet_of_bedrock": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_block",
+   "family": "jewelry",
+   "set": "bedrock",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#dff0ff",
+    "glow": "#edf6ff"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_block_over_plate",
+    "hide": "amulet_block_over_hide",
+    "cloth": "amulet_block_over_cloth",
+    "outfit": "amulet_block_over_outfit"
+   }
+  },
+  "amulet_of_dawn": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_gem",
+   "family": "jewelry",
+   "set": "dawn",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#ffa0a0",
+    "glow": "#ffcaca"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_gem_over_plate",
+    "hide": "amulet_gem_over_hide",
+    "cloth": "amulet_gem_over_cloth",
+    "outfit": "amulet_gem_over_outfit"
+   }
+  },
+  "amulet_of_embers": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_flame",
+   "family": "jewelry",
+   "set": "embers",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#d03030",
+    "glow": "#e58d8d"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_flame_over_plate",
+    "hide": "amulet_flame_over_hide",
+    "cloth": "amulet_flame_over_cloth",
+    "outfit": "amulet_flame_over_outfit"
+   }
+  },
+  "amulet_of_gales": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_leaf",
+   "family": "jewelry",
+   "set": "gales",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#2fa85a",
+    "glow": "#8ccfa4"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_leaf_over_plate",
+    "hide": "amulet_leaf_over_hide",
+    "cloth": "amulet_leaf_over_cloth",
+    "outfit": "amulet_leaf_over_outfit"
+   }
+  },
+  "amulet_of_moon": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_moon",
+   "family": "jewelry",
+   "set": "moon",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#d8e8ff"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_moon_over_plate",
+    "hide": "amulet_moon_over_hide",
+    "cloth": "amulet_moon_over_cloth",
+    "outfit": "amulet_moon_over_outfit"
+   }
+  },
+  "amulet_of_star": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_star",
+   "family": "jewelry",
+   "set": "star",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#fff088"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_star_over_plate",
+    "hide": "amulet_star_over_hide",
+    "cloth": "amulet_star_over_cloth",
+    "outfit": "amulet_star_over_outfit"
+   }
+  },
+  "amulet_of_sun": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_sun",
+   "family": "jewelry",
+   "set": "sun",
+   "roles": {
+    "metal": "#e3b341",
+    "glow": "#ffdc8d",
+    "gem": "#ffc030"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_sun_over_plate",
+    "hide": "amulet_sun_over_hide",
+    "cloth": "amulet_sun_over_cloth",
+    "outfit": "amulet_sun_over_outfit"
+   }
+  },
+  "amulet_of_tides": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_drop",
+   "family": "jewelry",
+   "set": "tides",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#3a6ad8"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_drop_over_plate",
+    "hide": "amulet_drop_over_hide",
+    "cloth": "amulet_drop_over_cloth",
+    "outfit": "amulet_drop_over_outfit"
+   }
+  },
+  "amulet_of_void": {
+   "slot": "neck",
+   "file": "worn_jewelry.glb",
+   "mesh": "amulet_swirl",
+   "family": "jewelry",
+   "set": "void",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#8a30d0",
+    "glow": "#be8de5"
+   },
+   "covers": [],
+   "over": {
+    "plate": "amulet_swirl_over_plate",
+    "hide": "amulet_swirl_over_hide",
+    "cloth": "amulet_swirl_over_cloth",
+    "outfit": "amulet_swirl_over_outfit"
+   }
+  },
+  "angler_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_angler",
+   "family": "outfit",
+   "set": "angler",
+   "roles": {
+    "cloth": "#3a8ac0",
+    "leather": "#4a3220",
+    "accent": "#d8f4ff"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "angler_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "angler",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#d8f4ff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "angler_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "angler",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#d8f4ff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "angler_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_angler",
+   "family": "outfit",
+   "set": "angler",
+   "roles": {
+    "accent": "#d8f4ff",
+    "cloth": "#3a8ac0",
+    "metal_trim": "#2f70a0"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "angler_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "angler",
+   "roles": {
+    "cloth": "#3a8ac0",
+    "leather": "#4a3220",
+    "accent": "#d8f4ff"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "archer_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_archer",
+   "family": "outfit",
+   "set": "archer",
+   "roles": {
+    "cloth": "#2f7a4a",
+    "leather": "#4a3220",
+    "accent": "#e8f0c8",
+    "gem": "#c9a878"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "archer_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "archer",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#e8f0c8"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "archer_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "archer",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#e8f0c8"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "archer_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_archer",
+   "family": "outfit",
+   "set": "archer",
+   "roles": {
+    "accent": "#e8f0c8",
+    "cloth": "#2f7a4a",
+    "metal_trim": "#e8f0c8"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "archer_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "archer",
+   "roles": {
+    "cloth": "#2f7a4a",
+    "leather": "#4a3220",
+    "accent": "#e8f0c8"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "blacksmith_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_blacksmith",
+   "family": "outfit",
+   "set": "blacksmith",
+   "roles": {
+    "cloth": "#c0502a",
+    "leather": "#4a3220",
+    "accent": "#ffb060",
+    "metal_trim": "#4a3a30"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "blacksmith_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "blacksmith",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#ffb060"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "blacksmith_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "blacksmith",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#ffb060"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "blacksmith_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_blacksmith",
+   "family": "outfit",
+   "set": "blacksmith",
+   "roles": {
+    "accent": "#ffb060",
+    "cloth": "#c0502a",
+    "metal_trim": "#555555",
+    "gem": "#3a4a55"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "blacksmith_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "blacksmith",
+   "roles": {
+    "cloth": "#c0502a",
+    "leather": "#4a3220",
+    "accent": "#ffb060"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "blade_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_sword",
+   "family": "capes",
+   "set": "blade",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#c03030",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "bronze_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_bronze",
+   "family": "plate",
+   "set": "bronze",
+   "roles": {
+    "metal_trim": "#845529",
+    "leather": "#4a3220",
+    "metal": "#b8773a",
+    "accent": "#ffd89a"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "bronze_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "bronze",
+   "roles": {
+    "metal": "#b8773a",
+    "accent": "#ffd89a"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "bronze_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "bronze",
+   "roles": {
+    "metal": "#b8773a",
+    "metal_trim": "#845529",
+    "accent": "#ffd89a"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "bronze_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_none",
+   "family": "plate",
+   "set": "bronze",
+   "roles": {
+    "metal_trim": "#845529",
+    "metal": "#b8773a",
+    "accent": "#ffd89a"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "bronze_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "bronze",
+   "roles": {
+    "metal": "#b8773a",
+    "leather": "#4a3220",
+    "accent": "#ffd89a",
+    "metal_trim": "#845529"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "chef_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_chef",
+   "family": "outfit",
+   "set": "chef",
+   "roles": {
+    "cloth": "#f0ece0",
+    "leather": "#4a3220",
+    "accent": "#d9402e",
+    "metal_trim": "#fbfaf4"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "chef_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "chef",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#d9402e"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "chef_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "chef",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#d9402e"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "chef_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_chef",
+   "family": "outfit",
+   "set": "chef",
+   "roles": {
+    "accent": "#d9402e",
+    "cloth": "#f0ece0"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "chef_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "chef",
+   "roles": {
+    "cloth": "#f0ece0",
+    "leather": "#4a3220",
+    "accent": "#d9402e"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "cinder_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_cinder",
+   "family": "plate",
+   "set": "cinder",
+   "roles": {
+    "metal_trim": "#8b451e",
+    "leather": "#4a3220",
+    "metal": "#c2602a",
+    "accent": "#ff8a30",
+    "gem": "#ffd060"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "cinder_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "cinder",
+   "roles": {
+    "metal": "#c2602a",
+    "accent": "#ff8a30"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "cinder_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "cinder",
+   "roles": {
+    "metal": "#c2602a",
+    "metal_trim": "#8b451e",
+    "accent": "#ff8a30"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "cinder_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_flames",
+   "family": "plate",
+   "set": "cinder",
+   "roles": {
+    "metal_trim": "#8b451e",
+    "metal": "#c2602a",
+    "accent": "#ff8a30",
+    "gem": "#ffd060"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "cinder_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "cinder_hide",
+   "roles": {
+    "accent": "#9fd060",
+    "leather": "#7a8a5a"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "cinder_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "cinder_hide",
+   "roles": {
+    "leather": "#7a8a5a",
+    "accent": "#9fd060"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "cinder_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "cinder_hide",
+   "roles": {
+    "accent": "#9fd060",
+    "leather": "#7a8a5a"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "cinder_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "cinder_hide",
+   "roles": {
+    "leather": "#7a8a5a",
+    "metal_trim": "#495236",
+    "accent": "#9fd060"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "cinder_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "cinder_hide",
+   "roles": {
+    "leather": "#7a8a5a",
+    "accent": "#9fd060",
+    "metal_trim": "#495236"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "cinder_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "cinder",
+   "roles": {
+    "metal": "#c2602a",
+    "leather": "#4a3220",
+    "accent": "#ff8a30",
+    "metal_trim": "#8b451e"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "cooking_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_flame",
+   "family": "capes",
+   "set": "cooking",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#e0a040",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "cotton_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "cotton",
+   "roles": {
+    "cloth": "#f0f0f4",
+    "accent": "#ff9ac8"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "cotton_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "cotton",
+   "roles": {
+    "cloth": "#f0f0f4",
+    "accent": "#ff9ac8"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "cotton_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "cotton",
+   "roles": {
+    "accent": "#ff9ac8",
+    "cloth": "#f0f0f4"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "cotton_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_flower",
+   "family": "cloth",
+   "set": "cotton",
+   "roles": {
+    "accent": "#ff9ac8",
+    "cloth": "#f0f0f4",
+    "gem": "#ffe060"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "cotton_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "cotton",
+   "roles": {
+    "cloth": "#f0f0f4",
+    "accent": "#ff9ac8"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "crafting_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_spool",
+   "family": "capes",
+   "set": "crafting",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#c060a0",
+    "wood": "#a47443",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "dawnsteel_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_dawnsteel",
+   "family": "plate",
+   "set": "dawnsteel",
+   "roles": {
+    "metal_trim": "#b77845",
+    "leather": "#4a3220",
+    "metal": "#ffa860",
+    "accent": "#ffe08a",
+    "gem": "#ff9a40"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "dawnsteel_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "dawnsteel",
+   "roles": {
+    "metal": "#ffa860",
+    "accent": "#ffe08a"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "dawnsteel_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "dawnsteel",
+   "roles": {
+    "metal": "#ffa860",
+    "metal_trim": "#b77845",
+    "accent": "#ffe08a"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "dawnsteel_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_rays",
+   "family": "plate",
+   "set": "dawnsteel",
+   "roles": {
+    "metal_trim": "#b77845",
+    "metal": "#ffa860",
+    "accent": "#ffe08a"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "dawnsteel_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "dawnsteel_hide",
+   "roles": {
+    "accent": "#ffe08a",
+    "leather": "#8a3a18"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "dawnsteel_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "dawnsteel_hide",
+   "roles": {
+    "leather": "#8a3a18",
+    "accent": "#ffe08a"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "dawnsteel_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "dawnsteel_hide",
+   "roles": {
+    "accent": "#ffe08a",
+    "leather": "#8a3a18"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "dawnsteel_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "dawnsteel_hide",
+   "roles": {
+    "leather": "#8a3a18",
+    "metal_trim": "#52220e",
+    "accent": "#ffe08a"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "dawnsteel_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "dawnsteel_hide",
+   "roles": {
+    "leather": "#8a3a18",
+    "accent": "#ffe08a",
+    "metal_trim": "#52220e"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "dawnsteel_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "dawnsteel",
+   "roles": {
+    "metal": "#ffa860",
+    "leather": "#4a3220",
+    "accent": "#ffe08a",
+    "metal_trim": "#b77845"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "duskweave_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "duskweave",
+   "roles": {
+    "cloth": "#3a2a58",
+    "accent": "#ffd0a0"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "duskweave_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "duskweave",
+   "roles": {
+    "cloth": "#3a2a58",
+    "accent": "#ffd0a0"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "duskweave_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "duskweave",
+   "roles": {
+    "accent": "#ffd0a0",
+    "cloth": "#3a2a58"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "duskweave_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_moon",
+   "family": "cloth",
+   "set": "duskweave",
+   "roles": {
+    "accent": "#ffd0a0",
+    "cloth": "#3a2a58"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "duskweave_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "duskweave",
+   "roles": {
+    "cloth": "#3a2a58",
+    "accent": "#ffd0a0"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "emberite_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_emberite",
+   "family": "plate",
+   "set": "emberite",
+   "roles": {
+    "metal_trim": "#a7391e",
+    "leather": "#4a3220",
+    "metal": "#e8502a",
+    "accent": "#ff3b3b",
+    "gem": "#ffb0a0"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "emberite_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "emberite",
+   "roles": {
+    "metal": "#e8502a",
+    "accent": "#ff3b3b"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "emberite_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "emberite",
+   "roles": {
+    "metal": "#e8502a",
+    "metal_trim": "#a7391e",
+    "accent": "#ff3b3b"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "emberite_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_crown",
+   "family": "plate",
+   "set": "emberite",
+   "roles": {
+    "metal_trim": "#a7391e",
+    "metal": "#e8502a",
+    "accent": "#ff3b3b"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "emberite_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "emberite_hide",
+   "roles": {
+    "accent": "#ff7a3a",
+    "leather": "#b04a20"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "emberite_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "emberite_hide",
+   "roles": {
+    "leather": "#b04a20",
+    "accent": "#ff7a3a"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "emberite_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "emberite_hide",
+   "roles": {
+    "accent": "#ff7a3a",
+    "leather": "#b04a20"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "emberite_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "emberite_hide",
+   "roles": {
+    "leather": "#b04a20",
+    "metal_trim": "#692c13",
+    "accent": "#ff7a3a"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "emberite_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "emberite_hide",
+   "roles": {
+    "leather": "#b04a20",
+    "accent": "#ff7a3a",
+    "metal_trim": "#692c13"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "emberite_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "emberite",
+   "roles": {
+    "metal": "#e8502a",
+    "leather": "#4a3220",
+    "accent": "#ff3b3b",
+    "metal_trim": "#a7391e"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "emberweave_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "emberweave",
+   "roles": {
+    "cloth": "#d05a2a",
+    "accent": "#ffb040"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "emberweave_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "emberweave",
+   "roles": {
+    "cloth": "#d05a2a",
+    "accent": "#ffb040"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "emberweave_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "emberweave",
+   "roles": {
+    "accent": "#ffb040",
+    "cloth": "#d05a2a"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "emberweave_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_flame",
+   "family": "cloth",
+   "set": "emberweave",
+   "roles": {
+    "accent": "#ffb040",
+    "cloth": "#d05a2a",
+    "gem": "#ffd060"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "emberweave_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "emberweave",
+   "roles": {
+    "cloth": "#d05a2a",
+    "accent": "#ffb040"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "farming_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_wheat",
+   "family": "capes",
+   "set": "farming",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#70b040",
+    "gem": "#ffd24d",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "firemaking_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_flame",
+   "family": "capes",
+   "set": "firemaking",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#ff6020",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "fishing_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_fish",
+   "family": "capes",
+   "set": "fishing",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#3a8ac0",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "fletching_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_arrow",
+   "family": "capes",
+   "set": "fletching",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#a0c040",
+    "gem": "#ffd24d",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "frostsilk_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "frostsilk",
+   "roles": {
+    "cloth": "#a8d8f0",
+    "accent": "#e8fbff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "frostsilk_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "frostsilk",
+   "roles": {
+    "cloth": "#a8d8f0",
+    "accent": "#e8fbff"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "frostsilk_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "frostsilk",
+   "roles": {
+    "accent": "#e8fbff",
+    "cloth": "#a8d8f0"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "frostsilk_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_snow",
+   "family": "cloth",
+   "set": "frostsilk",
+   "roles": {
+    "accent": "#e8fbff",
+    "cloth": "#a8d8f0"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "frostsilk_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "frostsilk",
+   "roles": {
+    "cloth": "#a8d8f0",
+    "accent": "#e8fbff"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "gloom_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_gloom",
+   "family": "plate",
+   "set": "gloom",
+   "roles": {
+    "metal_trim": "#404063",
+    "leather": "#4a3220",
+    "metal": "#5a5a8a",
+    "accent": "#b58cff"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "gloom_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "gloom",
+   "roles": {
+    "metal": "#5a5a8a",
+    "accent": "#b58cff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "gloom_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "gloom",
+   "roles": {
+    "metal": "#5a5a8a",
+    "metal_trim": "#404063",
+    "accent": "#b58cff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "gloom_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_horns",
+   "family": "plate",
+   "set": "gloom",
+   "roles": {
+    "metal_trim": "#404063",
+    "metal": "#5a5a8a",
+    "accent": "#b58cff"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "gloom_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "gloom_hide",
+   "roles": {
+    "accent": "#b58cff",
+    "leather": "#d0d0d8"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "gloom_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "gloom_hide",
+   "roles": {
+    "leather": "#d0d0d8",
+    "accent": "#b58cff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "gloom_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "gloom_hide",
+   "roles": {
+    "accent": "#b58cff",
+    "leather": "#d0d0d8"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "gloom_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "gloom_hide",
+   "roles": {
+    "leather": "#d0d0d8",
+    "metal_trim": "#7c7c81",
+    "accent": "#b58cff"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "gloom_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "gloom_hide",
+   "roles": {
+    "leather": "#d0d0d8",
+    "accent": "#b58cff",
+    "metal_trim": "#7c7c81"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "gloom_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "gloom",
+   "roles": {
+    "metal": "#5a5a8a",
+    "leather": "#4a3220",
+    "accent": "#b58cff",
+    "metal_trim": "#404063"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "guard_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_shield",
+   "family": "capes",
+   "set": "guard",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#3060c0",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "harvester_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_harvester",
+   "family": "outfit",
+   "set": "harvester",
+   "roles": {
+    "cloth": "#8ab03a",
+    "leather": "#4a3220",
+    "accent": "#ffe38a",
+    "gem": "#a8832a"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "harvester_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "harvester",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#ffe38a"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "harvester_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "harvester",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#ffe38a"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "harvester_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_harvester",
+   "family": "outfit",
+   "set": "harvester",
+   "roles": {
+    "metal_trim": "#e0c25a",
+    "accent": "#ffe38a"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "harvester_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "harvester",
+   "roles": {
+    "cloth": "#8ab03a",
+    "leather": "#4a3220",
+    "accent": "#ffe38a"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "iron_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_iron",
+   "family": "plate",
+   "set": "iron",
+   "roles": {
+    "metal_trim": "#666c75",
+    "leather": "#4a3220",
+    "metal": "#8f96a3",
+    "accent": "#e8edf5"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "iron_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "iron",
+   "roles": {
+    "metal": "#8f96a3",
+    "accent": "#e8edf5"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "iron_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "iron",
+   "roles": {
+    "metal": "#8f96a3",
+    "metal_trim": "#666c75",
+    "accent": "#e8edf5"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "iron_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_fin",
+   "family": "plate",
+   "set": "iron",
+   "roles": {
+    "metal_trim": "#666c75",
+    "metal": "#8f96a3",
+    "accent": "#e8edf5"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "iron_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "iron",
+   "roles": {
+    "metal": "#8f96a3",
+    "leather": "#4a3220",
+    "accent": "#e8edf5",
+    "metal_trim": "#666c75"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "leather_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_stitch",
+   "family": "hide",
+   "set": "leather",
+   "roles": {
+    "accent": "#d9b27a",
+    "leather": "#8a5a36"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "leather_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "leather",
+   "roles": {
+    "leather": "#8a5a36",
+    "accent": "#d9b27a"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "leather_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "leather",
+   "roles": {
+    "accent": "#d9b27a",
+    "leather": "#8a5a36"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "leather_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "leather",
+   "roles": {
+    "leather": "#8a5a36",
+    "metal_trim": "#5a3a1e",
+    "accent": "#d9b27a"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "leather_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "leather",
+   "roles": {
+    "leather": "#8a5a36",
+    "accent": "#d9b27a",
+    "metal_trim": "#5a3a1e"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "linen_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "linen",
+   "roles": {
+    "cloth": "#e8e0c8",
+    "accent": "#fff4d6"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "linen_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "linen",
+   "roles": {
+    "cloth": "#e8e0c8",
+    "accent": "#fff4d6"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "linen_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "linen",
+   "roles": {
+    "accent": "#fff4d6",
+    "cloth": "#e8e0c8"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "linen_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_stitch",
+   "family": "cloth",
+   "set": "linen",
+   "roles": {
+    "accent": "#fff4d6",
+    "cloth": "#e8e0c8"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "linen_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "linen",
+   "roles": {
+    "cloth": "#e8e0c8",
+    "accent": "#fff4d6"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "lumberjack_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_lumberjack",
+   "family": "outfit",
+   "set": "lumberjack",
+   "roles": {
+    "cloth": "#4f8a3a",
+    "leather": "#4a3220",
+    "accent": "#c8f08a",
+    "gem": "#2a5a1a"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "lumberjack_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "lumberjack",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#c8f08a"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "lumberjack_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "lumberjack",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#c8f08a"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "lumberjack_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_lumberjack",
+   "family": "outfit",
+   "set": "lumberjack",
+   "roles": {
+    "accent": "#c8f08a",
+    "cloth": "#4f8a3a",
+    "metal_trim": "#4fa03a",
+    "gem": "#f0f0e0"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "lumberjack_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "lumberjack",
+   "roles": {
+    "cloth": "#4f8a3a",
+    "leather": "#4a3220",
+    "accent": "#c8f08a"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "magic_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_star",
+   "family": "capes",
+   "set": "magic",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#6040d0",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "maxed_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_star",
+   "family": "capes",
+   "set": "maxed",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#e3b341",
+    "accent": "#fff2a0"
+   },
+   "covers": []
+  },
+  "might_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_fist",
+   "family": "capes",
+   "set": "might",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#d07030",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "mining_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_pick",
+   "family": "capes",
+   "set": "mining",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#8a6a4a",
+    "wood": "#a47443",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "prayer_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_halo",
+   "family": "capes",
+   "set": "prayer",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#f0f0f0",
+    "gem": "#ffd24d",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "prospector_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_prospector",
+   "family": "outfit",
+   "set": "prospector",
+   "roles": {
+    "cloth": "#7a6a60",
+    "leather": "#4a3220",
+    "accent": "#ffd24d",
+    "wood": "#a47443"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "prospector_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "prospector",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#ffd24d"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "prospector_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "prospector",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#ffd24d"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "prospector_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_prospector",
+   "family": "outfit",
+   "set": "prospector",
+   "roles": {
+    "accent": "#ffd24d",
+    "cloth": "#7a6a60",
+    "metal_trim": "#555555",
+    "glow": "#ffe38a"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "prospector_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "prospector",
+   "roles": {
+    "cloth": "#7a6a60",
+    "leather": "#4a3220",
+    "accent": "#ffd24d"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "pyro_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_pyro",
+   "family": "outfit",
+   "set": "pyro",
+   "roles": {
+    "cloth": "#e8702a",
+    "leather": "#4a3220",
+    "accent": "#ffe060",
+    "gem": "#ffd060"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "pyro_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "pyro",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#ffe060"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "pyro_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "pyro",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#ffe060"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "pyro_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_pyro",
+   "family": "outfit",
+   "set": "pyro",
+   "roles": {
+    "accent": "#ffe060",
+    "cloth": "#e8702a",
+    "glow": "#ffb040"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "pyro_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "pyro",
+   "roles": {
+    "cloth": "#e8702a",
+    "leather": "#4a3220",
+    "accent": "#ffe060"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "ranged_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_bow",
+   "family": "capes",
+   "set": "ranged",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#30a050",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "ring_of_bedrock": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_block",
+   "family": "jewelry",
+   "set": "bedrock",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#dff0ff",
+    "glow": "#edf6ff"
+   },
+   "covers": []
+  },
+  "ring_of_dawn": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_gem",
+   "family": "jewelry",
+   "set": "dawn",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#ffa0a0",
+    "glow": "#ffcaca"
+   },
+   "covers": []
+  },
+  "ring_of_embers": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_flame",
+   "family": "jewelry",
+   "set": "embers",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#d03030",
+    "glow": "#e58d8d"
+   },
+   "covers": []
+  },
+  "ring_of_gales": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_leaf",
+   "family": "jewelry",
+   "set": "gales",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#2fa85a",
+    "glow": "#8ccfa4"
+   },
+   "covers": []
+  },
+  "ring_of_moon": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_moon",
+   "family": "jewelry",
+   "set": "moon",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#d8e8ff"
+   },
+   "covers": []
+  },
+  "ring_of_star": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_star",
+   "family": "jewelry",
+   "set": "star",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#fff088"
+   },
+   "covers": []
+  },
+  "ring_of_sun": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_sun",
+   "family": "jewelry",
+   "set": "sun",
+   "roles": {
+    "metal": "#e3b341",
+    "glow": "#ffdc8d",
+    "gem": "#ffc030"
+   },
+   "covers": []
+  },
+  "ring_of_tides": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_drop",
+   "family": "jewelry",
+   "set": "tides",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#3a6ad8"
+   },
+   "covers": []
+  },
+  "ring_of_void": {
+   "slot": "ring",
+   "file": "worn_jewelry.glb",
+   "mesh": "ring_swirl",
+   "family": "jewelry",
+   "set": "void",
+   "roles": {
+    "metal": "#e3b341",
+    "gem": "#8a30d0",
+    "glow": "#be8de5"
+   },
+   "covers": []
+  },
+  "runecrafting_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_rune",
+   "family": "capes",
+   "set": "runecrafting",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#a070e0",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "slayer_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_skull",
+   "family": "capes",
+   "set": "slayer",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#404048",
+    "accent": "#ffffff",
+    "eyes": "#16100a"
+   },
+   "covers": []
+  },
+  "smithing_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_anvil",
+   "family": "capes",
+   "set": "smithing",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#808890",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "spidersilk_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "spidersilk",
+   "roles": {
+    "cloth": "#c8c8d8",
+    "accent": "#ffffff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "spidersilk_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "spidersilk",
+   "roles": {
+    "cloth": "#c8c8d8",
+    "accent": "#ffffff"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "spidersilk_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "spidersilk",
+   "roles": {
+    "accent": "#ffffff",
+    "cloth": "#c8c8d8"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "spidersilk_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_web",
+   "family": "cloth",
+   "set": "spidersilk",
+   "roles": {
+    "accent": "#ffffff",
+    "cloth": "#c8c8d8"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "spidersilk_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "spidersilk",
+   "roles": {
+    "cloth": "#c8c8d8",
+    "accent": "#ffffff"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "starsteel_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_starsteel",
+   "family": "plate",
+   "set": "starsteel",
+   "roles": {
+    "metal_trim": "#a7a157",
+    "leather": "#4a3220",
+    "metal": "#e8e07a",
+    "accent": "#fff2a0"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "starsteel_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "starsteel",
+   "roles": {
+    "metal": "#e8e07a",
+    "accent": "#fff2a0"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "starsteel_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "starsteel",
+   "roles": {
+    "metal": "#e8e07a",
+    "metal_trim": "#a7a157",
+    "accent": "#fff2a0"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "starsteel_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_starTop",
+   "family": "plate",
+   "set": "starsteel",
+   "roles": {
+    "metal_trim": "#a7a157",
+    "metal": "#e8e07a",
+    "glow": "#fff2a0"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "starsteel_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "starsteel_hide",
+   "roles": {
+    "accent": "#fff2a0",
+    "leather": "#5a7aa8"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "starsteel_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "starsteel_hide",
+   "roles": {
+    "leather": "#5a7aa8",
+    "accent": "#fff2a0"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "starsteel_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "starsteel_hide",
+   "roles": {
+    "accent": "#fff2a0",
+    "leather": "#5a7aa8"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "starsteel_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "starsteel_hide",
+   "roles": {
+    "leather": "#5a7aa8",
+    "metal_trim": "#364964",
+    "accent": "#fff2a0"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "starsteel_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "starsteel_hide",
+   "roles": {
+    "leather": "#5a7aa8",
+    "accent": "#fff2a0",
+    "metal_trim": "#364964"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "starsteel_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "starsteel",
+   "roles": {
+    "metal": "#e8e07a",
+    "leather": "#4a3220",
+    "accent": "#fff2a0",
+    "metal_trim": "#a7a157"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "starweave_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "starweave",
+   "roles": {
+    "cloth": "#f0e8a0",
+    "accent": "#7a5ad0"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "starweave_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "starweave",
+   "roles": {
+    "cloth": "#f0e8a0",
+    "accent": "#7a5ad0"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "starweave_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "starweave",
+   "roles": {
+    "accent": "#7a5ad0",
+    "cloth": "#f0e8a0"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "starweave_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_star",
+   "family": "cloth",
+   "set": "starweave",
+   "roles": {
+    "accent": "#7a5ad0",
+    "cloth": "#f0e8a0"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "starweave_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "starweave",
+   "roles": {
+    "cloth": "#f0e8a0",
+    "accent": "#7a5ad0"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "steel_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_steel",
+   "family": "plate",
+   "set": "steel",
+   "roles": {
+    "metal_trim": "#848d95",
+    "leather": "#4a3220",
+    "metal": "#b8c4d0",
+    "accent": "#6fd0ff",
+    "gem": "#d7e3ee"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "steel_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "steel",
+   "roles": {
+    "metal": "#b8c4d0",
+    "accent": "#6fd0ff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "steel_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "steel",
+   "roles": {
+    "metal": "#b8c4d0",
+    "metal_trim": "#848d95",
+    "accent": "#6fd0ff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "steel_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_fin",
+   "family": "plate",
+   "set": "steel",
+   "roles": {
+    "metal_trim": "#848d95",
+    "metal": "#b8c4d0",
+    "accent": "#6fd0ff"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "steel_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "steel_hide",
+   "roles": {
+    "accent": "#9fb0b8",
+    "leather": "#7a7a72"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "steel_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "steel_hide",
+   "roles": {
+    "leather": "#7a7a72",
+    "accent": "#9fb0b8"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "steel_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "steel_hide",
+   "roles": {
+    "accent": "#9fb0b8",
+    "leather": "#7a7a72"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "steel_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "steel_hide",
+   "roles": {
+    "leather": "#7a7a72",
+    "metal_trim": "#494944",
+    "accent": "#9fb0b8"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "steel_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "steel_hide",
+   "roles": {
+    "leather": "#7a7a72",
+    "accent": "#9fb0b8",
+    "metal_trim": "#494944"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "steel_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "steel",
+   "roles": {
+    "metal": "#b8c4d0",
+    "leather": "#4a3220",
+    "accent": "#6fd0ff",
+    "metal_trim": "#848d95"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "stormsilk_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "stormsilk",
+   "roles": {
+    "cloth": "#5a7ac0",
+    "accent": "#fff070"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "stormsilk_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "stormsilk",
+   "roles": {
+    "cloth": "#5a7ac0",
+    "accent": "#fff070"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "stormsilk_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "stormsilk",
+   "roles": {
+    "accent": "#fff070",
+    "cloth": "#5a7ac0"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "stormsilk_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_bolt",
+   "family": "cloth",
+   "set": "stormsilk",
+   "roles": {
+    "accent": "#fff070",
+    "cloth": "#5a7ac0"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "stormsilk_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "stormsilk",
+   "roles": {
+    "cloth": "#5a7ac0",
+    "accent": "#fff070"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "studded_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_studs",
+   "family": "hide",
+   "set": "studded",
+   "roles": {
+    "accent": "#dfe4ea",
+    "leather": "#6a5a48"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "studded_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "studded",
+   "roles": {
+    "leather": "#6a5a48",
+    "accent": "#dfe4ea"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "studded_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "studded",
+   "roles": {
+    "accent": "#dfe4ea",
+    "leather": "#6a5a48"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "studded_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "studded",
+   "roles": {
+    "leather": "#6a5a48",
+    "metal_trim": "#444444",
+    "accent": "#dfe4ea"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "studded_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "studded",
+   "roles": {
+    "leather": "#6a5a48",
+    "accent": "#dfe4ea",
+    "metal_trim": "#444444"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "tailor_body": {
+   "slot": "body",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_body_tailor",
+   "family": "outfit",
+   "set": "tailor",
+   "roles": {
+    "cloth": "#b04aa0",
+    "leather": "#4a3220",
+    "accent": "#ffd0ff",
+    "wood": "#a47443"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "tailor_boots": {
+   "slot": "feet",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_boots",
+   "family": "outfit",
+   "set": "tailor",
+   "roles": {
+    "leather": "#4a3220",
+    "metal_trim": "#332316",
+    "accent": "#ffd0ff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "tailor_gauntlets": {
+   "slot": "hands",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_gloves",
+   "family": "outfit",
+   "set": "tailor",
+   "roles": {
+    "leather": "#4a3220",
+    "accent": "#ffd0ff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "tailor_helm": {
+   "slot": "head",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_helm_tailor",
+   "family": "outfit",
+   "set": "tailor",
+   "roles": {
+    "accent": "#ffd0ff",
+    "cloth": "#b04aa0",
+    "metal_trim": "#ffd0ff",
+    "gem": "#d0d4da"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "tailor_legs": {
+   "slot": "legs",
+   "file": "worn_outfit.glb",
+   "mesh": "outfit_legs",
+   "family": "outfit",
+   "set": "tailor",
+   "roles": {
+    "cloth": "#b04aa0",
+    "leather": "#4a3220",
+    "accent": "#ffd0ff"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "vigor_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_heart",
+   "family": "capes",
+   "set": "vigor",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#d04080",
+    "accent": "#ffffff"
+   },
+   "covers": []
+  },
+  "voidsteel_body": {
+   "slot": "body",
+   "file": "worn_plate.glb",
+   "mesh": "plate_body_voidsteel",
+   "family": "plate",
+   "set": "voidsteel",
+   "roles": {
+    "metal_trim": "#4c1e6e",
+    "leather": "#4a3220",
+    "metal": "#6a2a9a",
+    "accent": "#c05cff",
+    "gem": "#1a1030"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "voidsteel_boots": {
+   "slot": "feet",
+   "file": "worn_plate.glb",
+   "mesh": "plate_boots",
+   "family": "plate",
+   "set": "voidsteel",
+   "roles": {
+    "metal": "#6a2a9a",
+    "accent": "#c05cff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "voidsteel_gauntlets": {
+   "slot": "hands",
+   "file": "worn_plate.glb",
+   "mesh": "plate_gauntlets",
+   "family": "plate",
+   "set": "voidsteel",
+   "roles": {
+    "metal": "#6a2a9a",
+    "metal_trim": "#4c1e6e",
+    "accent": "#c05cff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "voidsteel_helm": {
+   "slot": "head",
+   "file": "worn_plate.glb",
+   "mesh": "plate_helm_spike",
+   "family": "plate",
+   "set": "voidsteel",
+   "roles": {
+    "metal_trim": "#4c1e6e",
+    "metal": "#6a2a9a",
+    "accent": "#c05cff"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "voidsteel_hide_body": {
+   "slot": "body",
+   "file": "worn_hide.glb",
+   "mesh": "hide_body_claw",
+   "family": "hide",
+   "set": "voidsteel_hide",
+   "roles": {
+    "accent": "#c05cff",
+    "leather": "#5a6a30"
+   },
+   "covers": [
+    "torso",
+    "upperarms"
+   ]
+  },
+  "voidsteel_hide_boots": {
+   "slot": "feet",
+   "file": "worn_hide.glb",
+   "mesh": "hide_boots",
+   "family": "hide",
+   "set": "voidsteel_hide",
+   "roles": {
+    "leather": "#5a6a30",
+    "accent": "#c05cff"
+   },
+   "covers": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "voidsteel_hide_coif": {
+   "slot": "head",
+   "file": "worn_hide.glb",
+   "mesh": "hide_coif",
+   "family": "hide",
+   "set": "voidsteel_hide",
+   "roles": {
+    "accent": "#c05cff",
+    "leather": "#5a6a30"
+   },
+   "covers": [
+    "hair",
+    "head_top",
+    "neck"
+   ]
+  },
+  "voidsteel_hide_legs": {
+   "slot": "legs",
+   "file": "worn_hide.glb",
+   "mesh": "hide_legs",
+   "family": "hide",
+   "set": "voidsteel_hide",
+   "roles": {
+    "leather": "#5a6a30",
+    "metal_trim": "#363f1c",
+    "accent": "#c05cff"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "voidsteel_hide_vambraces": {
+   "slot": "hands",
+   "file": "worn_hide.glb",
+   "mesh": "hide_vambraces",
+   "family": "hide",
+   "set": "voidsteel_hide",
+   "roles": {
+    "leather": "#5a6a30",
+    "accent": "#c05cff",
+    "metal_trim": "#363f1c"
+   },
+   "covers": [
+    "hands",
+    "forearms"
+   ]
+  },
+  "voidsteel_legs": {
+   "slot": "legs",
+   "file": "worn_plate.glb",
+   "mesh": "plate_legs",
+   "family": "plate",
+   "set": "voidsteel",
+   "roles": {
+    "metal": "#6a2a9a",
+    "leather": "#4a3220",
+    "accent": "#c05cff",
+    "metal_trim": "#4c1e6e"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "woodcutting_cape": {
+   "slot": "back",
+   "file": "worn_capes.glb",
+   "mesh": "cape_leaf",
+   "family": "capes",
+   "set": "woodcutting",
+   "roles": {
+    "metal_trim": "#e3b341",
+    "cloth": "#3a8a3a",
+    "accent": "#ffffff",
+    "gem": "#ffd24d"
+   },
+   "covers": []
+  },
+  "wool_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "wool",
+   "roles": {
+    "cloth": "#d8c8a8",
+    "accent": "#ffffff"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "wool_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "wool",
+   "roles": {
+    "cloth": "#d8c8a8",
+    "accent": "#ffffff"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "wool_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "wool",
+   "roles": {
+    "accent": "#ffffff",
+    "cloth": "#d8c8a8"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "wool_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_curl",
+   "family": "cloth",
+   "set": "wool",
+   "roles": {
+    "accent": "#ffffff",
+    "cloth": "#d8c8a8"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "wool_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "wool",
+   "roles": {
+    "cloth": "#d8c8a8",
+    "accent": "#ffffff"
+   },
+   "covers": [
+    "feet"
+   ]
+  },
+  "wraithcloth_gloves": {
+   "slot": "hands",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_gloves",
+   "family": "cloth",
+   "set": "wraithcloth",
+   "roles": {
+    "cloth": "#5a8aa0",
+    "accent": "#9ff0d0"
+   },
+   "covers": [
+    "hands"
+   ]
+  },
+  "wraithcloth_hat": {
+   "slot": "head",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_hat",
+   "family": "cloth",
+   "set": "wraithcloth",
+   "roles": {
+    "cloth": "#5a8aa0",
+    "accent": "#9ff0d0"
+   },
+   "covers": [
+    "hair",
+    "head_top"
+   ]
+  },
+  "wraithcloth_robe_bottom": {
+   "slot": "legs",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_bottom",
+   "family": "cloth",
+   "set": "wraithcloth",
+   "roles": {
+    "accent": "#9ff0d0",
+    "cloth": "#5a8aa0"
+   },
+   "covers": [
+    "hips",
+    "thighs",
+    "shins"
+   ]
+  },
+  "wraithcloth_robe_top": {
+   "slot": "body",
+   "file": "worn_cloth.glb",
+   "mesh": "robe_top_wisp",
+   "family": "cloth",
+   "set": "wraithcloth",
+   "roles": {
+    "accent": "#9ff0d0",
+    "cloth": "#5a8aa0"
+   },
+   "covers": [
+    "torso",
+    "upperarms",
+    "forearms"
+   ]
+  },
+  "wraithcloth_slippers": {
+   "slot": "feet",
+   "file": "worn_cloth.glb",
+   "mesh": "cloth_slippers",
+   "family": "cloth",
+   "set": "wraithcloth",
+   "roles": {
+    "cloth": "#5a8aa0",
+    "accent": "#9ff0d0"
+   },
+   "covers": [
+    "feet"
+   ]
+  }
+ },
+ "meshes": {
+  "plate_legs": {
+   "file": "worn_plate.glb",
+   "tris": 770,
+   "roles": [
+    "metal",
+    "leather",
+    "accent",
+    "metal_trim"
+   ]
+  },
+  "plate_gauntlets": {
+   "file": "worn_plate.glb",
+   "tris": 556,
+   "roles": [
+    "metal",
+    "metal_trim",
+    "accent"
+   ]
+  },
+  "plate_boots": {
+   "file": "worn_plate.glb",
+   "tris": 504,
+   "roles": [
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_helm_none": {
+   "file": "worn_plate.glb",
+   "tris": 456,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_bronze": {
+   "file": "worn_plate.glb",
+   "tris": 716,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_helm_fin": {
+   "file": "worn_plate.glb",
+   "tris": 320,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_iron": {
+   "file": "worn_plate.glb",
+   "tris": 672,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_steel": {
+   "file": "worn_plate.glb",
+   "tris": 669,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent",
+    "gem"
+   ]
+  },
+  "plate_helm_flames": {
+   "file": "worn_plate.glb",
+   "tris": 346,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent",
+    "gem"
+   ]
+  },
+  "plate_body_cinder": {
+   "file": "worn_plate.glb",
+   "tris": 703,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent",
+    "gem"
+   ]
+  },
+  "plate_helm_horns": {
+   "file": "worn_plate.glb",
+   "tris": 400,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_gloom": {
+   "file": "worn_plate.glb",
+   "tris": 695,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_helm_crown": {
+   "file": "worn_plate.glb",
+   "tris": 364,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_emberite": {
+   "file": "worn_plate.glb",
+   "tris": 703,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent",
+    "gem"
+   ]
+  },
+  "plate_helm_spike": {
+   "file": "worn_plate.glb",
+   "tris": 322,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_voidsteel": {
+   "file": "worn_plate.glb",
+   "tris": 732,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent",
+    "gem"
+   ]
+  },
+  "plate_helm_starTop": {
+   "file": "worn_plate.glb",
+   "tris": 336,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "glow"
+   ]
+  },
+  "plate_body_starsteel": {
+   "file": "worn_plate.glb",
+   "tris": 680,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_helm_rays": {
+   "file": "worn_plate.glb",
+   "tris": 424,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_dawnsteel": {
+   "file": "worn_plate.glb",
+   "tris": 762,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent",
+    "gem"
+   ]
+  },
+  "plate_helm_wings": {
+   "file": "worn_plate.glb",
+   "tris": 360,
+   "roles": [
+    "metal_trim",
+    "metal",
+    "accent"
+   ]
+  },
+  "plate_body_aether": {
+   "file": "worn_plate.glb",
+   "tris": 736,
+   "roles": [
+    "metal_trim",
+    "leather",
+    "metal",
+    "accent",
+    "gem"
+   ]
+  },
+  "hide_coif": {
+   "file": "worn_hide.glb",
+   "tris": 292,
+   "roles": [
+    "accent",
+    "leather"
+   ]
+  },
+  "hide_legs": {
+   "file": "worn_hide.glb",
+   "tris": 482,
+   "roles": [
+    "leather",
+    "metal_trim",
+    "accent"
+   ]
+  },
+  "hide_vambraces": {
+   "file": "worn_hide.glb",
+   "tris": 428,
+   "roles": [
+    "leather",
+    "accent",
+    "metal_trim"
+   ]
+  },
+  "hide_boots": {
+   "file": "worn_hide.glb",
+   "tris": 392,
+   "roles": [
+    "leather",
+    "accent"
+   ]
+  },
+  "hide_body_stitch": {
+   "file": "worn_hide.glb",
+   "tris": 546,
+   "roles": [
+    "accent",
+    "leather"
+   ]
+  },
+  "hide_body_studs": {
+   "file": "worn_hide.glb",
+   "tris": 544,
+   "roles": [
+    "accent",
+    "leather"
+   ]
+  },
+  "hide_body_claw": {
+   "file": "worn_hide.glb",
+   "tris": 526,
+   "roles": [
+    "accent",
+    "leather"
+   ]
+  },
+  "cloth_hat": {
+   "file": "worn_cloth.glb",
+   "tris": 144,
+   "roles": [
+    "cloth",
+    "accent"
+   ]
+  },
+  "robe_bottom": {
+   "file": "worn_cloth.glb",
+   "tris": 160,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "cloth_gloves": {
+   "file": "worn_cloth.glb",
+   "tris": 260,
+   "roles": [
+    "cloth",
+    "accent"
+   ]
+  },
+  "cloth_slippers": {
+   "file": "worn_cloth.glb",
+   "tris": 452,
+   "roles": [
+    "cloth",
+    "accent"
+   ]
+  },
+  "robe_top_stitch": {
+   "file": "worn_cloth.glb",
+   "tris": 722,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "robe_top_curl": {
+   "file": "worn_cloth.glb",
+   "tris": 720,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "robe_top_flower": {
+   "file": "worn_cloth.glb",
+   "tris": 752,
+   "roles": [
+    "accent",
+    "cloth",
+    "gem"
+   ]
+  },
+  "robe_top_web": {
+   "file": "worn_cloth.glb",
+   "tris": 760,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "robe_top_wisp": {
+   "file": "worn_cloth.glb",
+   "tris": 688,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "robe_top_flame": {
+   "file": "worn_cloth.glb",
+   "tris": 695,
+   "roles": [
+    "accent",
+    "cloth",
+    "gem"
+   ]
+  },
+  "robe_top_snow": {
+   "file": "worn_cloth.glb",
+   "tris": 702,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "robe_top_bolt": {
+   "file": "worn_cloth.glb",
+   "tris": 688,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "robe_top_moon": {
+   "file": "worn_cloth.glb",
+   "tris": 715,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "robe_top_star": {
+   "file": "worn_cloth.glb",
+   "tris": 700,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "outfit_legs": {
+   "file": "worn_outfit.glb",
+   "tris": 458,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent"
+   ]
+  },
+  "outfit_gloves": {
+   "file": "worn_outfit.glb",
+   "tris": 260,
+   "roles": [
+    "leather",
+    "accent"
+   ]
+  },
+  "outfit_boots": {
+   "file": "worn_outfit.glb",
+   "tris": 464,
+   "roles": [
+    "leather",
+    "metal_trim",
+    "accent"
+   ]
+  },
+  "outfit_helm_lumberjack": {
+   "file": "worn_outfit.glb",
+   "tris": 294,
+   "roles": [
+    "accent",
+    "cloth",
+    "metal_trim",
+    "gem"
+   ]
+  },
+  "outfit_body_lumberjack": {
+   "file": "worn_outfit.glb",
+   "tris": 627,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "gem"
+   ]
+  },
+  "outfit_helm_prospector": {
+   "file": "worn_outfit.glb",
+   "tris": 404,
+   "roles": [
+    "accent",
+    "cloth",
+    "metal_trim",
+    "glow"
+   ]
+  },
+  "outfit_body_prospector": {
+   "file": "worn_outfit.glb",
+   "tris": 630,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "wood"
+   ]
+  },
+  "outfit_helm_angler": {
+   "file": "worn_outfit.glb",
+   "tris": 224,
+   "roles": [
+    "accent",
+    "cloth",
+    "metal_trim"
+   ]
+  },
+  "outfit_body_angler": {
+   "file": "worn_outfit.glb",
+   "tris": 627,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent"
+   ]
+  },
+  "outfit_helm_blacksmith": {
+   "file": "worn_outfit.glb",
+   "tris": 456,
+   "roles": [
+    "accent",
+    "cloth",
+    "metal_trim",
+    "gem"
+   ]
+  },
+  "outfit_body_blacksmith": {
+   "file": "worn_outfit.glb",
+   "tris": 786,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "metal_trim"
+   ]
+  },
+  "outfit_helm_chef": {
+   "file": "worn_outfit.glb",
+   "tris": 126,
+   "roles": [
+    "accent",
+    "cloth"
+   ]
+  },
+  "outfit_body_chef": {
+   "file": "worn_outfit.glb",
+   "tris": 790,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "metal_trim"
+   ]
+  },
+  "outfit_helm_pyro": {
+   "file": "worn_outfit.glb",
+   "tris": 226,
+   "roles": [
+    "accent",
+    "cloth",
+    "glow"
+   ]
+  },
+  "outfit_body_pyro": {
+   "file": "worn_outfit.glb",
+   "tris": 627,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "gem"
+   ]
+  },
+  "outfit_helm_harvester": {
+   "file": "worn_outfit.glb",
+   "tris": 130,
+   "roles": [
+    "metal_trim",
+    "accent"
+   ]
+  },
+  "outfit_body_harvester": {
+   "file": "worn_outfit.glb",
+   "tris": 656,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "gem"
+   ]
+  },
+  "outfit_helm_archer": {
+   "file": "worn_outfit.glb",
+   "tris": 228,
+   "roles": [
+    "accent",
+    "cloth",
+    "metal_trim"
+   ]
+  },
+  "outfit_body_archer": {
+   "file": "worn_outfit.glb",
+   "tris": 641,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "gem"
+   ]
+  },
+  "outfit_helm_tailor": {
+   "file": "worn_outfit.glb",
+   "tris": 352,
+   "roles": [
+    "accent",
+    "cloth",
+    "metal_trim",
+    "gem"
+   ]
+  },
+  "outfit_body_tailor": {
+   "file": "worn_outfit.glb",
+   "tris": 634,
+   "roles": [
+    "cloth",
+    "leather",
+    "accent",
+    "wood"
+   ]
+  },
+  "cape_sword": {
+   "file": "worn_capes.glb",
+   "tris": 456,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "gem"
+   ]
+  },
+  "cape_fist": {
+   "file": "worn_capes.glb",
+   "tris": 459,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "gem"
+   ]
+  },
+  "cape_shield": {
+   "file": "worn_capes.glb",
+   "tris": 459,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "gem"
+   ]
+  },
+  "cape_bow": {
+   "file": "worn_capes.glb",
+   "tris": 486,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "gem"
+   ]
+  },
+  "cape_star": {
+   "file": "worn_capes.glb",
+   "tris": 464,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent"
+   ]
+  },
+  "cape_heart": {
+   "file": "worn_capes.glb",
+   "tris": 475,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent"
+   ]
+  },
+  "cape_halo": {
+   "file": "worn_capes.glb",
+   "tris": 516,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "gem",
+    "accent"
+   ]
+  },
+  "cape_pick": {
+   "file": "worn_capes.glb",
+   "tris": 462,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "wood",
+    "accent"
+   ]
+  },
+  "cape_leaf": {
+   "file": "worn_capes.glb",
+   "tris": 459,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "gem"
+   ]
+  },
+  "cape_fish": {
+   "file": "worn_capes.glb",
+   "tris": 459,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent"
+   ]
+  },
+  "cape_anvil": {
+   "file": "worn_capes.glb",
+   "tris": 458,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent"
+   ]
+  },
+  "cape_flame": {
+   "file": "worn_capes.glb",
+   "tris": 459,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "gem"
+   ]
+  },
+  "cape_wheat": {
+   "file": "worn_capes.glb",
+   "tris": 488,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "gem",
+    "accent"
+   ]
+  },
+  "cape_skull": {
+   "file": "worn_capes.glb",
+   "tris": 494,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "eyes"
+   ]
+  },
+  "cape_arrow": {
+   "file": "worn_capes.glb",
+   "tris": 473,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "gem",
+    "accent"
+   ]
+  },
+  "cape_spool": {
+   "file": "worn_capes.glb",
+   "tris": 466,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "wood",
+    "accent"
+   ]
+  },
+  "cape_rune": {
+   "file": "worn_capes.glb",
+   "tris": 466,
+   "roles": [
+    "metal_trim",
+    "cloth",
+    "accent",
+    "gem"
+   ]
+  },
+  "amulet_drop": {
+   "file": "worn_jewelry.glb",
+   "tris": 150,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "ring_drop": {
+   "file": "worn_jewelry.glb",
+   "tris": 134,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_drop_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 198,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_drop_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 198,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_drop_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 198,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_drop_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 198,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_leaf": {
+   "file": "worn_jewelry.glb",
+   "tris": 151,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "ring_leaf": {
+   "file": "worn_jewelry.glb",
+   "tris": 135,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_leaf_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_leaf_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_leaf_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_leaf_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_flame": {
+   "file": "worn_jewelry.glb",
+   "tris": 151,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "ring_flame": {
+   "file": "worn_jewelry.glb",
+   "tris": 135,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_flame_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_flame_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_flame_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_flame_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_block": {
+   "file": "worn_jewelry.glb",
+   "tris": 145,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "ring_block": {
+   "file": "worn_jewelry.glb",
+   "tris": 129,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_block_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 193,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_block_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 193,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_block_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 193,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_block_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 193,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_moon": {
+   "file": "worn_jewelry.glb",
+   "tris": 171,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "ring_moon": {
+   "file": "worn_jewelry.glb",
+   "tris": 155,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_moon_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 219,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_moon_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 219,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_moon_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 219,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_moon_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 219,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_sun": {
+   "file": "worn_jewelry.glb",
+   "tris": 210,
+   "roles": [
+    "metal",
+    "glow",
+    "gem"
+   ]
+  },
+  "ring_sun": {
+   "file": "worn_jewelry.glb",
+   "tris": 194,
+   "roles": [
+    "metal",
+    "glow",
+    "gem"
+   ]
+  },
+  "amulet_sun_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 258,
+   "roles": [
+    "metal",
+    "glow",
+    "gem"
+   ]
+  },
+  "amulet_sun_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 258,
+   "roles": [
+    "metal",
+    "glow",
+    "gem"
+   ]
+  },
+  "amulet_sun_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 258,
+   "roles": [
+    "metal",
+    "glow",
+    "gem"
+   ]
+  },
+  "amulet_sun_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 258,
+   "roles": [
+    "metal",
+    "glow",
+    "gem"
+   ]
+  },
+  "amulet_star": {
+   "file": "worn_jewelry.glb",
+   "tris": 156,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "ring_star": {
+   "file": "worn_jewelry.glb",
+   "tris": 140,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_star_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 204,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_star_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 204,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_star_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 204,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_star_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 204,
+   "roles": [
+    "metal",
+    "gem"
+   ]
+  },
+  "amulet_swirl": {
+   "file": "worn_jewelry.glb",
+   "tris": 208,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "ring_swirl": {
+   "file": "worn_jewelry.glb",
+   "tris": 192,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_swirl_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 256,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_swirl_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 256,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_swirl_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 256,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_swirl_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 256,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_gem": {
+   "file": "worn_jewelry.glb",
+   "tris": 151,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "ring_gem": {
+   "file": "worn_jewelry.glb",
+   "tris": 135,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_gem_over_plate": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_gem_over_hide": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_gem_over_cloth": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  },
+  "amulet_gem_over_outfit": {
+   "file": "worn_jewelry.glb",
+   "tris": 199,
+   "roles": [
+    "metal",
+    "gem",
+    "glow"
+   ]
+  }
+ }
+}

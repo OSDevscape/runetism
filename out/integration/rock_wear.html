@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>rock wear check</title>
+<style>html,body{margin:0;background:#2a2520;color:#eee;font:12px system-ui,sans-serif}</style>
+<!-- Every rock in out/world placed by HIS buildScene through gltf_art.js, then the adapter's own n.setWear(0..3).
+     Checks per rock: manifest nodes exist, trisPerNode / tris match the .glb, every manifest material is on the model
+     (and lists model materials the manifest does not name). window.RESULT; ?save=<name> writes the sheet. ?ids=<regex> -->
+<script type="importmap">{"imports":{
+  "three":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/vendor/three.module.js",
+  "three/addons/":"/tools/three-r187-addons/",
+  "/out/integration/art.js?v=50":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/art.js?v=50"
+}}</script>
+<script>window.GLTF_ART = { base: '/out/', off: [], extra: {} };</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { buildScene, whenArtReady } from '/out/integration/gltf_art.js';
+const q = new URLSearchParams(location.search), DATA = '/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/06-Game_Data/';
+const res = await fetch(DATA + 'resources.json').then((r) => r.json());
+const man = (await fetch('/out/world/manifest.json', { cache: 'no-store' }).then((r) => r.json())).assets;
+let ids = Object.keys(man).filter((k) => (man[k].leaves || []).some((l) => /^chunk_/.test(l)));
+if (q.get('ids')) ids = ids.filter((k) => new RegExp(q.get('ids')).test(k));
+await whenArtReady();
+// ---- data checks against the .glb itself
+const problems = [], loader = new GLTFLoader();
+const triCount = (m) => (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+for (const id of ids) {
+  const e = man[id], g = (await loader.loadAsync('/out/world/' + e.file)).scene;
+  for (const n of e.nodes || []) if (!g.getObjectByName(n)) problems.push(`${id}: node ${n} missing`);
+  const per = e.trisPerNode || {}, keys = new Set(Object.keys(per)); let total = 0;
+  g.traverse((o) => { if (o.isMesh) total += triCount(o); });
+  for (const [n, want] of Object.entries(per)) { // a node's own meshes: itself and descendants that are not listed nodes
+    const node = g.getObjectByName(n); if (!node) continue; let t = 0;
+    const walk = (o) => { if (o !== node && keys.has(o.name)) return; if (o.isMesh) t += triCount(o); o.children.forEach(walk); }; walk(node);
+    if (Math.round(t) !== want) problems.push(`${id}: ${n} tris ${Math.round(t)} != manifest ${want}`);
+  }
+  if (e.tris && Math.round(total) !== e.tris) problems.push(`${id}: total tris ${Math.round(total)} != manifest ${e.tris}`);
+  const mats = new Set(); g.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) mats.add(m.name); });
+  const listed = Object.keys(e.materials || {});
+  for (const m of listed) if (!mats.has(m)) problems.push(`${id}: material ${m} listed, not on model`);
+  for (const m of mats) if (!listed.includes(m)) problems.push(`${id}: model material ${m} not listed`);
+}
+// ---- his scene, one rock per tile on a row
+const N = ids.length * 2 + 6, rows = []; for (let y = 0; y < N; y++) rows.push('.'.repeat(N)); // his buildScene reads a square N x N map
+const defs = { nodes: Object.fromEntries(res.nodes.map((n) => [n.id, n])) };
+const MID = N >> 1; // middle row, so a camera from either side stays over the map
+const nodes = ids.map((d, i) => ({ id: 'n' + i, def: d, x: 3 + i * 2, y: MID }));
+const info = { N, rows, props: [], nodes, npcs: [], defs, farmPlots: [], altars: [], shop: { name: 'Shop' } };
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a332a);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a4030, 1.8)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-6, 10, 8); scene.add(sun);
+const W = buildScene(info, scene);
+for (const m of scene.children) if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry') m.visible = false; // no ground in the shots
+await new Promise((r) => setTimeout(r, 300));
+const noWear = ids.filter((_, i) => !W.nodeMesh.get('n' + i).setWear); for (const id of noWear) problems.push(`${id}: no setWear on the placed node`);
+// ---- sheet: one row per rock, columns wear 0..3
+const CW = 170, CH = 170, LW = 140, out = document.createElement('canvas'); out.width = LW + 4 * CW; out.height = ids.length * CH;
+const x = out.getContext('2d'); x.fillStyle = '#3a332a'; x.fillRect(0, 0, out.width, out.height); x.font = '13px system-ui';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(CW, CH);
+ids.forEach((id, i) => {
+  const n = W.nodeMesh.get('n' + i), p = new THREE.Vector3(nodes[i].x + 0.5, W.terrainY(nodes[i].x, MID), MID + 0.5);
+  x.fillStyle = '#eee'; x.fillText(id, 6, i * CH + 20);
+  for (let st = 0; st <= 3; st++) {
+    n.live.visible = true; n.dead.visible = false; if (n.setWear) n.setWear(st);
+    const cam = new THREE.OrthographicCamera(-0.75, 0.75, 0.95, -0.55, 0.1, 100); cam.position.copy(p).add(new THREE.Vector3(1.6, 1.3, 2.4).multiplyScalar(0.9)); cam.lookAt(p.clone().add(new THREE.Vector3(0, 0.35, 0)));
+    r.render(scene, cam); x.drawImage(r.domElement, LW + st * CW, i * CH);
+    x.fillStyle = '#ffd24a'; x.fillText('wear ' + st, LW + st * CW + 4, i * CH + CH - 6);
+  }
+  if (n.setWear) n.setWear(0);
+});
+document.body.appendChild(out);
+window.RESULT = { rocks: ids.length, problems };
+if (q.get('save')) await fetch('/save/' + q.get('save') + '.png', { method: 'POST', body: out.toDataURL('image/png') });
+window.DONE = true;
+</script></body></html>

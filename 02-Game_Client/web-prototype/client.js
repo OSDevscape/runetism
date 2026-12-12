@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './art.js?v=50';
+import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './gltf_art.js?v=1';
 import { Plugins } from './plugins.js?v=11';
 import { tabIcon, TAB_NAMES, GRID } from './icons.js?v=1';
 import { skillIcon } from './skillicons.js?v=3';
@@ -26,7 +26,7 @@ window.__osd = S; // handy for debugging / automated tests
 S.fireEvent = (ev) => onEvent(ev); // lets tests replay server events
 S.unlocksFor = (s) => unlocksFor(s);
 const $ = (id) => document.getElementById(id);
-const BUILD = '0.90.0'; document.title = 'Runetism';
+const BUILD = '0.92.0'; document.title = 'Runetism';
 $('ver').textContent = 'Runetism build ' + BUILD;
 document.querySelector('#login .sub').textContent = 'OSDevscape Games · build ' + BUILD;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -90,13 +90,32 @@ function clipToFloor(room) { // slice the world down to the current guild floor 
   clipPl[0].constant = -room.x0; clipPl[1].constant = room.x1; clipPl[2].constant = -room.z0; clipPl[3].constant = room.z1; renderer.clippingPlanes = clipPl;
 }
 function floorOf(x, z) { const gr = guildRoomAt(x, z); if (gr) return gr.id; const F = S.info && S.info.floors; if (!F) return 0; const M = S.info.mazeSize; for (let i = 0; i < F.length; i++) if (x >= F[i][0] - 0.5 && x < F[i][0] + M - 0.5 && z >= F[i][1] - 0.5 && z < F[i][1] + M - 0.5) return i + 1; return 0; }
+// ---- WASD prediction (see patch/move_edits.py) ----
+function kwStep(e, x, z, t) {
+  const w = S.kw, dt = Math.min(0.1, Math.max(0, (t - (w.t || t)) / 1000)); w.t = t;
+  const px = e.mesh.position.x, pz = e.mesh.position.z;
+  if (w.hold) { // key released: stand on the tile we asked the server for until it gets there
+    const dx = w.x - px, dz = w.z - pz, d = Math.hypot(dx, dz), s = Math.min(d, 8 * dt);
+    if ((d < 0.02 && Math.round(e.tx) === w.x && Math.round(e.tz) === w.z) || t - w.hold > 1500) { e.fx = px; e.fz = pz; S.kw = null; return { x: px, z: pz }; } // hand back from where we stand, no jump
+    e.moving = d > 0.02; if (e.moving) e.face = Math.atan2(dx, dz);
+    return { x: d ? px + dx / d * s : px, z: d ? pz + dz / d * s : pz };
+  }
+  if (Math.hypot(w.x - e.tx, w.z - e.tz) > 4.5 || Math.hypot(px - e.tx, pz - e.tz) > 4) { e.fx = px; e.fz = pz; S.kw = null; return { x: px, z: pz }; } // the server disagrees: glide to its position
+  const run = S.me.run && S.me.energy >= 1, sp = (run ? 2 : 1) * 1000 / S.tickMs; // tiles per second, the server's pace
+  const dx = w.x - px, dz = w.z - pz, d = Math.hypot(dx, dz), s = Math.min(d, sp * dt);
+  let nx = d ? px + dx / d * s : px, nz = d ? pz + dz / d * s : pz;
+  if (Math.hypot(w.x - x, w.z - z) < Math.hypot(w.x - nx, w.z - nz)) { nx = x; nz = z; } // never behind the normal interpolation
+  e.moving = d > 0.02 || e.moving; if (d > 0.02) e.face = Math.atan2(dx, dz);
+  return { x: nx, z: nz };
+}
 function lerpEnt(e, t) {
   const k = Math.min(1, (t - S.tickAt) / S.tickMs);
-  const x = e.fx + (e.tx - e.fx) * k, z = e.fz + (e.tz - e.fz) * k;
+  let x = e.fx + (e.tx - e.fx) * k, z = e.fz + (e.tz - e.fz) * k;
   const dx = e.tx - e.fx, dz = e.tz - e.fz;
   e.moving = k < 1 && (Math.abs(dx) + Math.abs(dz) > 0.01);
   if (e.moving) e.face = Math.atan2(dx, dz);
   else if (e.view && e.view.face) { const fx = e.view.face.x - x, fz = e.view.face.y - z; if (Math.abs(fx) + Math.abs(fz) > 0.01) e.face = Math.atan2(fx, fz); }
+  if (e.id === S.myId && S.kw && S.kw.on) { const o = kwStep(e, x, z, t); x = o.x; z = o.z; } // predicted walking
   e.mesh.position.x = x; e.mesh.position.z = z; const y = terrainY(x, z); e.mesh.position.y = y;
   if (e.petMesh) { const f = e.face || 0, tx = x - Math.sin(f) * 0.9 + Math.cos(f) * 0.55, tz = z - Math.cos(f) * 0.9 - Math.sin(f) * 0.55, pm = e.petMesh; pm.position.x += (tx - pm.position.x) * 0.1; pm.position.z += (tz - pm.position.z) * 0.1; const hop = Math.abs(Math.sin(t / 220)) * (e.moving ? 0.12 : 0.02); pm.position.y = terrainY(pm.position.x, pm.position.z) + hop; pm.rotation.y = Math.atan2(tx - pm.position.x, tz - pm.position.z) || pm.rotation.y; }
   return { x, y, z };
@@ -508,12 +527,26 @@ addEventListener('keyup', (e) => { held.delete(e.key); held.delete(e.key.toLower
 addEventListener('blur', () => held.clear());
 
 let lastWasd = 0, lastWasdKey = '';
+// ---- WASD prediction: aim on key-down, stop on key-up (see patch/move_edits.py) ----
+function kwAim(me, tx, tz) {
+  const px = Math.round(me.tx), pz = Math.round(me.tz), n = Math.max(Math.abs(tx - px), Math.abs(tz - pz)), N = S.info.N;
+  for (let i = 1; i <= n; i++) { const cx = Math.round(px + (tx - px) * i / n), cz = Math.round(pz + (tz - pz) * i / n); if (S.blocked[cz * N + cx]) { S.kw = null; return; } } // the server may route round it: wait for its answer
+  S.kw = { on: true, hold: 0, x: tx, z: tz, t: S.kw ? S.kw.t : 0 };
+}
+function kwRelease() {
+  const w = S.kw; if (!w || !w.on || w.hold) return;
+  const e = S.players.get(S.myId); if (!e) { S.kw = null; return; }
+  const N = S.info.N, stx = Math.round(e.tx), stz = Math.round(e.tz), l = Math.hypot(w.x - stx, w.z - stz) || 1, ux = (w.x - stx) / l, uz = (w.z - stz) / l;
+  let sx = Math.round(e.mesh.position.x + ux * 0.25), sz = Math.round(e.mesh.position.z + uz * 0.25); // nearest tile, leaning forward
+  if (sx < 0 || sz < 0 || sx >= N || sz >= N || S.blocked[sz * N + sx] || (sx - stx) * ux + (sz - stz) * uz < 0) { sx = stx; sz = stz; } // the server is already past it: ask for its own tile, never make it walk back
+  w.x = sx; w.z = sz; w.hold = now(); send({ type: 'move', x: sx, y: sz }); lastWasdKey = ''; lastWasd = 0;
+}
 function handleHeldKeys(dt) {
   if (held.has('ArrowLeft')) cam.yaw += 1.8 * dt * settings.sens; if (held.has('ArrowRight')) cam.yaw -= 1.8 * dt * settings.sens;
   if (held.has('ArrowUp')) cam.pitch += 1.0 * dt * (settings.invertY ? -1 : 1); if (held.has('ArrowDown')) cam.pitch -= 1.0 * dt * (settings.invertY ? -1 : 1);
   const k = settings.keys; let fx = 0, fz = 0;
   if (held.has(k.up)) fz -= 1; if (held.has(k.down)) fz += 1; if (held.has(k.left)) fx -= 1; if (held.has(k.right)) fx += 1;
-  if (!fx && !fz) return;
+  if (!fx && !fz) { kwRelease(); return; }
   const me = S.players.get(S.myId); if (!me || now() - lastWasd < 280) return;
   // camera forward on the ground plane
   const fwdX = -Math.sin(cam.yaw), fwdZ = -Math.cos(cam.yaw), rX = -fwdZ, rZ = fwdX;
@@ -521,7 +554,7 @@ function handleHeldKeys(dt) {
   const px = Math.round(me.tx), pz = Math.round(me.tz); const N = S.info.N;
   for (const dist of [3, 2, 1]) {
     const tx = Math.round(px + dx * dist), tz = Math.round(pz + dz * dist);
-    if (tx >= 0 && tz >= 0 && tx < N && tz < N && !S.blocked[tz * N + tx]) { const key = tx + ',' + tz; if (key !== lastWasdKey || now() - lastWasd > 600) { send({ type: 'move', x: tx, y: tz }); lastWasdKey = key; } lastWasd = now(); return; }
+    if (tx >= 0 && tz >= 0 && tx < N && tz < N && !S.blocked[tz * N + tx]) { const key = tx + ',' + tz; if (key !== lastWasdKey || now() - lastWasd > 600) { send({ type: 'move', x: tx, y: tz }); lastWasdKey = key; kwAim(me, tx, tz); } lastWasd = now(); return; }
   }
 }
 
@@ -647,7 +680,7 @@ function bindTip(el, html) {
 function renderInv() {
   if (S.tab !== 'inventory') return;
   $('tip').style.display = 'none'; // a re-render replaces the hovered slot, so its mouseleave never fires
-  const p = $('panel'); p.innerHTML = '<div class="grid" id="ig"></div>';
+  const p = $('panel'); p.innerHTML = `<div class="phead"><span>Pack</span><em>${S.me.inv.filter(Boolean).length} / ${S.info.inventorySlots}</em></div><div class="grid" id="ig"></div>`;
   const grid = $('ig');
   for (let i = 0; i < S.info.inventorySlots; i++) {
     const s = S.me.inv[i]; const d = document.createElement('div'); d.className = 'slot' + (isLocked(i) ? ' locked' : ''); d.dataset.slot = i; if (S.me.inv[i]) d.dataset.id = S.me.inv[i].id; grid.appendChild(d);
@@ -691,7 +724,8 @@ function renderSkills() {
   const monList = mpets.map((d) => { const has = own.includes(d.id), act = S.me.pet === d.id; return `<div class="eqrow" style="opacity:${has ? 1 : 0.45}" ${has ? `data-pet="${d.id}"` : ''}><span class="k">${has ? esc(d.name) : '???'}</span><span class="mutep">${has ? (act ? 'following · click to send away' : 'click to call') : 'Defeat ' + esc(nameOf(d.monster))}</span></div>`; }).join('');
   const ownS = pets.filter((d) => own.includes(d.id)).length, ownM = mpets.filter((d) => own.includes(d.id)).length;
   const petH = allN ? `<button class="petbtn ${S.petsOpen ? 'on' : ''}" id="petToggle">Pets (${own.length}/${allN}) ${S.petsOpen ? '▾' : '▸'}</button>` + (S.petsOpen ? `<div class="sjt"><button data-pt="skilling" class="${pt === 'skilling' ? 'on' : ''}">Skilling</button><button data-pt="monsters" class="${pt === 'monsters' ? 'on' : ''}">Monsters</button></div>` + (pt === 'skilling' ? `<div class="mutep">Skilling pets (${ownS}/${pets.length}) — found by training a skill</div>` + petList : `<div class="mutep">Monster pets (${ownM}/${mpets.length}) — found by defeating them. Not every monster has one.</div>` + monList) : '') : '';
-  $('panel').innerHTML = `<div id="skg">${h}</div>` + `<div class="mutep">Total level ${total} · Total XP ${Math.floor(txp).toLocaleString()}</div>` + petH;
+  const cmb = Math.floor((lvl('guard') + lvl('vigor') + Math.max(lvl('blade') + lvl('might'), lvl('ranged') + lvl('might'), lvl('magic') + lvl('prayer'))) / 4);
+  $('panel').innerHTML = `<div class="phead skhead"><span>Skills</span><em>Total level ${total} · Combat ${cmb}</em></div><div id="skg">${h}</div>` + `<div class="mutep">Total XP ${Math.floor(txp).toLocaleString()}</div>` + petH;
   if ($('petToggle')) $('petToggle').onclick = () => { S.petsOpen = !S.petsOpen; renderSkills(); };
   $('panel').querySelectorAll('[data-pt]').forEach((b) => (b.onclick = () => { S.ptab = b.dataset.pt; renderSkills(); }));
   $('panel').querySelectorAll('[data-pet]').forEach((el) => (el.onclick = () => send({ type: 'pet', id: S.me.pet === el.dataset.pet ? null : el.dataset.pet })));
@@ -744,14 +778,14 @@ function renderSettings() {
   bind('sGrid', (e) => { settings.grid = e.target.checked; saveSettings(); });
   bind('sSmooth', (e) => { settings.smooth = e.target.checked; saveSettings(); }); bind('sInv', (e) => { settings.invertY = e.target.checked; saveSettings(); });
   $('panel').querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { rebinding = b.dataset.k; renderSettings(); });
-  $('sLogout').onclick = () => { const r = remembered(); if (r) send({ type: 'forget', token: r.token }); setRemembered(null); try { sessionStorage.setItem('osd.noauto', '1'); } catch {} setTimeout(() => location.reload(), 150); };
+  $('sLogout').onclick = doLogout;
   $('sReset').onclick = () => { settings = structuredClone(DEFAULT_SETTINGS); saveSettings(); renderSettings(); };
 }
 
 function updateHud() {
   const m = S.me, hp = Math.max(0, Math.min(100, (m.hp / m.maxHp) * 100));
-  $('hpOrb').style.background = `linear-gradient(to top, #c0392b ${hp}%, #2b100d ${hp}%)`; $('hptxt').textContent = m.hp;
-  $('enOrb').style.background = `linear-gradient(to top, ${m.run ? '#e0a526' : '#8a8f98'} ${m.energy}%, #2a2410 ${m.energy}%)`; $('entxt').textContent = Math.floor(m.energy);
+  $('hpOrb').style.setProperty('--f', hp + '%'); $('hptxt').textContent = m.hp;
+  $('enOrb').style.setProperty('--f', Math.max(0, Math.min(100, m.energy)) + '%'); $('enOrb').classList.toggle('off', !m.run); $('entxt').textContent = Math.floor(m.energy);
   $('zone').textContent = S.zone;
   if (S.tab === 'combat') renderCombat();
 }
@@ -842,19 +876,23 @@ function openQuest(id) { S.questShow = id || null; let m = $('questModal'); if (
 function renderQuest() {
   const views = S.me.quests; if (!views) return; const cfgs = questCfgs(), q = views.find((v) => v.id === S.questShow) || questNow() || views[views.length - 1], cfg = cfgs.find((c) => c.id === q.id), body = $('questBody'), met = new Set(q.met);
   const steps = cfg.kind === 'story' ? cfg.stages.map((x) => ({ id: x.id, text: x.text })) : cfg.kind === 'bring' ? cfg.steps.map((x) => ({ id: x.npc, text: x.text })) : cfg.npcs.map((id) => { const n = S.info.npcs.find((x) => x.id === id); return { id, text: 'Meet ' + (n ? n.name : id) }; });
-  const list = steps.map((x) => `<div>${met.has(x.id) ? '☑' : '☐'} ${esc(x.text)}</div>`).join('');
+  const list = steps.map((x) => `<li class="${met.has(x.id) ? 'done' : ''}"><span class="cb"></span>${esc(x.text)}</li>`).join('');
   const pre = cfg.requires && cfgs.find((c) => c.id === cfg.requires);
   const story = cfg.kind === 'story', state = q.locked ? 'Locked' : q.state === 0 ? 'Not started' : q.state === 1 ? (q.ready ? 'Ready: tell Marla' : 'In progress') : 'Complete';
   const say = q.locked ? `Finish the quest ${pre ? pre.name : 'before this one'} first.` : q.state === 0 ? (story ? 'Talk to ' + cfg.giver.split(' ')[0] + ' to begin.' : cfg.intro) : q.state === 1 ? (story ? 'Now: ' + q.step : q.ready ? cfg.ready : cfg.busy) : cfg.done;
-  body.innerHTML = `<h3>${esc(cfg.name)}</h3><div class="mutep">${esc(cfg.giver)} · ${esc(cfg.difficulty)} · ${esc(cfg.length)} · <b>${state}</b></div>
-    <p>${esc(say)}</p>
-    <div class="mutep">Reward: ${esc(cfg.reward.replace('{gold}', cfg.gold).replace('{points}', cfg.points))}</div>
-    <div style="margin:6px 0"><b>${esc(cfg.listTitle)}</b> (${q.met.length}/${q.total})${list}</div>
-    <div>${q.locked || story ? '' : q.state === 0 ? '<button class="btn primary" id="qGo">Start quest</button>' : q.ready ? '<button class="btn primary" id="qGo">Finish quest</button>' : ''}${views[0].state === 2 ? '<button class="btn" id="qShop">Open shop</button>' : ''}</div>`;
+  // reward line -> one card per part: "All shops open, 500 Gold, 2 Quest points"
+  const rw = cfg.reward.replace('{gold}', cfg.gold).replace('{points}', cfg.points).split(/,\s*(?:and\s+)?/).filter(Boolean).map((t) => { const k = /gold/i.test(t) ? 'coin' : /quest point/i.test(t) ? 'qp' : 'star'; return `<div class="rw"><span class="rwi ${k}">${k === 'qp' ? (t.match(/\d+/) || [''])[0] : ''}</span><span>${esc(t)}</span></div>`; }).join('');
+  const go = q.locked || story ? '' : q.state === 0 ? '<button class="btn primary" id="qGo">Start quest</button>' : q.ready ? '<button class="btn primary" id="qGo">Finish quest</button>' : '';
+  body.innerHTML = `<h3>${esc(cfg.name)}</h3><div class="qgiver"><div class="who"><b>${esc(cfg.giver)}</b></div><div class="chips"><em>${esc(cfg.difficulty)}</em><em>${esc(cfg.length)}</em><em class="st">${state}</em></div></div>
+    <p class="qsay">${esc(say)}</p>
+    <h4>${esc(cfg.listTitle)} <small>(${q.met.length} / ${q.total})</small></h4><ul class="qcheck">${list}</ul>
+    <div class="mutep qrtitle">Reward</div><div class="qrewards">${rw}</div>
+    <div class="qactions"><button class="btn" id="qLater">${go ? 'Later' : 'Close'}</button>${views[0].state === 2 ? '<button class="btn" id="qShop">Open shop</button>' : ''}${go}</div>`;
   if ($('qGo')) $('qGo').onclick = () => send({ type: q.state === 0 ? 'questStart' : 'questFinish', id: q.id });
   if ($('qShop')) $('qShop').onclick = () => { $('questModal').style.display = 'none'; send({ type: 'shopNow' }); };
+  $('qLater').onclick = () => { $('questModal').style.display = 'none'; };
 }
-function openShop() { S.shopOpen = true; $('shopModal').style.display = 'block'; renderShop(); }
+function openShop() { S.shopOpen = true; S.shopTab = null; S.shopBuyQty = 1; $('shopModal').style.display = 'block'; renderShop(); }
 // ---- shop tiles + item detail panel ----
 // A shop shows only icon + name tiles. Click a tile to see stats, level, description and price.
 function shopTiles(ids, ctx, keys, owned, label) {
@@ -873,6 +911,7 @@ function panelOffer(ip) {
 }
 function renderItemPanel() {
   const m = $('itemModal'), ip = S.itemPanel; if (!ip || !S.info) { m.style.display = 'none'; return; }
+  if (ip.ctx === 'shop' && S.shopOpen) { m.style.display = 'none'; return; } // the shop shows this detail inside its own window (renderShop)
   const o = panelOffer(ip); if (!o) { S.itemPanel = null; m.style.display = 'none'; return; }
   const d = S.info.defs.items[ip.id], afford = (n) => o.have >= o.cost * n && !o.owned;
   const req = d.reqSkill ? `${S.info.defs.skills[d.reqSkill].name} level ${d.reqLevel}` : 'None', low = d.reqSkill && ((S.me.skills || {})[d.reqSkill] !== undefined) && lvl(d.reqSkill) < d.reqLevel;
@@ -888,21 +927,52 @@ function renderItemPanel() {
 $('itemModal').querySelector('.x').addEventListener('click', () => { S.itemPanel = null; $('itemModal').style.display = 'none'; });
 function renderShop() {
   if (!S.shopOpen) return;
-  $('shopBody').innerHTML = `<h3>${esc(S.info.shop.name)}'s Goods <button class="btn" id="shopQuests" style="float:right;margin-right:26px">Quests${questNow() && !questNow().locked && questNow().state === 0 ? ' !' : ''}</button></h3><div class="mutep">You have <b style="color:var(--gold)">${invCount('gold')}</b> Gold. I pay 60% of an item's value. Pick an amount and press Sell.</div>` +
-    (S.info.shop.stock.length ? '' : '<div class="mutep" style="margin-top:8px">I have nothing for sale right now. The helpers around town sell tools, staffs and runes. I still buy things from you!</div>') +
-    shopTiles(S.info.shop.stock, 'shop');
-  // what Marla will buy from your pack: one row per kind of item, with an amount control
+  const stock = S.info.shop.stock, q0 = questNow(), defs = S.info.defs.items;
+  S.shopTab = S.shopTab || (stock.length ? 'buy' : 'sell'); S.shopQty = S.shopQty || {}; S.shopBuyQty = S.shopBuyQty || 1;
+  // what Marla will buy from your pack: one entry per kind of item
   const own = new Map(); S.me.inv.forEach((s, i) => { if (s && s.id !== 'gold' && s.id !== 'marks' && !isLocked(i)) own.set(s.id, (own.get(s.id) || 0) + s.qty); });
-  S.shopQty = S.shopQty || {};
-  const sellRows = [...own.entries()].map(([id, have]) => { const d = S.info.defs.items[id], q = Math.max(1, Math.min(have, S.shopQty[id] || 1)), each = sellPrice(d);
-    return `<div class="recipe sellrow"><div style="display:flex;gap:8px;align-items:center"><span class="ico" style="width:28px;height:28px;background-image:url(${iconUrl(id)})"></span><div><b>${esc(d.name)}</b><small>I pay ${each} Gold each · you have ${have}</small></div></div><div class="sellctl"><button class="btn" data-sd="${id}" ${q <= 1 ? 'disabled' : ''}>▼</button><b class="sq">${q}</b><button class="btn" data-su="${id}" ${q >= have ? 'disabled' : ''}>▲</button><button class="btn" data-sm="${id}" ${q >= have ? 'disabled' : ''}>All</button><button class="btn primary" data-ss="${id}">Sell · ${each * q}</button></div></div>`; });
-  $('shopBody').innerHTML += '<div class="mutep" style="margin-top:10px">I will buy these from your pack</div>' + (sellRows.length ? sellRows.join('') : '<div class="mutep">Nothing in your pack that I can buy.</div>');
-  bindShopTiles($('shopBody')); renderItemPanel();
-  const own2 = (id) => own.get(id) || 1, setQ = (id, n) => { S.shopQty[id] = Math.max(1, Math.min(own2(id), n)); renderShop(); };
-  $('shopBody').querySelectorAll('[data-sd]').forEach((b) => b.onclick = () => setQ(b.dataset.sd, (S.shopQty[b.dataset.sd] || 1) - 1));
-  $('shopBody').querySelectorAll('[data-su]').forEach((b) => b.onclick = () => setQ(b.dataset.su, (S.shopQty[b.dataset.su] || 1) + 1));
-  $('shopBody').querySelectorAll('[data-sm]').forEach((b) => b.onclick = () => setQ(b.dataset.sm, own2(b.dataset.sm)));
-  $('shopBody').querySelectorAll('[data-ss]').forEach((b) => b.onclick = () => { const id = b.dataset.ss; send({ type: 'shopSellItem', item: id, qty: Math.max(1, Math.min(own2(id), S.shopQty[id] || 1)) }); S.shopQty[id] = 1; });
+  const own2 = (id) => own.get(id) || 1;
+  const card = (id, sel, price, tag) => `<div class="gcard ${sel ? 'sel' : ''}" data-gc="${id}" title="${esc(defs[id].name)}"><span class="ico" style="background-image:url(${iconUrl(id)})"></span><b>${esc(defs[id].name)}</b><span class="price"><i class="coin"></i>${price.toLocaleString('en-US')}</span>${tag ? `<i class="q">${tag}</i>` : ''}</div>`;
+  const facts = (rows) => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  const head = (id) => { const d = defs[id]; const st = itemStatLines(id).filter((l) => !l.startsWith('Requires ')); return `<span class="ico big" style="background-image:url(${iconUrl(id)})"></span><h4>${esc(d.name)}</h4><p>${esc(d.examine)}</p>${st.length ? `<p class="st">${st.join('<br>')}</p>` : ''}`; };
+  let cards = '', detail = '';
+  if (S.shopTab === 'buy') {
+    const sel = S.itemPanel && S.itemPanel.ctx === 'shop' && stock.includes(S.itemPanel.id) ? S.itemPanel.id : stock[0];
+    if (sel) {
+      if (S.shopBuyFor !== sel) { S.shopBuyFor = sel; S.shopBuyQty = 1; }
+      S.itemPanel = { id: sel, ctx: 'shop', key: '' };
+      const o = panelOffer(S.itemPanel), n = o.multi ? Math.max(1, Math.min(28, S.shopBuyQty)) : 1, maxN = o.multi ? Math.max(1, Math.min(28, Math.floor(o.have / o.cost))) : 1;
+      cards = stock.map((id) => card(id, id === sel, buyCost(defs[id]), invCount(id) > 0 ? invCount(id) : '')).join('');
+      detail = `${head(sel)}${facts([['Price', `<i class="coin"></i>${o.cost.toLocaleString('en-US')}`], ['You own', invCount(sel)], ['Sells back', `<i class="coin"></i>${sellPrice(defs[sel])}`]])}
+        <div class="qty"><button class="btn" data-bd ${n <= 1 ? 'disabled' : ''}>−</button><b class="sq">${n}</b><button class="btn" data-bu ${n >= maxN ? 'disabled' : ''}>+</button><button class="btn" data-bm ${n >= maxN ? 'disabled' : ''}>All</button></div>
+        <button class="btn primary wide" data-bb ${o.have >= o.cost * n ? '' : 'disabled'}>Buy for ${(o.cost * n).toLocaleString('en-US')}</button>`;
+      S.shopBuyMax = maxN;
+    } else { cards = '<div class="mutep gempty">I have nothing for sale right now. The helpers around town sell tools, staffs and runes. I still buy things from you!</div>'; detail = '<div class="mutep">Nothing to show.</div>'; }
+  } else {
+    const ids = [...own.keys()], sel = own.has(S.shopSel) ? S.shopSel : ids[0];
+    if (sel) {
+      const have = own.get(sel), q = Math.max(1, Math.min(have, S.shopQty[sel] || 1)), each = sellPrice(defs[sel]);
+      cards = ids.map((id) => card(id, id === sel, sellPrice(defs[id]), own.get(id) > 1 ? own.get(id) : '')).join('');
+      detail = `${head(sel)}${facts([['Sells for', `<i class="coin"></i>${each} each`], ['You own', have], ['Total', `<i class="coin"></i>${each * q}`]])}
+        <div class="qty"><button class="btn" data-sd="${sel}" ${q <= 1 ? 'disabled' : ''}>−</button><b class="sq">${q}</b><button class="btn" data-su="${sel}" ${q >= have ? 'disabled' : ''}>+</button><button class="btn" data-sm="${sel}" ${q >= have ? 'disabled' : ''}>All</button></div>
+        <button class="btn primary wide" data-ss="${sel}">Sell for ${each * q}</button>`;
+    } else { cards = '<div class="mutep gempty">Nothing in your pack that I can buy.</div>'; detail = '<div class="mutep">Nothing to show.</div>'; }
+  }
+  $('shopBody').innerHTML = `<h3><span>${esc(S.info.shop.name)}'s Goods</span><span class="purse"><i class="coin"></i>${invCount('gold').toLocaleString('en-US')} gold</span></h3>
+    <div class="stabs"><button data-st="buy" class="${S.shopTab === 'buy' ? 'on' : ''}">Buy</button><button data-st="sell" class="${S.shopTab === 'sell' ? 'on' : ''}">Sell</button><button id="shopQuests">Quests${q0 && !q0.locked && q0.state === 0 ? '<i class="dot"></i>' : ''}</button></div>
+    <div class="mutep sbnote">I pay 60% of an item's value. Pick an item, then an amount.</div>
+    <div class="sbody"><div class="goods">${cards}</div><div class="detail">${detail}</div></div>`;
+  const B = $('shopBody'), setQ = (id, n) => { S.shopQty[id] = Math.max(1, Math.min(own2(id), n)); renderShop(); };
+  B.querySelectorAll('[data-st]').forEach((b) => (b.onclick = () => { S.shopTab = b.dataset.st; S.itemPanel = null; renderShop(); }));
+  B.querySelectorAll('[data-gc]').forEach((el) => (el.onclick = () => { if (S.shopTab === 'buy') S.itemPanel = { id: el.dataset.gc, ctx: 'shop', key: '' }; else S.shopSel = el.dataset.gc; renderShop(); }));
+  B.querySelectorAll('[data-sd]').forEach((b) => b.onclick = () => setQ(b.dataset.sd, (S.shopQty[b.dataset.sd] || 1) - 1));
+  B.querySelectorAll('[data-su]').forEach((b) => b.onclick = () => setQ(b.dataset.su, (S.shopQty[b.dataset.su] || 1) + 1));
+  B.querySelectorAll('[data-sm]').forEach((b) => b.onclick = () => setQ(b.dataset.sm, own2(b.dataset.sm)));
+  B.querySelectorAll('[data-ss]').forEach((b) => b.onclick = () => { const id = b.dataset.ss; send({ type: 'shopSellItem', item: id, qty: Math.max(1, Math.min(own2(id), S.shopQty[id] || 1)) }); S.shopQty[id] = 1; });
+  B.querySelectorAll('[data-bd]').forEach((b) => b.onclick = () => { S.shopBuyQty = Math.max(1, S.shopBuyQty - 1); renderShop(); });
+  B.querySelectorAll('[data-bu]').forEach((b) => b.onclick = () => { S.shopBuyQty = Math.min(S.shopBuyMax, S.shopBuyQty + 1); renderShop(); });
+  B.querySelectorAll('[data-bm]').forEach((b) => b.onclick = () => { S.shopBuyQty = S.shopBuyMax; renderShop(); });
+  B.querySelectorAll('[data-bb]').forEach((b) => b.onclick = () => { const o = panelOffer(S.itemPanel); if (o) send(o.send(Math.max(1, Math.min(S.shopBuyMax, S.shopBuyQty)))); });
 }
 // ---- storage chest UI ----
 // "Noted" items: same rule as the server (src/notes.js). A note is made on the fly for any item that cannot stack.
@@ -1253,6 +1323,34 @@ $('craftModal').querySelector('.x').addEventListener('click', () => (craftStatio
 // ================= login / network =================
 const remembered = () => { try { const r = JSON.parse(localStorage.getItem('osd.remember') || 'null'); return r && r.name && r.token ? r : null; } catch { return null; } };
 const setRemembered = (r) => { try { if (r) localStorage.setItem('osd.remember', JSON.stringify(r)); else localStorage.removeItem('osd.remember'); } catch {} };
+// ---- account bar: Log out + Remake character (see patch/account_edits.py) ----
+function doLogout() {
+  const r = remembered(); if (r) send({ type: 'forget', token: r.token }); setRemembered(null);
+  try { sessionStorage.setItem('osd.noauto', '1'); } catch {}
+  setTimeout(() => { try { if (S.ws) S.ws.close(1000, 'logout'); } catch {} }, 60); setTimeout(() => location.reload(), 250);
+}
+// character switcher for testing: the server keeps ONE character per account (characters/<name>.json), so switching = log out,
+// then pick a recent user name here (names only, never passwords) or "+ New" and create a fresh account
+const recentNames = () => { try { const r = JSON.parse(localStorage.getItem('osd.recent') || '[]'); return Array.isArray(r) ? r.filter((n) => /^[A-Za-z0-9]{3,12}$/.test(n)).slice(0, 6) : []; } catch { return []; } };
+function addRecent(n) { try { localStorage.setItem('osd.recent', JSON.stringify([n, ...recentNames().filter((x) => x.toLowerCase() !== n.toLowerCase())].slice(0, 6))); } catch {} }
+function renderRecent() {
+  let r = $('recent'); if (!r) { r = document.createElement('div'); r.id = 'recent'; $('pw').insertAdjacentElement('afterend', r); }
+  r.innerHTML = '<small>Switch character:</small>' + recentNames().map((n) => `<button class="btn" data-rn="${esc(n)}">${esc(n)}</button>`).join('') + '<button class="btn" id="recentNew" title="Make up a new name, pick a password, click Create account">+ New</button>';
+  r.querySelectorAll('[data-rn]').forEach((b) => b.onclick = () => { $('u').value = b.dataset.rn; $('pw').focus(); });
+  $('recentNew').onclick = () => { $('u').value = 'Hero' + String(Math.floor(Math.random() * 9000) + 1000); $('pw').value = ''; $('err').textContent = 'Pick a password, then click Create account.'; $('pw').focus(); };
+}
+renderRecent();
+let remakeArmed = 0;
+function mountAccount() {
+  addRecent(S.name); renderRecent();
+  let a = $('acct'); if (!a) { a = document.createElement('div'); a.id = 'acct'; $('side').insertBefore(a, $('side').firstChild); }
+  a.innerHTML = `<span class="who" title="Signed in as ${esc(S.name)}">${esc(S.name)}</span><button class="btn" id="acctRemake" title="Change how your hero looks: hair, eyes, skin, clothes">Remake</button><button class="btn" id="acctOut" title="Log out and return to the login screen">Log out</button>`;
+  $('acctOut').onclick = doLogout;
+  $('acctRemake').onclick = () => {
+    if (!remakeArmed || Date.now() - remakeArmed > 4000) { remakeArmed = Date.now(); $('acctRemake').textContent = 'Sure?'; setTimeout(() => { remakeArmed = 0; if ($('acctRemake')) $('acctRemake').textContent = 'Remake'; }, 4000); return; }
+    remakeArmed = 0; $('acctRemake').textContent = 'Remake'; send({ type: 'relook' }); openCreator(false);
+  };
+}
 function connect(create) {
   const name = $('u').value.trim(), password = $('pw').value;
   const saved = remembered(), useToken = !create && !password && saved && saved.name.toLowerCase() === name.toLowerCase();
@@ -1269,7 +1367,7 @@ function connect(create) {
     else if (m.type === 'welcome') {
       S.myId = m.you; S.name = name; S.role = m.role || 'player'; if (m.token) { setRemembered({ name, token: m.token }); } else if (!useToken && !$('rem').checked) setRemembered(null); $('pw').value = '';
        S.info = m.info; S.info.defs.items = withNotes(S.info.defs.items); S.tickMs = m.info.tickMs; buildWorld(m.info); loadFresh(); buildTabs(); renderPanel(); if (m.needsLook) openCreator(true);
-      $('login').style.display = 'none'; $('hud').style.display = 'block';
+      $('login').style.display = 'none'; $('hud').style.display = 'block'; mountAccount();
     } else if (m.type === 'adminResult') { S.adminLog.push(...m.lines); for (const l of m.lines) chatLine(`<span class="adm">${esc(l)}</span>`); if ((S.tab === 'admin' || S.tab === 'mod') && !S.collapsed) renderAdmin(); }
     else if (m.type === 'chest') { if (m.mode === 'closed') closeChestUi(false); else { S.chest = m; renderChest(); } }
     else if (m.type === 'stylistOpen') { if (m.first && !noGuide(m.id)) openGuide(m.id, true); else openCreator(false); }
@@ -1397,6 +1495,7 @@ function animateEnt(e, t, human) {
     P.armR.rotation.x = ar;
     fishLine(e, t, P);
   } else if (!human) { model.position.z = k < 1 ? Math.sin(k * Math.PI) * 0.3 : 0; model.rotation.z = e.moving ? Math.sin(animT * 10) * 0.06 : 0; }
+  if (model.userData.drive) model.userData.drive(e, t); // glTF monsters: pick the idle/walk/attack/death clip
 }
 const shortAngle = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 

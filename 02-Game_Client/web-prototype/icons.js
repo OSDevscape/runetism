@@ -1,6 +1,6 @@
 // Custom pixel-art tab icons (drawn in code, 24x24, shown scaled up with crisp pixels).
 const O = '#16100a';
-const mk = (draw) => { const cv = document.createElement('canvas'); cv.width = cv.height = 24; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.lineJoin = 'round'; x.lineCap = 'round'; draw(x); return cv.toDataURL(); };
+const mk = (draw) => { const cv = document.createElement('canvas'); cv.width = cv.height = 96; const x = cv.getContext('2d'); x.scale(4, 4); x.imageSmoothingEnabled = true; x.lineJoin = 'round'; x.lineCap = 'round'; draw(x); return cv.toDataURL(); };
 const poly = (x, pts, fill, stroke = O) => { x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fillStyle = fill; x.fill(); x.lineWidth = 1.4; x.strokeStyle = stroke; x.stroke(); };
 const rect = (x, a, b, w, h, fill, stroke = O) => { x.fillStyle = fill; x.fillRect(a, b, w, h); if (stroke) { x.lineWidth = 1; x.strokeStyle = stroke; x.strokeRect(a + 0.5, b + 0.5, w - 1, h - 1); } };
 const circ = (x, a, b, r, fill, stroke = O) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fillStyle = fill; x.fill(); if (stroke) { x.lineWidth = 1.2; x.strokeStyle = stroke; x.stroke(); } };

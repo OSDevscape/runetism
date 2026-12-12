@@ -1,0 +1,718 @@
+{
+ "note": "Every monster in monsters.json (v0.86.0) assigned to exactly one lane. Rule: follow his own body plan in monster_models.js SPEC / art.js makeMonster: biped, brute, golem, ghost (robed wraiths/phantoms/specters) and seraph -> humanoid (lane fg-monsters-humanoid); everything else (quad, insect, spider, bat, bird, serpent, drake, worm, blob, wisp, plant, swarm, chest mimic, hare, strider, tentacle floater) -> beast (lane fg-monsters-beasts). Humanoid archetypes are rig names owned by fg-monsters-humanoid; a beast archetype is his body-plan name, a suggestion the beast lane may rename (say so in its manifest).",
+ "counts": {
+  "humanoid": 51,
+  "beast": 49
+ },
+ "humanoidArchetypes": [
+  "brute",
+  "ghoul",
+  "golem",
+  "imp",
+  "skeleton",
+  "soldier",
+  "wraith"
+ ],
+ "monsters": {
+  "marsh_skitter": {
+   "lane": "beast",
+   "archetype": "insect",
+   "hisPlan": "insect",
+   "name": "Marsh Skitter",
+   "level": 2
+  },
+  "thornhide_boar": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Thornhide Boar",
+   "level": 6
+  },
+  "cellar_gnawer": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Cellar Gnawer",
+   "level": 10
+  },
+  "ashbone_walker": {
+   "lane": "humanoid",
+   "archetype": "skeleton",
+   "hisPlan": "biped",
+   "name": "Ashbone Walker",
+   "level": 18
+  },
+  "hollow_warden": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Hollow Warden",
+   "level": 30
+  },
+  "mire_leech": {
+   "lane": "beast",
+   "archetype": "worm",
+   "hisPlan": "worm",
+   "name": "Mire Leech",
+   "level": 12
+  },
+  "gloom_bat": {
+   "lane": "beast",
+   "archetype": "bat",
+   "hisPlan": "bat",
+   "name": "Gloom Bat",
+   "level": 16
+  },
+  "crypt_spider": {
+   "lane": "beast",
+   "archetype": "spider",
+   "hisPlan": "spider",
+   "name": "Crypt Spider",
+   "level": 22
+  },
+  "rust_golem": {
+   "lane": "humanoid",
+   "archetype": "golem",
+   "hisPlan": "golem",
+   "name": "Rust Golem",
+   "level": 26
+  },
+  "wraith_acolyte": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Wraith Acolyte",
+   "level": 34
+  },
+  "stone_gargoyle": {
+   "lane": "humanoid",
+   "archetype": "golem",
+   "hisPlan": "golem",
+   "name": "Stone Gargoyle",
+   "level": 38
+  },
+  "ember_knight": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Ember Knight",
+   "level": 44
+  },
+  "void_stalker": {
+   "lane": "beast",
+   "archetype": "tentacle_floater",
+   "hisPlan": "tentacle_floater",
+   "name": "Void Stalker",
+   "level": 50
+  },
+  "reed_hopper": {
+   "lane": "beast",
+   "archetype": "hare",
+   "hisPlan": "hare",
+   "name": "Reed Hopper",
+   "level": 4
+  },
+  "thorn_wolf": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Thorn Wolf",
+   "level": 8
+  },
+  "cinder_imp": {
+   "lane": "humanoid",
+   "archetype": "imp",
+   "hisPlan": "biped",
+   "name": "Cinder Imp",
+   "level": 14
+  },
+  "basin_bandit": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Basin Bandit",
+   "level": 20
+  },
+  "hollow_ghoul": {
+   "lane": "humanoid",
+   "archetype": "ghoul",
+   "hisPlan": "biped",
+   "name": "Hollow Ghoul",
+   "level": 24
+  },
+  "ridge_ogre": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Ridge Ogre",
+   "level": 28
+  },
+  "barrow_wight": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Barrow Wight",
+   "level": 32
+  },
+  "iron_revenant": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Iron Revenant",
+   "level": 36
+  },
+  "pale_stalker": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Pale Stalker",
+   "level": 40
+  },
+  "cinder_drake": {
+   "lane": "beast",
+   "archetype": "drake",
+   "hisPlan": "drake",
+   "name": "Cinder Drake",
+   "level": 47
+  },
+  "frost_banshee": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Frost Banshee",
+   "level": 53
+  },
+  "blight_hound": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Blight Hound",
+   "level": 56
+  },
+  "obsidian_guard": {
+   "lane": "humanoid",
+   "archetype": "golem",
+   "hisPlan": "golem",
+   "name": "Obsidian Guard",
+   "level": 60
+  },
+  "crypt_lord": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Crypt Lord",
+   "level": 64
+  },
+  "storm_harpy": {
+   "lane": "beast",
+   "archetype": "bird",
+   "hisPlan": "bird",
+   "name": "Storm Harpy",
+   "level": 68
+  },
+  "magma_beast": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Magma Beast",
+   "level": 72
+  },
+  "dusk_reaper": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Dusk Reaper",
+   "level": 76
+  },
+  "bone_colossus": {
+   "lane": "humanoid",
+   "archetype": "golem",
+   "hisPlan": "golem",
+   "name": "Bone Colossus",
+   "level": 80
+  },
+  "star_phantom": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Star Phantom",
+   "level": 84
+  },
+  "dread_knight": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Dread Knight",
+   "level": 88
+  },
+  "abyss_serpent": {
+   "lane": "beast",
+   "archetype": "serpent",
+   "hisPlan": "serpent",
+   "name": "Abyss Serpent",
+   "level": 92
+  },
+  "elder_wraith": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Elder Wraith",
+   "level": 96
+  },
+  "hollow_king": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "The Hollow King",
+   "level": 99
+  },
+  "mud_crawler": {
+   "lane": "beast",
+   "archetype": "worm",
+   "hisPlan": "worm",
+   "name": "Mud Crawler",
+   "level": 3
+  },
+  "dusk_moth": {
+   "lane": "beast",
+   "archetype": "insect",
+   "hisPlan": "insect",
+   "name": "Dusk Moth",
+   "level": 5
+  },
+  "tunnel_rat": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Tunnel Rat",
+   "level": 7
+  },
+  "root_creeper": {
+   "lane": "beast",
+   "archetype": "plant",
+   "hisPlan": "plant",
+   "name": "Root Creeper",
+   "level": 9
+  },
+  "cave_slime": {
+   "lane": "beast",
+   "archetype": "blob",
+   "hisPlan": "blob",
+   "name": "Cave Slime",
+   "level": 11
+  },
+  "bone_rattler": {
+   "lane": "humanoid",
+   "archetype": "skeleton",
+   "hisPlan": "biped",
+   "name": "Bone Rattler",
+   "level": 13
+  },
+  "gravel_imp": {
+   "lane": "humanoid",
+   "archetype": "imp",
+   "hisPlan": "biped",
+   "name": "Gravel Imp",
+   "level": 15
+  },
+  "web_lurker": {
+   "lane": "beast",
+   "archetype": "spider",
+   "hisPlan": "spider",
+   "name": "Web Lurker",
+   "level": 17
+  },
+  "mine_phantom": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Mine Phantom",
+   "level": 19
+  },
+  "lantern_ghoul": {
+   "lane": "humanoid",
+   "archetype": "ghoul",
+   "hisPlan": "biped",
+   "name": "Lantern Ghoul",
+   "level": 21
+  },
+  "stone_beetle": {
+   "lane": "beast",
+   "archetype": "insect",
+   "hisPlan": "insect",
+   "name": "Stone Beetle",
+   "level": 23
+  },
+  "ink_stalker": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Ink Stalker",
+   "level": 25
+  },
+  "mossback_troll": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Mossback Troll",
+   "level": 27
+  },
+  "candle_wraith": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Candle Wraith",
+   "level": 29
+  },
+  "tomb_scarab": {
+   "lane": "beast",
+   "archetype": "insect",
+   "hisPlan": "insect",
+   "name": "Tomb Scarab",
+   "level": 31
+  },
+  "salt_revenant": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Salt Revenant",
+   "level": 33
+  },
+  "pit_howler": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Pit Howler",
+   "level": 35
+  },
+  "hollow_mimic": {
+   "lane": "beast",
+   "archetype": "chest",
+   "hisPlan": "chest",
+   "name": "Hollow Mimic",
+   "level": 37
+  },
+  "ash_gorger": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Ash Gorger",
+   "level": 39
+  },
+  "rime_crawler": {
+   "lane": "beast",
+   "archetype": "spider",
+   "hisPlan": "spider",
+   "name": "Rime Crawler",
+   "level": 42
+  },
+  "smoke_wisp": {
+   "lane": "beast",
+   "archetype": "wisp",
+   "hisPlan": "wisp",
+   "name": "Smoke Wisp",
+   "level": 45
+  },
+  "basalt_brute": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Basalt Brute",
+   "level": 48
+  },
+  "gale_specter": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Gale Specter",
+   "level": 51
+  },
+  "crystal_stalker": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Crystal Stalker",
+   "level": 54
+  },
+  "venom_weaver": {
+   "lane": "beast",
+   "archetype": "spider",
+   "hisPlan": "spider",
+   "name": "Venom Weaver",
+   "level": 58
+  },
+  "thunder_hound": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Thunder Hound",
+   "level": 62
+  },
+  "obsidian_wyrm": {
+   "lane": "beast",
+   "archetype": "serpent",
+   "hisPlan": "serpent",
+   "name": "Obsidian Wyrm",
+   "level": 66
+  },
+  "night_gaunt": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Night Gaunt",
+   "level": 70
+  },
+  "plague_bearer": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Plague Bearer",
+   "level": 74
+  },
+  "soul_reaver": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Soul Reaver",
+   "level": 78
+  },
+  "ember_tyrant": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Ember Tyrant",
+   "level": 82
+  },
+  "void_weaver": {
+   "lane": "beast",
+   "archetype": "spider",
+   "hisPlan": "spider",
+   "name": "Void Weaver",
+   "level": 86
+  },
+  "abyss_hunter": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Abyss Hunter",
+   "level": 90
+  },
+  "dread_seraph": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "seraph",
+   "name": "Dread Seraph",
+   "level": 94
+  },
+  "eclipse_beast": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Eclipse Beast",
+   "level": 97
+  },
+  "pond_strider": {
+   "lane": "beast",
+   "archetype": "strider",
+   "hisPlan": "strider",
+   "name": "Pond Strider",
+   "level": 1
+  },
+  "burrow_hare": {
+   "lane": "beast",
+   "archetype": "hare",
+   "hisPlan": "hare",
+   "name": "Burrow Hare",
+   "level": 41
+  },
+  "grub_swarm": {
+   "lane": "beast",
+   "archetype": "swarm",
+   "hisPlan": "swarm",
+   "name": "Grub Swarm",
+   "level": 43
+  },
+  "fern_imp": {
+   "lane": "humanoid",
+   "archetype": "imp",
+   "hisPlan": "biped",
+   "name": "Fern Imp",
+   "level": 46
+  },
+  "sand_creeper": {
+   "lane": "beast",
+   "archetype": "serpent",
+   "hisPlan": "serpent",
+   "name": "Sand Creeper",
+   "level": 49
+  },
+  "chalk_brute": {
+   "lane": "humanoid",
+   "archetype": "golem",
+   "hisPlan": "golem",
+   "name": "Chalk Brute",
+   "level": 52
+  },
+  "hedge_wraith": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Hedge Wraith",
+   "level": 55
+  },
+  "mire_moth": {
+   "lane": "beast",
+   "archetype": "insect",
+   "hisPlan": "insect",
+   "name": "Mire Moth",
+   "level": 57
+  },
+  "ridge_hunter": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Ridge Hunter",
+   "level": 59
+  },
+  "fog_specter": {
+   "lane": "beast",
+   "archetype": "wisp",
+   "hisPlan": "wisp",
+   "name": "Fog Specter",
+   "level": 61
+  },
+  "cave_howler": {
+   "lane": "beast",
+   "archetype": "bat",
+   "hisPlan": "bat",
+   "name": "Cave Howler",
+   "level": 63
+  },
+  "tin_golem": {
+   "lane": "humanoid",
+   "archetype": "golem",
+   "hisPlan": "golem",
+   "name": "Tin Golem",
+   "level": 65
+  },
+  "briar_ghoul": {
+   "lane": "humanoid",
+   "archetype": "ghoul",
+   "hisPlan": "biped",
+   "name": "Briar Ghoul",
+   "level": 67
+  },
+  "swamp_wyrm": {
+   "lane": "beast",
+   "archetype": "serpent",
+   "hisPlan": "serpent",
+   "name": "Swamp Wyrm",
+   "level": 69
+  },
+  "bog_stalker": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Bog Stalker",
+   "level": 71
+  },
+  "lava_mimic": {
+   "lane": "beast",
+   "archetype": "chest",
+   "hisPlan": "chest",
+   "name": "Lava Mimic",
+   "level": 71
+  },
+  "frost_troll": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Frost Troll",
+   "level": 73
+  },
+  "gloom_phantom": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Gloom Phantom",
+   "level": 75
+  },
+  "dune_wyrm": {
+   "lane": "beast",
+   "archetype": "serpent",
+   "hisPlan": "serpent",
+   "name": "Dune Wyrm",
+   "level": 77
+  },
+  "storm_moth": {
+   "lane": "beast",
+   "archetype": "insect",
+   "hisPlan": "insect",
+   "name": "Storm Moth",
+   "level": 79
+  },
+  "grave_revenant": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Grave Revenant",
+   "level": 81
+  },
+  "tide_reaver": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Tide Reaver",
+   "level": 83
+  },
+  "cinder_brute": {
+   "lane": "humanoid",
+   "archetype": "brute",
+   "hisPlan": "brute",
+   "name": "Cinder Brute",
+   "level": 85
+  },
+  "bone_howler": {
+   "lane": "beast",
+   "archetype": "quad",
+   "hisPlan": "quad",
+   "name": "Bone Howler",
+   "level": 87
+  },
+  "void_wisp": {
+   "lane": "beast",
+   "archetype": "wisp",
+   "hisPlan": "wisp",
+   "name": "Void Wisp",
+   "level": 89
+  },
+  "crystal_wyrm": {
+   "lane": "beast",
+   "archetype": "serpent",
+   "hisPlan": "serpent",
+   "name": "Crystal Wyrm",
+   "level": 91
+  },
+  "night_hunter": {
+   "lane": "humanoid",
+   "archetype": "soldier",
+   "hisPlan": "biped",
+   "name": "Night Hunter",
+   "level": 93
+  },
+  "doom_gaunt": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "ghost",
+   "name": "Doom Gaunt",
+   "level": 95
+  },
+  "eclipse_seraph": {
+   "lane": "humanoid",
+   "archetype": "wraith",
+   "hisPlan": "seraph",
+   "name": "Eclipse Seraph",
+   "level": 98
+  }
+ }
+}

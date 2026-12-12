@@ -1,0 +1,1712 @@
+{
+ "about": "Made by the icon lane's render_icons.py. Paths are relative to the art base (GLTF_ART.base). icons: item id -> 24x24 PNG. cards: '<kind>:<id>' (kind item|monster|pet|npc) -> portrait, alt = the alt-art pose.",
+ "icons": {
+  "aether_dagger": "icons/aether_dagger.png",
+  "aether_hatchet": "icons/aether_hatchet.png",
+  "aether_pickaxe": "icons/aether_pickaxe.png",
+  "aether_shield": "icons/aether_shield.png",
+  "aether_sword": "icons/aether_sword.png",
+  "amulet_mould": "icons/amulet_mould.png",
+  "archstaff_air": "icons/archstaff_air.png",
+  "archstaff_earth": "icons/archstaff_earth.png",
+  "archstaff_fire": "icons/archstaff_fire.png",
+  "archstaff_water": "icons/archstaff_water.png",
+  "battlestaff_air": "icons/battlestaff_air.png",
+  "battlestaff_earth": "icons/battlestaff_earth.png",
+  "battlestaff_fire": "icons/battlestaff_fire.png",
+  "battlestaff_water": "icons/battlestaff_water.png",
+  "bogwillow_longbow": "icons/bogwillow_longbow.png",
+  "bogwillow_shortbow": "icons/bogwillow_shortbow.png",
+  "bronze_dagger": "icons/bronze_dagger.png",
+  "bronze_hatchet": "icons/bronze_hatchet.png",
+  "bronze_pickaxe": "icons/bronze_pickaxe.png",
+  "bronze_shield": "icons/bronze_shield.png",
+  "bronze_sword": "icons/bronze_sword.png",
+  "chisel": "icons/chisel.png",
+  "cinder_dagger": "icons/cinder_dagger.png",
+  "cinder_hatchet": "icons/cinder_hatchet.png",
+  "cinder_pickaxe": "icons/cinder_pickaxe.png",
+  "cinder_shield": "icons/cinder_shield.png",
+  "cinder_sword": "icons/cinder_sword.png",
+  "dawnbirch_longbow": "icons/dawnbirch_longbow.png",
+  "dawnbirch_shortbow": "icons/dawnbirch_shortbow.png",
+  "dawnsteel_dagger": "icons/dawnsteel_dagger.png",
+  "dawnsteel_hatchet": "icons/dawnsteel_hatchet.png",
+  "dawnsteel_pickaxe": "icons/dawnsteel_pickaxe.png",
+  "dawnsteel_shield": "icons/dawnsteel_shield.png",
+  "dawnsteel_sword": "icons/dawnsteel_sword.png",
+  "emberbark_longbow": "icons/emberbark_longbow.png",
+  "emberbark_shortbow": "icons/emberbark_shortbow.png",
+  "emberite_dagger": "icons/emberite_dagger.png",
+  "emberite_hatchet": "icons/emberite_hatchet.png",
+  "emberite_pickaxe": "icons/emberite_pickaxe.png",
+  "emberite_shield": "icons/emberite_shield.png",
+  "emberite_sword": "icons/emberite_sword.png",
+  "fine_net": "icons/fine_net.png",
+  "fishing_rod": "icons/fishing_rod.png",
+  "gloom_dagger": "icons/gloom_dagger.png",
+  "gloom_hatchet": "icons/gloom_hatchet.png",
+  "gloom_pickaxe": "icons/gloom_pickaxe.png",
+  "gloom_shield": "icons/gloom_shield.png",
+  "gloom_sword": "icons/gloom_sword.png",
+  "gloomyew_longbow": "icons/gloomyew_longbow.png",
+  "gloomyew_shortbow": "icons/gloomyew_shortbow.png",
+  "hammer": "icons/hammer.png",
+  "harpoon": "icons/harpoon.png",
+  "iron_dagger": "icons/iron_dagger.png",
+  "iron_hatchet": "icons/iron_hatchet.png",
+  "iron_pickaxe": "icons/iron_pickaxe.png",
+  "iron_shield": "icons/iron_shield.png",
+  "iron_sword": "icons/iron_sword.png",
+  "knife": "icons/knife.png",
+  "needle": "icons/needle.png",
+  "oak_longbow": "icons/oak_longbow.png",
+  "oak_shortbow": "icons/oak_shortbow.png",
+  "quiver_1": "icons/quiver_1.png",
+  "quiver_2": "icons/quiver_2.png",
+  "quiver_3": "icons/quiver_3.png",
+  "ring_mould": "icons/ring_mould.png",
+  "small_net": "icons/small_net.png",
+  "staff_air": "icons/staff_air.png",
+  "staff_chaos": "icons/staff_chaos.png",
+  "staff_dust": "icons/staff_dust.png",
+  "staff_earth": "icons/staff_earth.png",
+  "staff_fire": "icons/staff_fire.png",
+  "staff_lava": "icons/staff_lava.png",
+  "staff_mist": "icons/staff_mist.png",
+  "staff_mud": "icons/staff_mud.png",
+  "staff_smoke": "icons/staff_smoke.png",
+  "staff_steam": "icons/staff_steam.png",
+  "staff_water": "icons/staff_water.png",
+  "staff_wrath": "icons/staff_wrath.png",
+  "starelm_longbow": "icons/starelm_longbow.png",
+  "starelm_shortbow": "icons/starelm_shortbow.png",
+  "starstaff_air": "icons/starstaff_air.png",
+  "starstaff_earth": "icons/starstaff_earth.png",
+  "starstaff_fire": "icons/starstaff_fire.png",
+  "starstaff_water": "icons/starstaff_water.png",
+  "starsteel_dagger": "icons/starsteel_dagger.png",
+  "starsteel_hatchet": "icons/starsteel_hatchet.png",
+  "starsteel_pickaxe": "icons/starsteel_pickaxe.png",
+  "starsteel_shield": "icons/starsteel_shield.png",
+  "starsteel_sword": "icons/starsteel_sword.png",
+  "steel_dagger": "icons/steel_dagger.png",
+  "steel_hatchet": "icons/steel_hatchet.png",
+  "steel_pickaxe": "icons/steel_pickaxe.png",
+  "steel_shield": "icons/steel_shield.png",
+  "steel_sword": "icons/steel_sword.png",
+  "stormstaff_air": "icons/stormstaff_air.png",
+  "stormstaff_earth": "icons/stormstaff_earth.png",
+  "stormstaff_fire": "icons/stormstaff_fire.png",
+  "stormstaff_water": "icons/stormstaff_water.png",
+  "thorn_longbow": "icons/thorn_longbow.png",
+  "thorn_shortbow": "icons/thorn_shortbow.png",
+  "tinderbox": "icons/tinderbox.png",
+  "trowel": "icons/trowel.png",
+  "voidsteel_dagger": "icons/voidsteel_dagger.png",
+  "voidsteel_hatchet": "icons/voidsteel_hatchet.png",
+  "voidsteel_pickaxe": "icons/voidsteel_pickaxe.png",
+  "voidsteel_shield": "icons/voidsteel_shield.png",
+  "voidsteel_sword": "icons/voidsteel_sword.png",
+  "wardens_edge": "icons/wardens_edge.png",
+  "watering_can": "icons/watering_can.png",
+  "aether_body": "icons/aether_body.png",
+  "aether_boots": "icons/aether_boots.png",
+  "aether_gauntlets": "icons/aether_gauntlets.png",
+  "aether_helm": "icons/aether_helm.png",
+  "aether_hide_body": "icons/aether_hide_body.png",
+  "aether_hide_boots": "icons/aether_hide_boots.png",
+  "aether_hide_coif": "icons/aether_hide_coif.png",
+  "aether_hide_legs": "icons/aether_hide_legs.png",
+  "aether_hide_vambraces": "icons/aether_hide_vambraces.png",
+  "aether_legs": "icons/aether_legs.png",
+  "amulet_of_bedrock": "icons/amulet_of_bedrock.png",
+  "amulet_of_dawn": "icons/amulet_of_dawn.png",
+  "amulet_of_embers": "icons/amulet_of_embers.png",
+  "amulet_of_gales": "icons/amulet_of_gales.png",
+  "amulet_of_moon": "icons/amulet_of_moon.png",
+  "amulet_of_star": "icons/amulet_of_star.png",
+  "amulet_of_sun": "icons/amulet_of_sun.png",
+  "amulet_of_tides": "icons/amulet_of_tides.png",
+  "amulet_of_void": "icons/amulet_of_void.png",
+  "angler_body": "icons/angler_body.png",
+  "angler_boots": "icons/angler_boots.png",
+  "angler_gauntlets": "icons/angler_gauntlets.png",
+  "angler_helm": "icons/angler_helm.png",
+  "angler_legs": "icons/angler_legs.png",
+  "archer_body": "icons/archer_body.png",
+  "archer_boots": "icons/archer_boots.png",
+  "archer_gauntlets": "icons/archer_gauntlets.png",
+  "archer_helm": "icons/archer_helm.png",
+  "archer_legs": "icons/archer_legs.png",
+  "blacksmith_body": "icons/blacksmith_body.png",
+  "blacksmith_boots": "icons/blacksmith_boots.png",
+  "blacksmith_gauntlets": "icons/blacksmith_gauntlets.png",
+  "blacksmith_helm": "icons/blacksmith_helm.png",
+  "blacksmith_legs": "icons/blacksmith_legs.png",
+  "blade_cape": "icons/blade_cape.png",
+  "bronze_body": "icons/bronze_body.png",
+  "bronze_boots": "icons/bronze_boots.png",
+  "bronze_gauntlets": "icons/bronze_gauntlets.png",
+  "bronze_helm": "icons/bronze_helm.png",
+  "bronze_legs": "icons/bronze_legs.png",
+  "chef_body": "icons/chef_body.png",
+  "chef_boots": "icons/chef_boots.png",
+  "chef_gauntlets": "icons/chef_gauntlets.png",
+  "chef_helm": "icons/chef_helm.png",
+  "chef_legs": "icons/chef_legs.png",
+  "cinder_body": "icons/cinder_body.png",
+  "cinder_boots": "icons/cinder_boots.png",
+  "cinder_gauntlets": "icons/cinder_gauntlets.png",
+  "cinder_helm": "icons/cinder_helm.png",
+  "cinder_hide_body": "icons/cinder_hide_body.png",
+  "cinder_hide_boots": "icons/cinder_hide_boots.png",
+  "cinder_hide_coif": "icons/cinder_hide_coif.png",
+  "cinder_hide_legs": "icons/cinder_hide_legs.png",
+  "cinder_hide_vambraces": "icons/cinder_hide_vambraces.png",
+  "cinder_legs": "icons/cinder_legs.png",
+  "cooking_cape": "icons/cooking_cape.png",
+  "cotton_gloves": "icons/cotton_gloves.png",
+  "cotton_hat": "icons/cotton_hat.png",
+  "cotton_robe_bottom": "icons/cotton_robe_bottom.png",
+  "cotton_robe_top": "icons/cotton_robe_top.png",
+  "cotton_slippers": "icons/cotton_slippers.png",
+  "crafting_cape": "icons/crafting_cape.png",
+  "dawnsteel_body": "icons/dawnsteel_body.png",
+  "dawnsteel_boots": "icons/dawnsteel_boots.png",
+  "dawnsteel_gauntlets": "icons/dawnsteel_gauntlets.png",
+  "dawnsteel_helm": "icons/dawnsteel_helm.png",
+  "dawnsteel_hide_body": "icons/dawnsteel_hide_body.png",
+  "dawnsteel_hide_boots": "icons/dawnsteel_hide_boots.png",
+  "dawnsteel_hide_coif": "icons/dawnsteel_hide_coif.png",
+  "dawnsteel_hide_legs": "icons/dawnsteel_hide_legs.png",
+  "dawnsteel_hide_vambraces": "icons/dawnsteel_hide_vambraces.png",
+  "dawnsteel_legs": "icons/dawnsteel_legs.png",
+  "duskweave_gloves": "icons/duskweave_gloves.png",
+  "duskweave_hat": "icons/duskweave_hat.png",
+  "duskweave_robe_bottom": "icons/duskweave_robe_bottom.png",
+  "duskweave_robe_top": "icons/duskweave_robe_top.png",
+  "duskweave_slippers": "icons/duskweave_slippers.png",
+  "emberite_body": "icons/emberite_body.png",
+  "emberite_boots": "icons/emberite_boots.png",
+  "emberite_gauntlets": "icons/emberite_gauntlets.png",
+  "emberite_helm": "icons/emberite_helm.png",
+  "emberite_hide_body": "icons/emberite_hide_body.png",
+  "emberite_hide_boots": "icons/emberite_hide_boots.png",
+  "emberite_hide_coif": "icons/emberite_hide_coif.png",
+  "emberite_hide_legs": "icons/emberite_hide_legs.png",
+  "emberite_hide_vambraces": "icons/emberite_hide_vambraces.png",
+  "emberite_legs": "icons/emberite_legs.png",
+  "emberweave_gloves": "icons/emberweave_gloves.png",
+  "emberweave_hat": "icons/emberweave_hat.png",
+  "emberweave_robe_bottom": "icons/emberweave_robe_bottom.png",
+  "emberweave_robe_top": "icons/emberweave_robe_top.png",
+  "emberweave_slippers": "icons/emberweave_slippers.png",
+  "farming_cape": "icons/farming_cape.png",
+  "firemaking_cape": "icons/firemaking_cape.png",
+  "fishing_cape": "icons/fishing_cape.png",
+  "fletching_cape": "icons/fletching_cape.png",
+  "frostsilk_gloves": "icons/frostsilk_gloves.png",
+  "frostsilk_hat": "icons/frostsilk_hat.png",
+  "frostsilk_robe_bottom": "icons/frostsilk_robe_bottom.png",
+  "frostsilk_robe_top": "icons/frostsilk_robe_top.png",
+  "frostsilk_slippers": "icons/frostsilk_slippers.png",
+  "gloom_body": "icons/gloom_body.png",
+  "gloom_boots": "icons/gloom_boots.png",
+  "gloom_gauntlets": "icons/gloom_gauntlets.png",
+  "gloom_helm": "icons/gloom_helm.png",
+  "gloom_hide_body": "icons/gloom_hide_body.png",
+  "gloom_hide_boots": "icons/gloom_hide_boots.png",
+  "gloom_hide_coif": "icons/gloom_hide_coif.png",
+  "gloom_hide_legs": "icons/gloom_hide_legs.png",
+  "gloom_hide_vambraces": "icons/gloom_hide_vambraces.png",
+  "gloom_legs": "icons/gloom_legs.png",
+  "guard_cape": "icons/guard_cape.png",
+  "harvester_body": "icons/harvester_body.png",
+  "harvester_boots": "icons/harvester_boots.png",
+  "harvester_gauntlets": "icons/harvester_gauntlets.png",
+  "harvester_helm": "icons/harvester_helm.png",
+  "harvester_legs": "icons/harvester_legs.png",
+  "iron_body": "icons/iron_body.png",
+  "iron_boots": "icons/iron_boots.png",
+  "iron_gauntlets": "icons/iron_gauntlets.png",
+  "iron_helm": "icons/iron_helm.png",
+  "iron_legs": "icons/iron_legs.png",
+  "leather_body": "icons/leather_body.png",
+  "leather_boots": "icons/leather_boots.png",
+  "leather_coif": "icons/leather_coif.png",
+  "leather_legs": "icons/leather_legs.png",
+  "leather_vambraces": "icons/leather_vambraces.png",
+  "linen_gloves": "icons/linen_gloves.png",
+  "linen_hat": "icons/linen_hat.png",
+  "linen_robe_bottom": "icons/linen_robe_bottom.png",
+  "linen_robe_top": "icons/linen_robe_top.png",
+  "linen_slippers": "icons/linen_slippers.png",
+  "lumberjack_body": "icons/lumberjack_body.png",
+  "lumberjack_boots": "icons/lumberjack_boots.png",
+  "lumberjack_gauntlets": "icons/lumberjack_gauntlets.png",
+  "lumberjack_helm": "icons/lumberjack_helm.png",
+  "lumberjack_legs": "icons/lumberjack_legs.png",
+  "magic_cape": "icons/magic_cape.png",
+  "maxed_cape": "icons/maxed_cape.png",
+  "might_cape": "icons/might_cape.png",
+  "mining_cape": "icons/mining_cape.png",
+  "prayer_cape": "icons/prayer_cape.png",
+  "prospector_body": "icons/prospector_body.png",
+  "prospector_boots": "icons/prospector_boots.png",
+  "prospector_gauntlets": "icons/prospector_gauntlets.png",
+  "prospector_helm": "icons/prospector_helm.png",
+  "prospector_legs": "icons/prospector_legs.png",
+  "pyro_body": "icons/pyro_body.png",
+  "pyro_boots": "icons/pyro_boots.png",
+  "pyro_gauntlets": "icons/pyro_gauntlets.png",
+  "pyro_helm": "icons/pyro_helm.png",
+  "pyro_legs": "icons/pyro_legs.png",
+  "ranged_cape": "icons/ranged_cape.png",
+  "ring_of_bedrock": "icons/ring_of_bedrock.png",
+  "ring_of_dawn": "icons/ring_of_dawn.png",
+  "ring_of_embers": "icons/ring_of_embers.png",
+  "ring_of_gales": "icons/ring_of_gales.png",
+  "ring_of_moon": "icons/ring_of_moon.png",
+  "ring_of_star": "icons/ring_of_star.png",
+  "ring_of_sun": "icons/ring_of_sun.png",
+  "ring_of_tides": "icons/ring_of_tides.png",
+  "ring_of_void": "icons/ring_of_void.png",
+  "runecrafting_cape": "icons/runecrafting_cape.png",
+  "slayer_cape": "icons/slayer_cape.png",
+  "smithing_cape": "icons/smithing_cape.png",
+  "spidersilk_gloves": "icons/spidersilk_gloves.png",
+  "spidersilk_hat": "icons/spidersilk_hat.png",
+  "spidersilk_robe_bottom": "icons/spidersilk_robe_bottom.png",
+  "spidersilk_robe_top": "icons/spidersilk_robe_top.png",
+  "spidersilk_slippers": "icons/spidersilk_slippers.png",
+  "starsteel_body": "icons/starsteel_body.png",
+  "starsteel_boots": "icons/starsteel_boots.png",
+  "starsteel_gauntlets": "icons/starsteel_gauntlets.png",
+  "starsteel_helm": "icons/starsteel_helm.png",
+  "starsteel_hide_body": "icons/starsteel_hide_body.png",
+  "starsteel_hide_boots": "icons/starsteel_hide_boots.png",
+  "starsteel_hide_coif": "icons/starsteel_hide_coif.png",
+  "starsteel_hide_legs": "icons/starsteel_hide_legs.png",
+  "starsteel_hide_vambraces": "icons/starsteel_hide_vambraces.png",
+  "starsteel_legs": "icons/starsteel_legs.png",
+  "starweave_gloves": "icons/starweave_gloves.png",
+  "starweave_hat": "icons/starweave_hat.png",
+  "starweave_robe_bottom": "icons/starweave_robe_bottom.png",
+  "starweave_robe_top": "icons/starweave_robe_top.png",
+  "starweave_slippers": "icons/starweave_slippers.png",
+  "steel_body": "icons/steel_body.png",
+  "steel_boots": "icons/steel_boots.png",
+  "steel_gauntlets": "icons/steel_gauntlets.png",
+  "steel_helm": "icons/steel_helm.png",
+  "steel_hide_body": "icons/steel_hide_body.png",
+  "steel_hide_boots": "icons/steel_hide_boots.png",
+  "steel_hide_coif": "icons/steel_hide_coif.png",
+  "steel_hide_legs": "icons/steel_hide_legs.png",
+  "steel_hide_vambraces": "icons/steel_hide_vambraces.png",
+  "steel_legs": "icons/steel_legs.png",
+  "stormsilk_gloves": "icons/stormsilk_gloves.png",
+  "stormsilk_hat": "icons/stormsilk_hat.png",
+  "stormsilk_robe_bottom": "icons/stormsilk_robe_bottom.png",
+  "stormsilk_robe_top": "icons/stormsilk_robe_top.png",
+  "stormsilk_slippers": "icons/stormsilk_slippers.png",
+  "studded_body": "icons/studded_body.png",
+  "studded_boots": "icons/studded_boots.png",
+  "studded_coif": "icons/studded_coif.png",
+  "studded_legs": "icons/studded_legs.png",
+  "studded_vambraces": "icons/studded_vambraces.png",
+  "tailor_body": "icons/tailor_body.png",
+  "tailor_boots": "icons/tailor_boots.png",
+  "tailor_gauntlets": "icons/tailor_gauntlets.png",
+  "tailor_helm": "icons/tailor_helm.png",
+  "tailor_legs": "icons/tailor_legs.png",
+  "vigor_cape": "icons/vigor_cape.png",
+  "voidsteel_body": "icons/voidsteel_body.png",
+  "voidsteel_boots": "icons/voidsteel_boots.png",
+  "voidsteel_gauntlets": "icons/voidsteel_gauntlets.png",
+  "voidsteel_helm": "icons/voidsteel_helm.png",
+  "voidsteel_hide_body": "icons/voidsteel_hide_body.png",
+  "voidsteel_hide_boots": "icons/voidsteel_hide_boots.png",
+  "voidsteel_hide_coif": "icons/voidsteel_hide_coif.png",
+  "voidsteel_hide_legs": "icons/voidsteel_hide_legs.png",
+  "voidsteel_hide_vambraces": "icons/voidsteel_hide_vambraces.png",
+  "voidsteel_legs": "icons/voidsteel_legs.png",
+  "woodcutting_cape": "icons/woodcutting_cape.png",
+  "wool_gloves": "icons/wool_gloves.png",
+  "wool_hat": "icons/wool_hat.png",
+  "wool_robe_bottom": "icons/wool_robe_bottom.png",
+  "wool_robe_top": "icons/wool_robe_top.png",
+  "wool_slippers": "icons/wool_slippers.png",
+  "wraithcloth_gloves": "icons/wraithcloth_gloves.png",
+  "wraithcloth_hat": "icons/wraithcloth_hat.png",
+  "wraithcloth_robe_bottom": "icons/wraithcloth_robe_bottom.png",
+  "wraithcloth_robe_top": "icons/wraithcloth_robe_top.png",
+  "wraithcloth_slippers": "icons/wraithcloth_slippers.png"
+ },
+ "cards": {
+  "item:aether_dagger": {
+   "normal": "cards/held/aether_dagger.png",
+   "alt": "cards/held/aether_dagger_alt.png"
+  },
+  "item:aether_hatchet": {
+   "normal": "cards/held/aether_hatchet.png",
+   "alt": "cards/held/aether_hatchet_alt.png"
+  },
+  "item:aether_pickaxe": {
+   "normal": "cards/held/aether_pickaxe.png",
+   "alt": "cards/held/aether_pickaxe_alt.png"
+  },
+  "item:aether_shield": {
+   "normal": "cards/held/aether_shield.png",
+   "alt": "cards/held/aether_shield_alt.png"
+  },
+  "item:aether_sword": {
+   "normal": "cards/held/aether_sword.png",
+   "alt": "cards/held/aether_sword_alt.png"
+  },
+  "item:amulet_mould": {
+   "normal": "cards/held/amulet_mould.png",
+   "alt": "cards/held/amulet_mould_alt.png"
+  },
+  "item:archstaff_air": {
+   "normal": "cards/held/archstaff_air.png",
+   "alt": "cards/held/archstaff_air_alt.png"
+  },
+  "item:archstaff_earth": {
+   "normal": "cards/held/archstaff_earth.png",
+   "alt": "cards/held/archstaff_earth_alt.png"
+  },
+  "item:archstaff_fire": {
+   "normal": "cards/held/archstaff_fire.png",
+   "alt": "cards/held/archstaff_fire_alt.png"
+  },
+  "item:archstaff_water": {
+   "normal": "cards/held/archstaff_water.png",
+   "alt": "cards/held/archstaff_water_alt.png"
+  },
+  "item:battlestaff_air": {
+   "normal": "cards/held/battlestaff_air.png",
+   "alt": "cards/held/battlestaff_air_alt.png"
+  },
+  "item:battlestaff_earth": {
+   "normal": "cards/held/battlestaff_earth.png",
+   "alt": "cards/held/battlestaff_earth_alt.png"
+  },
+  "item:battlestaff_fire": {
+   "normal": "cards/held/battlestaff_fire.png",
+   "alt": "cards/held/battlestaff_fire_alt.png"
+  },
+  "item:battlestaff_water": {
+   "normal": "cards/held/battlestaff_water.png",
+   "alt": "cards/held/battlestaff_water_alt.png"
+  },
+  "item:bogwillow_longbow": {
+   "normal": "cards/held/bogwillow_longbow.png",
+   "alt": "cards/held/bogwillow_longbow_alt.png"
+  },
+  "item:bogwillow_shortbow": {
+   "normal": "cards/held/bogwillow_shortbow.png",
+   "alt": "cards/held/bogwillow_shortbow_alt.png"
+  },
+  "item:bronze_dagger": {
+   "normal": "cards/held/bronze_dagger.png",
+   "alt": "cards/held/bronze_dagger_alt.png"
+  },
+  "item:bronze_hatchet": {
+   "normal": "cards/held/bronze_hatchet.png",
+   "alt": "cards/held/bronze_hatchet_alt.png"
+  },
+  "item:bronze_pickaxe": {
+   "normal": "cards/held/bronze_pickaxe.png",
+   "alt": "cards/held/bronze_pickaxe_alt.png"
+  },
+  "item:bronze_shield": {
+   "normal": "cards/held/bronze_shield.png",
+   "alt": "cards/held/bronze_shield_alt.png"
+  },
+  "item:bronze_sword": {
+   "normal": "cards/held/bronze_sword.png",
+   "alt": "cards/held/bronze_sword_alt.png"
+  },
+  "item:chisel": {
+   "normal": "cards/held/chisel.png",
+   "alt": "cards/held/chisel_alt.png"
+  },
+  "item:cinder_dagger": {
+   "normal": "cards/held/cinder_dagger.png",
+   "alt": "cards/held/cinder_dagger_alt.png"
+  },
+  "item:cinder_hatchet": {
+   "normal": "cards/held/cinder_hatchet.png",
+   "alt": "cards/held/cinder_hatchet_alt.png"
+  },
+  "item:cinder_pickaxe": {
+   "normal": "cards/held/cinder_pickaxe.png",
+   "alt": "cards/held/cinder_pickaxe_alt.png"
+  },
+  "item:cinder_shield": {
+   "normal": "cards/held/cinder_shield.png",
+   "alt": "cards/held/cinder_shield_alt.png"
+  },
+  "item:cinder_sword": {
+   "normal": "cards/held/cinder_sword.png",
+   "alt": "cards/held/cinder_sword_alt.png"
+  },
+  "item:dawnbirch_longbow": {
+   "normal": "cards/held/dawnbirch_longbow.png",
+   "alt": "cards/held/dawnbirch_longbow_alt.png"
+  },
+  "item:dawnbirch_shortbow": {
+   "normal": "cards/held/dawnbirch_shortbow.png",
+   "alt": "cards/held/dawnbirch_shortbow_alt.png"
+  },
+  "item:dawnsteel_dagger": {
+   "normal": "cards/held/dawnsteel_dagger.png",
+   "alt": "cards/held/dawnsteel_dagger_alt.png"
+  },
+  "item:dawnsteel_hatchet": {
+   "normal": "cards/held/dawnsteel_hatchet.png",
+   "alt": "cards/held/dawnsteel_hatchet_alt.png"
+  },
+  "item:dawnsteel_pickaxe": {
+   "normal": "cards/held/dawnsteel_pickaxe.png",
+   "alt": "cards/held/dawnsteel_pickaxe_alt.png"
+  },
+  "item:dawnsteel_shield": {
+   "normal": "cards/held/dawnsteel_shield.png",
+   "alt": "cards/held/dawnsteel_shield_alt.png"
+  },
+  "item:dawnsteel_sword": {
+   "normal": "cards/held/dawnsteel_sword.png",
+   "alt": "cards/held/dawnsteel_sword_alt.png"
+  },
+  "item:emberbark_longbow": {
+   "normal": "cards/held/emberbark_longbow.png",
+   "alt": "cards/held/emberbark_longbow_alt.png"
+  },
+  "item:emberbark_shortbow": {
+   "normal": "cards/held/emberbark_shortbow.png",
+   "alt": "cards/held/emberbark_shortbow_alt.png"
+  },
+  "item:emberite_dagger": {
+   "normal": "cards/held/emberite_dagger.png",
+   "alt": "cards/held/emberite_dagger_alt.png"
+  },
+  "item:emberite_hatchet": {
+   "normal": "cards/held/emberite_hatchet.png",
+   "alt": "cards/held/emberite_hatchet_alt.png"
+  },
+  "item:emberite_pickaxe": {
+   "normal": "cards/held/emberite_pickaxe.png",
+   "alt": "cards/held/emberite_pickaxe_alt.png"
+  },
+  "item:emberite_shield": {
+   "normal": "cards/held/emberite_shield.png",
+   "alt": "cards/held/emberite_shield_alt.png"
+  },
+  "item:emberite_sword": {
+   "normal": "cards/held/emberite_sword.png",
+   "alt": "cards/held/emberite_sword_alt.png"
+  },
+  "item:fine_net": {
+   "normal": "cards/held/fine_net.png",
+   "alt": "cards/held/fine_net_alt.png"
+  },
+  "item:fishing_rod": {
+   "normal": "cards/held/fishing_rod.png",
+   "alt": "cards/held/fishing_rod_alt.png"
+  },
+  "item:gloom_dagger": {
+   "normal": "cards/held/gloom_dagger.png",
+   "alt": "cards/held/gloom_dagger_alt.png"
+  },
+  "item:gloom_hatchet": {
+   "normal": "cards/held/gloom_hatchet.png",
+   "alt": "cards/held/gloom_hatchet_alt.png"
+  },
+  "item:gloom_pickaxe": {
+   "normal": "cards/held/gloom_pickaxe.png",
+   "alt": "cards/held/gloom_pickaxe_alt.png"
+  },
+  "item:gloom_shield": {
+   "normal": "cards/held/gloom_shield.png",
+   "alt": "cards/held/gloom_shield_alt.png"
+  },
+  "item:gloom_sword": {
+   "normal": "cards/held/gloom_sword.png",
+   "alt": "cards/held/gloom_sword_alt.png"
+  },
+  "item:gloomyew_longbow": {
+   "normal": "cards/held/gloomyew_longbow.png",
+   "alt": "cards/held/gloomyew_longbow_alt.png"
+  },
+  "item:gloomyew_shortbow": {
+   "normal": "cards/held/gloomyew_shortbow.png",
+   "alt": "cards/held/gloomyew_shortbow_alt.png"
+  },
+  "item:hammer": {
+   "normal": "cards/held/hammer.png",
+   "alt": "cards/held/hammer_alt.png"
+  },
+  "item:harpoon": {
+   "normal": "cards/held/harpoon.png",
+   "alt": "cards/held/harpoon_alt.png"
+  },
+  "item:iron_dagger": {
+   "normal": "cards/held/iron_dagger.png",
+   "alt": "cards/held/iron_dagger_alt.png"
+  },
+  "item:iron_hatchet": {
+   "normal": "cards/held/iron_hatchet.png",
+   "alt": "cards/held/iron_hatchet_alt.png"
+  },
+  "item:iron_pickaxe": {
+   "normal": "cards/held/iron_pickaxe.png",
+   "alt": "cards/held/iron_pickaxe_alt.png"
+  },
+  "item:iron_shield": {
+   "normal": "cards/held/iron_shield.png",
+   "alt": "cards/held/iron_shield_alt.png"
+  },
+  "item:iron_sword": {
+   "normal": "cards/held/iron_sword.png",
+   "alt": "cards/held/iron_sword_alt.png"
+  },
+  "item:knife": {
+   "normal": "cards/held/knife.png",
+   "alt": "cards/held/knife_alt.png"
+  },
+  "item:needle": {
+   "normal": "cards/held/needle.png",
+   "alt": "cards/held/needle_alt.png"
+  },
+  "item:oak_longbow": {
+   "normal": "cards/held/oak_longbow.png",
+   "alt": "cards/held/oak_longbow_alt.png"
+  },
+  "item:oak_shortbow": {
+   "normal": "cards/held/oak_shortbow.png",
+   "alt": "cards/held/oak_shortbow_alt.png"
+  },
+  "item:quiver_1": {
+   "normal": "cards/held/quiver_1.png",
+   "alt": "cards/held/quiver_1_alt.png"
+  },
+  "item:quiver_2": {
+   "normal": "cards/held/quiver_2.png",
+   "alt": "cards/held/quiver_2_alt.png"
+  },
+  "item:quiver_3": {
+   "normal": "cards/held/quiver_3.png",
+   "alt": "cards/held/quiver_3_alt.png"
+  },
+  "item:ring_mould": {
+   "normal": "cards/held/ring_mould.png",
+   "alt": "cards/held/ring_mould_alt.png"
+  },
+  "item:small_net": {
+   "normal": "cards/held/small_net.png",
+   "alt": "cards/held/small_net_alt.png"
+  },
+  "item:staff_air": {
+   "normal": "cards/held/staff_air.png",
+   "alt": "cards/held/staff_air_alt.png"
+  },
+  "item:staff_chaos": {
+   "normal": "cards/held/staff_chaos.png",
+   "alt": "cards/held/staff_chaos_alt.png"
+  },
+  "item:staff_dust": {
+   "normal": "cards/held/staff_dust.png",
+   "alt": "cards/held/staff_dust_alt.png"
+  },
+  "item:staff_earth": {
+   "normal": "cards/held/staff_earth.png",
+   "alt": "cards/held/staff_earth_alt.png"
+  },
+  "item:staff_fire": {
+   "normal": "cards/held/staff_fire.png",
+   "alt": "cards/held/staff_fire_alt.png"
+  },
+  "item:staff_lava": {
+   "normal": "cards/held/staff_lava.png",
+   "alt": "cards/held/staff_lava_alt.png"
+  },
+  "item:staff_mist": {
+   "normal": "cards/held/staff_mist.png",
+   "alt": "cards/held/staff_mist_alt.png"
+  },
+  "item:staff_mud": {
+   "normal": "cards/held/staff_mud.png",
+   "alt": "cards/held/staff_mud_alt.png"
+  },
+  "item:staff_smoke": {
+   "normal": "cards/held/staff_smoke.png",
+   "alt": "cards/held/staff_smoke_alt.png"
+  },
+  "item:staff_steam": {
+   "normal": "cards/held/staff_steam.png",
+   "alt": "cards/held/staff_steam_alt.png"
+  },
+  "item:staff_water": {
+   "normal": "cards/held/staff_water.png",
+   "alt": "cards/held/staff_water_alt.png"
+  },
+  "item:staff_wrath": {
+   "normal": "cards/held/staff_wrath.png",
+   "alt": "cards/held/staff_wrath_alt.png"
+  },
+  "item:starelm_longbow": {
+   "normal": "cards/held/starelm_longbow.png",
+   "alt": "cards/held/starelm_longbow_alt.png"
+  },
+  "item:starelm_shortbow": {
+   "normal": "cards/held/starelm_shortbow.png",
+   "alt": "cards/held/starelm_shortbow_alt.png"
+  },
+  "item:starstaff_air": {
+   "normal": "cards/held/starstaff_air.png",
+   "alt": "cards/held/starstaff_air_alt.png"
+  },
+  "item:starstaff_earth": {
+   "normal": "cards/held/starstaff_earth.png",
+   "alt": "cards/held/starstaff_earth_alt.png"
+  },
+  "item:starstaff_fire": {
+   "normal": "cards/held/starstaff_fire.png",
+   "alt": "cards/held/starstaff_fire_alt.png"
+  },
+  "item:starstaff_water": {
+   "normal": "cards/held/starstaff_water.png",
+   "alt": "cards/held/starstaff_water_alt.png"
+  },
+  "item:starsteel_dagger": {
+   "normal": "cards/held/starsteel_dagger.png",
+   "alt": "cards/held/starsteel_dagger_alt.png"
+  },
+  "item:starsteel_hatchet": {
+   "normal": "cards/held/starsteel_hatchet.png",
+   "alt": "cards/held/starsteel_hatchet_alt.png"
+  },
+  "item:starsteel_pickaxe": {
+   "normal": "cards/held/starsteel_pickaxe.png",
+   "alt": "cards/held/starsteel_pickaxe_alt.png"
+  },
+  "item:starsteel_shield": {
+   "normal": "cards/held/starsteel_shield.png",
+   "alt": "cards/held/starsteel_shield_alt.png"
+  },
+  "item:starsteel_sword": {
+   "normal": "cards/held/starsteel_sword.png",
+   "alt": "cards/held/starsteel_sword_alt.png"
+  },
+  "item:steel_dagger": {
+   "normal": "cards/held/steel_dagger.png",
+   "alt": "cards/held/steel_dagger_alt.png"
+  },
+  "item:steel_hatchet": {
+   "normal": "cards/held/steel_hatchet.png",
+   "alt": "cards/held/steel_hatchet_alt.png"
+  },
+  "item:steel_pickaxe": {
+   "normal": "cards/held/steel_pickaxe.png",
+   "alt": "cards/held/steel_pickaxe_alt.png"
+  },
+  "item:steel_shield": {
+   "normal": "cards/held/steel_shield.png",
+   "alt": "cards/held/steel_shield_alt.png"
+  },
+  "item:steel_sword": {
+   "normal": "cards/held/steel_sword.png",
+   "alt": "cards/held/steel_sword_alt.png"
+  },
+  "item:stormstaff_air": {
+   "normal": "cards/held/stormstaff_air.png",
+   "alt": "cards/held/stormstaff_air_alt.png"
+  },
+  "item:stormstaff_earth": {
+   "normal": "cards/held/stormstaff_earth.png",
+   "alt": "cards/held/stormstaff_earth_alt.png"
+  },
+  "item:stormstaff_fire": {
+   "normal": "cards/held/stormstaff_fire.png",
+   "alt": "cards/held/stormstaff_fire_alt.png"
+  },
+  "item:stormstaff_water": {
+   "normal": "cards/held/stormstaff_water.png",
+   "alt": "cards/held/stormstaff_water_alt.png"
+  },
+  "item:thorn_longbow": {
+   "normal": "cards/held/thorn_longbow.png",
+   "alt": "cards/held/thorn_longbow_alt.png"
+  },
+  "item:thorn_shortbow": {
+   "normal": "cards/held/thorn_shortbow.png",
+   "alt": "cards/held/thorn_shortbow_alt.png"
+  },
+  "item:tinderbox": {
+   "normal": "cards/held/tinderbox.png",
+   "alt": "cards/held/tinderbox_alt.png"
+  },
+  "item:trowel": {
+   "normal": "cards/held/trowel.png",
+   "alt": "cards/held/trowel_alt.png"
+  },
+  "item:voidsteel_dagger": {
+   "normal": "cards/held/voidsteel_dagger.png",
+   "alt": "cards/held/voidsteel_dagger_alt.png"
+  },
+  "item:voidsteel_hatchet": {
+   "normal": "cards/held/voidsteel_hatchet.png",
+   "alt": "cards/held/voidsteel_hatchet_alt.png"
+  },
+  "item:voidsteel_pickaxe": {
+   "normal": "cards/held/voidsteel_pickaxe.png",
+   "alt": "cards/held/voidsteel_pickaxe_alt.png"
+  },
+  "item:voidsteel_shield": {
+   "normal": "cards/held/voidsteel_shield.png",
+   "alt": "cards/held/voidsteel_shield_alt.png"
+  },
+  "item:voidsteel_sword": {
+   "normal": "cards/held/voidsteel_sword.png",
+   "alt": "cards/held/voidsteel_sword_alt.png"
+  },
+  "item:wardens_edge": {
+   "normal": "cards/held/wardens_edge.png",
+   "alt": "cards/held/wardens_edge_alt.png"
+  },
+  "item:watering_can": {
+   "normal": "cards/held/watering_can.png",
+   "alt": "cards/held/watering_can_alt.png"
+  },
+  "item:aether_body": {
+   "normal": "cards/worn/aether_body.png",
+   "alt": "cards/worn/aether_body_alt.png"
+  },
+  "item:aether_boots": {
+   "normal": "cards/worn/aether_boots.png",
+   "alt": "cards/worn/aether_boots_alt.png"
+  },
+  "item:aether_gauntlets": {
+   "normal": "cards/worn/aether_gauntlets.png",
+   "alt": "cards/worn/aether_gauntlets_alt.png"
+  },
+  "item:aether_helm": {
+   "normal": "cards/worn/aether_helm.png",
+   "alt": "cards/worn/aether_helm_alt.png"
+  },
+  "item:aether_hide_body": {
+   "normal": "cards/worn/aether_hide_body.png",
+   "alt": "cards/worn/aether_hide_body_alt.png"
+  },
+  "item:aether_hide_boots": {
+   "normal": "cards/worn/aether_hide_boots.png",
+   "alt": "cards/worn/aether_hide_boots_alt.png"
+  },
+  "item:aether_hide_coif": {
+   "normal": "cards/worn/aether_hide_coif.png",
+   "alt": "cards/worn/aether_hide_coif_alt.png"
+  },
+  "item:aether_hide_legs": {
+   "normal": "cards/worn/aether_hide_legs.png",
+   "alt": "cards/worn/aether_hide_legs_alt.png"
+  },
+  "item:aether_hide_vambraces": {
+   "normal": "cards/worn/aether_hide_vambraces.png",
+   "alt": "cards/worn/aether_hide_vambraces_alt.png"
+  },
+  "item:aether_legs": {
+   "normal": "cards/worn/aether_legs.png",
+   "alt": "cards/worn/aether_legs_alt.png"
+  },
+  "item:amulet_of_bedrock": {
+   "normal": "cards/worn/amulet_of_bedrock.png",
+   "alt": "cards/worn/amulet_of_bedrock_alt.png"
+  },
+  "item:amulet_of_dawn": {
+   "normal": "cards/worn/amulet_of_dawn.png",
+   "alt": "cards/worn/amulet_of_dawn_alt.png"
+  },
+  "item:amulet_of_embers": {
+   "normal": "cards/worn/amulet_of_embers.png",
+   "alt": "cards/worn/amulet_of_embers_alt.png"
+  },
+  "item:amulet_of_gales": {
+   "normal": "cards/worn/amulet_of_gales.png",
+   "alt": "cards/worn/amulet_of_gales_alt.png"
+  },
+  "item:amulet_of_moon": {
+   "normal": "cards/worn/amulet_of_moon.png",
+   "alt": "cards/worn/amulet_of_moon_alt.png"
+  },
+  "item:amulet_of_star": {
+   "normal": "cards/worn/amulet_of_star.png",
+   "alt": "cards/worn/amulet_of_star_alt.png"
+  },
+  "item:amulet_of_sun": {
+   "normal": "cards/worn/amulet_of_sun.png",
+   "alt": "cards/worn/amulet_of_sun_alt.png"
+  },
+  "item:amulet_of_tides": {
+   "normal": "cards/worn/amulet_of_tides.png",
+   "alt": "cards/worn/amulet_of_tides_alt.png"
+  },
+  "item:amulet_of_void": {
+   "normal": "cards/worn/amulet_of_void.png",
+   "alt": "cards/worn/amulet_of_void_alt.png"
+  },
+  "item:angler_body": {
+   "normal": "cards/worn/angler_body.png",
+   "alt": "cards/worn/angler_body_alt.png"
+  },
+  "item:angler_boots": {
+   "normal": "cards/worn/angler_boots.png",
+   "alt": "cards/worn/angler_boots_alt.png"
+  },
+  "item:angler_gauntlets": {
+   "normal": "cards/worn/angler_gauntlets.png",
+   "alt": "cards/worn/angler_gauntlets_alt.png"
+  },
+  "item:angler_helm": {
+   "normal": "cards/worn/angler_helm.png",
+   "alt": "cards/worn/angler_helm_alt.png"
+  },
+  "item:angler_legs": {
+   "normal": "cards/worn/angler_legs.png",
+   "alt": "cards/worn/angler_legs_alt.png"
+  },
+  "item:archer_body": {
+   "normal": "cards/worn/archer_body.png",
+   "alt": "cards/worn/archer_body_alt.png"
+  },
+  "item:archer_boots": {
+   "normal": "cards/worn/archer_boots.png",
+   "alt": "cards/worn/archer_boots_alt.png"
+  },
+  "item:archer_gauntlets": {
+   "normal": "cards/worn/archer_gauntlets.png",
+   "alt": "cards/worn/archer_gauntlets_alt.png"
+  },
+  "item:archer_helm": {
+   "normal": "cards/worn/archer_helm.png",
+   "alt": "cards/worn/archer_helm_alt.png"
+  },
+  "item:archer_legs": {
+   "normal": "cards/worn/archer_legs.png",
+   "alt": "cards/worn/archer_legs_alt.png"
+  },
+  "item:blacksmith_body": {
+   "normal": "cards/worn/blacksmith_body.png",
+   "alt": "cards/worn/blacksmith_body_alt.png"
+  },
+  "item:blacksmith_boots": {
+   "normal": "cards/worn/blacksmith_boots.png",
+   "alt": "cards/worn/blacksmith_boots_alt.png"
+  },
+  "item:blacksmith_gauntlets": {
+   "normal": "cards/worn/blacksmith_gauntlets.png",
+   "alt": "cards/worn/blacksmith_gauntlets_alt.png"
+  },
+  "item:blacksmith_helm": {
+   "normal": "cards/worn/blacksmith_helm.png",
+   "alt": "cards/worn/blacksmith_helm_alt.png"
+  },
+  "item:blacksmith_legs": {
+   "normal": "cards/worn/blacksmith_legs.png",
+   "alt": "cards/worn/blacksmith_legs_alt.png"
+  },
+  "item:blade_cape": {
+   "normal": "cards/worn/blade_cape.png",
+   "alt": "cards/worn/blade_cape_alt.png"
+  },
+  "item:bronze_body": {
+   "normal": "cards/worn/bronze_body.png",
+   "alt": "cards/worn/bronze_body_alt.png"
+  },
+  "item:bronze_boots": {
+   "normal": "cards/worn/bronze_boots.png",
+   "alt": "cards/worn/bronze_boots_alt.png"
+  },
+  "item:bronze_gauntlets": {
+   "normal": "cards/worn/bronze_gauntlets.png",
+   "alt": "cards/worn/bronze_gauntlets_alt.png"
+  },
+  "item:bronze_helm": {
+   "normal": "cards/worn/bronze_helm.png",
+   "alt": "cards/worn/bronze_helm_alt.png"
+  },
+  "item:bronze_legs": {
+   "normal": "cards/worn/bronze_legs.png",
+   "alt": "cards/worn/bronze_legs_alt.png"
+  },
+  "item:chef_body": {
+   "normal": "cards/worn/chef_body.png",
+   "alt": "cards/worn/chef_body_alt.png"
+  },
+  "item:chef_boots": {
+   "normal": "cards/worn/chef_boots.png",
+   "alt": "cards/worn/chef_boots_alt.png"
+  },
+  "item:chef_gauntlets": {
+   "normal": "cards/worn/chef_gauntlets.png",
+   "alt": "cards/worn/chef_gauntlets_alt.png"
+  },
+  "item:chef_helm": {
+   "normal": "cards/worn/chef_helm.png",
+   "alt": "cards/worn/chef_helm_alt.png"
+  },
+  "item:chef_legs": {
+   "normal": "cards/worn/chef_legs.png",
+   "alt": "cards/worn/chef_legs_alt.png"
+  },
+  "item:cinder_body": {
+   "normal": "cards/worn/cinder_body.png",
+   "alt": "cards/worn/cinder_body_alt.png"
+  },
+  "item:cinder_boots": {
+   "normal": "cards/worn/cinder_boots.png",
+   "alt": "cards/worn/cinder_boots_alt.png"
+  },
+  "item:cinder_gauntlets": {
+   "normal": "cards/worn/cinder_gauntlets.png",
+   "alt": "cards/worn/cinder_gauntlets_alt.png"
+  },
+  "item:cinder_helm": {
+   "normal": "cards/worn/cinder_helm.png",
+   "alt": "cards/worn/cinder_helm_alt.png"
+  },
+  "item:cinder_hide_body": {
+   "normal": "cards/worn/cinder_hide_body.png",
+   "alt": "cards/worn/cinder_hide_body_alt.png"
+  },
+  "item:cinder_hide_boots": {
+   "normal": "cards/worn/cinder_hide_boots.png",
+   "alt": "cards/worn/cinder_hide_boots_alt.png"
+  },
+  "item:cinder_hide_coif": {
+   "normal": "cards/worn/cinder_hide_coif.png",
+   "alt": "cards/worn/cinder_hide_coif_alt.png"
+  },
+  "item:cinder_hide_legs": {
+   "normal": "cards/worn/cinder_hide_legs.png",
+   "alt": "cards/worn/cinder_hide_legs_alt.png"
+  },
+  "item:cinder_hide_vambraces": {
+   "normal": "cards/worn/cinder_hide_vambraces.png",
+   "alt": "cards/worn/cinder_hide_vambraces_alt.png"
+  },
+  "item:cinder_legs": {
+   "normal": "cards/worn/cinder_legs.png",
+   "alt": "cards/worn/cinder_legs_alt.png"
+  },
+  "item:cooking_cape": {
+   "normal": "cards/worn/cooking_cape.png",
+   "alt": "cards/worn/cooking_cape_alt.png"
+  },
+  "item:cotton_gloves": {
+   "normal": "cards/worn/cotton_gloves.png",
+   "alt": "cards/worn/cotton_gloves_alt.png"
+  },
+  "item:cotton_hat": {
+   "normal": "cards/worn/cotton_hat.png",
+   "alt": "cards/worn/cotton_hat_alt.png"
+  },
+  "item:cotton_robe_bottom": {
+   "normal": "cards/worn/cotton_robe_bottom.png",
+   "alt": "cards/worn/cotton_robe_bottom_alt.png"
+  },
+  "item:cotton_robe_top": {
+   "normal": "cards/worn/cotton_robe_top.png",
+   "alt": "cards/worn/cotton_robe_top_alt.png"
+  },
+  "item:cotton_slippers": {
+   "normal": "cards/worn/cotton_slippers.png",
+   "alt": "cards/worn/cotton_slippers_alt.png"
+  },
+  "item:crafting_cape": {
+   "normal": "cards/worn/crafting_cape.png",
+   "alt": "cards/worn/crafting_cape_alt.png"
+  },
+  "item:dawnsteel_body": {
+   "normal": "cards/worn/dawnsteel_body.png",
+   "alt": "cards/worn/dawnsteel_body_alt.png"
+  },
+  "item:dawnsteel_boots": {
+   "normal": "cards/worn/dawnsteel_boots.png",
+   "alt": "cards/worn/dawnsteel_boots_alt.png"
+  },
+  "item:dawnsteel_gauntlets": {
+   "normal": "cards/worn/dawnsteel_gauntlets.png",
+   "alt": "cards/worn/dawnsteel_gauntlets_alt.png"
+  },
+  "item:dawnsteel_helm": {
+   "normal": "cards/worn/dawnsteel_helm.png",
+   "alt": "cards/worn/dawnsteel_helm_alt.png"
+  },
+  "item:dawnsteel_hide_body": {
+   "normal": "cards/worn/dawnsteel_hide_body.png",
+   "alt": "cards/worn/dawnsteel_hide_body_alt.png"
+  },
+  "item:dawnsteel_hide_boots": {
+   "normal": "cards/worn/dawnsteel_hide_boots.png",
+   "alt": "cards/worn/dawnsteel_hide_boots_alt.png"
+  },
+  "item:dawnsteel_hide_coif": {
+   "normal": "cards/worn/dawnsteel_hide_coif.png",
+   "alt": "cards/worn/dawnsteel_hide_coif_alt.png"
+  },
+  "item:dawnsteel_hide_legs": {
+   "normal": "cards/worn/dawnsteel_hide_legs.png",
+   "alt": "cards/worn/dawnsteel_hide_legs_alt.png"
+  },
+  "item:dawnsteel_hide_vambraces": {
+   "normal": "cards/worn/dawnsteel_hide_vambraces.png",
+   "alt": "cards/worn/dawnsteel_hide_vambraces_alt.png"
+  },
+  "item:dawnsteel_legs": {
+   "normal": "cards/worn/dawnsteel_legs.png",
+   "alt": "cards/worn/dawnsteel_legs_alt.png"
+  },
+  "item:duskweave_gloves": {
+   "normal": "cards/worn/duskweave_gloves.png",
+   "alt": "cards/worn/duskweave_gloves_alt.png"
+  },
+  "item:duskweave_hat": {
+   "normal": "cards/worn/duskweave_hat.png",
+   "alt": "cards/worn/duskweave_hat_alt.png"
+  },
+  "item:duskweave_robe_bottom": {
+   "normal": "cards/worn/duskweave_robe_bottom.png",
+   "alt": "cards/worn/duskweave_robe_bottom_alt.png"
+  },
+  "item:duskweave_robe_top": {
+   "normal": "cards/worn/duskweave_robe_top.png",
+   "alt": "cards/worn/duskweave_robe_top_alt.png"
+  },
+  "item:duskweave_slippers": {
+   "normal": "cards/worn/duskweave_slippers.png",
+   "alt": "cards/worn/duskweave_slippers_alt.png"
+  },
+  "item:emberite_body": {
+   "normal": "cards/worn/emberite_body.png",
+   "alt": "cards/worn/emberite_body_alt.png"
+  },
+  "item:emberite_boots": {
+   "normal": "cards/worn/emberite_boots.png",
+   "alt": "cards/worn/emberite_boots_alt.png"
+  },
+  "item:emberite_gauntlets": {
+   "normal": "cards/worn/emberite_gauntlets.png",
+   "alt": "cards/worn/emberite_gauntlets_alt.png"
+  },
+  "item:emberite_helm": {
+   "normal": "cards/worn/emberite_helm.png",
+   "alt": "cards/worn/emberite_helm_alt.png"
+  },
+  "item:emberite_hide_body": {
+   "normal": "cards/worn/emberite_hide_body.png",
+   "alt": "cards/worn/emberite_hide_body_alt.png"
+  },
+  "item:emberite_hide_boots": {
+   "normal": "cards/worn/emberite_hide_boots.png",
+   "alt": "cards/worn/emberite_hide_boots_alt.png"
+  },
+  "item:emberite_hide_coif": {
+   "normal": "cards/worn/emberite_hide_coif.png",
+   "alt": "cards/worn/emberite_hide_coif_alt.png"
+  },
+  "item:emberite_hide_legs": {
+   "normal": "cards/worn/emberite_hide_legs.png",
+   "alt": "cards/worn/emberite_hide_legs_alt.png"
+  },
+  "item:emberite_hide_vambraces": {
+   "normal": "cards/worn/emberite_hide_vambraces.png",
+   "alt": "cards/worn/emberite_hide_vambraces_alt.png"
+  },
+  "item:emberite_legs": {
+   "normal": "cards/worn/emberite_legs.png",
+   "alt": "cards/worn/emberite_legs_alt.png"
+  },
+  "item:emberweave_gloves": {
+   "normal": "cards/worn/emberweave_gloves.png",
+   "alt": "cards/worn/emberweave_gloves_alt.png"
+  },
+  "item:emberweave_hat": {
+   "normal": "cards/worn/emberweave_hat.png",
+   "alt": "cards/worn/emberweave_hat_alt.png"
+  },
+  "item:emberweave_robe_bottom": {
+   "normal": "cards/worn/emberweave_robe_bottom.png",
+   "alt": "cards/worn/emberweave_robe_bottom_alt.png"
+  },
+  "item:emberweave_robe_top": {
+   "normal": "cards/worn/emberweave_robe_top.png",
+   "alt": "cards/worn/emberweave_robe_top_alt.png"
+  },
+  "item:emberweave_slippers": {
+   "normal": "cards/worn/emberweave_slippers.png",
+   "alt": "cards/worn/emberweave_slippers_alt.png"
+  },
+  "item:farming_cape": {
+   "normal": "cards/worn/farming_cape.png",
+   "alt": "cards/worn/farming_cape_alt.png"
+  },
+  "item:firemaking_cape": {
+   "normal": "cards/worn/firemaking_cape.png",
+   "alt": "cards/worn/firemaking_cape_alt.png"
+  },
+  "item:fishing_cape": {
+   "normal": "cards/worn/fishing_cape.png",
+   "alt": "cards/worn/fishing_cape_alt.png"
+  },
+  "item:fletching_cape": {
+   "normal": "cards/worn/fletching_cape.png",
+   "alt": "cards/worn/fletching_cape_alt.png"
+  },
+  "item:frostsilk_gloves": {
+   "normal": "cards/worn/frostsilk_gloves.png",
+   "alt": "cards/worn/frostsilk_gloves_alt.png"
+  },
+  "item:frostsilk_hat": {
+   "normal": "cards/worn/frostsilk_hat.png",
+   "alt": "cards/worn/frostsilk_hat_alt.png"
+  },
+  "item:frostsilk_robe_bottom": {
+   "normal": "cards/worn/frostsilk_robe_bottom.png",
+   "alt": "cards/worn/frostsilk_robe_bottom_alt.png"
+  },
+  "item:frostsilk_robe_top": {
+   "normal": "cards/worn/frostsilk_robe_top.png",
+   "alt": "cards/worn/frostsilk_robe_top_alt.png"
+  },
+  "item:frostsilk_slippers": {
+   "normal": "cards/worn/frostsilk_slippers.png",
+   "alt": "cards/worn/frostsilk_slippers_alt.png"
+  },
+  "item:gloom_body": {
+   "normal": "cards/worn/gloom_body.png",
+   "alt": "cards/worn/gloom_body_alt.png"
+  },
+  "item:gloom_boots": {
+   "normal": "cards/worn/gloom_boots.png",
+   "alt": "cards/worn/gloom_boots_alt.png"
+  },
+  "item:gloom_gauntlets": {
+   "normal": "cards/worn/gloom_gauntlets.png",
+   "alt": "cards/worn/gloom_gauntlets_alt.png"
+  },
+  "item:gloom_helm": {
+   "normal": "cards/worn/gloom_helm.png",
+   "alt": "cards/worn/gloom_helm_alt.png"
+  },
+  "item:gloom_hide_body": {
+   "normal": "cards/worn/gloom_hide_body.png",
+   "alt": "cards/worn/gloom_hide_body_alt.png"
+  },
+  "item:gloom_hide_boots": {
+   "normal": "cards/worn/gloom_hide_boots.png",
+   "alt": "cards/worn/gloom_hide_boots_alt.png"
+  },
+  "item:gloom_hide_coif": {
+   "normal": "cards/worn/gloom_hide_coif.png",
+   "alt": "cards/worn/gloom_hide_coif_alt.png"
+  },
+  "item:gloom_hide_legs": {
+   "normal": "cards/worn/gloom_hide_legs.png",
+   "alt": "cards/worn/gloom_hide_legs_alt.png"
+  },
+  "item:gloom_hide_vambraces": {
+   "normal": "cards/worn/gloom_hide_vambraces.png",
+   "alt": "cards/worn/gloom_hide_vambraces_alt.png"
+  },
+  "item:gloom_legs": {
+   "normal": "cards/worn/gloom_legs.png",
+   "alt": "cards/worn/gloom_legs_alt.png"
+  },
+  "item:guard_cape": {
+   "normal": "cards/worn/guard_cape.png",
+   "alt": "cards/worn/guard_cape_alt.png"
+  },
+  "item:harvester_body": {
+   "normal": "cards/worn/harvester_body.png",
+   "alt": "cards/worn/harvester_body_alt.png"
+  },
+  "item:harvester_boots": {
+   "normal": "cards/worn/harvester_boots.png",
+   "alt": "cards/worn/harvester_boots_alt.png"
+  },
+  "item:harvester_gauntlets": {
+   "normal": "cards/worn/harvester_gauntlets.png",
+   "alt": "cards/worn/harvester_gauntlets_alt.png"
+  },
+  "item:harvester_helm": {
+   "normal": "cards/worn/harvester_helm.png",
+   "alt": "cards/worn/harvester_helm_alt.png"
+  },
+  "item:harvester_legs": {
+   "normal": "cards/worn/harvester_legs.png",
+   "alt": "cards/worn/harvester_legs_alt.png"
+  },
+  "item:iron_body": {
+   "normal": "cards/worn/iron_body.png",
+   "alt": "cards/worn/iron_body_alt.png"
+  },
+  "item:iron_boots": {
+   "normal": "cards/worn/iron_boots.png",
+   "alt": "cards/worn/iron_boots_alt.png"
+  },
+  "item:iron_gauntlets": {
+   "normal": "cards/worn/iron_gauntlets.png",
+   "alt": "cards/worn/iron_gauntlets_alt.png"
+  },
+  "item:iron_helm": {
+   "normal": "cards/worn/iron_helm.png",
+   "alt": "cards/worn/iron_helm_alt.png"
+  },
+  "item:iron_legs": {
+   "normal": "cards/worn/iron_legs.png",
+   "alt": "cards/worn/iron_legs_alt.png"
+  },
+  "item:leather_body": {
+   "normal": "cards/worn/leather_body.png",
+   "alt": "cards/worn/leather_body_alt.png"
+  },
+  "item:leather_boots": {
+   "normal": "cards/worn/leather_boots.png",
+   "alt": "cards/worn/leather_boots_alt.png"
+  },
+  "item:leather_coif": {
+   "normal": "cards/worn/leather_coif.png",
+   "alt": "cards/worn/leather_coif_alt.png"
+  },
+  "item:leather_legs": {
+   "normal": "cards/worn/leather_legs.png",
+   "alt": "cards/worn/leather_legs_alt.png"
+  },
+  "item:leather_vambraces": {
+   "normal": "cards/worn/leather_vambraces.png",
+   "alt": "cards/worn/leather_vambraces_alt.png"
+  },
+  "item:linen_gloves": {
+   "normal": "cards/worn/linen_gloves.png",
+   "alt": "cards/worn/linen_gloves_alt.png"
+  },
+  "item:linen_hat": {
+   "normal": "cards/worn/linen_hat.png",
+   "alt": "cards/worn/linen_hat_alt.png"
+  },
+  "item:linen_robe_bottom": {
+   "normal": "cards/worn/linen_robe_bottom.png",
+   "alt": "cards/worn/linen_robe_bottom_alt.png"
+  },
+  "item:linen_robe_top": {
+   "normal": "cards/worn/linen_robe_top.png",
+   "alt": "cards/worn/linen_robe_top_alt.png"
+  },
+  "item:linen_slippers": {
+   "normal": "cards/worn/linen_slippers.png",
+   "alt": "cards/worn/linen_slippers_alt.png"
+  },
+  "item:lumberjack_body": {
+   "normal": "cards/worn/lumberjack_body.png",
+   "alt": "cards/worn/lumberjack_body_alt.png"
+  },
+  "item:lumberjack_boots": {
+   "normal": "cards/worn/lumberjack_boots.png",
+   "alt": "cards/worn/lumberjack_boots_alt.png"
+  },
+  "item:lumberjack_gauntlets": {
+   "normal": "cards/worn/lumberjack_gauntlets.png",
+   "alt": "cards/worn/lumberjack_gauntlets_alt.png"
+  },
+  "item:lumberjack_helm": {
+   "normal": "cards/worn/lumberjack_helm.png",
+   "alt": "cards/worn/lumberjack_helm_alt.png"
+  },
+  "item:lumberjack_legs": {
+   "normal": "cards/worn/lumberjack_legs.png",
+   "alt": "cards/worn/lumberjack_legs_alt.png"
+  },
+  "item:magic_cape": {
+   "normal": "cards/worn/magic_cape.png",
+   "alt": "cards/worn/magic_cape_alt.png"
+  },
+  "item:maxed_cape": {
+   "normal": "cards/worn/maxed_cape.png",
+   "alt": "cards/worn/maxed_cape_alt.png"
+  },
+  "item:might_cape": {
+   "normal": "cards/worn/might_cape.png",
+   "alt": "cards/worn/might_cape_alt.png"
+  },
+  "item:mining_cape": {
+   "normal": "cards/worn/mining_cape.png",
+   "alt": "cards/worn/mining_cape_alt.png"
+  },
+  "item:prayer_cape": {
+   "normal": "cards/worn/prayer_cape.png",
+   "alt": "cards/worn/prayer_cape_alt.png"
+  },
+  "item:prospector_body": {
+   "normal": "cards/worn/prospector_body.png",
+   "alt": "cards/worn/prospector_body_alt.png"
+  },
+  "item:prospector_boots": {
+   "normal": "cards/worn/prospector_boots.png",
+   "alt": "cards/worn/prospector_boots_alt.png"
+  },
+  "item:prospector_gauntlets": {
+   "normal": "cards/worn/prospector_gauntlets.png",
+   "alt": "cards/worn/prospector_gauntlets_alt.png"
+  },
+  "item:prospector_helm": {
+   "normal": "cards/worn/prospector_helm.png",
+   "alt": "cards/worn/prospector_helm_alt.png"
+  },
+  "item:prospector_legs": {
+   "normal": "cards/worn/prospector_legs.png",
+   "alt": "cards/worn/prospector_legs_alt.png"
+  },
+  "item:pyro_body": {
+   "normal": "cards/worn/pyro_body.png",
+   "alt": "cards/worn/pyro_body_alt.png"
+  },
+  "item:pyro_boots": {
+   "normal": "cards/worn/pyro_boots.png",
+   "alt": "cards/worn/pyro_boots_alt.png"
+  },
+  "item:pyro_gauntlets": {
+   "normal": "cards/worn/pyro_gauntlets.png",
+   "alt": "cards/worn/pyro_gauntlets_alt.png"
+  },
+  "item:pyro_helm": {
+   "normal": "cards/worn/pyro_helm.png",
+   "alt": "cards/worn/pyro_helm_alt.png"
+  },
+  "item:pyro_legs": {
+   "normal": "cards/worn/pyro_legs.png",
+   "alt": "cards/worn/pyro_legs_alt.png"
+  },
+  "item:ranged_cape": {
+   "normal": "cards/worn/ranged_cape.png",
+   "alt": "cards/worn/ranged_cape_alt.png"
+  },
+  "item:ring_of_bedrock": {
+   "normal": "cards/worn/ring_of_bedrock.png",
+   "alt": "cards/worn/ring_of_bedrock_alt.png"
+  },
+  "item:ring_of_dawn": {
+   "normal": "cards/worn/ring_of_dawn.png",
+   "alt": "cards/worn/ring_of_dawn_alt.png"
+  },
+  "item:ring_of_embers": {
+   "normal": "cards/worn/ring_of_embers.png",
+   "alt": "cards/worn/ring_of_embers_alt.png"
+  },
+  "item:ring_of_gales": {
+   "normal": "cards/worn/ring_of_gales.png",
+   "alt": "cards/worn/ring_of_gales_alt.png"
+  },
+  "item:ring_of_moon": {
+   "normal": "cards/worn/ring_of_moon.png",
+   "alt": "cards/worn/ring_of_moon_alt.png"
+  },
+  "item:ring_of_star": {
+   "normal": "cards/worn/ring_of_star.png",
+   "alt": "cards/worn/ring_of_star_alt.png"
+  },
+  "item:ring_of_sun": {
+   "normal": "cards/worn/ring_of_sun.png",
+   "alt": "cards/worn/ring_of_sun_alt.png"
+  },
+  "item:ring_of_tides": {
+   "normal": "cards/worn/ring_of_tides.png",
+   "alt": "cards/worn/ring_of_tides_alt.png"
+  },
+  "item:ring_of_void": {
+   "normal": "cards/worn/ring_of_void.png",
+   "alt": "cards/worn/ring_of_void_alt.png"
+  },
+  "item:runecrafting_cape": {
+   "normal": "cards/worn/runecrafting_cape.png",
+   "alt": "cards/worn/runecrafting_cape_alt.png"
+  },
+  "item:slayer_cape": {
+   "normal": "cards/worn/slayer_cape.png",
+   "alt": "cards/worn/slayer_cape_alt.png"
+  },
+  "item:smithing_cape": {
+   "normal": "cards/worn/smithing_cape.png",
+   "alt": "cards/worn/smithing_cape_alt.png"
+  },
+  "item:spidersilk_gloves": {
+   "normal": "cards/worn/spidersilk_gloves.png",
+   "alt": "cards/worn/spidersilk_gloves_alt.png"
+  },
+  "item:spidersilk_hat": {
+   "normal": "cards/worn/spidersilk_hat.png",
+   "alt": "cards/worn/spidersilk_hat_alt.png"
+  },
+  "item:spidersilk_robe_bottom": {
+   "normal": "cards/worn/spidersilk_robe_bottom.png",
+   "alt": "cards/worn/spidersilk_robe_bottom_alt.png"
+  },
+  "item:spidersilk_robe_top": {
+   "normal": "cards/worn/spidersilk_robe_top.png",
+   "alt": "cards/worn/spidersilk_robe_top_alt.png"
+  },
+  "item:spidersilk_slippers": {
+   "normal": "cards/worn/spidersilk_slippers.png",
+   "alt": "cards/worn/spidersilk_slippers_alt.png"
+  },
+  "item:starsteel_body": {
+   "normal": "cards/worn/starsteel_body.png",
+   "alt": "cards/worn/starsteel_body_alt.png"
+  },
+  "item:starsteel_boots": {
+   "normal": "cards/worn/starsteel_boots.png",
+   "alt": "cards/worn/starsteel_boots_alt.png"
+  },
+  "item:starsteel_gauntlets": {
+   "normal": "cards/worn/starsteel_gauntlets.png",
+   "alt": "cards/worn/starsteel_gauntlets_alt.png"
+  },
+  "item:starsteel_helm": {
+   "normal": "cards/worn/starsteel_helm.png",
+   "alt": "cards/worn/starsteel_helm_alt.png"
+  },
+  "item:starsteel_hide_body": {
+   "normal": "cards/worn/starsteel_hide_body.png",
+   "alt": "cards/worn/starsteel_hide_body_alt.png"
+  },
+  "item:starsteel_hide_boots": {
+   "normal": "cards/worn/starsteel_hide_boots.png",
+   "alt": "cards/worn/starsteel_hide_boots_alt.png"
+  },
+  "item:starsteel_hide_coif": {
+   "normal": "cards/worn/starsteel_hide_coif.png",
+   "alt": "cards/worn/starsteel_hide_coif_alt.png"
+  },
+  "item:starsteel_hide_legs": {
+   "normal": "cards/worn/starsteel_hide_legs.png",
+   "alt": "cards/worn/starsteel_hide_legs_alt.png"
+  },
+  "item:starsteel_hide_vambraces": {
+   "normal": "cards/worn/starsteel_hide_vambraces.png",
+   "alt": "cards/worn/starsteel_hide_vambraces_alt.png"
+  },
+  "item:starsteel_legs": {
+   "normal": "cards/worn/starsteel_legs.png",
+   "alt": "cards/worn/starsteel_legs_alt.png"
+  },
+  "item:starweave_gloves": {
+   "normal": "cards/worn/starweave_gloves.png",
+   "alt": "cards/worn/starweave_gloves_alt.png"
+  },
+  "item:starweave_hat": {
+   "normal": "cards/worn/starweave_hat.png",
+   "alt": "cards/worn/starweave_hat_alt.png"
+  },
+  "item:starweave_robe_bottom": {
+   "normal": "cards/worn/starweave_robe_bottom.png",
+   "alt": "cards/worn/starweave_robe_bottom_alt.png"
+  },
+  "item:starweave_robe_top": {
+   "normal": "cards/worn/starweave_robe_top.png",
+   "alt": "cards/worn/starweave_robe_top_alt.png"
+  },
+  "item:starweave_slippers": {
+   "normal": "cards/worn/starweave_slippers.png",
+   "alt": "cards/worn/starweave_slippers_alt.png"
+  },
+  "item:steel_body": {
+   "normal": "cards/worn/steel_body.png",
+   "alt": "cards/worn/steel_body_alt.png"
+  },
+  "item:steel_boots": {
+   "normal": "cards/worn/steel_boots.png",
+   "alt": "cards/worn/steel_boots_alt.png"
+  },
+  "item:steel_gauntlets": {
+   "normal": "cards/worn/steel_gauntlets.png",
+   "alt": "cards/worn/steel_gauntlets_alt.png"
+  },
+  "item:steel_helm": {
+   "normal": "cards/worn/steel_helm.png",
+   "alt": "cards/worn/steel_helm_alt.png"
+  },
+  "item:steel_hide_body": {
+   "normal": "cards/worn/steel_hide_body.png",
+   "alt": "cards/worn/steel_hide_body_alt.png"
+  },
+  "item:steel_hide_boots": {
+   "normal": "cards/worn/steel_hide_boots.png",
+   "alt": "cards/worn/steel_hide_boots_alt.png"
+  },
+  "item:steel_hide_coif": {
+   "normal": "cards/worn/steel_hide_coif.png",
+   "alt": "cards/worn/steel_hide_coif_alt.png"
+  },
+  "item:steel_hide_legs": {
+   "normal": "cards/worn/steel_hide_legs.png",
+   "alt": "cards/worn/steel_hide_legs_alt.png"
+  },
+  "item:steel_hide_vambraces": {
+   "normal": "cards/worn/steel_hide_vambraces.png",
+   "alt": "cards/worn/steel_hide_vambraces_alt.png"
+  },
+  "item:steel_legs": {
+   "normal": "cards/worn/steel_legs.png",
+   "alt": "cards/worn/steel_legs_alt.png"
+  },
+  "item:stormsilk_gloves": {
+   "normal": "cards/worn/stormsilk_gloves.png",
+   "alt": "cards/worn/stormsilk_gloves_alt.png"
+  },
+  "item:stormsilk_hat": {
+   "normal": "cards/worn/stormsilk_hat.png",
+   "alt": "cards/worn/stormsilk_hat_alt.png"
+  },
+  "item:stormsilk_robe_bottom": {
+   "normal": "cards/worn/stormsilk_robe_bottom.png",
+   "alt": "cards/worn/stormsilk_robe_bottom_alt.png"
+  },
+  "item:stormsilk_robe_top": {
+   "normal": "cards/worn/stormsilk_robe_top.png",
+   "alt": "cards/worn/stormsilk_robe_top_alt.png"
+  },
+  "item:stormsilk_slippers": {
+   "normal": "cards/worn/stormsilk_slippers.png",
+   "alt": "cards/worn/stormsilk_slippers_alt.png"
+  },
+  "item:studded_body": {
+   "normal": "cards/worn/studded_body.png",
+   "alt": "cards/worn/studded_body_alt.png"
+  },
+  "item:studded_boots": {
+   "normal": "cards/worn/studded_boots.png",
+   "alt": "cards/worn/studded_boots_alt.png"
+  },
+  "item:studded_coif": {
+   "normal": "cards/worn/studded_coif.png",
+   "alt": "cards/worn/studded_coif_alt.png"
+  },
+  "item:studded_legs": {
+   "normal": "cards/worn/studded_legs.png",
+   "alt": "cards/worn/studded_legs_alt.png"
+  },
+  "item:studded_vambraces": {
+   "normal": "cards/worn/studded_vambraces.png",
+   "alt": "cards/worn/studded_vambraces_alt.png"
+  },
+  "item:tailor_body": {
+   "normal": "cards/worn/tailor_body.png",
+   "alt": "cards/worn/tailor_body_alt.png"
+  },
+  "item:tailor_boots": {
+   "normal": "cards/worn/tailor_boots.png",
+   "alt": "cards/worn/tailor_boots_alt.png"
+  },
+  "item:tailor_gauntlets": {
+   "normal": "cards/worn/tailor_gauntlets.png",
+   "alt": "cards/worn/tailor_gauntlets_alt.png"
+  },
+  "item:tailor_helm": {
+   "normal": "cards/worn/tailor_helm.png",
+   "alt": "cards/worn/tailor_helm_alt.png"
+  },
+  "item:tailor_legs": {
+   "normal": "cards/worn/tailor_legs.png",
+   "alt": "cards/worn/tailor_legs_alt.png"
+  },
+  "item:vigor_cape": {
+   "normal": "cards/worn/vigor_cape.png",
+   "alt": "cards/worn/vigor_cape_alt.png"
+  },
+  "item:voidsteel_body": {
+   "normal": "cards/worn/voidsteel_body.png",
+   "alt": "cards/worn/voidsteel_body_alt.png"
+  },
+  "item:voidsteel_boots": {
+   "normal": "cards/worn/voidsteel_boots.png",
+   "alt": "cards/worn/voidsteel_boots_alt.png"
+  },
+  "item:voidsteel_gauntlets": {
+   "normal": "cards/worn/voidsteel_gauntlets.png",
+   "alt": "cards/worn/voidsteel_gauntlets_alt.png"
+  },
+  "item:voidsteel_helm": {
+   "normal": "cards/worn/voidsteel_helm.png",
+   "alt": "cards/worn/voidsteel_helm_alt.png"
+  },
+  "item:voidsteel_hide_body": {
+   "normal": "cards/worn/voidsteel_hide_body.png",
+   "alt": "cards/worn/voidsteel_hide_body_alt.png"
+  },
+  "item:voidsteel_hide_boots": {
+   "normal": "cards/worn/voidsteel_hide_boots.png",
+   "alt": "cards/worn/voidsteel_hide_boots_alt.png"
+  },
+  "item:voidsteel_hide_coif": {
+   "normal": "cards/worn/voidsteel_hide_coif.png",
+   "alt": "cards/worn/voidsteel_hide_coif_alt.png"
+  },
+  "item:voidsteel_hide_legs": {
+   "normal": "cards/worn/voidsteel_hide_legs.png",
+   "alt": "cards/worn/voidsteel_hide_legs_alt.png"
+  },
+  "item:voidsteel_hide_vambraces": {
+   "normal": "cards/worn/voidsteel_hide_vambraces.png",
+   "alt": "cards/worn/voidsteel_hide_vambraces_alt.png"
+  },
+  "item:voidsteel_legs": {
+   "normal": "cards/worn/voidsteel_legs.png",
+   "alt": "cards/worn/voidsteel_legs_alt.png"
+  },
+  "item:woodcutting_cape": {
+   "normal": "cards/worn/woodcutting_cape.png",
+   "alt": "cards/worn/woodcutting_cape_alt.png"
+  },
+  "item:wool_gloves": {
+   "normal": "cards/worn/wool_gloves.png",
+   "alt": "cards/worn/wool_gloves_alt.png"
+  },
+  "item:wool_hat": {
+   "normal": "cards/worn/wool_hat.png",
+   "alt": "cards/worn/wool_hat_alt.png"
+  },
+  "item:wool_robe_bottom": {
+   "normal": "cards/worn/wool_robe_bottom.png",
+   "alt": "cards/worn/wool_robe_bottom_alt.png"
+  },
+  "item:wool_robe_top": {
+   "normal": "cards/worn/wool_robe_top.png",
+   "alt": "cards/worn/wool_robe_top_alt.png"
+  },
+  "item:wool_slippers": {
+   "normal": "cards/worn/wool_slippers.png",
+   "alt": "cards/worn/wool_slippers_alt.png"
+  },
+  "item:wraithcloth_gloves": {
+   "normal": "cards/worn/wraithcloth_gloves.png",
+   "alt": "cards/worn/wraithcloth_gloves_alt.png"
+  },
+  "item:wraithcloth_hat": {
+   "normal": "cards/worn/wraithcloth_hat.png",
+   "alt": "cards/worn/wraithcloth_hat_alt.png"
+  },
+  "item:wraithcloth_robe_bottom": {
+   "normal": "cards/worn/wraithcloth_robe_bottom.png",
+   "alt": "cards/worn/wraithcloth_robe_bottom_alt.png"
+  },
+  "item:wraithcloth_robe_top": {
+   "normal": "cards/worn/wraithcloth_robe_top.png",
+   "alt": "cards/worn/wraithcloth_robe_top_alt.png"
+  },
+  "item:wraithcloth_slippers": {
+   "normal": "cards/worn/wraithcloth_slippers.png",
+   "alt": "cards/worn/wraithcloth_slippers_alt.png"
+  }
+ }
+}

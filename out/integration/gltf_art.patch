@@ -1,0 +1,67 @@
+--- a/index.html
++++ b/index.html
+@@ -228,7 +228,7 @@
+ </div>
+ <div id="tip"></div><div id="ctx"></div><div id="toast"></div><div id="dead">Oh dear, you are dead!</div>
+ 
+-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
++<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+ <script type="module" src="./client.js?v=116"></script>
+ </body>
+ </html>
+--- a/client.js
++++ b/client.js
+@@ -1,5 +1,5 @@
+ import * as THREE from 'three';
+-import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './art.js?v=50';
++import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './gltf_art.js?v=1';
+ import { Plugins } from './plugins.js?v=11';
+ import { tabIcon, TAB_NAMES, GRID } from './icons.js?v=1';
+ import { skillIcon } from './skillicons.js?v=3';
+@@ -1353,6 +1353,7 @@
+     P.armR.rotation.x = ar;
+     fishLine(e, t, P);
+   } else if (!human) { model.position.z = k < 1 ? Math.sin(k * Math.PI) * 0.3 : 0; model.rotation.z = e.moving ? Math.sin(animT * 10) * 0.06 : 0; }
++  if (model.userData.drive) model.userData.drive(e, t); // glTF monsters: pick the idle/walk/attack/death clip
+ }
+ const shortAngle = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+ 
+--- a/bestiary.js
++++ b/bestiary.js
+@@ -1,7 +1,7 @@
+ // The Bestiary: a book listing every monster. Monsters you have killed show their picture, stats, strengths and weaknesses;
+ // the rest show a big question mark and a blank entry.
+ import * as THREE from 'three';
+-import { makeMonster, makePet, makeNpc, iconUrl } from './art.js?v=50';
++import { makeMonster, makePet, makeNpc, iconUrl } from './gltf_art.js?v=1';
+ import { skillIcon } from './skillicons.js?v=3';
+ import { guildArt } from './tcg_ui.js?v=3';
+ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+--- a/plugin_tcg.js
++++ b/plugin_tcg.js
+@@ -2,12 +2,13 @@
+ // This file is the game side: the dock panel, the card hub (Packs / Binder / Shop / Sets), the pack reveal. The cards themselves are drawn by tcg_ui.js.
+ import { registerPlugin } from './plugins.js?v=11';
+ import { cardArt } from './bestiary.js?v=7';
++import { cardArtUrl } from './gltf_art.js?v=1';
+ import { mountCollection, cardHtml, coverHtml, backHtml, cardOf, parseKey, RARN, setSleeves, openSell, updateSell, closeSell, tierOf, gradeText } from './tcg_ui.js?v=3';
+ 
+ let A = null, ov = null, tab = 'packs', coll = null, reveal = null; const sig = { v: '' };
+ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+ const I = () => A && A.S.info && A.S.info.tcg, T = () => A && A.S.me && A.S.me.tcg;
+-const art = (c) => { try { return cardArt(c, A.S); } catch { return ''; } };
++const art = (c, v) => { try { return cardArtUrl(c, v) || cardArt(c, A.S); } catch { return ''; } }; // rendered portrait first (v 'a' = alt art)
+ const total = (t) => Object.keys(t.col).filter((k) => !/[*+]$/.test(k)).length;
+ 
+ function ensure() {
+--- a/tcg_ui.js
++++ b/tcg_ui.js
+@@ -41,7 +41,7 @@
+ // ---- one card ----
+ // o: { v:'' | 'f' | 'a', owned:true, count, sleeve, art, size:'s'|'m'|'l' }
+ export function cardHtml(c, o = {}) {
+-  const v = o.v || '', owned = o.owned !== false, show = owned || o.peek, img = show && o.art ? o.art(c) : '', glyph = (c.n || '?').trim().charAt(0).toUpperCase();
++  const v = o.v || '', owned = o.owned !== false, show = owned || o.peek, img = show && o.art ? o.art(c, v) : '', glyph = (c.n || '?').trim().charAt(0).toUpperCase();
+   const art = !show ? '<div class="tc-q">?</div>' : img ? `<img src="${img}" alt="">` : `<div class="tc-g">${esc(glyph)}</div>`;
+   return `<div class="tc r${c.r} k-${c.c} ${v === 'f' ? 'foil' : ''} ${v === 'a' ? 'alt' : ''} ${owned ? '' : 'locked'} ${o.size || ''} ${o.sleeve && o.sleeve !== 'none' ? 'sleeved' : ''}" style="${sleeveStyle(o.sleeve)}" data-card="${esc(c.id)}"><div class="tc-in">
+     <div class="tc-h"><b>${show ? esc(c.n) : '???'}</b></div><div class="tc-art">${art}${v === 'a' ? '<i class="tc-rays"></i>' : ''}</div>

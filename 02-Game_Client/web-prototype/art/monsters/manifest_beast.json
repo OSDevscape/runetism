@@ -1,0 +1,1682 @@
+{
+ "about": "Beast-lane monsters (lane fg-monsters-beasts): every id shared/monster_split.json gives lane 'beast'. One .glb per id. Humanoid-lane ids are in their own manifest.",
+ "clips": {
+  "idle": "2.0 s loop",
+  "walk": "0.8 s loop, in place",
+  "attack": "0.6 s, hit lands at 0.38 s (frame 11.4)",
+  "hurt": "0.4 s",
+  "death": "1.2 s, last pose held"
+ },
+ "hitTime": 0.38,
+ "fps": 30,
+ "units": "1 unit = 1 tile, ground y = 0, faces +Z, Y up; authored at about 1 tile - in-game size = entry.scale (gltf_art rigMonster multiplies by it), his SPEC scale or 1.0 for the hand-built ones",
+ "materials": "flat MeshStandardMaterial per colour ROLE (roughness 1, metalness 0); eyes/glow/gem are emissive. Roles: fur|scale|flesh|wood|skin|cloth|metal (body), fur_dark (dark tone of the body: legs, belly, nose, smoke), accent (his accent colour), eyes, bone, glow, gem, metal_trim, leather, moss (beast-lane addition: plant green)",
+ "skinning": "one skinned mesh + armature per file; rigid per-part weights (serpent bodies blended at joints); clips are bone TRS only, in place",
+ "archetypes": {
+  "quad": "quadruped: root, body, neck, head, jaw, ear_l/r, leg_fl/fr/bl/br, tail_1..n (+wing_l/l2/r/r2, tent_n when his parts ask)",
+  "hare": "hopper: root, body, head, ear_l/r, leg_fl/fr/bl/br (hind legs big), tail_1",
+  "bug": "insect/spider/strider: root, body, head, leg_l1..l4/r1..r4, abdomen (spiders), antenna_l/r, wing_l/r (moths), orbit",
+  "serpent": "serpent/worm/leech: root, body (front), seg_1..n chain, head, jaw (wyrms), tent_n (barbels), wing_* (crystal wyrm)",
+  "flyer": "bat/bird/owl/heron: root, body, head, wing_l/l2/r/r2 (or wing_l/r stubs on owls), leg_l/r, tail_1",
+  "blob": "slime: root, body (squash/stretch by scale)",
+  "swarm": "root, body, grub_1..n (each pivots on itself)",
+  "chest": "mimic: root, body, lid (bites), tongue, leg_1..4, tent_n",
+  "floater": "wisp / tentacle floater: root, body, trail_1..4 or tent_1..6, orbit",
+  "plant": "root, body (trunk), head, vine_1..n",
+  "chibi": "pet biped: root, body, head, arm_l/r, leg_l/r (+tail_1, wing_*, orbit)"
+ },
+ "sizeTiles": "round(max(x, z) extent x scale) incl. tails and wings, at game size; bounds [x, y, z] are the authored file",
+ "count": 49,
+ "items": {
+  "abyss_hunter": {
+   "file": "abyss_hunter.glb",
+   "name": "Abyss Hunter",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.4,
+   "bounds": [
+    0.48,
+    1.017,
+    2.842
+   ],
+   "tris": 2940,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "glow"
+   ],
+   "bones": 27,
+   "bytes": 253964,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 4
+  },
+  "abyss_serpent": {
+   "file": "abyss_serpent.glb",
+   "name": "Abyss Serpent",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.5,
+   "bounds": [
+    0.766,
+    0.922,
+    2.254
+   ],
+   "tris": 2980,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "belly",
+    "glow"
+   ],
+   "bones": 13,
+   "bytes": 203344,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "blight_hound": {
+   "file": "blight_hound.glb",
+   "name": "Blight Hound",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.15,
+   "bounds": [
+    0.584,
+    1.03,
+    1.993
+   ],
+   "tris": 2606,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "stem"
+   ],
+   "bones": 27,
+   "bytes": 253572,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "bog_stalker": {
+   "file": "bog_stalker.glb",
+   "name": "Bog Stalker",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.2,
+   "bounds": [
+    0.589,
+    0.847,
+    2.632
+   ],
+   "tris": 2914,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone"
+   ],
+   "bones": 27,
+   "bytes": 262716,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "bone_howler": {
+   "file": "bone_howler.glb",
+   "name": "Bone Howler",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.3,
+   "bounds": [
+    0.532,
+    1.131,
+    2.26
+   ],
+   "tris": 2464,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "eyes",
+    "bone"
+   ],
+   "bones": 27,
+   "bytes": 240556,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "burrow_hare": {
+   "file": "burrow_hare.glb",
+   "name": "Burrow Hare",
+   "archetype": "hare",
+   "gait": "hop",
+   "scale": 1.0,
+   "bounds": [
+    0.672,
+    1.177,
+    1.577
+   ],
+   "tris": 2038,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "ear_in"
+   ],
+   "bones": 27,
+   "bytes": 211928,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "cave_howler": {
+   "file": "cave_howler.glb",
+   "name": "Cave Howler",
+   "archetype": "flyer",
+   "gait": "fly",
+   "scale": 1.4,
+   "bounds": [
+    2.154,
+    0.648,
+    1.037
+   ],
+   "tris": 2912,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "leather",
+    "accent",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "flesh",
+    "horn"
+   ],
+   "bones": 27,
+   "bytes": 283172,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "cave_slime": {
+   "file": "cave_slime.glb",
+   "name": "Cave Slime",
+   "archetype": "blob",
+   "gait": "blob",
+   "scale": 1.0,
+   "bounds": [
+    1.042,
+    0.779,
+    0.921
+   ],
+   "tris": 2792,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "mouth",
+    "stem"
+   ],
+   "bones": 7,
+   "bytes": 142492,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "cellar_gnawer": {
+   "file": "cellar_gnawer.glb",
+   "name": "Cellar Gnawer",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.0,
+   "bounds": [
+    0.677,
+    0.974,
+    1.412
+   ],
+   "tris": 2728,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "head",
+    "ear"
+   ],
+   "bones": 27,
+   "bytes": 238908,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "cinder_drake": {
+   "file": "cinder_drake.glb",
+   "name": "Cinder Drake",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.2,
+   "bounds": [
+    2.276,
+    0.608,
+    2.419
+   ],
+   "tris": 2392,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "leather",
+    "accent",
+    "fur_dark",
+    "belly",
+    "eyes",
+    "bone",
+    "horn"
+   ],
+   "bones": 28,
+   "bytes": 273196,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "crypt_spider": {
+   "file": "crypt_spider.glb",
+   "name": "Crypt Spider",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 1,
+   "bounds": [
+    1.682,
+    0.758,
+    1.798
+   ],
+   "tris": 2972,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "accent",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "band"
+   ],
+   "bones": 34,
+   "bytes": 336032,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "crystal_stalker": {
+   "file": "crystal_stalker.glb",
+   "name": "Crystal Stalker",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.15,
+   "bounds": [
+    0.752,
+    0.883,
+    2.684
+   ],
+   "tris": 2552,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "crystal"
+   ],
+   "bones": 27,
+   "bytes": 247660,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "crystal_wyrm": {
+   "file": "crystal_wyrm.glb",
+   "name": "Crystal Wyrm",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.45,
+   "bounds": [
+    0.691,
+    0.873,
+    1.983
+   ],
+   "tris": 2420,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "belly"
+   ],
+   "bones": 12,
+   "bytes": 178052,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "dune_wyrm": {
+   "file": "dune_wyrm.glb",
+   "name": "Dune Wyrm",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.4,
+   "bounds": [
+    0.678,
+    0.477,
+    2.306
+   ],
+   "tris": 2830,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "belly"
+   ],
+   "bones": 13,
+   "bytes": 197160,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "dusk_moth": {
+   "file": "dusk_moth.glb",
+   "name": "Dusk Moth",
+   "archetype": "bug",
+   "gait": "fly",
+   "scale": 0.9,
+   "bounds": [
+    2.719,
+    0.711,
+    1.163
+   ],
+   "tris": 2702,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "legs",
+    "wing",
+    "wing_dk",
+    "spot",
+    "spot2"
+   ],
+   "bones": 30,
+   "bytes": 314956,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "eclipse_beast": {
+   "file": "eclipse_beast.glb",
+   "name": "Eclipse Beast",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.6,
+   "bounds": [
+    0.614,
+    1.193,
+    2.431
+   ],
+   "tris": 2960,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "glow",
+    "mane",
+    "mane_dk",
+    "chest_lt"
+   ],
+   "bones": 27,
+   "bytes": 268692,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 4
+  },
+  "fog_specter": {
+   "file": "fog_specter.glb",
+   "name": "Fog Specter",
+   "archetype": "floater",
+   "gait": "float",
+   "scale": 1.15,
+   "bounds": [
+    0.886,
+    1.08,
+    1.374
+   ],
+   "tris": 2376,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "mouth",
+    "glow"
+   ],
+   "bones": 9,
+   "bytes": 139676,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "gloom_bat": {
+   "file": "gloom_bat.glb",
+   "name": "Gloom Bat",
+   "archetype": "flyer",
+   "gait": "fly",
+   "scale": 1,
+   "bounds": [
+    2.0,
+    0.644,
+    0.986
+   ],
+   "tris": 2916,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "leather",
+    "accent",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "flesh"
+   ],
+   "bones": 27,
+   "bytes": 277136,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "grub_swarm": {
+   "file": "grub_swarm.glb",
+   "name": "Grub Swarm",
+   "archetype": "swarm",
+   "gait": "swarm",
+   "scale": 1.0,
+   "bounds": [
+    0.726,
+    0.289,
+    0.936
+   ],
+   "tris": 2080,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "head",
+    "eyes",
+    "bone",
+    "dirt",
+    "accent",
+    "stem"
+   ],
+   "bones": 17,
+   "bytes": 184664,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "hollow_mimic": {
+   "file": "hollow_mimic.glb",
+   "name": "Hollow Mimic",
+   "archetype": "chest",
+   "gait": "chest",
+   "scale": 1.0,
+   "bounds": [
+    0.946,
+    0.724,
+    0.804
+   ],
+   "tris": 2096,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "mouth",
+    "tongue",
+    "glow"
+   ],
+   "bones": 18,
+   "bytes": 220136,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "ink_stalker": {
+   "file": "ink_stalker.glb",
+   "name": "Ink Stalker",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.05,
+   "bounds": [
+    0.711,
+    0.982,
+    2.516
+   ],
+   "tris": 2652,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "glow"
+   ],
+   "bones": 27,
+   "bytes": 235900,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "lava_mimic": {
+   "file": "lava_mimic.glb",
+   "name": "Lava Mimic",
+   "archetype": "chest",
+   "gait": "chest",
+   "scale": 1.2,
+   "bounds": [
+    0.864,
+    0.86,
+    0.863
+   ],
+   "tris": 2768,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "tongue",
+    "glow",
+    "flame"
+   ],
+   "bones": 9,
+   "bytes": 197452,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "marsh_skitter": {
+   "file": "marsh_skitter.glb",
+   "name": "Marsh Skitter",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 0.8,
+   "bounds": [
+    1.269,
+    0.483,
+    1.445
+   ],
+   "tris": 2320,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "accent",
+    "eyes",
+    "head",
+    "legs",
+    "shell",
+    "rim",
+    "belly"
+   ],
+   "bones": 28,
+   "bytes": 261000,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "mire_leech": {
+   "file": "mire_leech.glb",
+   "name": "Mire Leech",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.0,
+   "bounds": [
+    0.434,
+    0.2,
+    1.514
+   ],
+   "tris": 2416,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "belly",
+    "eyes",
+    "mouth"
+   ],
+   "bones": 9,
+   "bytes": 134956,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "mire_moth": {
+   "file": "mire_moth.glb",
+   "name": "Mire Moth",
+   "archetype": "bug",
+   "gait": "fly",
+   "scale": 1.1,
+   "bounds": [
+    2.789,
+    0.683,
+    1.082
+   ],
+   "tris": 2908,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "legs",
+    "wing",
+    "wing_dk",
+    "moss"
+   ],
+   "bones": 30,
+   "bytes": 318916,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "mud_crawler": {
+   "file": "mud_crawler.glb",
+   "name": "Mud Crawler",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.0,
+   "bounds": [
+    0.449,
+    0.328,
+    1.661
+   ],
+   "tris": 2618,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "belly",
+    "stem",
+    "cap"
+   ],
+   "bones": 10,
+   "bytes": 165920,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "obsidian_wyrm": {
+   "file": "obsidian_wyrm.glb",
+   "name": "Obsidian Wyrm",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.3,
+   "bounds": [
+    0.818,
+    0.809,
+    2.025
+   ],
+   "tris": 2554,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "belly",
+    "glow"
+   ],
+   "bones": 12,
+   "bytes": 175888,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "pale_stalker": {
+   "file": "pale_stalker.glb",
+   "name": "Pale Stalker",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.15,
+   "bounds": [
+    0.514,
+    1.174,
+    2.458
+   ],
+   "tris": 2454,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone"
+   ],
+   "bones": 27,
+   "bytes": 232536,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "pit_howler": {
+   "file": "pit_howler.glb",
+   "name": "Pit Howler",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.1,
+   "bounds": [
+    0.554,
+    1.093,
+    2.115
+   ],
+   "tris": 2588,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone"
+   ],
+   "bones": 27,
+   "bytes": 250464,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "pond_strider": {
+   "file": "pond_strider.glb",
+   "name": "Pond Strider",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 0.8,
+   "bounds": [
+    2.84,
+    0.62,
+    2.599
+   ],
+   "tris": 1900,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "head",
+    "legs"
+   ],
+   "bones": 28,
+   "bytes": 243724,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "reed_hopper": {
+   "file": "reed_hopper.glb",
+   "name": "Reed Hopper",
+   "archetype": "hare",
+   "gait": "hop",
+   "scale": 0.95,
+   "bounds": [
+    0.61,
+    1.095,
+    1.367
+   ],
+   "tris": 2346,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "moss",
+    "ear_in"
+   ],
+   "bones": 28,
+   "bytes": 227096,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "rime_crawler": {
+   "file": "rime_crawler.glb",
+   "name": "Rime Crawler",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 1.1,
+   "bounds": [
+    1.781,
+    0.846,
+    1.829
+   ],
+   "tris": 2260,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "head",
+    "legs",
+    "ice"
+   ],
+   "bones": 34,
+   "bytes": 307720,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "root_creeper": {
+   "file": "root_creeper.glb",
+   "name": "Root Creeper",
+   "archetype": "plant",
+   "gait": "plant",
+   "scale": 1.0,
+   "bounds": [
+    1.118,
+    1.022,
+    1.065
+   ],
+   "tris": 2878,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "fur_lt",
+    "mouth",
+    "moss"
+   ],
+   "bones": 15,
+   "bytes": 190004,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "sand_creeper": {
+   "file": "sand_creeper.glb",
+   "name": "Sand Creeper",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.0,
+   "bounds": [
+    0.685,
+    0.467,
+    1.962
+   ],
+   "tris": 2638,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "belly"
+   ],
+   "bones": 12,
+   "bytes": 193272,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "smoke_wisp": {
+   "file": "smoke_wisp.glb",
+   "name": "Smoke Wisp",
+   "archetype": "floater",
+   "gait": "float",
+   "scale": 1.0,
+   "bounds": [
+    0.538,
+    0.689,
+    0.955
+   ],
+   "tris": 2338,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "mouth"
+   ],
+   "bones": 6,
+   "bytes": 119332,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "stone_beetle": {
+   "file": "stone_beetle.glb",
+   "name": "Stone Beetle",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 1.1,
+   "bounds": [
+    1.005,
+    0.697,
+    1.351
+   ],
+   "tris": 2086,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur_dark",
+    "accent",
+    "eyes",
+    "head",
+    "legs",
+    "shell"
+   ],
+   "bones": 28,
+   "bytes": 255020,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "storm_harpy": {
+   "file": "storm_harpy.glb",
+   "name": "Storm Harpy",
+   "archetype": "flyer",
+   "gait": "fly",
+   "scale": 1.2,
+   "bounds": [
+    2.462,
+    0.583,
+    0.984
+   ],
+   "tris": 2806,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "beak",
+    "legs",
+    "eyes",
+    "bone",
+    "bolt"
+   ],
+   "bones": 27,
+   "bytes": 281500,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "storm_moth": {
+   "file": "storm_moth.glb",
+   "name": "Storm Moth",
+   "archetype": "bug",
+   "gait": "fly",
+   "scale": 1.4,
+   "bounds": [
+    2.854,
+    0.648,
+    1.049
+   ],
+   "tris": 2630,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "eyes",
+    "legs",
+    "wing",
+    "wing_dk",
+    "bolt"
+   ],
+   "bones": 30,
+   "bytes": 309116,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 4
+  },
+  "swamp_wyrm": {
+   "file": "swamp_wyrm.glb",
+   "name": "Swamp Wyrm",
+   "archetype": "serpent",
+   "gait": "slither",
+   "scale": 1.3,
+   "bounds": [
+    0.749,
+    0.42,
+    2.073
+   ],
+   "tris": 2978,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "belly",
+    "moss"
+   ],
+   "bones": 12,
+   "bytes": 203536,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "thorn_wolf": {
+   "file": "thorn_wolf.glb",
+   "name": "Thorn Wolf",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1,
+   "bounds": [
+    0.559,
+    1.017,
+    1.968
+   ],
+   "tris": 2644,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "wood"
+   ],
+   "bones": 27,
+   "bytes": 260192,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "thornhide_boar": {
+   "file": "thornhide_boar.glb",
+   "name": "Thornhide Boar",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.0,
+   "bounds": [
+    0.625,
+    0.903,
+    1.596
+   ],
+   "tris": 1822,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "wood",
+    "head"
+   ],
+   "bones": 27,
+   "bytes": 210844,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "thunder_hound": {
+   "file": "thunder_hound.glb",
+   "name": "Thunder Hound",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 1.2,
+   "bounds": [
+    0.533,
+    1.091,
+    2.338
+   ],
+   "tris": 2690,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "glow"
+   ],
+   "bones": 27,
+   "bytes": 252040,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "tomb_scarab": {
+   "file": "tomb_scarab.glb",
+   "name": "Tomb Scarab",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 1.0,
+   "bounds": [
+    1.038,
+    0.621,
+    1.308
+   ],
+   "tris": 2180,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "legs",
+    "shell"
+   ],
+   "bones": 28,
+   "bytes": 261884,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "tunnel_rat": {
+   "file": "tunnel_rat.glb",
+   "name": "Tunnel Rat",
+   "archetype": "quad",
+   "gait": "quad",
+   "scale": 0.8,
+   "bounds": [
+    0.516,
+    0.883,
+    2.272
+   ],
+   "tris": 2292,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "cloth"
+   ],
+   "bones": 27,
+   "bytes": 221948,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "venom_weaver": {
+   "file": "venom_weaver.glb",
+   "name": "Venom Weaver",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 1.2,
+   "bounds": [
+    1.621,
+    0.919,
+    2.007
+   ],
+   "tris": 2284,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "head",
+    "legs",
+    "venom"
+   ],
+   "bones": 34,
+   "bytes": 306780,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  },
+  "void_stalker": {
+   "file": "void_stalker.glb",
+   "name": "Void Stalker",
+   "archetype": "floater",
+   "gait": "float",
+   "scale": 1.0,
+   "bounds": [
+    0.813,
+    1.501,
+    0.72
+   ],
+   "tris": 1584,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "eyes",
+    "tent",
+    "glow",
+    "pupil"
+   ],
+   "bones": 20,
+   "bytes": 180512,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "void_weaver": {
+   "file": "void_weaver.glb",
+   "name": "Void Weaver",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 1.35,
+   "bounds": [
+    1.984,
+    0.956,
+    2.058
+   ],
+   "tris": 2466,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "head",
+    "legs",
+    "orb"
+   ],
+   "bones": 34,
+   "bytes": 316632,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 3
+  },
+  "void_wisp": {
+   "file": "void_wisp.glb",
+   "name": "Void Wisp",
+   "archetype": "floater",
+   "gait": "float",
+   "scale": 1.2,
+   "bounds": [
+    0.915,
+    0.892,
+    1.067
+   ],
+   "tris": 1686,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "eyes",
+    "bone",
+    "mouth",
+    "glow",
+    "crystal"
+   ],
+   "bones": 10,
+   "bytes": 131300,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 1
+  },
+  "web_lurker": {
+   "file": "web_lurker.glb",
+   "name": "Web Lurker",
+   "archetype": "bug",
+   "gait": "bug",
+   "scale": 1.15,
+   "bounds": [
+    1.682,
+    0.858,
+    1.951
+   ],
+   "tris": 2378,
+   "clips": {
+    "attack": 0.6,
+    "death": 1.2,
+    "hurt": 0.4,
+    "idle": 2,
+    "walk": 0.8
+   },
+   "materials": [
+    "fur",
+    "fur_dark",
+    "accent",
+    "eyes",
+    "bone",
+    "head",
+    "legs",
+    "cap",
+    "stem"
+   ],
+   "bones": 34,
+   "bytes": 308288,
+   "valid": true,
+   "hitTime": 0.38,
+   "sizeTiles": 2
+  }
+ }
+}
