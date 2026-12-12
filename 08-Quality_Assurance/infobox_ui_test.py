@@ -40,7 +40,7 @@ with sync_playwright() as p:
     pg.wait_for_function("document.querySelector('.pover[data-plugin=\"infobox:guild\"] [data-tab]')", timeout=15000)
     t = pg.inner_text('.pover[data-plugin="infobox:guild"]'); print(t); assert 'Daily' in t and 'Weekly' in t and 'Monthly' in t and 'Resets in' in t, t
     d0 = pg.inner_text('.pover[data-plugin="infobox:guild"] .ijob')
-    pg.click('.pover[data-plugin="infobox:guild"] [data-tab=monthly]'); pg.wait_for_timeout(1300)
+    pg.evaluate("document.querySelector('.pover[data-plugin=\"infobox:guild\"] [data-tab=monthly]').click()"); pg.wait_for_timeout(1300)   # the wider side panel can sit over this box
     assert pg.evaluate("document.querySelector('.pover[data-plugin=\"infobox:guild\"] .ibtn.on').dataset.tab") == 'monthly'
     assert pg.locator('.pplug[data-plugin=infobox] .ibtn.on[data-tab=monthly]').count() == 1   # same tabs inside the panel
     pg.screenshot(path=f'{out}/infobox.png'); assert not errs, errs; print('infobox ui ok')

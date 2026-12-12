@@ -1,6 +1,6 @@
 # RUNETISM — MASTER PROMPT (current state of the game)
 
-Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.91.0). Where something is unverified it says so under "Known limits".
+Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.92.0). Where something is unverified it says so under "Known limits".
 
 ---
 
@@ -35,7 +35,7 @@ The game was formerly called Tessarune. The town is **Hollowmere**. The studio n
 | `12-Tools_and_Automation` | idempotent content generators (`gen_*.py`), `lore_src/` |
 | `14-Website` | Hiscores site + wiki (`www/`, `build.mjs`, `wiki_data.mjs`, Capacitor `android/` project, `serve.mjs`) |
 
-Version is kept in sync in `proto-server/package.json`, `14-Website/package.json` and `BUILD` in `client.js` (currently **0.91.0**). Every delivered zip bumps the version.
+Version is kept in sync in `proto-server/package.json`, `14-Website/package.json` and `BUILD` in `client.js` (currently **0.92.0**). Every delivered zip bumps the version.
 
 ### Run and test
 - Needs Node 20+ (22 used). `cd 03-Game_Servers/proto-server && npm install && npm start` → http://localhost:8080 (`PORT`, `SAVE_DIR`, `LOG_DIR`, `ADMIN_NAMES`, `RUNETISM_NO_QUEST_GATE=1`, `FCM_SERVICE_ACCOUNT_FILE`, `PUSH_EVERY_MS`, Supabase vars in `.env`). Windows: `05-Launcher\Install-Runetism.bat`.
@@ -167,6 +167,11 @@ Each line's parts: (1) ask a helper, 2 camp stones in Sunmeadow/Saltwind, hand i
 ---
 
 ## 9. CLIENT UI
+- **Look and layout (art kit UI layer, `ui/layout.css`, `ui/theme-hearthstone.css`, `ui/theme.css`):** a "Hearthstone" parchment look made by re-colouring the game's own CSS variables; swap the look by changing the one `@import` line in `ui/theme.css`. Readable text (nothing under 12px). **Phone layout (<= 760px wide):** minimap and orbs on top, tab bar and sheet at the bottom, chat under the top bar, every pop-up a bottom sheet. Glossy HP and RUN orbs, zone plaque, level badges, a Total level and Combat header on Skills, a "Pack n / 28" header, painted guild signboards, vector skill and tab icons.
+- **Account bar** at the top of the side panel: your name, **Remake** (looks; the server still needs Poppy nearby unless `out/web_client_patch/server_relook.py` is applied), **Log out** (revokes the saved login). After Log out the login screen lists the last 6 names used in this browser (names only, never passwords) and a "+ New" button. One character per account.
+- **Shop window:** Buy / Sell / Quests tabs, item-card grid, detail pane with price, "You own", total, quantity stepper (-, +, All) and Buy or Sell button; a red dot on Quests when a quest can start. **Quest window:** giver line with difficulty, length and state chips, two-column checklist, reward cards, Later / Close / Start.
+- **Walking that answers at once:** the client moves the player on the first frame of a key press and stops on key release (prediction at the server's pace; the server is still the authority; if it disagrees, the client drops the prediction). Click-to-move still waits for the server tick.
+- **Known layout limits:** floating info boxes sit under the side panel (the panel is on top), so opening a plugin panel can slide the side panel over a box; the pack panel scrolls inside itself on windows shorter than about 930px; the old Slayer/Guild boxes can sit over a dialog.
 
 - Login/create account, remember-me, build number shown on login and bottom-right.
 - **Controls:** left-click move/interact, right-click menu, right-drag/arrow keys rotate camera, wheel zoom, WASD walk (rebindable), Enter chat, Esc cancel, M world map. Camera has collision, smoothing, persisted settings. Optional faint **tile grid** + hover square; characters face their work target. Compass button (click = face North; right-click for N/E/S/W). Minimap with other players (cyan) and quest diamonds. Chat with local clock box.

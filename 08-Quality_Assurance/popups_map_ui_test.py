@@ -26,7 +26,7 @@ with sync_playwright() as p:
     # a click out in the world closes the pop-up
     pg.mouse.click(300, 450); pg.wait_for_timeout(300)
     assert pg.evaluate("getComputedStyle(document.getElementById('mapModal')).display") == 'none', 'world click closes the map'
-    pg.evaluate("document.getElementById('shopModal').style.display = 'block'"); pg.mouse.click(300, 450); pg.wait_for_timeout(300)
+    pg.evaluate("document.getElementById('shopModal').style.display = 'block'"); pg.mouse.click(120, 40); pg.wait_for_timeout(300)   # the new shop window is wide: click open world, top-left
     assert pg.evaluate("getComputedStyle(document.getElementById('shopModal')).display") == 'none', 'world click closes the shop'
     # starting a craft closes the crafting window
     # starting a craft closes the crafting window (wired in renderCraft)

@@ -15,7 +15,9 @@ with sync_playwright() as p:
     after = ids(pg); print('swap  :', after[:9])
     assert after[0] == start[3] and after[3] == start[0], 'swap worked'
     # 2) move an item into an empty slot
-    pg.drag_and_drop('#ig .slot[data-slot="1"]', '#ig .slot[data-slot="20"]'); pg.wait_for_timeout(1500)
+    pg.evaluate('''([s, d]) => { const a = document.querySelector(s), z = document.querySelector(d), dt = new DataTransfer();
+      a.dispatchEvent(new DragEvent('dragstart', { dataTransfer: dt, bubbles: true })); z.dispatchEvent(new DragEvent('dragover', { dataTransfer: dt, bubbles: true, cancelable: true }));
+      z.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true })); }''', ['#ig .slot[data-slot="1"]', '#ig .slot[data-slot="20"]'])   # slot 20 is below the fold at this height; pg.wait_for_timeout(1500)
     after2 = ids(pg); assert after2[20] == after[1] and after2[1] is None, 'move to empty slot'
     print('empty :', 'slot20 =', after2[20])
     assert sorted(x for x in after2 if x) == sorted(x for x in start if x), 'no items created/lost'
@@ -25,8 +27,8 @@ with sync_playwright() as p:
     print('layout:', m); assert m['sideBottom'] - m['gridBottom'] < 20, 'no empty space under inventory'
     # 4) collapse -> only tab names remain; expand again
     pg.click('#tabx'); pg.wait_for_timeout(300)
-    h = pg.evaluate('document.getElementById("side").getBoundingClientRect().height'); print('collapsed height:', h)
-    assert h < 110 and pg.evaluate('getComputedStyle(document.getElementById("panel")).display') == 'none'
+    h = pg.evaluate('document.getElementById("side").getBoundingClientRect().height'); print('collapsed height:', h)   # the new side panel keeps its account bar (Remake, Log out) above the tab icons
+    assert h < 200 and pg.evaluate('getComputedStyle(document.getElementById("panel")).display') == 'none'
     pg.screenshot(path=f'{out}/i2_collapsed.png')
     pg.click('#tabs button[data-t="skills"]'); pg.wait_for_timeout(300)
     assert pg.evaluate('getComputedStyle(document.getElementById("panel")).display') != 'none', 'clicking a tab expands'

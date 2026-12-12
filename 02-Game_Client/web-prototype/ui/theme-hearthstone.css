@@ -1,0 +1,140 @@
+/* UI layer, part 2 - LOOK A "Hearthstone": framed wood and stone, parchment plaques, gold trim.
+   Everything the game paints with its own variables (--stone, --edge, --gold ...) is re-coloured here; the rest is a short
+   list of component skins. A different look = another file with the same variable block and its own skins. */
+:root {
+  --stone: #43301f;      /* panel wood */
+  --stone2: #33241a;     /* darker wood (tab strip, sub-panels) */
+  --stoneHi: #9a7a3e;    /* gold trim: the game draws its outline: 2px with this */
+  --edge: #150d06;       /* dark outline */
+  --ink: #f6ead0; --mute: #cbb98f; --gold: #f2c744;
+  --tan: #e6d5a8; --tanEdge: #5a4222;   /* parchment: chat, tooltips */
+  --ui-slot: #1e150c; --ui-slot-edge: #0d0803; --ui-slab-hi: #85795f; --ui-slab-lo: #615742; --ui-gold-hi: #f6d561; --ui-gold-lo: #c8921c;
+  --ui-font-body: "Trebuchet MS", Verdana, sans-serif; --ui-font-head: Georgia, "Palatino Linotype", serif;
+}
+body { color: var(--ink); }
+
+/* framed panels */
+#mapwrap, #side, .modal, #ctx, .cbox, #login .box {
+  background: linear-gradient(#4a3523, #33241a); border: 4px solid var(--edge); outline: 2px solid var(--stoneHi); outline-offset: -7px;
+  border-radius: 4px; box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 12px 24px rgba(0,0,0,.4); }
+#side { outline: 2px solid var(--stoneHi); outline-offset: -7px; }
+#tabs { background: transparent; }
+#panel { background: transparent; }
+
+/* parchment title plaques */
+.modal h3, .modal > div > h3:first-child, .modal > h3:first-child {
+  background: linear-gradient(#ecdcaa, #d4be82) !important; color: #33230f !important; text-shadow: 0 1px 0 rgba(255,255,255,.4) !important;
+  font-family: var(--ui-font-head); font-size: 19px; letter-spacing: .4px; border-bottom: 3px solid var(--edge); }
+.modal .x { color: #fff; background: linear-gradient(#b94c32, #7e2a18); border: 3px solid var(--edge); border-radius: 3px; width: 30px; height: 30px; text-align: center; line-height: 24px; box-shadow: inset 0 2px 0 #e58a6a; }
+.bookhead, .pplug .pt, #login h1, .cbox h2 { font-family: var(--ui-font-head); }
+
+/* recessed slots and rows */
+.gcard, .detail, .rw, .slot, .pk, .skill, .eqrow, .recipe, .xprow, .lbrow, .card, .ucard, .mgr, .qrow2, .stcell, .ccell, .lkstats div, .lbsum > div, #skg .skt, .xpbox {
+  background: var(--ui-slot) !important; border: 2px solid var(--ui-slot-edge) !important; border-radius: 3px;
+  box-shadow: inset 0 3px 0 rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,220,150,.10) !important; }
+.slot:hover, .pk:hover, .eqrow:hover, .recipe:hover, .qrow2:hover { background: #33230f !important; }
+.slot.over { outline: 3px solid var(--gold); }
+.slot .q { color: #ffe45a; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+.skill b, #skg .skt b { color: #ffe38a; text-shadow: 0 2px 0 #000; }
+.skill .bar, .pbar, .ibar { background: #0d0803; border: 1px solid #000; }
+.skill .bar i, .pbar i { background: linear-gradient(#a3e06e, #4f9a2e); }
+
+/* tab buttons: stone slabs, the open one is gold parchment */
+#tabs button.ti, .mapico, .pbtn-ico, .cic {
+  background-color: #6b6049 !important; border: 3px solid var(--edge) !important; border-radius: 3px;
+  box-shadow: inset 0 2px 0 #b5a883, 0 2px 0 #0007; }
+#tabs button.ti:hover, .mapico:hover { background-color: #85795f !important; }
+#tabs button.ti.on, .mapico.on, .pbtn-ico.on { background-color: #e3c668 !important; border-color: var(--edge) !important; outline: 2px solid var(--gold); box-shadow: inset 0 2px 0 #fff6c8; }
+#tabx { background: var(--stone2); border: 2px solid var(--edge); }
+
+/* buttons: stone slab; primary = gold */
+button.btn, .pbtn, .pchip, .ibtn, .jf button, .sjt button, .petbtn, .abtns button, .kb button, #mapLayers button, #bLogin, #bCreate {
+  background: linear-gradient(var(--ui-slab-hi), var(--ui-slab-lo)) !important; color: #fff !important; border: 3px solid var(--edge) !important; border-radius: 3px;
+  box-shadow: inset 0 2px 0 #bbae88, 0 3px 0 #0008; font-family: var(--ui-font-head); font-weight: bold; text-shadow: 0 2px 0 #000; }
+button.btn:hover, .pbtn:hover, .pchip:hover { filter: brightness(1.1); }
+button.btn:active, .pbtn:active { transform: translateY(2px); box-shadow: inset 0 2px 0 #bbae88, 0 1px 0 #0008; }
+button.btn.primary, .jf button.on, .sjt button.on, .stance.on, .petbtn.on, #mapLayers button.on, #bLogin {
+  background: linear-gradient(var(--ui-gold-hi), var(--ui-gold-lo)) !important; color: #2a1a08 !important; text-shadow: 0 1px 0 rgba(255,255,255,.4); box-shadow: inset 0 2px 0 #fff2b0, 0 3px 0 #0008; }
+button.btn:disabled { opacity: .45; }
+input, select, textarea, .pin, #login input { background: #1e150c; color: var(--ink); border: 2px solid var(--ui-slot-edge); border-radius: 3px; }
+#chatin { background: #efe2bd; color: #33230f; }
+
+/* minimap card, orbs */
+#minimap { border: 4px solid var(--edge); box-shadow: 0 0 0 3px var(--stoneHi); }
+.orb { border: 3px solid var(--edge); outline: 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 2px 0 #0007; }
+#hpOrb { background: radial-gradient(circle at 35% 30%, #ff7a62, #b0261a 70%); }
+#enOrb { background: radial-gradient(circle at 35% 30%, #ffe36a, #c08a10 70%); color: #2a1a08; text-shadow: none; }
+#compass { background: #1e150c; border: 3px solid var(--edge); box-shadow: 0 0 0 2px var(--stoneHi); }
+
+/* chat: parchment in a wood frame */
+#chatbox { background: #e6d5a8; border: 4px solid var(--edge); box-shadow: inset 0 0 0 2px var(--stoneHi), 0 4px 0 rgba(0,0,0,.4); border-radius: 4px; }
+#chatrow { background: #efe2bd; border-top: 3px solid var(--edge); }
+#chatclock { background: linear-gradient(#ecdcaa, #d4be82); border: 4px solid var(--edge); border-radius: 4px; color: #33230f; }
+.lvl { color: #8a1c10; } .ct { color: #1c3f8a; }
+
+/* plugin dock + info boxes + tooltips */
+#plugbar, #plugpanels, .pplug { background: var(--stone); }
+.pplug .ph { background: linear-gradient(#ecdcaa, #d4be82); border-bottom: 3px solid var(--edge); }
+.pplug .pt { color: #33230f; text-shadow: none; }
+.pplug .ph button { background: #6b6049; color: #fff; border: 2px solid var(--edge); }
+.pover { background: rgba(38,26,15,.94); border: 3px solid var(--edge); outline: 2px solid var(--stoneHi); outline-offset: -5px; border-radius: 4px; }
+#tip { background: #efe2bd; border: 3px solid var(--edge); border-radius: 3px; color: #33230f; }
+#ctx .hdr { background: linear-gradient(#ecdcaa, #d4be82); color: #33230f; }
+#ctx .opt:hover { background: #6b6049; }
+#toast { background: linear-gradient(var(--ui-gold-hi), var(--ui-gold-lo)); color: #2a1a08; text-shadow: none; border: 4px solid var(--edge); border-radius: 4px; }
+#ver { background: rgba(21,13,6,.8); border: 2px solid var(--stoneHi); }
+
+/* one skin for the pop-ups that had their own colours (bags, guild, bestiary book) */
+#bagModal, #guildModal { background: linear-gradient(#4a3523, #33241a); border-color: var(--edge); outline-color: var(--stoneHi); }
+#guildModal .recipe, #guildModal .jb { background: var(--ui-slot); }
+#beastModal { background: linear-gradient(#4a3523, #33241a); border: 4px solid var(--edge); outline: 2px solid var(--stoneHi); }
+.book { background: #e6d5a8; border: 3px solid var(--edge); }
+@media (max-width: 760px) {
+  .modal, #mapModal, #shopModal, #craftModal { border-radius: 14px 14px 0 0; }
+  #side { border-radius: 0; }
+}
+
+/* JS-edit pieces: shop cards, tabs, chips, reward cards */
+.gcard.sel { outline: 3px solid var(--gold); outline-offset: -1px; background: #33230f !important; }
+.stabs button { background: linear-gradient(var(--ui-slab-hi), var(--ui-slab-lo)); color: #fff; border: 3px solid var(--edge); border-radius: 3px; box-shadow: inset 0 2px 0 #bbae88, 0 3px 0 #0008; font-family: var(--ui-font-head); text-shadow: 0 2px 0 #000; }
+.stabs button.on { background: linear-gradient(var(--ui-gold-hi), var(--ui-gold-lo)); color: #2a1a08; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+.purse { color: #33230f; }
+.gcard .price, .detail dd { color: #ffe38a; }
+.chips em { background: #1e150c; border: 2px solid #0d0803; color: var(--ink); }
+.chips em.st { background: #6d4b0e; color: #ffe9a0; }
+.qcheck .cb { background: #0d0803; border: 2px solid #7a6030; color: #9fe070; border-radius: 2px; }
+.qcheck li.done { color: var(--mute); text-decoration: line-through; text-decoration-color: #8a7a50; }
+.rwi.qp, .rwi.star { background: var(--gold); color: #2a1a08; border: 2px solid var(--edge); }
+
+/* round 8: skill and tab icons are vector-drawn at 96px now, so scale them smoothly instead of as big pixels.
+   Item icons (24px renders from out/icons) stay pixelated: smoothing would only blur them. */
+#tabs button.ti, .mapico, .sico, .gico:not(.ico), .pbtn-ico img { image-rendering: auto !important; }
+
+/* round 9: mockup A's HUD - glossy orbs set into the minimap frame. The fill is the --f variable the client sets (HP / energy %),
+   drawn as a gradient with a bright meniscus, a glass highlight and an icon on top; the number sits on a small plate. */
+.orb { --c1: #ff6a52; --c2: #a8231a; --c3: #5a0f0b; --empty: #1c0b09; --f: 100%; background: var(--empty) !important; border: 3px solid #14100a; outline: 0;
+  box-shadow: 0 0 0 2px #7c5d2b, 0 0 0 4px #1d150b, 0 3px 4px 4px rgba(0,0,0,.45), inset 0 0 8px rgba(0,0,0,.8); overflow: visible; }
+.orb::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 0;
+  background: linear-gradient(to top, var(--c3) 0, var(--c2) calc(var(--f) * .55), var(--c1) calc(var(--f) - 5%), #ffd9c8 calc(var(--f) - 3%), var(--c1) var(--f), transparent var(--f)); transition: background .25s; }
+.orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 38% at 36% 20%, rgba(255,255,255,.75), rgba(255,255,255,0) 100%), radial-gradient(circle at 50% 120%, rgba(0,0,0,.45), transparent 60%), var(--ico) 50% 38% / 46% no-repeat; }
+.orb > span { position: absolute; z-index: 2; left: 50%; bottom: -3px; transform: translateX(-50%); min-width: 26px; text-align: center; padding: 0 5px; font: bold 12px/16px Georgia, serif; color: #fff4d2;
+  background: linear-gradient(#3b2a14, #1d150a); border: 2px solid #b8893a; border-radius: 9px; box-shadow: 0 1px 2px #000a; text-shadow: 1px 1px 0 #000; }
+.orb small { z-index: 2; bottom: -22px !important; font-size: 10px !important; letter-spacing: .5px; text-transform: uppercase; color: #cdb98a !important; }
+#hpOrb { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z' fill='%23fff' fill-opacity='.9' stroke='%23400a05' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#enOrb { --c1: #ffd54a; --c2: #d99a12; --c3: #7a4d06; --empty: #231806; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.500 2 5 13.500h5.500L9.500 22 19 9.500h-5.800z' fill='%23fff' fill-opacity='.92' stroke='%234a2c02' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#enOrb.off { --c1: #a7adb4; --c2: #737982; --c3: #3a3e44; --empty: #17181a; }
+#hpOrb, #enOrb { background-image: none !important; color: #fff4d2; }
+/* zone name: a small parchment plaque */
+#zone { background: linear-gradient(#efe0b0, #d4bd82); color: #3a2814 !important; text-shadow: none !important; border: 2px solid #14100a; outline: 1px solid #b8893a; border-radius: 3px; padding: 1px 3px; font: bold 9.5px/11px Georgia, serif; max-width: 72px !important; width: max-content; text-align: center; right: 5px !important; top: 66px !important; box-shadow: 0 2px 0 #0007; }
+
+/* round 9: skill level badges and the skills header */
+#skg .skt b { position: absolute; top: 3px; right: 4px; min-width: 22px; height: 22px; border-radius: 11px; padding: 0 4px; box-sizing: border-box; text-align: center; font: bold 13px/18px Georgia, serif;
+  color: #fff3c4; background: linear-gradient(#6b4a1a, #35230c); border: 2px solid #d9a93a; box-shadow: 0 1px 2px #000a, inset 0 1px 0 #ffe9a0aa; text-shadow: 1px 1px 0 #000; }
+.skhead { background: linear-gradient(#ecdcaa, #d4be82); color: #33230f; border: 3px solid var(--edge); border-radius: 3px; padding: 5px 10px; margin: 0 0 8px; box-shadow: inset 0 1px 0 #fff8; }
+.skhead span { font-family: var(--ui-font-head); font-size: 17px; } .skhead em { color: #5a3c14; font-weight: bold; }
+
+/* round 9: item icons are 128px renders now (scale smoothly); the few that still fall back to his 24px sprites arrive as blob: URLs
+   (see iconUrl in gltf_art.js) and keep hard pixel edges */
+.ico, .gico, .cic { image-rendering: auto !important; }
+.ico[style*="blob:"], .gico[style*="blob:"], .cic[style*="blob:"] { image-rendering: pixelated !important; }
