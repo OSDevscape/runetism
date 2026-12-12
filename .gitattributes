@@ -10,3 +10,6 @@
 out/** -filter -diff -merge -text
 shared/** -filter -diff -merge -text
 tools/** -filter -diff -merge -text
+
+# The client's copy of the art kit (same files as out/): normal files, not LFS.
+02-Game_Client/web-prototype/art/** -filter -diff -merge -text

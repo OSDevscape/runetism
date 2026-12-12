@@ -701,6 +701,13 @@ Done: Quest helper dock panel is one row per quest (title only). Clicking a row 
 - Markers now cover every step type except kills: camp stones show a diamond; talk, hand-in and show steps show a round marker on the NPC. On the surface it points to that guild house's door; inside a house it points to the NPC, the stairs (other floor) or the way out (other house). Zephyr and other outdoor NPCs point to them directly. The quest box text says which way to walk and how far, and refreshes as you move.
 - Gaps: kill steps have no marker (any matching monster counts); markers do not show in the Underworld or Deep Halls; the map-colour choice is not yet used on the website wiki.
 
+## Build 0.91.0 - 3D art kit applied to the client
+- The client now loads the 3D `.glb` art (hero, worn and held gear, monsters, pets, NPCs, world nodes, town buildings, 128px item icons, card portraits) through `gltf_art.js`, a drop-in wrapper around `art.js`. Anything without a model keeps the old drawn art.
+- Added: `02-Game_Client/web-prototype/art/` (copy of `out/`), `gltf_art.js`, `vendor/addons/` (three r187 GLTFLoader and utils). Patched: `index.html` import map, `client.js` and `bestiary.js` imports and one animation line, `plugin_tcg.js` and `tcg_ui.js` card art. Server now serves `.glb` and `.webp` with the right type.
+- Not applied: the art kit's UI re-skin / shop / quest / walking patch (`out/web_client_patch/apply.py`). It was made for an older client; the quest list and story windows have changed since.
+- Verified: 245 server tests; headless Chrome logs in, hero, guild houses, chests, market stall and item icons show as models with no console errors; story, quest box, inventory, monster models, guild rooms and creator UI tests pass. Bestiary UI test passed once and timed out once on slow software rendering (passes on the version without art).
+- Not verified: a real GPU or phone, frame rate, loading time on a slow connection (first load downloads tens of MB of models).
+
 ## Build 0.90.0 - Kill-step markers, markers in the Underworld, master prompt in every zip
 - Kill steps get a square marker on the nearest place that monster lives (server sends one spot per region or Deep Halls floor; worked out once).
 - Markers now route you from anywhere: surface -> guild house door / Deep Halls stairs / Rune Realm portal; guild room -> NPC, stairs or way out; Deep Halls -> stairs down or up, or the rope out; Rune Realm -> portal back. Shown on the minimap and on both world-map tabs (Surface and Underworld).

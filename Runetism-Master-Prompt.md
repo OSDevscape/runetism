@@ -1,6 +1,6 @@
 # RUNETISM — MASTER PROMPT (current state of the game)
 
-Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.90.0). Where something is unverified it says so under "Known limits".
+Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.91.0). Where something is unverified it says so under "Known limits".
 
 ---
 
@@ -24,7 +24,7 @@ The game was formerly called Tessarune. The town is **Hollowmere**. The studio n
 |---|---|
 | `00-Project_Management` | `STATUS.md` (per-build log), `BACKLOG.md`, `RISKS_AND_OPEN_QUESTIONS.md` |
 | `01-Documentation` | GDD, TDD, ADRs, `ADMIN.md`, `PLUGINS.md`, `SUPABASE_SETUP.md`, `PUSH_SETUP.md`, `FEATURES_*.md` |
-| `02-Game_Client/web-prototype` | three.js client: `client.js` (main), `art.js` (pixel item icons), `flair.js`/`flair3d.js` (armour emblems), `monster_models.js` (99 body plans), `skillicons.js`, `rankicons.js`, `bestiary.js`, `content.js`, `skillbox.js`, `tcg_ui.js`+`tcg.css`, `plugins.js`, `plugins_builtin.js`, `plugin_quests.js`, `plugin_tcg.js`, `plugin_competition.js`, `plugin_infobox.js`, `plugin_snapboxes.js`, `plugin_discord.js`, `admin_actions.js`, `index.html` |
+| `02-Game_Client/web-prototype` | three.js client: `client.js` (main), `art.js` (the game's own drawn art and pixel icons, the fallback), `gltf_art.js` (loads the 3D `.glb` art from `art/`; the client imports this, which wraps `art.js`), `flair.js`/`flair3d.js` (armour emblems), `monster_models.js` (99 body plans), `skillicons.js`, `rankicons.js`, `bestiary.js`, `content.js`, `skillbox.js`, `tcg_ui.js`+`tcg.css`, `plugins.js`, `plugins_builtin.js`, `plugin_quests.js`, `plugin_tcg.js`, `plugin_competition.js`, `plugin_infobox.js`, `plugin_snapboxes.js`, `plugin_discord.js`, `admin_actions.js`, `index.html` |
 | `03-Game_Servers/proto-server` | Node 22 ESM server. `src/`: `game.js` (core `Game`), `story.js` (story-quest mixin), `tcg_game.js` + `tcg.js` (cards), `combat.js`, `xp.js`, `inventory.js`, `world.js`, `regions.js`, `pathfind.js`, `guilds.js`, `adventurers.js`, `competition.js`, `notes.js`, `admin.js`, `admin_bridge.js`, `moderation.js`, `store.js`/`storage.js`, `sync.js`, `push.js`, `realm.js`, `logger.js`, `data.js`, `server.js`. `test/` (46 files). `saves/`, `logs/`. |
 | `04-Backend`, `09-Steam…`, `11-Legal…` | placeholders for later phases |
 | `05-Launcher` | Windows installer/updater/launcher (`Install-Runetism.bat`, `launcher.mjs`, `make_release.mjs`) |
@@ -35,7 +35,7 @@ The game was formerly called Tessarune. The town is **Hollowmere**. The studio n
 | `12-Tools_and_Automation` | idempotent content generators (`gen_*.py`), `lore_src/` |
 | `14-Website` | Hiscores site + wiki (`www/`, `build.mjs`, `wiki_data.mjs`, Capacitor `android/` project, `serve.mjs`) |
 
-Version is kept in sync in `proto-server/package.json`, `14-Website/package.json` and `BUILD` in `client.js` (currently **0.90.0**). Every delivered zip bumps the version.
+Version is kept in sync in `proto-server/package.json`, `14-Website/package.json` and `BUILD` in `client.js` (currently **0.91.0**). Every delivered zip bumps the version.
 
 ### Run and test
 - Needs Node 20+ (22 used). `cd 03-Game_Servers/proto-server && npm install && npm start` → http://localhost:8080 (`PORT`, `SAVE_DIR`, `LOG_DIR`, `ADMIN_NAMES`, `RUNETISM_NO_QUEST_GATE=1`, `FCM_SERVICE_ACCOUNT_FILE`, `PUSH_EVERY_MS`, Supabase vars in `.env`). Windows: `05-Launcher\Install-Runetism.bat`.
@@ -230,7 +230,7 @@ Tables/areas: players (skills, equipment, pets, bones, quests, inv counts, bank 
 ## 15. KNOWN LIMITS AND BACKLOG
 
 - Not tested against a real hosted Supabase project, real Discord channel, real Firebase push, or built in Android Studio (widget/push are type-checked only). Not load-tested (2–3 clients).
-- No audio. Art is procedural low-poly and pixel icons (placeholder quality). Logins are local (Supabase Auth not done); no TLS/account recovery; admin password check goes through the bridge. Pack counts/bank sync sit on the public players row (UI hides, DB does not).
+- No audio. The client shows the 3D art kit (`.glb` models from `art/`) where a model exists; anything without one falls back to the game's own drawn low-poly art and pixel icons. The `art/` folder is a copy of `out/` (about 92 MB), so a delivery zip with it is too big to upload in chat. Logins are local (Supabase Auth not done); no TLS/account recovery; admin password check goes through the bridge. Pack counts/bank sync sit on the public players row (UI hides, DB does not).
 - Story quests: camp-stone spots are the same 12 tiles for every line; no 3D beacon yet; a kill marker points to a spawn spot, not to a live monster; the colours are not yet used on the website wiki; story text not yet tried on a real 8-year-old; not hand-played end to end by a person.
 - Numbers (prices, XP, pet odds, card odds, spell/staff stats, quest rewards) are first-pass guesses, tuned in `config.json` and data files.
 - Backlog ideas: Supabase Auth logins, launcher `.env` setup screen, `client_smoke.py`, widget/FCM verification, more skill quests, hooking Skill-of-the-Week prizes to card gifts, Runetism trademark check, port to a real engine later.

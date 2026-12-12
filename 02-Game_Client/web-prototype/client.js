@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './art.js?v=50';
+import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './gltf_art.js?v=1';
 import { Plugins } from './plugins.js?v=11';
 import { tabIcon, TAB_NAMES, GRID } from './icons.js?v=1';
 import { skillIcon } from './skillicons.js?v=3';
@@ -26,7 +26,7 @@ window.__osd = S; // handy for debugging / automated tests
 S.fireEvent = (ev) => onEvent(ev); // lets tests replay server events
 S.unlocksFor = (s) => unlocksFor(s);
 const $ = (id) => document.getElementById(id);
-const BUILD = '0.90.0'; document.title = 'Runetism';
+const BUILD = '0.91.0'; document.title = 'Runetism';
 $('ver').textContent = 'Runetism build ' + BUILD;
 document.querySelector('#login .sub').textContent = 'OSDevscape Games · build ' + BUILD;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1397,6 +1397,7 @@ function animateEnt(e, t, human) {
     P.armR.rotation.x = ar;
     fishLine(e, t, P);
   } else if (!human) { model.position.z = k < 1 ? Math.sin(k * Math.PI) * 0.3 : 0; model.rotation.z = e.moving ? Math.sin(animT * 10) * 0.06 : 0; }
+  if (model.userData.drive) model.userData.drive(e, t); // glTF monsters: pick the idle/walk/attack/death clip
 }
 const shortAngle = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 

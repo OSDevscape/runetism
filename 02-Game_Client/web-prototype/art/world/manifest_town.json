@@ -1,0 +1,1470 @@
+{
+ "lane": "fg-town",
+ "units": "1 unit = 1 tile, +Y up, glTF front +Z; origin on the ground at the tile centre",
+ "materialRule": "roughness 1, metalness 0, one material per colour ROLE; recolour by material name",
+ "look": "smooth shading 40deg, rounded forms (STYLE.md)",
+ "assets": {
+  "guild_house": {
+   "file": "guild_house.glb",
+   "kind": "building",
+   "root": "guild_house",
+   "tris": 1560,
+   "nodes": [
+    "guild_house",
+    "walls",
+    "frame",
+    "roof",
+    "chimney",
+    "door_frame",
+    "sign_frame",
+    "windows",
+    "door_anchor",
+    "sign_mount",
+    "label_anchor"
+   ],
+   "trisPerNode": {
+    "walls": 224,
+    "frame": 376,
+    "roof": 184,
+    "chimney": 52,
+    "door_frame": 96,
+    "sign_frame": 124,
+    "windows": 504
+   },
+   "materials": {
+    "plaster": "#d2c4a2",
+    "timber": "#4e3822",
+    "stone": "#6e6e66",
+    "chimney": "#6a6a62",
+    "roof": "#a5472f",
+    "roof_dark": "#7e3622",
+    "glass": "#2b3a4a",
+    "sign_wood": "#3a2814"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    4,
+    4
+   ],
+   "heightTiles": 5.4,
+   "doorFace": "+X in the model (glTF +X); rotate the group 180 deg about Y for a west-facing door",
+   "anchors": {
+    "door_anchor": "outer wall at the door tile centre",
+    "sign_mount": "game's guild sign plane (2.4 x 0.9, canvas) goes here, facing +X",
+    "label_anchor": "above the door"
+   },
+   "collider": "game keeps its own invisible 4 x 3.7 x 4 box for camera collision",
+   "build": "fg-town: designed from art.js's guild house contract (footprint, wall 3.7, roof rise 1.4, door/sign positions); smooth 40deg, rounded corners",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "chest_storage": {
+   "file": "chest_storage.glb",
+   "kind": "prop",
+   "root": "chest_storage",
+   "tris": 592,
+   "nodes": [
+    "chest_storage",
+    "body",
+    "lid",
+    "bands",
+    "lock",
+    "label_anchor"
+   ],
+   "trisPerNode": {
+    "body": 216,
+    "lid": 48,
+    "bands": 304,
+    "lock": 24
+   },
+   "materials": {
+    "wood": "#6a4426",
+    "wood_lid": "#7a5030",
+    "band": "#8f96a3",
+    "lock": "#e3b341",
+    "wood_crate": "#8a6a40",
+    "dark": "#1c1610",
+    "wood_dark": "#4a3220",
+    "iron": "#5a5a60"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.3,
+    1
+   ],
+   "heightTiles": 1.0,
+   "anchors": {
+    "label_anchor": "game puts the name label at 1.7 above the tile"
+   },
+   "build": "fg-town: designed from art.js's chest contract; lid is a half-barrel, iron bands run over it, gold lock on the front",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "chest_community": {
+   "file": "chest_community.glb",
+   "kind": "prop",
+   "root": "chest_community",
+   "tris": 1060,
+   "nodes": [
+    "chest_community",
+    "body",
+    "lid",
+    "bands",
+    "lock",
+    "crates",
+    "label_anchor"
+   ],
+   "trisPerNode": {
+    "body": 216,
+    "lid": 48,
+    "bands": 304,
+    "lock": 24,
+    "crates": 468
+   },
+   "materials": {
+    "wood": "#7a5a34",
+    "wood_lid": "#8d6a3e",
+    "band": "#c9a14a",
+    "lock": "#e3b341",
+    "wood_crate": "#8a6a40",
+    "dark": "#1c1610",
+    "wood_dark": "#4a3220",
+    "iron": "#5a5a60"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    2.6,
+    1
+   ],
+   "heightTiles": 1.0,
+   "anchors": {
+    "label_anchor": "game puts the name label at 1.7 above the tile"
+   },
+   "build": "fg-town: designed from art.js's chest contract; lid is a half-barrel, iron bands run over it, gold lock on the front",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "market_stall": {
+   "file": "market_stall.glb",
+   "kind": "prop",
+   "root": "market_stall",
+   "tris": 860,
+   "nodes": [
+    "market_stall",
+    "counter",
+    "posts",
+    "awning",
+    "goods",
+    "keeper_anchor",
+    "label_anchor",
+    "marker_anchor"
+   ],
+   "trisPerNode": {
+    "counter": 252,
+    "posts": 168,
+    "awning": 216,
+    "goods": 224
+   },
+   "materials": {
+    "wood": "#8a6a40",
+    "wood_dark": "#4a2f1a",
+    "wood_top": "#a07c4c",
+    "awning_red": "#b03a2c",
+    "awning_cream": "#e8e0cc",
+    "goods_0": "#c9a14a",
+    "goods_1": "#8fb4c9",
+    "goods_2": "#b8773a",
+    "goods_3": "#a0a8b0"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    3,
+    2
+   ],
+   "heightTiles": 2.4,
+   "anchors": {
+    "keeper_anchor": "the shopkeeper model stands here (game: (0,0,-0.35))",
+    "marker_anchor": "quest marker sprite"
+   },
+   "build": "fg-town: from art.js shop contract (counter 2.0 x 0.9, awning 2.4 x 1.5 at 2.15, posts at x +-1.05, goods boxes)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "door_out": {
+   "file": "door_out.glb",
+   "kind": "prop",
+   "root": "door_out",
+   "tris": 304,
+   "nodes": [
+    "door_out",
+    "door",
+    "frame"
+   ],
+   "trisPerNode": {
+    "door": 220,
+    "frame": 84
+   },
+   "materials": {
+    "wood": "#6a4426",
+    "timber": "#3a2814",
+    "brass": "#e3b341",
+    "iron": "#3a3d44"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.8,
+   "build": "fg-town: from art.js door (slab 0.95 x 1.7, frame, knob at +0.3), facing glTF +Z; the adapter turns it for e/w doors",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "door_in": {
+   "file": "door_in.glb",
+   "kind": "prop",
+   "root": "door_in",
+   "tris": 424,
+   "nodes": [
+    "door_in",
+    "door",
+    "frame",
+    "rug"
+   ],
+   "trisPerNode": {
+    "door": 220,
+    "frame": 84,
+    "rug": 120
+   },
+   "materials": {
+    "wood": "#6a4426",
+    "timber": "#3a2814",
+    "brass": "#e3b341",
+    "iron": "#3a3d44",
+    "rug": "#7a3a2a",
+    "rug_trim": "#b8873a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.8,
+   "build": "fg-town: from art.js door (slab 0.95 x 1.7, frame, knob at +0.3), facing glTF +Z; the adapter turns it for e/w doors",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "farm_plot": {
+   "file": "farm_plot.glb",
+   "kind": "prop",
+   "root": "farm_plot",
+   "tris": 764,
+   "nodes": [
+    "farm_plot",
+    "bed",
+    "rim"
+   ],
+   "trisPerNode": {
+    "bed": 540,
+    "rim": 224
+   },
+   "materials": {
+    "plank": "#8a6a44",
+    "soil": "#8a6a42",
+    "soil_dark": "#4f3720",
+    "post": "#5a3d22"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.6,
+    1.6
+   ],
+   "heightTiles": 0.3,
+   "plantingPoint": "bed centre (0,0); the game's crop holder sits there at y 0.1, ridge tops at ~0.17",
+   "note": "the game keeps its crop holder and lock group on the plot (the cross is his locked-plot sign)",
+   "build": "fg-town: from art.js plot (1.5 slab, 1.3 soil, 4 rim planks 1.6 x 0.22); three low tilled ridges, broken tops, earth colour",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_crate": {
+   "file": "decor_crate.glb",
+   "kind": "prop",
+   "root": "decor_crate",
+   "tris": 240,
+   "nodes": [
+    "decor_crate",
+    "crate"
+   ],
+   "trisPerNode": {
+    "crate": 240
+   },
+   "materials": {
+    "wood": "#8a6a44",
+    "wood_dark": "#5a3d22"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 0.9,
+   "build": "fg-town: from art.js makeDecor 'crate' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_barrel": {
+   "file": "decor_barrel.glb",
+   "kind": "prop",
+   "root": "decor_barrel",
+   "tris": 172,
+   "nodes": [
+    "decor_barrel",
+    "barrel"
+   ],
+   "trisPerNode": {
+    "barrel": 172
+   },
+   "materials": {
+    "wood": "#7a5230",
+    "metal": "#8f96a3"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 0.95,
+   "build": "fg-town: from art.js makeDecor 'barrel' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_board": {
+   "file": "decor_board.glb",
+   "kind": "prop",
+   "root": "decor_board",
+   "tris": 272,
+   "nodes": [
+    "decor_board",
+    "board"
+   ],
+   "trisPerNode": {
+    "board": 272
+   },
+   "materials": {
+    "wood": "#6a4426",
+    "cork": "#b89a60",
+    "wood_dark": "#4a2f1a",
+    "paper": "#f2eee0",
+    "paper2": "#f6e6a8"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    2,
+    1
+   ],
+   "heightTiles": 2.0,
+   "build": "fg-town: from art.js makeDecor 'board' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_banner": {
+   "file": "decor_banner.glb",
+   "kind": "prop",
+   "root": "decor_banner",
+   "tris": 240,
+   "nodes": [
+    "decor_banner",
+    "banner"
+   ],
+   "trisPerNode": {
+    "banner": 240
+   },
+   "materials": {
+    "wood": "#3a2814",
+    "gold": "#e3b341"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    2.2,
+    1
+   ],
+   "heightTiles": 3.2,
+   "build": "fg-town: from art.js makeDecor 'banner' (the canvas icon plane stays the game's)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_table": {
+   "file": "decor_table.glb",
+   "kind": "prop",
+   "root": "decor_table",
+   "tris": 280,
+   "nodes": [
+    "decor_table",
+    "table"
+   ],
+   "trisPerNode": {
+    "table": 280
+   },
+   "materials": {
+    "wood": "#8a5a2e",
+    "wood_dark": "#5a3a1e",
+    "paper": "#f2eee0",
+    "candle": "#d9b04a",
+    "glow": "#ffd36a"
+   },
+   "emissive": {
+    "glow": [
+     "#ffd36a",
+     1.2
+    ]
+   },
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.1,
+   "build": "fg-town: from art.js makeDecor 'table' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_stool": {
+   "file": "decor_stool.glb",
+   "kind": "prop",
+   "root": "decor_stool",
+   "tris": 120,
+   "nodes": [
+    "decor_stool",
+    "stool"
+   ],
+   "trisPerNode": {
+    "stool": 120
+   },
+   "materials": {
+    "wood": "#8a5a2e",
+    "wood_dark": "#5a3a1e"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 0.5,
+   "build": "fg-town: from art.js makeDecor 'stool' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_cauldron": {
+   "file": "decor_cauldron.glb",
+   "kind": "prop",
+   "root": "decor_cauldron",
+   "tris": 480,
+   "nodes": [
+    "decor_cauldron",
+    "cauldron"
+   ],
+   "trisPerNode": {
+    "cauldron": 480
+   },
+   "materials": {
+    "iron": "#2a2a30",
+    "leg": "#3a3640",
+    "soup": "#c27a3a",
+    "glow": "#ff8a2a",
+    "glow2": "#ffd36a",
+    "glow3": "#fff2b0",
+    "steam": "#f2f2f2"
+   },
+   "emissive": {
+    "glow": [
+     "#ff6a00",
+     1.2
+    ],
+    "glow2": [
+     "#ffc030",
+     1.3
+    ],
+    "glow3": [
+     "#ffe890",
+     1.4
+    ]
+   },
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.2,
+   "build": "fg-town: from art.js makeDecor 'cauldron' (flame and steam are static)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_brazier": {
+   "file": "decor_brazier.glb",
+   "kind": "prop",
+   "root": "decor_brazier",
+   "tris": 348,
+   "nodes": [
+    "decor_brazier",
+    "brazier"
+   ],
+   "trisPerNode": {
+    "brazier": 348
+   },
+   "materials": {
+    "stone": "#6a6478",
+    "iron": "#3a3640",
+    "glow": "#ff9a2a",
+    "glow2": "#ffd36a",
+    "glow3": "#fff2b0"
+   },
+   "emissive": {
+    "glow": [
+     "#ff7a00",
+     1.2
+    ],
+    "glow2": [
+     "#ffc030",
+     1.3
+    ],
+    "glow3": [
+     "#ffe890",
+     1.4
+    ]
+   },
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.9,
+   "build": "fg-town: from art.js makeDecor 'brazier' (flame static)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_campfire": {
+   "file": "decor_campfire.glb",
+   "kind": "prop",
+   "root": "decor_campfire",
+   "tris": 504,
+   "nodes": [
+    "decor_campfire",
+    "campfire"
+   ],
+   "trisPerNode": {
+    "campfire": 504
+   },
+   "materials": {
+    "stone": "#6a645c",
+    "wood": "#4a3220",
+    "glow": "#ff7a1a",
+    "glow2": "#ffd36a",
+    "glow3": "#fff2b0"
+   },
+   "emissive": {
+    "glow": [
+     "#ff5a00",
+     1.3
+    ],
+    "glow2": [
+     "#ffc030",
+     1.3
+    ],
+    "glow3": [
+     "#ffe890",
+     1.4
+    ]
+   },
+   "clips": {},
+   "sizeTiles": [
+    1.2,
+    1.2
+   ],
+   "heightTiles": 1.1,
+   "build": "fg-town: from art.js makeDecor 'campfire' (flame static)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_rack": {
+   "file": "decor_rack.glb",
+   "kind": "prop",
+   "root": "decor_rack",
+   "tris": 208,
+   "nodes": [
+    "decor_rack",
+    "rack"
+   ],
+   "trisPerNode": {
+    "rack": 208
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "handle": "#7a5230",
+    "steel": "#c9ced6",
+    "bronze": "#b8773a",
+    "steel2": "#8f96a3"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.3,
+    1
+   ],
+   "heightTiles": 1.7,
+   "build": "fg-town: from art.js makeDecor 'rack' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_sack": {
+   "file": "decor_sack.glb",
+   "kind": "prop",
+   "root": "decor_sack",
+   "tris": 300,
+   "nodes": [
+    "decor_sack",
+    "sacks"
+   ],
+   "trisPerNode": {
+    "sacks": 300
+   },
+   "materials": {
+    "cloth": "#c9b27a",
+    "wood": "#7a5230"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.2,
+    1
+   ],
+   "heightTiles": 0.8,
+   "build": "fg-town: from art.js makeDecor 'sack' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_plant": {
+   "file": "decor_plant.glb",
+   "kind": "prop",
+   "root": "decor_plant",
+   "tris": 150,
+   "nodes": [
+    "decor_plant",
+    "plant"
+   ],
+   "trisPerNode": {
+    "plant": 150
+   },
+   "materials": {
+    "clay": "#a0522d",
+    "leaf_a": "#3fa04a",
+    "leaf_b": "#2f8a3a",
+    "bloom": "#e86a8a",
+    "soil": "#4a301b"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.3,
+   "build": "fg-town: from art.js makeDecor 'plant' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_statue": {
+   "file": "decor_statue.glb",
+   "kind": "prop",
+   "root": "decor_statue",
+   "tris": 376,
+   "nodes": [
+    "decor_statue",
+    "statue"
+   ],
+   "trisPerNode": {
+    "statue": 376
+   },
+   "materials": {
+    "plinth": "#6d6a63",
+    "stone": "#a7a39a",
+    "steel": "#c9ced6",
+    "gold": "#e3b341"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.8,
+   "build": "fg-town: from art.js makeDecor 'statue' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_bookshelf": {
+   "file": "decor_bookshelf.glb",
+   "kind": "prop",
+   "root": "decor_bookshelf",
+   "tris": 540,
+   "nodes": [
+    "decor_bookshelf",
+    "bookshelf"
+   ],
+   "trisPerNode": {
+    "bookshelf": 540
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "wood_shelf": "#7a5230",
+    "book_0": "#b03a2c",
+    "book_1": "#3a6fb0",
+    "book_2": "#3f8a4a",
+    "book_3": "#d9b04a",
+    "book_4": "#7a4aa0",
+    "book_5": "#c27a3a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    0.4
+   ],
+   "heightTiles": 1.9,
+   "build": "fg-town: from art.js makeDecor 'bookshelf' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_logpile": {
+   "file": "decor_logpile.glb",
+   "kind": "prop",
+   "root": "decor_logpile",
+   "tris": 336,
+   "nodes": [
+    "decor_logpile",
+    "logs"
+   ],
+   "trisPerNode": {
+    "logs": 336
+   },
+   "materials": {
+    "wood": "#8a5a2b",
+    "cut": "#d6b07a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 0.9,
+   "build": "fg-town: from art.js makeDecor 'logpile' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_orepile": {
+   "file": "decor_orepile.glb",
+   "kind": "prop",
+   "root": "decor_orepile",
+   "tris": 320,
+   "nodes": [
+    "decor_orepile",
+    "ore"
+   ],
+   "trisPerNode": {
+    "ore": 320
+   },
+   "materials": {
+    "rock": "#7b746c",
+    "copper": "#b0583a",
+    "tin": "#dfe6ee",
+    "gold": "#e3b341"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 0.6,
+   "build": "fg-town: from art.js makeDecor 'orepile' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_chopblock": {
+   "file": "decor_chopblock.glb",
+   "kind": "prop",
+   "root": "decor_chopblock",
+   "tris": 116,
+   "nodes": [
+    "decor_chopblock",
+    "block"
+   ],
+   "trisPerNode": {
+    "block": 116
+   },
+   "materials": {
+    "wood": "#8a5a2b",
+    "cut": "#d9b987",
+    "handle": "#7a5230",
+    "steel": "#c9ced6"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.4,
+   "build": "fg-town: from art.js makeDecor 'chopblock' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_cart": {
+   "file": "decor_cart.glb",
+   "kind": "prop",
+   "root": "decor_cart",
+   "tris": 408,
+   "nodes": [
+    "decor_cart",
+    "cart"
+   ],
+   "trisPerNode": {
+    "cart": 408
+   },
+   "materials": {
+    "wood": "#5a4a3a",
+    "rim": "#3a3d44",
+    "wheel": "#2a2a2e",
+    "copper": "#b0583a",
+    "tin": "#dfe6ee",
+    "gold": "#e3b341",
+    "rock": "#7b746c"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.1,
+    0.9
+   ],
+   "heightTiles": 1.1,
+   "build": "fg-town: from art.js makeDecor 'cart' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_net": {
+   "file": "decor_net.glb",
+   "kind": "prop",
+   "root": "decor_net",
+   "tris": 272,
+   "nodes": [
+    "decor_net",
+    "net"
+   ],
+   "trisPerNode": {
+    "net": 272
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "twine": "#cfe0e8",
+    "float_a": "#e03a2a",
+    "float_b": "#f2f2f2"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.6,
+    0.4
+   ],
+   "heightTiles": 1.95,
+   "build": "fg-town: from art.js makeDecor 'net' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_boat": {
+   "file": "decor_boat.glb",
+   "kind": "prop",
+   "root": "decor_boat",
+   "tris": 332,
+   "nodes": [
+    "decor_boat",
+    "boat"
+   ],
+   "trisPerNode": {
+    "boat": 332
+   },
+   "materials": {
+    "wood": "#8a5a2b",
+    "wood_dark": "#7a5230",
+    "seat": "#6a4426",
+    "oar": "#b8925a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.6,
+    0.8
+   ],
+   "heightTiles": 0.7,
+   "build": "fg-town: from art.js makeDecor 'boat' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_fishrack": {
+   "file": "decor_fishrack.glb",
+   "kind": "prop",
+   "root": "decor_fishrack",
+   "tris": 500,
+   "nodes": [
+    "decor_fishrack",
+    "rack"
+   ],
+   "trisPerNode": {
+    "rack": 500
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "fish_a": "#8fb4c9",
+    "fish_b": "#c9a14a",
+    "fish_c": "#9fa9b4",
+    "fish_d": "#d0856a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.2,
+    0.5
+   ],
+   "heightTiles": 1.45,
+   "build": "fg-town: from art.js makeDecor 'fishrack' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_trough": {
+   "file": "decor_trough.glb",
+   "kind": "prop",
+   "root": "decor_trough",
+   "tris": 1104,
+   "nodes": [
+    "decor_trough",
+    "trough"
+   ],
+   "trisPerNode": {
+    "trough": 1104
+   },
+   "materials": {
+    "wood": "#6a4426",
+    "wood_rim": "#86602f",
+    "water": "#3f8f9a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.2,
+    0.6
+   ],
+   "heightTiles": 0.6,
+   "build": "fg-town: from art.js makeDecor 'trough' (water surface 0.1 under the rim; his orange hot-iron stripe dropped)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_planter": {
+   "file": "decor_planter.glb",
+   "kind": "prop",
+   "root": "decor_planter",
+   "tris": 244,
+   "nodes": [
+    "decor_planter",
+    "planter"
+   ],
+   "trisPerNode": {
+    "planter": 244
+   },
+   "materials": {
+    "wood": "#7a5230",
+    "soil": "#4a3220",
+    "sprout_a": "#4fb04a",
+    "sprout_b": "#3a9a3a",
+    "fruit": "#e0562a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.3,
+    0.8
+   ],
+   "heightTiles": 0.75,
+   "build": "fg-town: from art.js makeDecor 'planter' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_scarecrow": {
+   "file": "decor_scarecrow.glb",
+   "kind": "prop",
+   "root": "decor_scarecrow",
+   "tris": 308,
+   "nodes": [
+    "decor_scarecrow",
+    "scarecrow"
+   ],
+   "trisPerNode": {
+    "scarecrow": 308
+   },
+   "materials": {
+    "wood": "#7a5230",
+    "straw": "#b08a4a",
+    "skin": "#d9c078",
+    "hat": "#5a3a1e"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    0.6
+   ],
+   "heightTiles": 2.0,
+   "build": "fg-town: from art.js makeDecor 'scarecrow' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_target": {
+   "file": "decor_target.glb",
+   "kind": "prop",
+   "root": "decor_target",
+   "tris": 388,
+   "nodes": [
+    "decor_target",
+    "target"
+   ],
+   "trisPerNode": {
+    "target": 388
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "ring_w": "#f2eee0",
+    "ring_k": "#2a2a30",
+    "ring_b": "#3a6fb0",
+    "ring_r": "#d03a2a",
+    "ring_y": "#e3b341",
+    "shaft": "#8a5a2b",
+    "fletch": "#d9c078"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.3,
+    1
+   ],
+   "heightTiles": 1.95,
+   "build": "fg-town: from art.js makeDecor 'target' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_clothrolls": {
+   "file": "decor_clothrolls.glb",
+   "kind": "prop",
+   "root": "decor_clothrolls",
+   "tris": 272,
+   "nodes": [
+    "decor_clothrolls",
+    "rolls"
+   ],
+   "trisPerNode": {
+    "rolls": 272
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "c0": "#b03a8a",
+    "c1": "#3a6fb0",
+    "c2": "#e3b341",
+    "c3": "#3f8a4a",
+    "c4": "#d9d4c8"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1.3,
+    0.5
+   ],
+   "heightTiles": 0.95,
+   "build": "fg-town: from art.js makeDecor 'clothrolls' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_mannequin": {
+   "file": "decor_mannequin.glb",
+   "kind": "prop",
+   "root": "decor_mannequin",
+   "tris": 324,
+   "nodes": [
+    "decor_mannequin",
+    "mannequin"
+   ],
+   "trisPerNode": {
+    "mannequin": 324
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "robe": "#8a5aa8",
+    "head": "#d9c8a8"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    1,
+    1
+   ],
+   "heightTiles": 1.8,
+   "build": "fg-town: from art.js makeDecor 'mannequin' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_trophy": {
+   "file": "decor_trophy.glb",
+   "kind": "prop",
+   "root": "decor_trophy",
+   "tris": 268,
+   "nodes": [
+    "decor_trophy",
+    "trophy"
+   ],
+   "trisPerNode": {
+    "trophy": 268
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "bone": "#e8e0cc",
+    "eye": "#1a1a1a",
+    "horn": "#d9c8a0"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    0.8,
+    0.5
+   ],
+   "heightTiles": 2.1,
+   "build": "fg-town: from art.js makeDecor 'trophy' ",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "decor_capestand": {
+   "file": "decor_capestand.glb",
+   "kind": "prop",
+   "root": "decor_capestand",
+   "tris": 284,
+   "nodes": [
+    "decor_capestand",
+    "stand"
+   ],
+   "trisPerNode": {
+    "stand": 284
+   },
+   "materials": {
+    "wood": "#5a3a1e",
+    "cape": "#c0392b",
+    "gold": "#e3b341"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    0.6,
+    0.5
+   ],
+   "heightTiles": 1.4,
+   "build": "fg-town: from art.js makeDecor 'capestand' (cape colour per prop: adapter recolours 'cape')",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "stairs_spiral_both": {
+   "file": "stairs_spiral_both.glb",
+   "kind": "prop",
+   "root": "stairs_spiral_both",
+   "tris": 784,
+   "nodes": [
+    "stairs_spiral_both",
+    "curb",
+    "down_steps",
+    "up_steps"
+   ],
+   "trisPerNode": {
+    "curb": 372,
+    "down_steps": 60,
+    "up_steps": 352
+   },
+   "materials": {
+    "stone": "#9a8a74",
+    "stone2": "#6f6252",
+    "wood": "#6a4426",
+    "dark": "#0a090d",
+    "tread": "#4a4036",
+    "lamp": "#ffd36a"
+   },
+   "emissive": {
+    "lamp": [
+     "#ffa21a",
+     1.1
+    ]
+   },
+   "clips": {},
+   "sizeTiles": [
+    2,
+    2
+   ],
+   "heightTiles": 3.4,
+   "build": "fg-town: from art.js spiral stairs (curb of 12 blocks r .86, down steps, 12 up steps round a post, or a lamp)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "stairs_spiral_up": {
+   "file": "stairs_spiral_up.glb",
+   "kind": "prop",
+   "root": "stairs_spiral_up",
+   "tris": 724,
+   "nodes": [
+    "stairs_spiral_up",
+    "curb",
+    "up_steps"
+   ],
+   "trisPerNode": {
+    "curb": 372,
+    "up_steps": 352
+   },
+   "materials": {
+    "stone": "#9a8a74",
+    "stone2": "#6f6252",
+    "wood": "#6a4426",
+    "dark": "#0a090d",
+    "tread": "#4a4036",
+    "lamp": "#ffd36a"
+   },
+   "emissive": {
+    "lamp": [
+     "#ffa21a",
+     1.1
+    ]
+   },
+   "clips": {},
+   "sizeTiles": [
+    2,
+    2
+   ],
+   "heightTiles": 3.4,
+   "build": "fg-town: from art.js spiral stairs (curb of 12 blocks r .86, down steps, 12 up steps round a post, or a lamp)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "stairs_spiral_down": {
+   "file": "stairs_spiral_down.glb",
+   "kind": "prop",
+   "root": "stairs_spiral_down",
+   "tris": 540,
+   "nodes": [
+    "stairs_spiral_down",
+    "curb",
+    "down_steps",
+    "lamp_post"
+   ],
+   "trisPerNode": {
+    "curb": 372,
+    "down_steps": 60,
+    "lamp_post": 108
+   },
+   "materials": {
+    "stone": "#9a8a74",
+    "stone2": "#6f6252",
+    "wood": "#6a4426",
+    "dark": "#0a090d",
+    "tread": "#4a4036",
+    "lamp": "#ffd36a"
+   },
+   "emissive": {
+    "lamp": [
+     "#ffa21a",
+     1.1
+    ]
+   },
+   "clips": {},
+   "sizeTiles": [
+    2,
+    2
+   ],
+   "heightTiles": 1.75,
+   "build": "fg-town: from art.js spiral stairs (curb of 12 blocks r .86, down steps, 12 up steps round a post, or a lamp)",
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "scatter_tuft": {
+   "file": "scatter_tuft.glb",
+   "kind": "scatter",
+   "root": "scatter_tuft",
+   "tris": 30,
+   "nodes": [
+    "scatter_tuft",
+    "tuft"
+   ],
+   "trisPerNode": {
+    "tuft": 30
+   },
+   "materials": {
+    "grass_a": "#6aa84a",
+    "grass_b": "#4f8a38"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    0.2,
+    0.2
+   ],
+   "heightTiles": 0.3,
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "scatter_flower_pink": {
+   "file": "scatter_flower_pink.glb",
+   "kind": "scatter",
+   "root": "scatter_flower_pink",
+   "tris": 148,
+   "nodes": [
+    "scatter_flower_pink",
+    "flower"
+   ],
+   "trisPerNode": {
+    "flower": 148
+   },
+   "materials": {
+    "stem": "#4f8a38",
+    "petal": "#e86a8a",
+    "centre": "#e3b341"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    0.15,
+    0.15
+   ],
+   "heightTiles": 0.25,
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "scatter_flower_yellow": {
+   "file": "scatter_flower_yellow.glb",
+   "kind": "scatter",
+   "root": "scatter_flower_yellow",
+   "tris": 148,
+   "nodes": [
+    "scatter_flower_yellow",
+    "flower"
+   ],
+   "trisPerNode": {
+    "flower": 148
+   },
+   "materials": {
+    "stem": "#4f8a38",
+    "petal": "#f2d24a",
+    "centre": "#e3b341"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    0.15,
+    0.15
+   ],
+   "heightTiles": 0.25,
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "scatter_pebble": {
+   "file": "scatter_pebble.glb",
+   "kind": "scatter",
+   "root": "scatter_pebble",
+   "tris": 20,
+   "nodes": [
+    "scatter_pebble",
+    "pebble"
+   ],
+   "trisPerNode": {
+    "pebble": 20
+   },
+   "materials": {
+    "pebble": "#8a847a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    0.2,
+    0.2
+   ],
+   "heightTiles": 0.06,
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "scatter_cobble": {
+   "file": "scatter_cobble.glb",
+   "kind": "scatter",
+   "root": "scatter_cobble",
+   "tris": 42,
+   "nodes": [
+    "scatter_cobble",
+    "cobble"
+   ],
+   "trisPerNode": {
+    "cobble": 42
+   },
+   "materials": {
+    "cobble": "#b8a47a"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    0.36,
+    0.36
+   ],
+   "heightTiles": 0.06,
+   "gameReady": true,
+   "gltfErrors": 0
+  },
+  "guild_rug": {
+   "file": "guild_rug.glb",
+   "kind": "prop",
+   "root": "guild_rug",
+   "tris": 1520,
+   "nodes": [
+    "guild_rug",
+    "rug"
+   ],
+   "trisPerNode": {
+    "rug": 1520
+   },
+   "materials": {
+    "border": "#5a1a10",
+    "field": "#a8322c",
+    "weave_a": "#d9b86a",
+    "weave_b": "#2a1410",
+    "weave_c": "#a07858",
+    "fringe": "#d8cba0"
+   },
+   "emissive": {},
+   "clips": {},
+   "sizeTiles": [
+    7.0,
+    8.0
+   ],
+   "heightTiles": 0.06,
+   "build": "fg-town: guild rug v2, one flush woven surface (face colours, no raised pieces); the adapter lifts the vertices onto the terrain and recolours border/field from the tile chars; weave_a/b/c derived from them.",
+   "gameReady": true,
+   "gltfErrors": 0
+  }
+ }
+}

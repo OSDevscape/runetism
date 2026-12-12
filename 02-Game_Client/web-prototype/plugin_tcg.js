@@ -2,12 +2,13 @@
 // This file is the game side: the dock panel, the card hub (Packs / Binder / Shop / Sets), the pack reveal. The cards themselves are drawn by tcg_ui.js.
 import { registerPlugin } from './plugins.js?v=11';
 import { cardArt } from './bestiary.js?v=7';
+import { cardArtUrl } from './gltf_art.js?v=1';
 import { mountCollection, cardHtml, coverHtml, backHtml, cardOf, parseKey, RARN, setSleeves, openSell, updateSell, closeSell, tierOf, gradeText } from './tcg_ui.js?v=3';
 
 let A = null, ov = null, tab = 'packs', coll = null, reveal = null; const sig = { v: '' };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const I = () => A && A.S.info && A.S.info.tcg, T = () => A && A.S.me && A.S.me.tcg;
-const art = (c) => { try { return cardArt(c, A.S); } catch { return ''; } };
+const art = (c, v) => { try { return cardArtUrl(c, v) || cardArt(c, A.S); } catch { return ''; } }; // rendered portrait first (v 'a' = alt art)
 const total = (t) => Object.keys(t.col).filter((k) => !/[*+]$/.test(k)).length;
 
 function ensure() {

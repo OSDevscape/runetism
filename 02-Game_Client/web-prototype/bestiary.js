@@ -1,7 +1,7 @@
 // The Bestiary: a book listing every monster. Monsters you have killed show their picture, stats, strengths and weaknesses;
 // the rest show a big question mark and a blank entry.
 import * as THREE from 'three';
-import { makeMonster, makePet, makeNpc, iconUrl } from './art.js?v=50';
+import { makeMonster, makePet, makeNpc, iconUrl } from './gltf_art.js?v=1';
 import { skillIcon } from './skillicons.js?v=3';
 import { guildArt } from './tcg_ui.js?v=3';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

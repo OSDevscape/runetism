@@ -1,0 +1,1845 @@
+{
+ "_doc": "Humanoid monsters. One .glb per monster: a skinned mesh (golems: rigid blocks, one bone each) on the shared hero skeleton (bone names from shared/skeleton.json), clips idle/walk/run/attack/hurt/death at 30 fps in place, materials named by colour role. Authored at hero size (feet on y=0, facing +Z, 1 unit = 1 tile); scale = his SPEC scale, applied by rigMonster. heightTiles = authored height before scale.",
+ "monsters": {
+  "basin_bandit": {
+   "file": "basin_bandit.glb",
+   "status": "final",
+   "scale": 1.0,
+   "colours": {
+    "skin": "#c8915e",
+    "eyes": "#202020",
+    "pants": "#34343a",
+    "leather": "#5a4a3a",
+    "accent": "#9a8e7a",
+    "metal_trim": "#61666f",
+    "cloth": "#a02020",
+    "metal": "#8f96a3"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6638,
+   "tris": 3026
+  },
+  "cinder_imp": {
+   "file": "cinder_imp.glb",
+   "status": "final",
+   "scale": 0.7,
+   "colours": {
+    "skin": "#b04020",
+    "eyes": "#ffe060",
+    "glow": "#ff7a18",
+    "bone": "#3a2418"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffe060",
+     1.2
+    ],
+    "glow": [
+     "#ff6a10",
+     0.45
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4549,
+   "tris": 2933
+  },
+  "bone_rattler": {
+   "file": "bone_rattler.glb",
+   "status": "final",
+   "scale": 0.95,
+   "colours": {
+    "bone": "#e0d8c0",
+    "accent": "#3b3226",
+    "glow": "#ff6a30",
+    "leather": "#5a3a22",
+    "metal": "#8f96a3",
+    "metal_trim": "#61666f",
+    "wood": "#6a4a2a",
+    "cloth": "#8a7a60"
+   },
+   "emissive": {
+    "glow": [
+     "#ff6a30",
+     1.0
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6515,
+   "tris": 3642
+  },
+  "salt_revenant": {
+   "file": "salt_revenant.glb",
+   "status": "final",
+   "scale": 1.1,
+   "colours": {
+    "metal": "#bdb9ac",
+    "metal_trim": "#a8aaa4",
+    "leather": "#4a5058",
+    "accent": "#6a8aa0",
+    "gem": "#70c0ff",
+    "glow": "#70c0ff",
+    "skin": "#1a2228",
+    "wood": "#6a6a60",
+    "shell": "#e2dccb",
+    "shell_dark": "#4e6470",
+    "bone": "#e4e0d2",
+    "socket": "#0c141a",
+    "eyes": "#70c0ff",
+    "teeth": "#cfc8b4",
+    "flesh": "#2e6a8a",
+    "barnacle": "#5a6670"
+   },
+   "emissive": {
+    "glow": [
+     "#50b0ff",
+     1.3
+    ],
+    "gem": [
+     "#50b0ff",
+     0.6
+    ],
+    "eyes": [
+     "#50b0ff",
+     1.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 5325
+  },
+  "iron_revenant": {
+   "file": "iron_revenant.glb",
+   "status": "final",
+   "scale": 1.15,
+   "colours": {
+    "metal": "#6a707a",
+    "metal_trim": "#8a5a38",
+    "leather": "#5a3424",
+    "accent": "#a04a28",
+    "gem": "#ff6030",
+    "cloth": "#5a2418",
+    "glow": "#ff6030",
+    "skin": "#2a2c30",
+    "wood": "#5a4030",
+    "shield": "#6a2a1c"
+   },
+   "emissive": {
+    "glow": [
+     "#ff6030",
+     2.0
+    ],
+    "gem": [
+     "#ff6030",
+     0.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 4192
+  },
+  "ember_knight": {
+   "file": "ember_knight.glb",
+   "status": "final",
+   "scale": 1.15,
+   "colours": {
+    "metal": "#3a2a28",
+    "metal_trim": "#2a1e1c",
+    "leather": "#241a16",
+    "accent": "#5a2a20",
+    "gem": "#ff7a1a",
+    "glow": "#ff7a1a",
+    "skin": "#1a1412",
+    "blade": "#ff9a30",
+    "shield": "#6a2018",
+    "wood": "#3a2420"
+   },
+   "emissive": {
+    "glow": [
+     "#ff5a00",
+     2.0
+    ],
+    "gem": [
+     "#ff5a00",
+     1.2
+    ],
+    "blade": [
+     "#ff5a00",
+     1.3
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 4389
+  },
+  "crypt_lord": {
+   "file": "crypt_lord.glb",
+   "status": "final",
+   "scale": 1.25,
+   "colours": {
+    "cloth": "#4a2a5a",
+    "accent": "#d080ff",
+    "skin": "#8a8496",
+    "eyes": "#d080ff",
+    "socket": "#201828",
+    "metal": "#b89a50",
+    "metal_trim": "#8a7038",
+    "gem": "#d080ff",
+    "glow": "#d080ff",
+    "wood": "#3a2a30",
+    "shoes": "#2a1e2e",
+    "cape": "#2a1630",
+    "helm": "#3a2a44",
+    "teeth": "#b8b0a0"
+   },
+   "emissive": {
+    "eyes": [
+     "#c060ff",
+     1.6
+    ],
+    "glow": [
+     "#b050ff",
+     1.3
+    ],
+    "gem": [
+     "#b050ff",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5883,
+   "tris": 3145
+  },
+  "grave_revenant": {
+   "file": "grave_revenant.glb",
+   "status": "final",
+   "scale": 1.25,
+   "colours": {
+    "metal": "#5a5a48",
+    "metal_trim": "#46463a",
+    "leather": "#2e2a22",
+    "accent": "#6a6a50",
+    "gem": "#c0ff60",
+    "glow": "#c0ff60",
+    "skin": "#0e100c",
+    "wood": "#3e3628",
+    "moss": "#6a8a3a",
+    "moss_dark": "#4a6a2a",
+    "hood": "#3e4232",
+    "hood_trim": "#2e3026",
+    "blade": "#6e6c5c",
+    "shield": "#4a4636"
+   },
+   "emissive": {
+    "glow": [
+     "#a0ff30",
+     1.6
+    ],
+    "gem": [
+     "#a0ff30",
+     0.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 4419
+  },
+  "tide_reaver": {
+   "file": "tide_reaver.glb",
+   "status": "final",
+   "scale": 1.25,
+   "colours": {
+    "metal": "#2a5a7a",
+    "metal_trim": "#1a3a50",
+    "leather": "#1a2a34",
+    "accent": "#70d0e0",
+    "gem": "#a0ffff",
+    "glow": "#a0ffff",
+    "skin": "#0e1a22",
+    "wood": "#3a3a34",
+    "fin": "#70d0e0",
+    "flesh": "#1e5a6a",
+    "blade": "#b8d8e0"
+   },
+   "emissive": {
+    "glow": [
+     "#60ffff",
+     1.4
+    ],
+    "gem": [
+     "#60ffff",
+     0.7
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 4292
+  },
+  "dread_knight": {
+   "file": "dread_knight.glb",
+   "status": "final",
+   "scale": 1.35,
+   "colours": {
+    "metal": "#2a2a30",
+    "metal_trim": "#6a1416",
+    "leather": "#201a18",
+    "accent": "#8a1818",
+    "gem": "#ff2020",
+    "cloth": "#3a1214",
+    "glow": "#ff2020",
+    "skin": "#121214",
+    "wood": "#2a2020",
+    "horn": "#d8d0c0",
+    "blade": "#3a3a44"
+   },
+   "emissive": {
+    "glow": [
+     "#ff2020",
+     1.4
+    ],
+    "gem": [
+     "#ff2020",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 4615
+  },
+  "hollow_king": {
+   "file": "hollow_king.glb",
+   "status": "final",
+   "scale": 1.6,
+   "colours": {
+    "metal": "#2a2a3a",
+    "metal_trim": "#9b6cf0",
+    "leather": "#1a1622",
+    "accent": "#c8a040",
+    "gem": "#7affd0",
+    "cloth": "#4a2a7a",
+    "glow": "#7affd0",
+    "skin": "#101014",
+    "wood": "#2a2030",
+    "orb": "#9b6cf0",
+    "shield": "#3a2264"
+   },
+   "emissive": {
+    "glow": [
+     "#30ffb0",
+     1.6
+    ],
+    "gem": [
+     "#30ffb0",
+     1.0
+    ],
+    "orb": [
+     "#6a3cd0",
+     1.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5714,
+   "tris": 5084
+  },
+  "ridge_hunter": {
+   "file": "ridge_hunter.glb",
+   "status": "final",
+   "scale": 1.05,
+   "colours": {
+    "leather": "#6a5a40",
+    "accent": "#9a8a60",
+    "metal_trim": "#5a5040",
+    "cloth": "#5a4a32",
+    "breeches": "#7a6a4c",
+    "hood": "#5a4a32",
+    "hood_trim": "#9a8a60",
+    "skin": "#14100a",
+    "glow": "#ffd040",
+    "wood": "#6a4a2a",
+    "gem": "#ffd040",
+    "cape": "#4a3c28"
+   },
+   "emissive": {
+    "glow": [
+     "#ffc020",
+     1.6
+    ],
+    "gem": [
+     "#ffc020",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6297,
+   "tris": 3027
+  },
+  "plague_bearer": {
+   "file": "plague_bearer.glb",
+   "status": "final",
+   "scale": 1.2,
+   "colours": {
+    "robe": "#6a7a3a",
+    "trim": "#4a5a28",
+    "hood": "#56642e",
+    "hood_trim": "#3e4a22",
+    "skin": "#10140a",
+    "glow": "#a0ff30",
+    "wraps": "#8a8a6a",
+    "leather": "#3a3020",
+    "accent": "#4a4030",
+    "stem": "#d8d0b0",
+    "cap": "#a0e020",
+    "metal_trim": "#3a3a30",
+    "metal": "#4a4a3a",
+    "hands": "#6a7050",
+    "beak": "#c8b890"
+   },
+   "emissive": {
+    "glow": [
+     "#80ff20",
+     2.0
+    ],
+    "cap": [
+     "#80d010",
+     0.35
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4562,
+   "tris": 3407
+  },
+  "night_hunter": {
+   "file": "night_hunter.glb",
+   "status": "final",
+   "scale": 1.3,
+   "colours": {
+    "leather": "#1c1c2c",
+    "accent": "#6a50c0",
+    "metal_trim": "#2a2a3a",
+    "breeches": "#141420",
+    "hood": "#121220",
+    "hood_trim": "#2a2240",
+    "skin": "#050508",
+    "glow": "#ff40ff",
+    "wood": "#1a1620",
+    "blade": "#8a70e0",
+    "cape": "#3a2a66"
+   },
+   "emissive": {
+    "glow": [
+     "#ff30ff",
+     2.0
+    ],
+    "blade": [
+     "#6a40d0",
+     0.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6753,
+   "tris": 2956
+  },
+  "hollow_warden": {
+   "file": "hollow_warden.glb",
+   "status": "final",
+   "scale": 1.2,
+   "colours": {
+    "robe": "#24222c",
+    "trim": "#3a3846",
+    "metal": "#8a9098",
+    "metal_trim": "#5a6068",
+    "accent": "#5a6068",
+    "horn": "#d8d0c0",
+    "skin": "#08090c",
+    "glow": "#60ffd0",
+    "wood": "#2a2430",
+    "blade": "#9b6cf0",
+    "hands": "#2a2e34"
+   },
+   "emissive": {
+    "glow": [
+     "#40ffc0",
+     1.8
+    ],
+    "blade": [
+     "#7a40e0",
+     1.1
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5891,
+   "tris": 2571
+  },
+  "wraith_acolyte": {
+   "file": "wraith_acolyte.glb",
+   "status": "final",
+   "scale": 1.0,
+   "colours": {
+    "robe": "#1e2a4a",
+    "trim": "#2e4a7a",
+    "hood": "#16203a",
+    "hood_trim": "#22345a",
+    "skin": "#0a0e16",
+    "glow": "#60e8ff",
+    "wood": "#5a4030",
+    "metal_trim": "#6a6a60",
+    "hands": "#3a4a5a"
+   },
+   "emissive": {
+    "glow": [
+     "#40e0ff",
+     1.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5109,
+   "tris": 2090
+  },
+  "mine_phantom": {
+   "file": "mine_phantom.glb",
+   "status": "final",
+   "scale": 1.0,
+   "colours": {
+    "robe": "#8a96a8",
+    "trim": "#5e6676",
+    "stain": "#4a4e56",
+    "hood": "#6c7686",
+    "hood_trim": "#4a5262",
+    "skin": "#0c0d10",
+    "glow": "#ffe090",
+    "lamp": "#ffd070",
+    "metal_trim": "#4a4438",
+    "metal": "#5c5446",
+    "hands": "#7a8494"
+   },
+   "emissive": {
+    "glow": [
+     "#ffd060",
+     1.8
+    ],
+    "lamp": [
+     "#ffc040",
+     2.4
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4587,
+   "tris": 2253
+  },
+  "candle_wraith": {
+   "file": "candle_wraith.glb",
+   "status": "final",
+   "scale": 1.05,
+   "colours": {
+    "robe": "#e8e0c0",
+    "trim": "#c8b48a",
+    "wax": "#f2ead0",
+    "skin": "#e4d8b4",
+    "socket": "#3a2a14",
+    "eyes": "#ffd060",
+    "glow": "#ffa020",
+    "metal_trim": "#5a4a30",
+    "metal": "#6a5a3a",
+    "hands": "#d8ccaa"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffc040",
+     1.8
+    ],
+    "glow": [
+     "#ff9010",
+     2.4
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.7103,
+   "tris": 2417
+  },
+  "barrow_wight": {
+   "file": "barrow_wight.glb",
+   "status": "final",
+   "scale": 1.1,
+   "colours": {
+    "robe": "#5e5c46",
+    "trim": "#3e3426",
+    "stain": "#3a3222",
+    "metal": "#6a6450",
+    "metal_trim": "#3a3428",
+    "accent": "#8a8a6a",
+    "bone": "#b8bca4",
+    "socket": "#0c1210",
+    "eyes": "#80ffff",
+    "teeth": "#a8ac94",
+    "hands": "#8a9282",
+    "chain": "#b07a3a",
+    "leather": "#3a3020",
+    "blade": "#8a9088",
+    "skin": "#8a9282"
+   },
+   "emissive": {
+    "eyes": [
+     "#60ffff",
+     1.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.55,
+   "tris": 3633
+  },
+  "gale_specter": {
+   "file": "gale_specter.glb",
+   "status": "final",
+   "scale": 1.15,
+   "colours": {
+    "robe": "#c8e8f0",
+    "trim": "#80d0ff",
+    "hood": "#a8d0e4",
+    "hood_trim": "#80c0e8",
+    "skin": "#0c141c",
+    "glow": "#ffffff",
+    "bolt": "#c8f0ff",
+    "feather": "#eef8fc",
+    "feather2": "#9ccce4",
+    "hands": "#a8c8d8"
+   },
+   "emissive": {
+    "glow": [
+     "#ffffff",
+     2.0
+    ],
+    "bolt": [
+     "#80d8ff",
+     3.0
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5891,
+   "tris": 2390
+  },
+  "frost_banshee": {
+   "file": "frost_banshee.glb",
+   "status": "final",
+   "scale": 1.1,
+   "colours": {
+    "robe": "#86bede",
+    "trim": "#e8f6ff",
+    "metal": "#e8f6ff",
+    "metal_trim": "#b8e0f4",
+    "accent": "#ffffff",
+    "ice": "#f2ffff",
+    "skin": "#d0e8f4",
+    "socket": "#0e2230",
+    "eyes": "#ffffff",
+    "hands": "#c0dcec",
+    "hair": "#eef8ff"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffffff",
+     2.0
+    ],
+    "accent": [
+     "#c0f0ff",
+     0.6
+    ],
+    "ice": [
+     "#b0f0ff",
+     0.7
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.7233,
+   "tris": 3325
+  },
+  "dusk_reaper": {
+   "file": "dusk_reaper.glb",
+   "status": "final",
+   "scale": 1.3,
+   "colours": {
+    "robe": "#2a2038",
+    "trim": "#3e2c50",
+    "hood": "#221a2e",
+    "hood_trim": "#30243e",
+    "bone": "#1a1420",
+    "socket": "#000000",
+    "eyes": "#ff4060",
+    "teeth": "#8a8078",
+    "ribs": "#c8c0b0",
+    "wood": "#2a2026",
+    "blade": "#6a6070",
+    "metal_trim": "#4a4048",
+    "hands": "#bcb4a6"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff2040",
+     2.0
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5761,
+   "tris": 2468
+  },
+  "star_phantom": {
+   "file": "star_phantom.glb",
+   "status": "final",
+   "scale": 1.3,
+   "colours": {
+    "robe": "#f0e8a0",
+    "trim": "#c8b458",
+    "skin": "#f4ecc4",
+    "eyes": "#ffffff",
+    "glow": "#fff8d8",
+    "crystal": "#fffbe8",
+    "crystal2": "#d8f0ff",
+    "hands": "#e8dcac",
+    "socket": "#6a5a20"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffffff",
+     2.2
+    ],
+    "glow": [
+     "#fff4c0",
+     2.4
+    ],
+    "crystal": [
+     "#fff0c0",
+     0.8
+    ],
+    "crystal2": [
+     "#c0e8ff",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.805,
+   "tris": 2407
+  },
+  "elder_wraith": {
+   "file": "elder_wraith.glb",
+   "status": "final",
+   "scale": 1.5,
+   "colours": {
+    "robe": "#5a6a88",
+    "trim": "#3a4a68",
+    "cape": "#26304a",
+    "metal": "#c0d4e8",
+    "metal_trim": "#8aa0b8",
+    "accent": "#c0e0ff",
+    "skin": "#06080e",
+    "glow": "#ffffff",
+    "orb": "#c0e0ff",
+    "wood": "#3a3440",
+    "hands": "#4a5670"
+   },
+   "emissive": {
+    "glow": [
+     "#ffffff",
+     2.0
+    ],
+    "orb": [
+     "#a0d0ff",
+     2.2
+    ],
+    "accent": [
+     "#a0d0ff",
+     0.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6283,
+   "tris": 2625
+  },
+  "hedge_wraith": {
+   "file": "hedge_wraith.glb",
+   "status": "final",
+   "scale": 1.1,
+   "colours": {
+    "robe": "#2a4a2a",
+    "trim": "#1e341e",
+    "hood": "#24402a",
+    "hood_trim": "#1a2e1c",
+    "skin": "#060a06",
+    "glow": "#d0ff60",
+    "vine": "#3a5a20",
+    "leaf": "#70c050",
+    "antler": "#8a7a5a",
+    "hands": "#2e4630"
+   },
+   "emissive": {
+    "glow": [
+     "#c0ff40",
+     1.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.55,
+   "tris": 3046
+  },
+  "night_gaunt": {
+   "file": "night_gaunt.glb",
+   "status": "final",
+   "scale": 1.25,
+   "colours": {
+    "robe": "#14101c",
+    "trim": "#2a1e3a",
+    "skin": "#0a080e",
+    "eyes": "#ff40a0",
+    "hands": "#120e18",
+    "membrane": "#2a1e3a",
+    "wingbone": "#14101c",
+    "horn": "#3a3048",
+    "claw": "#c8c0d8"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff3090",
+     2.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.7755,
+   "tris": 2235
+  },
+  "gloom_phantom": {
+   "file": "gloom_phantom.glb",
+   "status": "final",
+   "scale": 1.3,
+   "colours": {
+    "robe": "#2a2038",
+    "trim": "#7ab8b8",
+    "hood": "#221a2e",
+    "hood_trim": "#3a5a5c",
+    "skin": "#050408",
+    "glow": "#d080ff",
+    "orb": "#c080ff",
+    "chain": "#8a9aa0",
+    "hands": "#2a2436"
+   },
+   "emissive": {
+    "glow": [
+     "#c060ff",
+     1.9
+    ],
+    "orb": [
+     "#a050ff",
+     2.2
+    ],
+    "trim": [
+     "#4aa0a0",
+     0.4
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6448,
+   "tris": 4618
+  },
+  "soul_reaver": {
+   "file": "soul_reaver.glb",
+   "status": "final",
+   "scale": 1.3,
+   "colours": {
+    "robe": "#70e0c0",
+    "trim": "#30a090",
+    "bone": "#e4f0ea",
+    "socket": "#0a2a22",
+    "eyes": "#ffffff",
+    "teeth": "#c8d8d0",
+    "hands": "#a8d8c8",
+    "wood": "#2a4a44",
+    "blade": "#c0fff0",
+    "metal_trim": "#30a090",
+    "orb": "#a0fff0"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffffff",
+     2.2
+    ],
+    "blade": [
+     "#80ffe0",
+     1.0
+    ],
+    "orb": [
+     "#60ffe0",
+     2.0
+    ],
+    "robe": [
+     "#40c0a0",
+     0.15
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6972,
+   "tris": 2401
+  },
+  "dread_seraph": {
+   "file": "dread_seraph.glb",
+   "status": "final",
+   "scale": 1.45,
+   "colours": {
+    "robe": "#3a2a4a",
+    "trim": "#a070e0",
+    "skin": "#5a5460",
+    "eyes": "#ff3060",
+    "hands": "#4a4452",
+    "horn": "#1e1824",
+    "glow": "#ff5070",
+    "feather": "#2e2238",
+    "feather2": "#5a4070"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff2050",
+     2.2
+    ],
+    "glow": [
+     "#ff3050",
+     1.4
+    ],
+    "trim": [
+     "#8050d0",
+     0.3
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6972,
+   "tris": 2619
+  },
+  "doom_gaunt": {
+   "file": "doom_gaunt.glb",
+   "status": "final",
+   "scale": 1.45,
+   "colours": {
+    "robe": "#201018",
+    "trim": "#3a1a22",
+    "metal": "#2a2228",
+    "metal_trim": "#140c10",
+    "accent": "#ff3040",
+    "skin": "#060304",
+    "glow": "#ff3040",
+    "chain": "#8a3a2a",
+    "hands": "#1e1418",
+    "membrane": "#3a1418",
+    "claw": "#a89888",
+    "wingbone": "#201018"
+   },
+   "emissive": {
+    "glow": [
+     "#ff2030",
+     2.2
+    ],
+    "accent": [
+     "#ff2030",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5761,
+   "tris": 3507
+  },
+  "eclipse_seraph": {
+   "file": "eclipse_seraph.glb",
+   "status": "final",
+   "scale": 1.6,
+   "colours": {
+    "robe": "#f0e0b0",
+    "trim": "#303040",
+    "metal": "#e8c860",
+    "metal_trim": "#303040",
+    "accent": "#303040",
+    "skin": "#f4e8c8",
+    "eyes": "#303040",
+    "socket": "#303040",
+    "hands": "#eadcb4",
+    "glow": "#fff2c0",
+    "feather": "#f2e4b8",
+    "feather2": "#3a3a4a"
+   },
+   "emissive": {
+    "glow": [
+     "#ffe8a0",
+     2.4
+    ],
+    "feather": [
+     "#ffe0a0",
+     0.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.7883,
+   "tris": 2657
+  },
+  "gravel_imp": {
+   "file": "gravel_imp.glb",
+   "status": "final",
+   "scale": 0.75,
+   "colours": {
+    "skin": "#8a8478",
+    "eyes": "#ffb040",
+    "bone": "#c8c0b0",
+    "stone": "#4a4038",
+    "belly": "#9a9488",
+    "pebble": "#4e4842",
+    "rust": "#9a5a30"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff9a20",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.2802,
+   "tris": 2956
+  },
+  "mossback_troll": {
+   "file": "mossback_troll.glb",
+   "status": "final",
+   "scale": 1.0,
+   "colours": {
+    "skin": "#6a7a4a",
+    "eyes": "#ffb030",
+    "bone": "#d8d0b0",
+    "moss": "#4a7a30",
+    "grass": "#8aa040",
+    "hide": "#3a3222",
+    "wood": "#5a4028"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffa020",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5791,
+   "tris": 4547
+  },
+  "ridge_ogre": {
+   "file": "ridge_ogre.glb",
+   "status": "final",
+   "scale": 1.05,
+   "colours": {
+    "skin": "#8c8a6c",
+    "eyes": "#ff4040",
+    "bone": "#e0d8c0",
+    "cloth": "#c8b070",
+    "hide": "#6a3424",
+    "wood": "#5a4028",
+    "metal": "#8a8a88"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff2020",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.431,
+   "tris": 2645
+  },
+  "ash_gorger": {
+   "file": "ash_gorger.glb",
+   "status": "final",
+   "scale": 1.05,
+   "colours": {
+    "skin": "#a8a29a",
+    "eyes": "#ff7a20",
+    "bone": "#e0d8c8",
+    "glow": "#c8602a",
+    "smoke": "#bab6b0",
+    "hide": "#4a4440"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff6a10",
+     1.0
+    ],
+    "glow": [
+     "#ff5a10",
+     0.5
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4359,
+   "tris": 3173
+  },
+  "fern_imp": {
+   "file": "fern_imp.glb",
+   "status": "final",
+   "scale": 0.7,
+   "colours": {
+    "skin": "#4a8a40",
+    "eyes": "#ffe040",
+    "bone": "#6a5034",
+    "vine": "#2e5a26",
+    "leaf": "#d8f080",
+    "belly": "#5a9a48"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffd820",
+     0.8
+    ],
+    "leaf": [
+     "#b0d060",
+     0.15
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5299,
+   "tris": 2976
+  },
+  "basalt_brute": {
+   "file": "basalt_brute.glb",
+   "status": "final",
+   "scale": 1.2,
+   "colours": {
+    "skin": "#34363c",
+    "eyes": "#a8c8e8",
+    "bone": "#22242a",
+    "edge": "#7a8ca0",
+    "hide": "#24262c",
+    "wood": "#34363c",
+    "stone": "#2e3036"
+   },
+   "emissive": {
+    "eyes": [
+     "#80b0e0",
+     0.9
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4371,
+   "tris": 3055
+  },
+  "frost_troll": {
+   "file": "frost_troll.glb",
+   "status": "final",
+   "scale": 1.3,
+   "colours": {
+    "skin": "#9ab8d0",
+    "eyes": "#80e0ff",
+    "bone": "#e8dcb0",
+    "ice": "#e8f8ff",
+    "hide": "#5a6a7a",
+    "wood": "#c8e8f8",
+    "stone": "#e8f8ff"
+   },
+   "emissive": {
+    "eyes": [
+     "#60d8ff",
+     1.2
+    ],
+    "ice": [
+     "#a0e0ff",
+     0.25
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5457,
+   "tris": 3059
+  },
+  "cinder_brute": {
+   "file": "cinder_brute.glb",
+   "status": "final",
+   "scale": 1.4,
+   "colours": {
+    "skin": "#3a2a28",
+    "eyes": "#ff8a30",
+    "bone": "#1e1614",
+    "glow": "#ff8a30",
+    "hide": "#1e1614",
+    "wood": "#2a201e",
+    "chain": "#5a4a44"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff7a20",
+     1.3
+    ],
+    "glow": [
+     "#ff7a20",
+     1.4
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5245,
+   "tris": 4439
+  },
+  "rust_golem": {
+   "file": "rust_golem.glb",
+   "status": "final",
+   "scale": 1.1,
+   "colours": {
+    "skin": "#2a1c14",
+    "core": "#2a1c14",
+    "plate": "#8a5a3a",
+    "plate2": "#7a4e32",
+    "eyes": "#ffb040",
+    "stud": "#5a3a24",
+    "stone": "#6a4a36",
+    "bone": "#2a1c14"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff8000",
+     1.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.3976,
+   "tris": 1860
+  },
+  "stone_gargoyle": {
+   "file": "stone_gargoyle.glb",
+   "status": "final",
+   "scale": 1.15,
+   "colours": {
+    "skin": "#7a7a82",
+    "eyes": "#ff5a30",
+    "bone": "#dad6c8",
+    "stone": "#5f5f68",
+    "hide": "#6a6a72"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff3000",
+     1.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5834,
+   "tris": 2701
+  },
+  "chalk_brute": {
+   "file": "chalk_brute.glb",
+   "status": "final",
+   "scale": 1.15,
+   "colours": {
+    "skin": "#6a6458",
+    "core": "#6a6458",
+    "plate": "#e8e4d8",
+    "plate2": "#d8d2c4",
+    "eyes": "#404040",
+    "crack": "#5a564c",
+    "bone": "#d0c8b4",
+    "vent": "#b0a890",
+    "stone": "#c4bcaa"
+   },
+   "emissive": {},
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.3129,
+   "tris": 2084
+  },
+  "obsidian_guard": {
+   "file": "obsidian_guard.glb",
+   "status": "final",
+   "scale": 1.25,
+   "colours": {
+    "skin": "#14141c",
+    "core": "#14141c",
+    "plate": "#2a2a38",
+    "plate2": "#22222e",
+    "eyes": "#ff5020",
+    "glow": "#ff5020",
+    "bone": "#3a3a4a",
+    "shield": "#2a2a38",
+    "metal": "#4a4a5a",
+    "wood": "#2a2a38",
+    "leather": "#1e1e26",
+    "stone": "#4a4a60"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff4010",
+     1.8
+    ],
+    "glow": [
+     "#ff4010",
+     1.5
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5585,
+   "tris": 2250
+  },
+  "tin_golem": {
+   "file": "tin_golem.glb",
+   "status": "final",
+   "scale": 1.2,
+   "colours": {
+    "skin": "#2a3038",
+    "core": "#2a3038",
+    "plate": "#a8b0b8",
+    "plate2": "#5a6a78",
+    "eyes": "#ffe070",
+    "rune": "#ffe070",
+    "chain": "#6a7078",
+    "wood": "#4a3a2a",
+    "metal": "#c8ccd0",
+    "bone": "#a8b0b8",
+    "stone": "#8a949e"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffd040",
+     1.6
+    ],
+    "rune": [
+     "#ffd040",
+     1.4
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4839,
+   "tris": 2024
+  },
+  "magma_beast": {
+   "file": "magma_beast.glb",
+   "status": "final",
+   "scale": 1.4,
+   "colours": {
+    "skin": "#8a2a10",
+    "eyes": "#ffd040",
+    "bone": "#3a1a10",
+    "glow": "#ffd040",
+    "hide": "#3a1a10"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffc020",
+     1.6
+    ],
+    "glow": [
+     "#ffb020",
+     1.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6373,
+   "tris": 3605
+  },
+  "ember_tyrant": {
+   "file": "ember_tyrant.glb",
+   "status": "final",
+   "scale": 1.45,
+   "colours": {
+    "skin": "#6a1a10",
+    "eyes": "#ffc030",
+    "bone": "#2a0c08",
+    "glow": "#ffa030",
+    "hide": "#2a0c08",
+    "gold": "#d8a030",
+    "wood": "#2a1a14",
+    "metal": "#3a3030"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffb020",
+     1.6
+    ],
+    "glow": [
+     "#ff8a10",
+     1.5
+    ],
+    "gold": [
+     "#a06010",
+     0.3
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5362,
+   "tris": 2741
+  },
+  "ashbone_walker": {
+   "file": "ashbone_walker.glb",
+   "status": "final",
+   "scale": 1.0,
+   "colours": {
+    "bone": "#d8d2c0",
+    "accent": "#2a2622",
+    "glow": "#ff6a1a",
+    "char": "#2a2622",
+    "leather": "#5a3a22",
+    "metal": "#8f96a3",
+    "metal_trim": "#61666f",
+    "wood": "#6a4a2a",
+    "cloth": "#8a7a60",
+    "rust": "#6e4a30",
+    "iron": "#55595e",
+    "rag": "#5d5246"
+   },
+   "emissive": {
+    "glow": [
+     "#ff4a00",
+     1.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6515,
+   "tris": 4188
+  },
+  "lantern_ghoul": {
+   "file": "lantern_ghoul.glb",
+   "status": "final",
+   "scale": 1.05,
+   "colours": {
+    "skin": "#7a8a6a",
+    "eyes": "#ffc040",
+    "bone": "#d8d0b0",
+    "rag": "#3a3a2a",
+    "hood": "#3a3428",
+    "hood_trim": "#2a2620",
+    "glow": "#ffa030",
+    "metal_trim": "#3a3630",
+    "metal": "#5a544a"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffb020",
+     1.2
+    ],
+    "glow": [
+     "#ffa030",
+     1.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5457,
+   "tris": 2985
+  },
+  "hollow_ghoul": {
+   "file": "hollow_ghoul.glb",
+   "status": "final",
+   "scale": 1.05,
+   "colours": {
+    "skin": "#7a8a6a",
+    "eyes": "#ff4040",
+    "bone": "#d8d0b0",
+    "rag": "#4a5a3a",
+    "chain": "#5a5a5a",
+    "core": "#26221c"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff2020",
+     1.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.7272,
+   "tris": 5021
+  },
+  "briar_ghoul": {
+   "file": "briar_ghoul.glb",
+   "status": "final",
+   "scale": 1.1,
+   "colours": {
+    "skin": "#5a4a30",
+    "eyes": "#c0ff50",
+    "bone": "#c8c0a0",
+    "rag": "#3a3020",
+    "vine": "#4a8a30",
+    "leaf": "#5aa038",
+    "moss": "#4a7a2a",
+    "grass": "#6a9a3a",
+    "bark": "#3e3020",
+    "thorn": "#2e2418"
+   },
+   "emissive": {
+    "eyes": [
+     "#a0ff30",
+     1.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6129,
+   "tris": 5701
+  },
+  "bone_colossus": {
+   "file": "bone_colossus.glb",
+   "status": "final",
+   "scale": 1.6,
+   "colours": {
+    "skin": "#3a3226",
+    "core": "#3a3226",
+    "bone": "#e0d8c0",
+    "joint": "#c2b696",
+    "dark": "#2a241c",
+    "eyes": "#ff4040",
+    "horn": "#cfc6ae"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff2020",
+     1.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4679,
+   "tris": 2168
+  }
+ }
+}
