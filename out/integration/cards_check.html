@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>icons + cards check</title>
+<!-- Served from F:/MifAgents/osmays_hero (static server). Uses the PATCHED copy's tcg_ui.js + tcg.css, so the portraits sit
+     in his real card frame (normal / foil / alt), and his inventory .ico style for the icons. -->
+<link rel="stylesheet" href="/out/integration/client_copy/tcg.css">
+<style>
+  body{background:#2a241c;color:#e8dcc0;font:13px system-ui,sans-serif;margin:12px}
+  h3{margin:14px 0 6px} .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .ico{display:inline-block;background-size:100% 100%;image-rendering:pixelated;background-color:#4a3f30;border:1px solid #6a5a44;margin:2px}
+  .pair{display:inline-flex;flex-direction:column;align-items:center;margin:4px;font-size:10px}
+</style>
+<script type="importmap">{"imports":{"three":"/out/integration/client_copy/vendor/three.module.js","three/addons/":"/out/integration/client_copy/vendor/addons/"}}</script>
+<script>window.GLTF_ART = { base: '/out/' };</script>
+</head><body>
+<h3>Inventory icons: his drawn icon (left) and the rendered one (right), at 28 px and 56 px like his item panel</h3><div class="row" id="icons"></div>
+<h3>Cards in his frame: normal, foil, alt art</h3><div class="row" id="cards"></div>
+<script type="module">
+import { iconUrl, cardArtUrl, whenArtReady } from '/out/integration/client_copy/gltf_art.js?v=1';
+import { iconUrl as hisIcon } from '/out/integration/client_copy/art.js?v=50';
+import { cardHtml } from '/out/integration/client_copy/tcg_ui.js?v=1';
+await whenArtReady();
+const ids = ['bronze_sword', 'iron_pickaxe', 'oak_longbow', 'steel_shield', 'fishing_rod', 'battlestaff_fire', 'quiver_2', 'tinderbox', 'small_net', 'wardens_edge'];
+document.getElementById('icons').innerHTML = ids.map((i) => `<span class="pair"><span><span class="ico" style="width:28px;height:28px;background-image:url(${hisIcon(i)})"></span><span class="ico" style="width:28px;height:28px;background-image:url(${iconUrl(i)})"></span></span><span><span class="ico" style="width:56px;height:56px;background-image:url(${hisIcon(i)})"></span><span class="ico" style="width:56px;height:56px;background-image:url(${iconUrl(i)})"></span></span>${i}</span>`).join('');
+const cards = [['item_bronze_sword', 'item', 'bronze_sword', 'Bronze sword', 'items', 1], ['item_oak_longbow', 'item', 'oak_longbow', 'Oak longbow', 'items', 2],
+  ['mon_cellar_gnawer', 'monster', 'cellar_gnawer', 'Cellar Gnawer', 'monsters', 1], ['mon_thorn_wolf', 'monster', 'thorn_wolf', 'Thorn Wolf', 'monsters', 3],
+  ['pet:heron', 'pet', 'heron', 'Heron', 'pets', 2], ['pet:mp_cave_slime', 'pet', 'cave_slime', 'Slime Pup', 'pets', 2, 1], ['pet:ember_sprite', 'pet', 'ember_sprite', 'Ember Sprite', 'pets', 4]].map(([id, k, ref, n, c, r, mp]) => ({ id, k, ref, n, c, r, t: '', s: [], mp: !!mp, ic: [] }));
+const art = (c, v) => cardArtUrl(c, v) || '';
+document.getElementById('cards').innerHTML = cards.map((c) => ['', 'f', 'a'].map((v) => cardHtml(c, { v, owned: true, art, size: 'm' })).join('')).join('');
+window.checkDone = { icons: ids.filter((i) => iconUrl(i).startsWith('/out/')).length, cards: cards.filter((c) => cardArtUrl(c, '')).length };
+</script>
+</body></html>

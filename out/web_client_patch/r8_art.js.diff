@@ -1,0 +1,32 @@
+--- art.js.orig_r8	2026-12-07 22:05:23.088103600 -0500
++++ art.js	2026-12-07 22:05:46.963038000 -0500
+@@ -198,10 +198,17 @@
+     g.add(box(w + 0.05, 0.12, dp + 0.05, timber, 0, wall * 0.62, 0)); g.add(box(w + 0.05, 0.14, dp + 0.05, flat(0x6e6e66), 0, 0.07, 0));
+     const gb = (info.guilds || []).find((q) => q.house[0] === x && q.house[1] === y);
+     const front = cz < 32 ? 1 : -1;
+-    if (gb) { const e = gb.door.face === 'e', sgn = e ? 1 : -1, wx = sgn * (w / 2 + 0.04), doorZ = gb.door.y - cz; const sc = document.createElement('canvas'); sc.width = 192; sc.height = 72; const cx2 = sc.getContext('2d'); cx2.fillStyle = '#3a2814'; cx2.fillRect(0, 0, 192, 72); cx2.strokeStyle = '#e3b341'; cx2.lineWidth = 4; cx2.strokeRect(2, 2, 188, 68);
+-      const tex = new THREE.CanvasTexture(sc); tex.magFilter = THREE.NearestFilter; tex.colorSpace = THREE.SRGBColorSpace;
+-      (gb.icons || (gb.icons = ['up', 'ground', 'basement'].map((k) => gb.floors[k].icon))).forEach((id, k) => { const im = new Image(); im.onload = () => { cx2.imageSmoothingEnabled = false; cx2.drawImage(im, 12 + k * 60, 8, 56, 56); tex.needsUpdate = true; }; im.src = skillIcon(id); });
++    if (gb) { const e = gb.door.face === 'e', sgn = e ? 1 : -1, wx = sgn * (w / 2 + 0.04), doorZ = gb.door.y - cz; const sc = document.createElement('canvas'); sc.width = 512; sc.height = 192; const cx2 = sc.getContext('2d');
++      // painted timber signboard: plank grain, carved gold-edged border, the guild name, then the three floor icons in round plates (the icons are vector-drawn at 96px, so they stay crisp)
++      const pl = ['#7b5231', '#6f4a2c', '#835a37', '#6a4528']; for (let k = 0; k < 6; k++) { cx2.fillStyle = pl[k % 4]; cx2.fillRect(0, k * 32, 512, 32); cx2.fillStyle = 'rgba(0,0,0,.35)'; cx2.fillRect(0, k * 32, 512, 2); for (let n = 0; n < 9; n++) { cx2.fillStyle = 'rgba(40,20,5,.16)'; cx2.fillRect(((n * 97 + k * 61) % 480), k * 32 + 6 + (n * 7 % 18), 20 + (n * 31 % 60), 2); } }
++      cx2.lineWidth = 8; cx2.strokeStyle = '#2b1a0c'; cx2.strokeRect(4, 4, 504, 184); cx2.lineWidth = 3; cx2.strokeStyle = '#e3b341'; cx2.strokeRect(13, 13, 486, 166);
++      for (const [nx, ny] of [[24, 24], [488, 24], [24, 168], [488, 168]]) { cx2.beginPath(); cx2.arc(nx, ny, 4.5, 0, 7); cx2.fillStyle = '#c9ced6'; cx2.fill(); cx2.strokeStyle = '#16100a'; cx2.lineWidth = 1.5; cx2.stroke(); }
++      cx2.textAlign = 'center'; cx2.textBaseline = 'middle'; cx2.font = 'bold 46px Georgia, serif'; cx2.lineJoin = 'round'; cx2.lineWidth = 9; cx2.strokeStyle = '#1c1008'; cx2.strokeText(gb.name || '', 256, 54); cx2.fillStyle = '#f6e3a8'; cx2.fillText(gb.name || '', 256, 54);
++      const plate = (px, py) => { cx2.beginPath(); cx2.arc(px, py, 41, 0, 7); cx2.fillStyle = '#2a1a0c'; cx2.fill(); cx2.lineWidth = 4; cx2.strokeStyle = '#e3b341'; cx2.stroke(); };
++      const tex = new THREE.CanvasTexture(sc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
++      (gb.icons || (gb.icons = ['up', 'ground', 'basement'].map((k) => gb.floors[k].icon))).forEach((id, k) => { const px = 116 + k * 140, py = 128; plate(px, py); tex.needsUpdate = true; const im = new Image(); im.onload = () => { cx2.imageSmoothingEnabled = true; cx2.imageSmoothingQuality = 'high'; cx2.drawImage(im, px - 32, py - 32, 64, 64); tex.needsUpdate = true; }; im.src = skillIcon(id); });
+       const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.9), new THREE.MeshBasicMaterial({ map: tex })); sign.position.set(wx + sgn * 0.03, 2.85, doorZ); sign.rotation.y = e ? Math.PI / 2 : -Math.PI / 2; g.add(sign);
++      g.add(box(0.1, 1.0, 0.1, timber, wx, 2.85, doorZ - 1.25), box(0.1, 1.0, 0.1, timber, wx, 2.85, doorZ + 1.25));
+       g.add(box(0.08, 0.1, 2.5, timber, wx, 3.35, doorZ), box(0.08, 0.1, 2.5, timber, wx, 2.35, doorZ));
+       for (const sz of [-1, 1]) g.add(box(0.08, 0.45, 0.55, flat(0x2b3a4a), wx, 1.35, sz * (dp / 2 - 0.55))); }
+     else { g.add(box(0.9, 1.5, 0.1, flat(0x5a3a1e), 0, 0.75, front * (dp / 2 + 0.03)));
+@@ -277,7 +284,7 @@
+       const slab = new THREE.Group(); slab.add(box(0.95, 1.7, 0.1, wood, 0, 0.85, 0), box(1.15, 0.12, 0.16, tim, 0, 1.76, 0), box(0.12, 1.8, 0.16, tim, -0.54, 0.9, 0), box(0.12, 1.8, 0.16, tim, 0.54, 0.9, 0), ball(0.07, flat(0xe3b341, { metalness: 0.5 }), 0.3, 0.85, 0.08, 0));
+       if (out) { slab.rotation.y = Math.PI / 2; slab.position.set(sg * 0.52, 0, 0); } else slab.position.set(0, 0, 0.55);
+       g.add(slab); if (!out) g.add(box(1.5, 0.05, 1.0, flat(0x7a3a2a), 0, 0.03, -0.2));
+-      g.userData.pick = { kind: 'stairs', id: p.id, door: true, name: p.label }; labels.push({ key: 'door:' + p.id, text: p.label, obj: g, h: 2.4 });
++      g.userData.pick = { kind: 'stairs', id: p.id, door: true, name: p.label }; if (!p.icons) labels.push({ key: 'door:' + p.id, text: p.label, obj: g, h: 2.4 }); // a guild door's signboard already carries the name
+     } else if (p.kind === 'stairs' && p.style === 'spiral') { // ONE spiral staircase: a stone curb with the way down, and steps winding up round a post
+       const hasUp = !!(p.opts && p.opts.up), hasDown = !!(p.opts && p.opts.down), stone = flat(0x9a8a74), stone2 = flat(0x6f6252), wood = flat(0x6a4426);
+       for (let k = 0; k < 12; k++) { const a2 = k / 12 * Math.PI * 2, cb = box(0.5, 0.42, 0.3, k % 2 ? stone : stone2, 0, 0.21, 0); cb.position.set(Math.cos(a2) * 0.86, 0.21, Math.sin(a2) * 0.86); cb.rotation.y = -a2 + Math.PI / 2; g.add(cb); }

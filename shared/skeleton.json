@@ -1,0 +1,338 @@
+{
+ "note": "Blender space (Z up, faces -Y, +X = character's LEFT), units = tiles, pre-scale (his code scales 0.92). glTF export turns this into Y up, facing +Z. Names never change. v3 (2026-12-06): joints measured from the approved hero sheet (work/measured.py -> geo/landmarks.json); the same joint heights split the body's vertex weights, so mesh and rig agree.",
+ "heroHeight": 1.68,
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tail": [
+    0.0,
+    0.15,
+    0.0
+   ],
+   "deform": true
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "head": [
+    0.0,
+    0.0,
+    0.816
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.938
+   ],
+   "deform": true
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "head": [
+    0.0,
+    0.0,
+    0.938
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.115
+   ],
+   "deform": true
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "head": [
+    0.0,
+    0.0,
+    1.115
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.35
+   ],
+   "deform": true
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "head": [
+    0.0,
+    0.0,
+    1.35
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.405
+   ],
+   "deform": true
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "head": [
+    0.0,
+    0.0,
+    1.405
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.648
+   ],
+   "deform": true
+  },
+  {
+   "name": "upperarm_L",
+   "parent": "chest",
+   "head": [
+    0.1777,
+    -0.003,
+    1.265
+   ],
+   "tail": [
+    0.2208,
+    -0.003,
+    1.04
+   ],
+   "deform": true
+  },
+  {
+   "name": "forearm_L",
+   "parent": "upperarm_L",
+   "head": [
+    0.2208,
+    -0.003,
+    1.04
+   ],
+   "tail": [
+    0.239,
+    -0.008,
+    0.81
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_L",
+   "parent": "forearm_L",
+   "head": [
+    0.239,
+    -0.008,
+    0.81
+   ],
+   "tail": [
+    0.239,
+    -0.013,
+    0.7
+   ],
+   "deform": true
+  },
+  {
+   "name": "thigh_L",
+   "parent": "hips",
+   "head": [
+    0.0877,
+    0.001,
+    0.816
+   ],
+   "tail": [
+    0.1109,
+    -0.005,
+    0.47
+   ],
+   "deform": true
+  },
+  {
+   "name": "shin_L",
+   "parent": "thigh_L",
+   "head": [
+    0.1109,
+    -0.005,
+    0.47
+   ],
+   "tail": [
+    0.1301,
+    0.009,
+    0.1
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_L",
+   "parent": "shin_L",
+   "head": [
+    0.1301,
+    0.009,
+    0.1
+   ],
+   "tail": [
+    0.1301,
+    -0.146,
+    0.02
+   ],
+   "deform": true
+  },
+  {
+   "name": "upperarm_R",
+   "parent": "chest",
+   "head": [
+    -0.1777,
+    -0.003,
+    1.265
+   ],
+   "tail": [
+    -0.2208,
+    -0.003,
+    1.04
+   ],
+   "deform": true
+  },
+  {
+   "name": "forearm_R",
+   "parent": "upperarm_R",
+   "head": [
+    -0.2208,
+    -0.003,
+    1.04
+   ],
+   "tail": [
+    -0.239,
+    -0.008,
+    0.81
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_R",
+   "parent": "forearm_R",
+   "head": [
+    -0.239,
+    -0.008,
+    0.81
+   ],
+   "tail": [
+    -0.239,
+    -0.013,
+    0.7
+   ],
+   "deform": true
+  },
+  {
+   "name": "thigh_R",
+   "parent": "hips",
+   "head": [
+    -0.0877,
+    0.001,
+    0.816
+   ],
+   "tail": [
+    -0.1109,
+    -0.005,
+    0.47
+   ],
+   "deform": true
+  },
+  {
+   "name": "shin_R",
+   "parent": "thigh_R",
+   "head": [
+    -0.1109,
+    -0.005,
+    0.47
+   ],
+   "tail": [
+    -0.1301,
+    0.009,
+    0.1
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_R",
+   "parent": "shin_R",
+   "head": [
+    -0.1301,
+    0.009,
+    0.1
+   ],
+   "tail": [
+    -0.1301,
+    -0.146,
+    0.02
+   ],
+   "deform": true
+  },
+  {
+   "name": "attach_mainhand",
+   "parent": "hand_R",
+   "head": [
+    -0.239,
+    -0.033,
+    0.75
+   ],
+   "tail": [
+    -0.239,
+    -0.033,
+    0.9
+   ],
+   "deform": false
+  },
+  {
+   "name": "attach_offhand",
+   "parent": "hand_L",
+   "head": [
+    0.239,
+    -0.033,
+    0.75
+   ],
+   "tail": [
+    0.239,
+    -0.033,
+    0.9
+   ],
+   "deform": false
+  },
+  {
+   "name": "attach_head",
+   "parent": "head",
+   "head": [
+    0.0,
+    0.0,
+    1.648
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.788
+   ],
+   "deform": false
+  },
+  {
+   "name": "attach_back",
+   "parent": "chest",
+   "head": [
+    0.0,
+    0.125,
+    1.13
+   ],
+   "tail": [
+    0.0,
+    0.125,
+    1.28
+   ],
+   "deform": false
+  }
+ ],
+ "attachConvention": "A held item is authored with its origin at the grip and its local +Y (glTF) running up the handle toward the blade/head. In three.js add it as a child of the attach bone with zero position/rotation: a bone's local +Y runs head->tail, and the attach bones point straight up at rest, so the item stands upright in the fist.",
+ "version": 3
+}

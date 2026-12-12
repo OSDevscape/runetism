@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>dispose test</title>
+<style>html,body{margin:0;background:#1b1f24;color:#ddd;font:12px system-ui,sans-serif}</style>
+<!-- disposeModel test. Keepers (a hero with gear, a monster, a pet, a crop, a fire) stay in the scene the whole time.
+     Each cycle builds a batch of the same kinds of model (glTF and his procedural fallbacks), renders it, then
+     disposeModel()s every one of them, twice. After a warm-up cycle (which fills the shared caches), renderer.info
+     geometries and textures must come back to the same numbers every cycle, and the keepers must draw the same pixels
+     as before the loop. Result in window.RESULT. ?cycles=N -->
+<script type="importmap">{"imports":{
+  "three":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/vendor/three.module.js",
+  "three/addons/":"/tools/three-r187-addons/",
+  "/out/integration/art.js?v=50":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/art.js?v=50"
+}}</script>
+<script>
+  // the committed art index ships no creature manifests; hand them to the adapter directly so monsters/pets come from .glb
+  window.GLTF_ART = { base: '/out/', off: [], extra: {} };
+  const get = (u) => { const x = new XMLHttpRequest(); x.open('GET', u, false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : null; };
+  for (const [cat, files] of [['monsters', ['manifest_beast.json', 'manifest_humanoid.json']], ['pets', ['manifest.json']]]) {
+    const all = {}; for (const f of files) { const m = get('/out/' + cat + '/' + f); if (m) Object.assign(all, m.items || m.monsters || m.assets || {}); }
+    GLTF_ART.extra[cat] = all;
+  }
+</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { makeHuman, holdTool, makeMonster, makePet, makeCrop, makeFire, makeLogPile, lookFor, whenArtReady, disposeModel, gltfArtStatus } from '/out/integration/gltf_art.js';
+const q = new URLSearchParams(location.search), CYCLES = +(q.get('cycles') || 6);
+await whenArtReady();
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(640, 360);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1f24);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a4030, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-4, 8, 6); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(40, 640 / 360, 0.1, 100); cam.position.set(0, 3, 9); cam.lookAt(0, 1, 0);
+const place = (o, x, z = 0) => { o.position.set(x, 0, z); scene.add(o); return o; };
+// one of every kind: glTF hero + held + worn, a gathering tool (his pose, our model), a procedural fallback item,
+// glTF monster with clips, a glTF pet, a crop, a fire (flicker clip), a log pile
+const batch = () => {
+  const out = [];
+  const h = makeHuman({ mainhand: 'steel_sword', offhand: 'steel_shield', head: 'steel_helm', body: 'steel_body' }, lookFor('a')); out.push(h);
+  const t = makeHuman({}, lookFor('b')); holdTool(t, 'bronze_pickaxe'); out.push(t);
+  out.push(makeHuman({ mainhand: 'no_such_item_procedural' }, lookFor('c')));
+  out.push(makeMonster('crypt_lord'), makeMonster('cellar_gnawer'), makePet('heron'), makeCrop('potato', 0.5, false), makeFire(), makeLogPile());
+  return out;
+};
+// keepers: stay for the whole test, placed at the back row
+const keepers = batch(); keepers.forEach((o, i) => place(o, -4 + i, -3));
+const frame = () => renderer.render(scene, cam);
+const pixels = () => { frame(); const gl = renderer.getContext(), d = new Uint8Array(640 * 360 * 4); gl.readPixels(0, 0, 640, 360, gl.RGBA, gl.UNSIGNED_BYTE, d); let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - 0x1b) + Math.abs(d[i + 1] - 0x1f) + Math.abs(d[i + 2] - 0x24) > 20) n++; return n; };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+await wait(300); const keeperPixels0 = pixels();
+const mem = () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures });
+const log = [];
+for (let c = 0; c <= CYCLES; c++) {
+  const made = batch(); made.forEach((o, i) => place(o, -4 + i, 1));
+  await wait(60); frame(); const loaded = mem();
+  for (const o of made) { disposeModel(o); disposeModel(o); } // twice on purpose
+  disposeModel(null);
+  await wait(60); frame();
+  log.push({ cycle: c, loaded, after: mem() });
+}
+const base = log[1].after, drift = log.slice(1).filter((l) => l.after.geometries !== base.geometries || l.after.textures !== base.textures);
+const keeperPixels1 = pixels();
+// keepers' own resources must still be alive: none of their geometries/materials disposed (three marks nothing, so
+// check by re-rendering them alone and comparing the drawn area)
+window.RESULT = { cycles: CYCLES, warmup: log[0], baseline: base, last: log[log.length - 1], drift: drift.length,
+  keeperPixelsBefore: keeperPixels0, keeperPixelsAfter: keeperPixels1, keepersStillDraw: Math.abs(keeperPixels1 - keeperPixels0) <= keeperPixels0 * 0.01,
+  failedFiles: gltfArtStatus().failedFiles, glbMonsters: gltfArtStatus().glb.monsters, glbPets: gltfArtStatus().glb.pets };
+window.DONE = true;
+</script></body></html>

@@ -24,3 +24,8 @@ Phase 0 exit requires your review/approval of the documents below.
 `10-Marketing` · `11-Legal_and_Compliance` · `12-Tools_and_Automation` · `13-Archive`
 
 Git LFS rules are in `.gitattributes`; secrets and build output are excluded by `.gitignore`.
+
+## Art (3D models)
+The `.glb` art for the game lives in `out/` (hero, items, monsters, pets, NPCs, world nodes, 128px icons and cards),
+with the art rules in `shared/` and the three.js loader addons in `tools/`. See [`README_ART.md`](README_ART.md).
+To use the models in the web client, see `out/web_client_patch/APPLY.md` and `out/integration/`.

@@ -1,0 +1,37 @@
+{
+ "about": "Made by out/integration/make_index.py --committed (only art tracked in the repo). manifests: category -> manifest files (gltf_art.js reads these).",
+ "manifests": {
+  "hero": [
+   "manifest.json"
+  ],
+  "held": [
+   "manifest.json"
+  ],
+  "worn": [
+   "manifest.json"
+  ],
+  "monsters": [
+   "manifest_beast.json",
+   "manifest_humanoid.json"
+  ],
+  "pets": [
+   "manifest.json"
+  ],
+  "npcs": [
+   "manifest.json"
+  ],
+  "world": [
+   "manifest.json",
+   "manifest_town.json"
+  ]
+ },
+ "counts": {
+  "hero": 1,
+  "held": 109,
+  "worn": 232,
+  "monsters": 100,
+  "pets": 12,
+  "npcs": 15,
+  "world": 107
+ }
+}

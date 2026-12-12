@@ -1,0 +1,160 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>gltf_art harness</title>
+<style>
+  html,body{margin:0;height:100%;background:#1b1f24;color:#ddd;font:12px/1.4 system-ui,sans-serif;overflow:hidden}
+  #hud{position:fixed;left:8px;top:8px;max-width:440px;background:#000a;padding:8px 10px;border-radius:6px;white-space:pre-wrap}
+  #hud b{color:#ffd24a} .ico{display:inline-block;width:32px;height:32px;background-size:100% 100%;image-rendering:pixelated;margin:1px;background-color:#3a332a}
+  #icons{position:fixed;right:8px;top:8px;width:300px;background:#000a;padding:6px;border-radius:6px}
+</style>
+<!-- the static server is rooted at F:/MifAgents/osmays_hero. "three" = his vendored r187; addons = the r187 loader copy;
+     gltf_art.js imports './art.js?v=50', mapped here to HIS real art.js (read only). -->
+<script type="importmap">{"imports":{
+  "three":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/vendor/three.module.js",
+  "three/addons/":"/tools/three-r187-addons/",
+  "/out/integration/art.js?v=50":"/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/02-Game_Client/web-prototype/art.js?v=50"
+}}</script>
+<script>
+  // ?off=held,world  keeps those categories procedural (to compare). Monsters have no manifest yet: list the delivered file.
+  const q = new URLSearchParams(location.search);
+  window.GLTF_ART = { base: '/out/', off: (q.get('off') || '').split(',').filter(Boolean),
+    extra: {} };
+  // ?hero=<path from out/hero/> tests the glTF-hero path before the hero lands, e.g. a humanoid monster on the same skeleton
+  if (q.get('hero')) GLTF_ART.extra.hero = { hero: { file: q.get('hero') } };
+  // ?npcs=<folder from out/npcs/> tests NPC models not yet in out/npcs (e.g. ../../lanes/fg-npcs-world/wip_npcs)
+  if (q.get('npcs')) { const x = new XMLHttpRequest(); x.open('GET', '/out/npcs/' + q.get('npcs') + '/manifest.json', false); x.send();
+    const A = JSON.parse(x.responseText).assets; for (const k in A) A[k].file = q.get('npcs') + '/' + A[k].file; GLTF_ART.extra.npcs = A; }
+</script>
+</head><body>
+<div id="hud">loading...</div><div id="icons"></div>
+<script type="module">
+import * as THREE from 'three';
+import { buildScene, makeHuman, holdTool, makeMonster, makePet, makeNpc, makeCrop, makeFire, makeLogPile, makeShadow, lookFor, iconUrl, whenArtReady, gltfArtStatus } from '/out/integration/gltf_art.js';
+
+const DATA = '/ref/Runetism-m1-v0.88.0/OSDevscape-MMORPG/06-Game_Data/';
+const q = new URLSearchParams(location.search);
+const [res, cfg] = await Promise.all([fetch(DATA + 'resources.json').then((r) => r.json()), fetch(DATA + 'config.json').then((r) => r.json())]);
+if (q.get('wait') !== '0') await whenArtReady(); // ?wait=0 builds at once (tests the swap-in-when-loaded path)
+
+// ---- a small fake world for HIS buildScene: grass, a lake along the south, stations, NPCs, nodes, a farm plot
+const N = 28, rows = []; for (let y = 0; y < N; y++) rows.push(Array.from({ length: N }, (_, x) => (y >= 21 ? '~' : '.')).join(''));
+const defs = { nodes: Object.fromEntries(res.nodes.map((n) => [n.id, n])) };
+const nodeIds = ['copper_rock', 'iron_rock', 'gold_rock', 'emberite_rock', 'grey_oak', 'thorn_tree', 'emberbark_tree', 'dawnbirch_tree', 'sand_pit'];
+const nodes = nodeIds.filter((d) => defs.nodes[d]).map((d, i) => ({ id: 'n' + i, def: d, x: 5 + (i % 5) * 2, y: 6 + Math.floor(i / 5) * 2 }));
+for (const [i, d] of ['shrimp_spot', 'trout_spot', 'lobster_spot'].entries()) if (defs.nodes[d]) nodes.push({ id: 'f' + i, def: d, x: 10 + i * 2, y: 21 });
+const npcs = cfg.npcs.filter((n) => ['farmer', 'fisher', 'miner', 'woodcutter', 'mage', 'slayer'].includes(n.id));
+const props = [['furnace', 16, 5], ['anvil', 18, 5], ['range', 20, 5], ['workbench', 22, 5]].map(([kind, x, y]) => ({ kind, x, y }))
+  .concat(npcs.map((n, i) => ({ kind: 'npc', npcId: n.id, x: 15 + i * 1.5 | 0, y: 9 })));
+props.push({ kind: 'shop', x: 23, y: 17 });
+const info = { N, rows, props, nodes, npcs, defs, farmPlots: [{ i: 0, x: 23, y: 13 }, { i: 1, x: 25, y: 13 }], altars: [], shop: { name: 'Shop' } };
+
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8fb8d8);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(devicePixelRatio); document.body.appendChild(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a4030, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-8, 14, 6); scene.add(sun);
+const W = buildScene(info, scene);
+for (const [k, n] of W.nodeMesh) if (k === 'n1') { n.live.visible = false; n.dead.visible = true; } // one depleted rock
+let wearT = 0;
+// farm plots: one growing, one ripe
+W.plots[0].cropHolder.add(makeCrop('potato', 0.5, false)); W.plots[1].cropHolder.add(makeCrop('pumpkin', 1, true)); for (const pl of W.plots) pl.lock.visible = false; // owned plots: client.js hides the lock
+const fire = makeFire(); fire.position.set(14, W.terrainY(14, 14), 14); scene.add(fire);
+const logs = makeLogPile(); logs.position.set(15, W.terrainY(15, 14), 14); scene.add(logs);
+
+// ---- players + a monster fight. animateEnt/fishLine below are client.js's own, copied verbatim (plus the drive line).
+const ents = [];
+const ent = (model, x, z, o = {}) => { const mesh = new THREE.Group(); mesh.position.set(x, W.terrainY(x | 0, z | 0), z); mesh.add(model); mesh.add(makeShadow()); scene.add(mesh); const e = { mesh, model, face: o.face || 0, swing: -1e9, moving: false, view: { act: o.act || null, hp: 10 }, hold: null, ...o }; ents.push(e); return e; };
+const P = (equip, name, x, z, o) => ent(makeHuman(equip, lookFor(name)), x, z, { human: true, ...o });
+const walker = P({ mainhand: 'bronze_sword', offhand: 'bronze_shield', ammo: 'quiver_1' }, 'ann', 12, 12, { path: 1 });
+const archer = P({ mainhand: 'emberbark_longbow', ammo: 'quiver_2' }, 'bob', 13, 15, { path: 2 });
+const mage = P({ mainhand: 'battlestaff_fire' }, 'cid', 9, 15, {});
+const fighter = P({ mainhand: 'iron_sword', offhand: 'iron_shield' }, 'dee', 7, 17, { face: Math.PI / 2, act: 'fight' });
+const knight = ent(makeMonster(q.get('mon') || 'cellar_gnawer'), 8.6, 17, { face: -Math.PI / 2, monster: true });
+const miner = P({ mainhand: 'bronze_sword' }, 'eve', 7, 6.9, { face: 0, act: 'gather', hold: 'iron_pickaxe' }); // faces the iron rock (depleted: n1 at 7,6)
+const chopper = P({}, 'fay', 13, 7.0, { face: Math.PI, act: 'gather', hold: 'bronze_hatchet' });
+const fisher = P({}, 'gus', 10, 19.3, { face: 0, act: 'gather', hold: 'fishing_rod' });
+const netter = P({}, 'hal', 14, 19.3, { face: 0, act: 'gather', hold: 'small_net' });
+for (const e of ents) if (e.human && e.hold) { const h = e.hold; e.hold = null; e.hold = h; holdTool(e.model, h); }
+const armoured = P({ mainhand: 'steel_sword', offhand: 'steel_shield', head: 'cinder_hide_coif', body: 'cinder_hide_body', legs: 'cinder_hide_legs', hands: 'cinder_hide_vambraces', feet: 'cinder_hide_boots' }, 'ivy', 11, 10.5, { path: 3 });
+// pets: a pet with its own model, and a monster pet (his rule: the monster at 0.32), each trotting beside a walker
+const pet1 = ent(makePet(q.get('pet') || 'heron'), 13.6, 15, { monster: true, petOf: archer, off: 0.8 });
+const pet2 = ent(makePet('pet_x', 'thorn_wolf'), 12, 12, { monster: true, petOf: walker, off: -0.8 });
+const fightSince = performance.now();
+
+let animT = 0;
+function fishLine(e, t, P) {
+  const on = e.hold && e.hold.includes('rod') && e.view.act === 'gather' && !e.moving && P.toolG && P.toolG.userData.tip;
+  if (!on) { if (e.fish) e.fish.g.visible = false; return; }
+  if (!e.fish) {
+    const g = new THREE.Group(), pts = new Float32Array(9 * 3), geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+    const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xf2f2f2 })); line.frustumCulled = false;
+    const bob = new THREE.Group(); bob.add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xe03a2a })), new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff })));
+    g.add(line, bob); e.mesh.add(g); e.fish = { g, pts, geo, bob };
+  }
+  const F = e.fish; F.g.visible = true;
+  const tip = P.toolG.localToWorld(new THREE.Vector3(...P.toolG.userData.tip)); e.mesh.worldToLocal(tip);
+  const dk = e.dunk ? (t - e.dunk) / 1400 : 1;
+  const dunk = dk < 1 ? Math.sin(Math.min(1, dk * 1.6) * Math.PI) * 0.22 : 0;
+  const bx = 0, bz = 1.8, by = -0.17 + Math.sin(animT * 2.4) * 0.025 - dunk;
+  F.bob.position.set(bx + Math.sin(animT * 1.7) * 0.02, by, bz); F.bob.visible = by > -0.3;
+  for (let i = 0; i < 9; i++) { const u = i / 8; F.pts[i * 3] = tip.x + (bx - tip.x) * u; F.pts[i * 3 + 1] = tip.y + (by - tip.y) * u - Math.sin(u * Math.PI) * 0.35 * (1 - u * 0.5); F.pts[i * 3 + 2] = tip.z + (bz - tip.z) * u; }
+  F.geo.attributes.position.needsUpdate = true;
+}
+const shortAngle = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+function animateEnt(e, t, human) {
+  const model = e.model || e.mesh.children[0]; if (!model) return;
+  const k = Math.min(1, (t - e.swing) / 380);
+  e.mesh.rotation.y += shortAngle(e.face - e.mesh.rotation.y) * 0.25;
+  model.position.y = e.moving ? Math.abs(Math.sin(animT * 11)) * 0.05 : 0;
+  const P = human && model.userData.parts;
+  if (P) {
+    const sw = e.moving ? Math.sin(animT * 11) : 0;
+    P.legL.rotation.x = sw * 0.75; P.legR.rotation.x = -sw * 0.75; P.armL.rotation.x = -sw * 0.55;
+    let ar = -sw * 0.55;
+    const rod = e.hold && e.hold.includes('rod');
+    if (rod) {
+      const dk = e.dunk ? (t - e.dunk) / 700 : 1;
+      ar = e.view.act === 'gather' && !e.moving ? -1.0 + (dk < 1 ? Math.sin(dk * Math.PI) * 0.35 : 0) + Math.sin(animT * 1.3) * 0.02 : -0.2 - sw * 0.5;
+      if (e.view.act !== 'gather' || e.moving) ar = -sw * 0.55;
+    } else if (k < 1) ar = -0.55 * (e.view.act && !e.moving ? 1 : 0) - Math.sin(k * Math.PI) * 1.2; else if (!e.moving && e.view.act) ar = -0.55;
+    P.armR.rotation.x = ar;
+    fishLine(e, t, P);
+  } else if (!human) { model.position.z = k < 1 ? Math.sin(k * Math.PI) * 0.3 : 0; model.rotation.z = e.moving ? Math.sin(animT * 10) * 0.06 : 0; }
+  if (model.userData.drive) model.userData.drive(e, t); // <- the one line the patch adds to client.js
+}
+
+// ---- camera: ?view=all (default) | fight | gear | fish | world ; drag to orbit
+const VIEWS = { all: [14, 12, 3.2, 26, 0.8], fight: [7.7, 17, 1.0, 5, 0.5], gear: [11.5, 11.5, 1.0, 5.5, 0.45], armour: [11, 10.5, 0.9, 3.6, 0.3], fish: [12, 19.5, 0.5, 7, 0.6], world: [13, 7, 0.8, 13, 0.75], npc: [18.5, 9, 1.0, 8, 0.35], farm: [24, 13, 0.3, 5, 0.75] };
+let [cx, cz, cy, dist, pitch] = VIEWS[q.get('view') || 'all'] || VIEWS.all, yaw = +(q.get('yaw') || 0.6);
+addEventListener('pointermove', (ev) => { if (ev.buttons) { yaw -= ev.movementX * 0.01; pitch = Math.max(0.1, Math.min(1.4, pitch + ev.movementY * 0.01)); } });
+addEventListener('wheel', (ev) => { dist = Math.max(2, Math.min(60, dist * (1 + Math.sign(ev.deltaY) * 0.1))); });
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); } addEventListener('resize', resize); resize();
+
+let last = performance.now();
+function frame() {
+  requestAnimationFrame(frame);
+  const t = performance.now(), dt = Math.min(0.1, (t - last) / 1000); last = t; animT += dt;
+  // walkers go round in circles; the fighter and the knight trade hits every 1.2 s; gatherers hit every 2.4 s
+  for (const e of ents) {
+    if (e.path) { const a = animT * 0.5 * (e.path === 1 ? 1 : -1), r = e.path === 1 ? 1.6 : 1.2, ox = e.path === 1 ? 12 : 13, oz = e.path === 1 ? 12 : 15;
+      e.mesh.position.set(ox + Math.cos(a) * r, 0, oz + Math.sin(a) * r); e.face = Math.atan2(-Math.sin(a), Math.cos(a)) * (e.path === 1 ? 1 : -1) + (e.path === 1 ? 0 : Math.PI); e.moving = true;
+      if (e.path === 3) { const m = (animT % 6) < 3; e.moving = m; e.mesh.position.set(11 + (m ? (animT % 6) - 1.5 : 1.5) * 0.8, 0, 10.5); e.face = Math.PI / 2; if (!m && ((animT * 1000) % 1200) < 20) e.swing = t; } }
+  }
+  for (const e of ents) if (e.petOf) { const o = e.petOf.mesh.position, f = e.petOf.face; e.mesh.position.set(o.x + Math.cos(f) * e.off, 0, o.z - Math.sin(f) * e.off); e.face = f; e.moving = e.petOf.moving; }
+  const ph = ((t - fightSince) / 1200) | 0; if (ph !== (frame.ph | 0)) { frame.ph = ph; (ph % 2 ? fighter : knight).swing = t; }
+  const gp = ((t - fightSince) / 2400) | 0; if (gp !== (frame.gp | 0)) { frame.gp = gp; miner.swing = chopper.swing = t; fisher.dunk = gp % 3 === 0 ? t : fisher.dunk; for (const [k, n] of W.nodeMesh) if (k !== 'n1') n.setWear(gp % 4); }
+  for (const e of ents) animateEnt(e, t, !!e.human);
+  for (const f of W.anim || []) f(animT);
+  for (const n of W.nodeMesh.values()) if (n.live.userData.spot) n.live.userData.spot.scale.setScalar(1 + Math.sin(animT * 3 + n.g.position.x) * 0.15);
+  for (const f of [fire]) { const fl = f.userData.flames || []; fl.forEach((m, k) => { m.scale.set(1 + Math.sin(animT * 9 + k * 2 + f.position.x) * 0.12, 1 + Math.sin(animT * 13 + k * 3) * 0.18, 1); }); }
+  camera.position.set(cx + Math.sin(yaw) * Math.cos(pitch) * dist, cy + Math.sin(pitch) * dist, cz + Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(cx, cy, cz);
+  renderer.render(scene, camera);
+}
+frame();
+const show = () => { const s = gltfArtStatus(); document.getElementById('hud').innerHTML = '<b>gltf_art harness</b>  off: ' + (GLTF_ART.off.join(',') || 'none') + '\n' +
+  'manifests: ' + JSON.stringify(s.manifests) + '\nfrom .glb: ' + Object.entries(s.glb).map(([c, a]) => c + ' ' + a.length).join(', ') +
+  '\nprocedural: ' + Object.entries(s.fallback).map(([c, a]) => c + ' ' + a.length + (a.length ? ' (' + a.slice(0, 6).join(' ') + (a.length > 6 ? ' ...' : '') + ')' : '')).join(', ') +
+  '\nfailed files: ' + (s.failedFiles.length || 0) + '   animated: ' + s.ticking; window.harnessStatus = s; };
+show(); setInterval(show, 1000);
+document.getElementById('icons').innerHTML = ['bronze_sword', 'oak_longbow', 'iron_pickaxe', 'fishing_rod', 'bronze_shield', 'copper_ore', 'staff_fire', 'shrimp'].map((i) => `<span class="ico" title="${i}" style="background-image:url(${iconUrl(i)})"></span>`).join('');
+window.H = { ents, W, scene, armoured, pet1, pet2 }; window.harnessReady = true;
+</script>
+</body></html>

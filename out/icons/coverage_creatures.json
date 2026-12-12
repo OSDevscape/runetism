@@ -1,0 +1,897 @@
+{
+ "items": {
+  "monsters/abyss_hunter": {
+   "hash": "9144635a643b",
+   "icon": "monsters/abyss_hunter.png",
+   "card": "monsters/abyss_hunter.png",
+   "alt": "monsters/abyss_hunter_alt.png",
+   "file": "abyss_hunter.glb"
+  },
+  "monsters/abyss_serpent": {
+   "hash": "6a41b59f5920",
+   "icon": "monsters/abyss_serpent.png",
+   "card": "monsters/abyss_serpent.png",
+   "alt": "monsters/abyss_serpent_alt.png",
+   "file": "abyss_serpent.glb"
+  },
+  "monsters/blight_hound": {
+   "hash": "eeb5145d82fd",
+   "icon": "monsters/blight_hound.png",
+   "card": "monsters/blight_hound.png",
+   "alt": "monsters/blight_hound_alt.png",
+   "file": "blight_hound.glb"
+  },
+  "monsters/bog_stalker": {
+   "hash": "8801b0cede91",
+   "icon": "monsters/bog_stalker.png",
+   "card": "monsters/bog_stalker.png",
+   "alt": "monsters/bog_stalker_alt.png",
+   "file": "bog_stalker.glb"
+  },
+  "monsters/bone_howler": {
+   "hash": "b362050e9e6e",
+   "icon": "monsters/bone_howler.png",
+   "card": "monsters/bone_howler.png",
+   "alt": "monsters/bone_howler_alt.png",
+   "file": "bone_howler.glb"
+  },
+  "monsters/burrow_hare": {
+   "hash": "8c73ee6b3383",
+   "icon": "monsters/burrow_hare.png",
+   "card": "monsters/burrow_hare.png",
+   "alt": "monsters/burrow_hare_alt.png",
+   "file": "burrow_hare.glb"
+  },
+  "monsters/cave_howler": {
+   "hash": "108589456e2b",
+   "icon": "monsters/cave_howler.png",
+   "card": "monsters/cave_howler.png",
+   "alt": "monsters/cave_howler_alt.png",
+   "file": "cave_howler.glb"
+  },
+  "monsters/cave_slime": {
+   "hash": "e7a1fdea7126",
+   "icon": "monsters/cave_slime.png",
+   "card": "monsters/cave_slime.png",
+   "alt": "monsters/cave_slime_alt.png",
+   "file": "cave_slime.glb"
+  },
+  "monsters/cellar_gnawer": {
+   "hash": "7d63dbbdff77",
+   "icon": "monsters/cellar_gnawer.png",
+   "card": "monsters/cellar_gnawer.png",
+   "alt": "monsters/cellar_gnawer_alt.png",
+   "file": "cellar_gnawer.glb"
+  },
+  "monsters/cinder_drake": {
+   "hash": "b8fc967f3b2a",
+   "icon": "monsters/cinder_drake.png",
+   "card": "monsters/cinder_drake.png",
+   "alt": "monsters/cinder_drake_alt.png",
+   "file": "cinder_drake.glb"
+  },
+  "monsters/crypt_spider": {
+   "hash": "7ba402a4f3aa",
+   "icon": "monsters/crypt_spider.png",
+   "card": "monsters/crypt_spider.png",
+   "alt": "monsters/crypt_spider_alt.png",
+   "file": "crypt_spider.glb"
+  },
+  "monsters/crystal_stalker": {
+   "hash": "50cf6442ca5d",
+   "icon": "monsters/crystal_stalker.png",
+   "card": "monsters/crystal_stalker.png",
+   "alt": "monsters/crystal_stalker_alt.png",
+   "file": "crystal_stalker.glb"
+  },
+  "monsters/crystal_wyrm": {
+   "hash": "f7830719f7b8",
+   "icon": "monsters/crystal_wyrm.png",
+   "card": "monsters/crystal_wyrm.png",
+   "alt": "monsters/crystal_wyrm_alt.png",
+   "file": "crystal_wyrm.glb"
+  },
+  "monsters/dune_wyrm": {
+   "hash": "cc0bba161bef",
+   "icon": "monsters/dune_wyrm.png",
+   "card": "monsters/dune_wyrm.png",
+   "alt": "monsters/dune_wyrm_alt.png",
+   "file": "dune_wyrm.glb"
+  },
+  "monsters/dusk_moth": {
+   "hash": "a8504da99a32",
+   "icon": "monsters/dusk_moth.png",
+   "card": "monsters/dusk_moth.png",
+   "alt": "monsters/dusk_moth_alt.png",
+   "file": "dusk_moth.glb"
+  },
+  "monsters/eclipse_beast": {
+   "hash": "883f089dedb2",
+   "icon": "monsters/eclipse_beast.png",
+   "card": "monsters/eclipse_beast.png",
+   "alt": "monsters/eclipse_beast_alt.png",
+   "file": "eclipse_beast.glb"
+  },
+  "monsters/fog_specter": {
+   "hash": "78322e2c77d1",
+   "icon": "monsters/fog_specter.png",
+   "card": "monsters/fog_specter.png",
+   "alt": "monsters/fog_specter_alt.png",
+   "file": "fog_specter.glb"
+  },
+  "monsters/gloom_bat": {
+   "hash": "169fa8a5edd5",
+   "icon": "monsters/gloom_bat.png",
+   "card": "monsters/gloom_bat.png",
+   "alt": "monsters/gloom_bat_alt.png",
+   "file": "gloom_bat.glb"
+  },
+  "monsters/grub_swarm": {
+   "hash": "3a90956b50e6",
+   "icon": "monsters/grub_swarm.png",
+   "card": "monsters/grub_swarm.png",
+   "alt": "monsters/grub_swarm_alt.png",
+   "file": "grub_swarm.glb"
+  },
+  "monsters/hollow_mimic": {
+   "hash": "2ea0cf9655a9",
+   "icon": "monsters/hollow_mimic.png",
+   "card": "monsters/hollow_mimic.png",
+   "alt": "monsters/hollow_mimic_alt.png",
+   "file": "hollow_mimic.glb"
+  },
+  "monsters/ink_stalker": {
+   "hash": "3692ab69965f",
+   "icon": "monsters/ink_stalker.png",
+   "card": "monsters/ink_stalker.png",
+   "alt": "monsters/ink_stalker_alt.png",
+   "file": "ink_stalker.glb"
+  },
+  "monsters/lava_mimic": {
+   "hash": "6c37391d82f9",
+   "icon": "monsters/lava_mimic.png",
+   "card": "monsters/lava_mimic.png",
+   "alt": "monsters/lava_mimic_alt.png",
+   "file": "lava_mimic.glb"
+  },
+  "monsters/marsh_skitter": {
+   "hash": "23cb29f46ac6",
+   "icon": "monsters/marsh_skitter.png",
+   "card": "monsters/marsh_skitter.png",
+   "alt": "monsters/marsh_skitter_alt.png",
+   "file": "marsh_skitter.glb"
+  },
+  "monsters/mire_leech": {
+   "hash": "f5a4b8bde0cc",
+   "icon": "monsters/mire_leech.png",
+   "card": "monsters/mire_leech.png",
+   "alt": "monsters/mire_leech_alt.png",
+   "file": "mire_leech.glb"
+  },
+  "monsters/mire_moth": {
+   "hash": "bc6acf4e6f49",
+   "icon": "monsters/mire_moth.png",
+   "card": "monsters/mire_moth.png",
+   "alt": "monsters/mire_moth_alt.png",
+   "file": "mire_moth.glb"
+  },
+  "monsters/mud_crawler": {
+   "hash": "1f5da218fe87",
+   "icon": "monsters/mud_crawler.png",
+   "card": "monsters/mud_crawler.png",
+   "alt": "monsters/mud_crawler_alt.png",
+   "file": "mud_crawler.glb"
+  },
+  "monsters/obsidian_wyrm": {
+   "hash": "b7ac91540f5a",
+   "icon": "monsters/obsidian_wyrm.png",
+   "card": "monsters/obsidian_wyrm.png",
+   "alt": "monsters/obsidian_wyrm_alt.png",
+   "file": "obsidian_wyrm.glb"
+  },
+  "monsters/pale_stalker": {
+   "hash": "9080673da33e",
+   "icon": "monsters/pale_stalker.png",
+   "card": "monsters/pale_stalker.png",
+   "alt": "monsters/pale_stalker_alt.png",
+   "file": "pale_stalker.glb"
+  },
+  "monsters/pit_howler": {
+   "hash": "c56e05ecc800",
+   "icon": "monsters/pit_howler.png",
+   "card": "monsters/pit_howler.png",
+   "alt": "monsters/pit_howler_alt.png",
+   "file": "pit_howler.glb"
+  },
+  "monsters/pond_strider": {
+   "hash": "1d1d05855623",
+   "icon": "monsters/pond_strider.png",
+   "card": "monsters/pond_strider.png",
+   "alt": "monsters/pond_strider_alt.png",
+   "file": "pond_strider.glb"
+  },
+  "monsters/reed_hopper": {
+   "hash": "cdf9c19a7626",
+   "icon": "monsters/reed_hopper.png",
+   "card": "monsters/reed_hopper.png",
+   "alt": "monsters/reed_hopper_alt.png",
+   "file": "reed_hopper.glb"
+  },
+  "monsters/rime_crawler": {
+   "hash": "844c77e09a53",
+   "icon": "monsters/rime_crawler.png",
+   "card": "monsters/rime_crawler.png",
+   "alt": "monsters/rime_crawler_alt.png",
+   "file": "rime_crawler.glb"
+  },
+  "monsters/root_creeper": {
+   "hash": "1e26f564c600",
+   "icon": "monsters/root_creeper.png",
+   "card": "monsters/root_creeper.png",
+   "alt": "monsters/root_creeper_alt.png",
+   "file": "root_creeper.glb"
+  },
+  "monsters/sand_creeper": {
+   "hash": "b537b948b312",
+   "icon": "monsters/sand_creeper.png",
+   "card": "monsters/sand_creeper.png",
+   "alt": "monsters/sand_creeper_alt.png",
+   "file": "sand_creeper.glb"
+  },
+  "monsters/smoke_wisp": {
+   "hash": "ee84ce40d834",
+   "icon": "monsters/smoke_wisp.png",
+   "card": "monsters/smoke_wisp.png",
+   "alt": "monsters/smoke_wisp_alt.png",
+   "file": "smoke_wisp.glb"
+  },
+  "monsters/stone_beetle": {
+   "hash": "655f719f5ceb",
+   "icon": "monsters/stone_beetle.png",
+   "card": "monsters/stone_beetle.png",
+   "alt": "monsters/stone_beetle_alt.png",
+   "file": "stone_beetle.glb"
+  },
+  "monsters/storm_harpy": {
+   "hash": "4c975f8daa7e",
+   "icon": "monsters/storm_harpy.png",
+   "card": "monsters/storm_harpy.png",
+   "alt": "monsters/storm_harpy_alt.png",
+   "file": "storm_harpy.glb"
+  },
+  "monsters/storm_moth": {
+   "hash": "0341bc4a787c",
+   "icon": "monsters/storm_moth.png",
+   "card": "monsters/storm_moth.png",
+   "alt": "monsters/storm_moth_alt.png",
+   "file": "storm_moth.glb"
+  },
+  "monsters/swamp_wyrm": {
+   "hash": "4ca8671b86d8",
+   "icon": "monsters/swamp_wyrm.png",
+   "card": "monsters/swamp_wyrm.png",
+   "alt": "monsters/swamp_wyrm_alt.png",
+   "file": "swamp_wyrm.glb"
+  },
+  "monsters/thorn_wolf": {
+   "hash": "088cb5d0d8c1",
+   "icon": "monsters/thorn_wolf.png",
+   "card": "monsters/thorn_wolf.png",
+   "alt": "monsters/thorn_wolf_alt.png",
+   "file": "thorn_wolf.glb"
+  },
+  "monsters/thornhide_boar": {
+   "hash": "17c2fdba4893",
+   "icon": "monsters/thornhide_boar.png",
+   "card": "monsters/thornhide_boar.png",
+   "alt": "monsters/thornhide_boar_alt.png",
+   "file": "thornhide_boar.glb"
+  },
+  "monsters/thunder_hound": {
+   "hash": "c4f144cab657",
+   "icon": "monsters/thunder_hound.png",
+   "card": "monsters/thunder_hound.png",
+   "alt": "monsters/thunder_hound_alt.png",
+   "file": "thunder_hound.glb"
+  },
+  "monsters/tomb_scarab": {
+   "hash": "cf4a4ee09a31",
+   "icon": "monsters/tomb_scarab.png",
+   "card": "monsters/tomb_scarab.png",
+   "alt": "monsters/tomb_scarab_alt.png",
+   "file": "tomb_scarab.glb"
+  },
+  "monsters/tunnel_rat": {
+   "hash": "f1d3a9c9a5a2",
+   "icon": "monsters/tunnel_rat.png",
+   "card": "monsters/tunnel_rat.png",
+   "alt": "monsters/tunnel_rat_alt.png",
+   "file": "tunnel_rat.glb"
+  },
+  "monsters/venom_weaver": {
+   "hash": "409759c1e20d",
+   "icon": "monsters/venom_weaver.png",
+   "card": "monsters/venom_weaver.png",
+   "alt": "monsters/venom_weaver_alt.png",
+   "file": "venom_weaver.glb"
+  },
+  "monsters/void_stalker": {
+   "hash": "264bf0e42c81",
+   "icon": "monsters/void_stalker.png",
+   "card": "monsters/void_stalker.png",
+   "alt": "monsters/void_stalker_alt.png",
+   "file": "void_stalker.glb"
+  },
+  "monsters/void_weaver": {
+   "hash": "c97f28bbb004",
+   "icon": "monsters/void_weaver.png",
+   "card": "monsters/void_weaver.png",
+   "alt": "monsters/void_weaver_alt.png",
+   "file": "void_weaver.glb"
+  },
+  "monsters/void_wisp": {
+   "hash": "e77371209924",
+   "icon": "monsters/void_wisp.png",
+   "card": "monsters/void_wisp.png",
+   "alt": "monsters/void_wisp_alt.png",
+   "file": "void_wisp.glb"
+  },
+  "monsters/web_lurker": {
+   "hash": "bc2667daf38c",
+   "icon": "monsters/web_lurker.png",
+   "card": "monsters/web_lurker.png",
+   "alt": "monsters/web_lurker_alt.png",
+   "file": "web_lurker.glb"
+  },
+  "pets/anvil_imp": {
+   "hash": "943f1c7571e3",
+   "icon": "pets/anvil_imp.png",
+   "card": "pets/anvil_imp.png",
+   "alt": "pets/anvil_imp_alt.png",
+   "file": "anvil_imp.glb"
+  },
+  "pets/beaver": {
+   "hash": "6a967c0f943c",
+   "icon": "pets/beaver.png",
+   "card": "pets/beaver.png",
+   "alt": "pets/beaver_alt.png",
+   "file": "beaver.glb"
+  },
+  "pets/chick": {
+   "hash": "73bfc6bf32fc",
+   "icon": "pets/chick.png",
+   "card": "pets/chick.png",
+   "alt": "pets/chick_alt.png",
+   "file": "chick.glb"
+  },
+  "pets/ember_sprite": {
+   "hash": "2183c8cdedb6",
+   "icon": "pets/ember_sprite.png",
+   "card": "pets/ember_sprite.png",
+   "alt": "pets/ember_sprite_alt.png",
+   "file": "ember_sprite.glb"
+  },
+  "pets/halo": {
+   "hash": "f306b9a8fb5b",
+   "icon": "pets/halo.png",
+   "card": "pets/halo.png",
+   "alt": "pets/halo_alt.png",
+   "file": "halo.glb"
+  },
+  "pets/heron": {
+   "hash": "e175af48f994",
+   "icon": "pets/heron.png",
+   "card": "pets/heron.png",
+   "alt": "pets/heron_alt.png",
+   "file": "heron.glb"
+  },
+  "pets/mp_abyss_serpent": {
+   "hash": "927c9b06e8e4",
+   "icon": "pets/mp_abyss_serpent.png",
+   "card": "pets/mp_abyss_serpent.png",
+   "alt": "pets/mp_abyss_serpent_alt.png",
+   "file": "mp_abyss_serpent.glb"
+  },
+  "pets/mp_bone_colossus": {
+   "hash": "0a1d5b02b118",
+   "icon": "pets/mp_bone_colossus.png",
+   "card": "pets/mp_bone_colossus.png",
+   "alt": "pets/mp_bone_colossus_alt.png",
+   "file": "mp_bone_colossus.glb"
+  },
+  "pets/mp_burrow_hare": {
+   "hash": "27d00b1ad5de",
+   "icon": "pets/mp_burrow_hare.png",
+   "card": "pets/mp_burrow_hare.png",
+   "alt": "pets/mp_burrow_hare_alt.png",
+   "file": "mp_burrow_hare.glb"
+  },
+  "pets/mp_cave_slime": {
+   "hash": "eb48c6aaf1e1",
+   "icon": "pets/mp_cave_slime.png",
+   "card": "pets/mp_cave_slime.png",
+   "alt": "pets/mp_cave_slime_alt.png",
+   "file": "mp_cave_slime.glb"
+  },
+  "pets/mp_cellar_gnawer": {
+   "hash": "19451a5de06d",
+   "icon": "pets/mp_cellar_gnawer.png",
+   "card": "pets/mp_cellar_gnawer.png",
+   "alt": "pets/mp_cellar_gnawer_alt.png",
+   "file": "mp_cellar_gnawer.glb"
+  },
+  "pets/mp_cinder_drake": {
+   "hash": "6f7d8eb71a33",
+   "icon": "pets/mp_cinder_drake.png",
+   "card": "pets/mp_cinder_drake.png",
+   "alt": "pets/mp_cinder_drake_alt.png",
+   "file": "mp_cinder_drake.glb"
+  },
+  "pets/mp_cinder_imp": {
+   "hash": "a65f2d8029b2",
+   "icon": "pets/mp_cinder_imp.png",
+   "card": "pets/mp_cinder_imp.png",
+   "alt": "pets/mp_cinder_imp_alt.png",
+   "file": "mp_cinder_imp.glb"
+  },
+  "pets/mp_crypt_spider": {
+   "hash": "009f013111fd",
+   "icon": "pets/mp_crypt_spider.png",
+   "card": "pets/mp_crypt_spider.png",
+   "alt": "pets/mp_crypt_spider_alt.png",
+   "file": "mp_crypt_spider.glb"
+  },
+  "pets/mp_dread_knight": {
+   "hash": "055c827716a7",
+   "icon": "pets/mp_dread_knight.png",
+   "card": "pets/mp_dread_knight.png",
+   "alt": "pets/mp_dread_knight_alt.png",
+   "file": "mp_dread_knight.glb"
+  },
+  "pets/mp_eclipse_seraph": {
+   "hash": "ce5479273900",
+   "icon": "pets/mp_eclipse_seraph.png",
+   "card": "pets/mp_eclipse_seraph.png",
+   "alt": "pets/mp_eclipse_seraph_alt.png",
+   "file": "mp_eclipse_seraph.glb"
+  },
+  "pets/mp_ember_knight": {
+   "hash": "73558e17dc4b",
+   "icon": "pets/mp_ember_knight.png",
+   "card": "pets/mp_ember_knight.png",
+   "alt": "pets/mp_ember_knight_alt.png",
+   "file": "mp_ember_knight.glb"
+  },
+  "pets/mp_frost_banshee": {
+   "hash": "c03f9b7f6bc6",
+   "icon": "pets/mp_frost_banshee.png",
+   "card": "pets/mp_frost_banshee.png",
+   "alt": "pets/mp_frost_banshee_alt.png",
+   "file": "mp_frost_banshee.glb"
+  },
+  "pets/mp_frost_troll": {
+   "hash": "e22c9802d596",
+   "icon": "pets/mp_frost_troll.png",
+   "card": "pets/mp_frost_troll.png",
+   "alt": "pets/mp_frost_troll_alt.png",
+   "file": "mp_frost_troll.glb"
+  },
+  "pets/mp_gloom_bat": {
+   "hash": "c5fdab747d8f",
+   "icon": "pets/mp_gloom_bat.png",
+   "card": "pets/mp_gloom_bat.png",
+   "alt": "pets/mp_gloom_bat_alt.png",
+   "file": "mp_gloom_bat.glb"
+  },
+  "pets/mp_hollow_king": {
+   "hash": "96c83a4c1d7d",
+   "icon": "pets/mp_hollow_king.png",
+   "card": "pets/mp_hollow_king.png",
+   "alt": "pets/mp_hollow_king_alt.png",
+   "file": "mp_hollow_king.glb"
+  },
+  "pets/mp_magma_beast": {
+   "hash": "30e2aa68ea75",
+   "icon": "pets/mp_magma_beast.png",
+   "card": "pets/mp_magma_beast.png",
+   "alt": "pets/mp_magma_beast_alt.png",
+   "file": "mp_magma_beast.glb"
+  },
+  "pets/mp_marsh_skitter": {
+   "hash": "bfbcff644b6c",
+   "icon": "pets/mp_marsh_skitter.png",
+   "card": "pets/mp_marsh_skitter.png",
+   "alt": "pets/mp_marsh_skitter_alt.png",
+   "file": "mp_marsh_skitter.glb"
+  },
+  "pets/mp_mire_moth": {
+   "hash": "d8026b7b5f81",
+   "icon": "pets/mp_mire_moth.png",
+   "card": "pets/mp_mire_moth.png",
+   "alt": "pets/mp_mire_moth_alt.png",
+   "file": "mp_mire_moth.glb"
+  },
+  "pets/mp_mossback_troll": {
+   "hash": "16978f7b6287",
+   "icon": "pets/mp_mossback_troll.png",
+   "card": "pets/mp_mossback_troll.png",
+   "alt": "pets/mp_mossback_troll_alt.png",
+   "file": "mp_mossback_troll.glb"
+  },
+  "pets/mp_obsidian_guard": {
+   "hash": "a9b75d7d2665",
+   "icon": "pets/mp_obsidian_guard.png",
+   "card": "pets/mp_obsidian_guard.png",
+   "alt": "pets/mp_obsidian_guard_alt.png",
+   "file": "mp_obsidian_guard.glb"
+  },
+  "pets/mp_reed_hopper": {
+   "hash": "e96b8ed3db3b",
+   "icon": "pets/mp_reed_hopper.png",
+   "card": "pets/mp_reed_hopper.png",
+   "alt": "pets/mp_reed_hopper_alt.png",
+   "file": "mp_reed_hopper.glb"
+  },
+  "pets/mp_smoke_wisp": {
+   "hash": "0219afabbc73",
+   "icon": "pets/mp_smoke_wisp.png",
+   "card": "pets/mp_smoke_wisp.png",
+   "alt": "pets/mp_smoke_wisp_alt.png",
+   "file": "mp_smoke_wisp.glb"
+  },
+  "pets/mp_stone_beetle": {
+   "hash": "456aa0d3ace9",
+   "icon": "pets/mp_stone_beetle.png",
+   "card": "pets/mp_stone_beetle.png",
+   "alt": "pets/mp_stone_beetle_alt.png",
+   "file": "mp_stone_beetle.glb"
+  },
+  "pets/mp_storm_harpy": {
+   "hash": "baae1ba5f38e",
+   "icon": "pets/mp_storm_harpy.png",
+   "card": "pets/mp_storm_harpy.png",
+   "alt": "pets/mp_storm_harpy_alt.png",
+   "file": "mp_storm_harpy.glb"
+  },
+  "pets/mp_swamp_wyrm": {
+   "hash": "a2978e1c5234",
+   "icon": "pets/mp_swamp_wyrm.png",
+   "card": "pets/mp_swamp_wyrm.png",
+   "alt": "pets/mp_swamp_wyrm_alt.png",
+   "file": "mp_swamp_wyrm.glb"
+  },
+  "pets/mp_thorn_wolf": {
+   "hash": "2b4bc73fde5b",
+   "icon": "pets/mp_thorn_wolf.png",
+   "card": "pets/mp_thorn_wolf.png",
+   "alt": "pets/mp_thorn_wolf_alt.png",
+   "file": "mp_thorn_wolf.glb"
+  },
+  "pets/mp_thornhide_boar": {
+   "hash": "ea5ed9799675",
+   "icon": "pets/mp_thornhide_boar.png",
+   "card": "pets/mp_thornhide_boar.png",
+   "alt": "pets/mp_thornhide_boar_alt.png",
+   "file": "mp_thornhide_boar.glb"
+  },
+  "pets/mp_tunnel_rat": {
+   "hash": "97c40acc07ac",
+   "icon": "pets/mp_tunnel_rat.png",
+   "card": "pets/mp_tunnel_rat.png",
+   "alt": "pets/mp_tunnel_rat_alt.png",
+   "file": "mp_tunnel_rat.glb"
+  },
+  "pets/mp_void_stalker": {
+   "hash": "a9cd0e1335af",
+   "icon": "pets/mp_void_stalker.png",
+   "card": "pets/mp_void_stalker.png",
+   "alt": "pets/mp_void_stalker_alt.png",
+   "file": "mp_void_stalker.glb"
+  },
+  "pets/mp_void_wisp": {
+   "hash": "1719cc84e62a",
+   "icon": "pets/mp_void_wisp.png",
+   "card": "pets/mp_void_wisp.png",
+   "alt": "pets/mp_void_wisp_alt.png",
+   "file": "mp_void_wisp.glb"
+  },
+  "pets/owlet": {
+   "hash": "09c478b27e10",
+   "icon": "pets/owlet.png",
+   "card": "pets/owlet.png",
+   "alt": "pets/owlet_alt.png",
+   "file": "owlet.glb"
+  },
+  "pets/rocky": {
+   "hash": "65bc12650be1",
+   "icon": "pets/rocky.png",
+   "card": "pets/rocky.png",
+   "alt": "pets/rocky_alt.png",
+   "file": "rocky.glb"
+  },
+  "pets/rune_wisp": {
+   "hash": "63bfaa908e3f",
+   "icon": "pets/rune_wisp.png",
+   "card": "pets/rune_wisp.png",
+   "alt": "pets/rune_wisp_alt.png",
+   "file": "rune_wisp.glb"
+  },
+  "pets/skullbat": {
+   "hash": "5190db26afb7",
+   "icon": "pets/skullbat.png",
+   "card": "pets/skullbat.png",
+   "alt": "pets/skullbat_alt.png",
+   "file": "skullbat.glb"
+  },
+  "pets/sprout": {
+   "hash": "16d10e27e92e",
+   "icon": "pets/sprout.png",
+   "card": "pets/sprout.png",
+   "alt": "pets/sprout_alt.png",
+   "file": "sprout.glb"
+  },
+  "pets/stitch": {
+   "hash": "fcd060187ac4",
+   "icon": "pets/stitch.png",
+   "card": "pets/stitch.png",
+   "alt": "pets/stitch_alt.png",
+   "file": "stitch.glb"
+  },
+  "monsters/chalk_brute": {
+   "hash": "7c8b7b14b1f4",
+   "icon": "monsters/chalk_brute.png",
+   "card": "monsters/chalk_brute.png",
+   "alt": "monsters/chalk_brute_alt.png",
+   "file": "chalk_brute.glb"
+  },
+  "monsters/crypt_lord": {
+   "hash": "46b2659376bf",
+   "icon": "monsters/crypt_lord.png",
+   "card": "monsters/crypt_lord.png",
+   "alt": "monsters/crypt_lord_alt.png",
+   "file": "crypt_lord.glb"
+  },
+  "monsters/gloom_phantom": {
+   "hash": "18aa22bc5b2d",
+   "icon": "monsters/gloom_phantom.png",
+   "card": "monsters/gloom_phantom.png",
+   "alt": "monsters/gloom_phantom_alt.png",
+   "file": "gloom_phantom.glb"
+  },
+  "monsters/rust_golem": {
+   "hash": "d23b2587c17d",
+   "icon": "monsters/rust_golem.png",
+   "card": "monsters/rust_golem.png",
+   "alt": "monsters/rust_golem_alt.png",
+   "file": "rust_golem.glb"
+  },
+  "monsters/tin_golem": {
+   "hash": "c08db81c75a4",
+   "icon": "monsters/tin_golem.png",
+   "card": "monsters/tin_golem.png",
+   "alt": "monsters/tin_golem_alt.png",
+   "file": "tin_golem.glb"
+  },
+  "monsters/magma_beast": {
+   "hash": "7511bd869944",
+   "icon": "monsters/magma_beast.png",
+   "card": "monsters/magma_beast.png",
+   "alt": "monsters/magma_beast_alt.png",
+   "file": "magma_beast.glb"
+  },
+  "monsters/ridge_ogre": {
+   "hash": "ac31d03f8c3a",
+   "icon": "monsters/ridge_ogre.png",
+   "card": "monsters/ridge_ogre.png",
+   "alt": "monsters/ridge_ogre_alt.png",
+   "file": "ridge_ogre.glb"
+  },
+  "monsters/eclipse_seraph": {
+   "hash": "d07eca84781b",
+   "icon": "monsters/eclipse_seraph.png",
+   "card": "monsters/eclipse_seraph.png",
+   "alt": "monsters/eclipse_seraph_alt.png",
+   "file": "eclipse_seraph.glb"
+  },
+  "monsters/basin_bandit": {
+   "hash": "0e8df7b5d196",
+   "icon": "monsters/basin_bandit.png",
+   "card": "monsters/basin_bandit.png",
+   "alt": "monsters/basin_bandit_alt.png",
+   "file": "basin_bandit.glb"
+  },
+  "monsters/doom_gaunt": {
+   "hash": "6c27edee959c",
+   "icon": "monsters/doom_gaunt.png",
+   "card": "monsters/doom_gaunt.png",
+   "alt": "monsters/doom_gaunt_alt.png",
+   "file": "doom_gaunt.glb"
+  },
+  "monsters/hollow_ghoul": {
+   "hash": "96e8480c918d",
+   "icon": "monsters/hollow_ghoul.png",
+   "card": "monsters/hollow_ghoul.png",
+   "alt": "monsters/hollow_ghoul_alt.png",
+   "file": "hollow_ghoul.glb"
+  },
+  "monsters/night_gaunt": {
+   "hash": "24d72a5c064e",
+   "icon": "monsters/night_gaunt.png",
+   "card": "monsters/night_gaunt.png",
+   "alt": "monsters/night_gaunt_alt.png",
+   "file": "night_gaunt.glb"
+  },
+  "monsters/hedge_wraith": {
+   "hash": "bad8b518414f",
+   "icon": "monsters/hedge_wraith.png",
+   "card": "monsters/hedge_wraith.png",
+   "alt": "monsters/hedge_wraith_alt.png",
+   "file": "hedge_wraith.glb"
+  },
+  "monsters/star_phantom": {
+   "hash": "b7e3ed854a45",
+   "icon": "monsters/star_phantom.png",
+   "card": "monsters/star_phantom.png",
+   "alt": "monsters/star_phantom_alt.png",
+   "file": "star_phantom.glb"
+  },
+  "monsters/barrow_wight": {
+   "hash": "8c76e45cd17d",
+   "icon": "monsters/barrow_wight.png",
+   "card": "monsters/barrow_wight.png",
+   "alt": "monsters/barrow_wight_alt.png",
+   "file": "barrow_wight.glb"
+  },
+  "monsters/candle_wraith": {
+   "hash": "3477c93ef7d7",
+   "icon": "monsters/candle_wraith.png",
+   "card": "monsters/candle_wraith.png",
+   "alt": "monsters/candle_wraith_alt.png",
+   "file": "candle_wraith.glb"
+  },
+  "monsters/plague_bearer": {
+   "hash": "1cf93e02a33c",
+   "icon": "monsters/plague_bearer.png",
+   "card": "monsters/plague_bearer.png",
+   "alt": "monsters/plague_bearer_alt.png",
+   "file": "plague_bearer.glb"
+  },
+  "monsters/wraith_acolyte": {
+   "hash": "99690e44269c",
+   "icon": "monsters/wraith_acolyte.png",
+   "card": "monsters/wraith_acolyte.png",
+   "alt": "monsters/wraith_acolyte_alt.png",
+   "file": "wraith_acolyte.glb"
+  },
+  "monsters/mine_phantom": {
+   "hash": "395b224f9836",
+   "icon": "monsters/mine_phantom.png",
+   "card": "monsters/mine_phantom.png",
+   "alt": "monsters/mine_phantom_alt.png",
+   "file": "mine_phantom.glb"
+  },
+  "monsters/mossback_troll": {
+   "hash": "7b516ce977a2",
+   "icon": "monsters/mossback_troll.png",
+   "card": "monsters/mossback_troll.png",
+   "alt": "monsters/mossback_troll_alt.png",
+   "file": "mossback_troll.glb"
+  },
+  "monsters/dread_seraph": {
+   "hash": "928966edac0d",
+   "icon": "monsters/dread_seraph.png",
+   "card": "monsters/dread_seraph.png",
+   "alt": "monsters/dread_seraph_alt.png",
+   "file": "dread_seraph.glb"
+  },
+  "monsters/iron_revenant": {
+   "hash": "489512e621ae",
+   "icon": "monsters/iron_revenant.png",
+   "card": "monsters/iron_revenant.png",
+   "alt": "monsters/iron_revenant_alt.png",
+   "file": "iron_revenant.glb"
+  },
+  "monsters/dread_knight": {
+   "hash": "ea1ad2e85055",
+   "icon": "monsters/dread_knight.png",
+   "card": "monsters/dread_knight.png",
+   "alt": "monsters/dread_knight_alt.png",
+   "file": "dread_knight.glb"
+  },
+  "monsters/hollow_king": {
+   "hash": "6ba78f397205",
+   "icon": "monsters/hollow_king.png",
+   "card": "monsters/hollow_king.png",
+   "alt": "monsters/hollow_king_alt.png",
+   "file": "hollow_king.glb"
+  },
+  "monsters/gravel_imp": {
+   "hash": "1cbc808aa2c9",
+   "icon": "monsters/gravel_imp.png",
+   "card": "monsters/gravel_imp.png",
+   "alt": "monsters/gravel_imp_alt.png",
+   "file": "gravel_imp.glb"
+  },
+  "monsters/basalt_brute": {
+   "hash": "273b0fe29533",
+   "icon": "monsters/basalt_brute.png",
+   "card": "monsters/basalt_brute.png",
+   "alt": "monsters/basalt_brute_alt.png",
+   "file": "basalt_brute.glb"
+  },
+  "monsters/bone_colossus": {
+   "hash": "ab5f312dae35",
+   "icon": "monsters/bone_colossus.png",
+   "card": "monsters/bone_colossus.png",
+   "alt": "monsters/bone_colossus_alt.png",
+   "file": "bone_colossus.glb"
+  },
+  "monsters/salt_revenant": {
+   "hash": "0cf693536a60",
+   "icon": "monsters/salt_revenant.png",
+   "card": "monsters/salt_revenant.png",
+   "alt": "monsters/salt_revenant_alt.png",
+   "file": "salt_revenant.glb"
+  },
+  "monsters/ember_knight": {
+   "hash": "31cc091f8fd2",
+   "icon": "monsters/ember_knight.png",
+   "card": "monsters/ember_knight.png",
+   "alt": "monsters/ember_knight_alt.png",
+   "file": "ember_knight.glb"
+  },
+  "monsters/frost_troll": {
+   "hash": "d90aae88c8f7",
+   "icon": "monsters/frost_troll.png",
+   "card": "monsters/frost_troll.png",
+   "alt": "monsters/frost_troll_alt.png",
+   "file": "frost_troll.glb"
+  },
+  "monsters/cinder_brute": {
+   "hash": "6dd3f845f361",
+   "icon": "monsters/cinder_brute.png",
+   "card": "monsters/cinder_brute.png",
+   "alt": "monsters/cinder_brute_alt.png",
+   "file": "cinder_brute.glb"
+  },
+  "monsters/grave_revenant": {
+   "hash": "0ad9b50af3be",
+   "icon": "monsters/grave_revenant.png",
+   "card": "monsters/grave_revenant.png",
+   "alt": "monsters/grave_revenant_alt.png",
+   "file": "grave_revenant.glb"
+  },
+  "monsters/obsidian_guard": {
+   "hash": "7d1939e5cbcd",
+   "icon": "monsters/obsidian_guard.png",
+   "card": "monsters/obsidian_guard.png",
+   "alt": "monsters/obsidian_guard_alt.png",
+   "file": "obsidian_guard.glb"
+  },
+  "monsters/dusk_reaper": {
+   "hash": "e97d4ef463ac",
+   "icon": "monsters/dusk_reaper.png",
+   "card": "monsters/dusk_reaper.png",
+   "alt": "monsters/dusk_reaper_alt.png",
+   "file": "dusk_reaper.glb"
+  }
+ },
+ "summary": {
+  "monsters": {
+   "withModel": 83,
+   "rendered": 83,
+   "missing": []
+  },
+  "pets": {
+   "withModel": 42,
+   "rendered": 42,
+   "missing": []
+  },
+  "npcs": {
+   "withModel": 0,
+   "rendered": 0,
+   "missing": []
+  }
+ },
+ "updated": "2026-12-06 14:08"
+}

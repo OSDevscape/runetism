@@ -1,0 +1,6 @@
+/* THE ONE SWAP POINT. To change the look, change this single line:
+     theme-hearthstone.css   (A: framed wood and stone - picked)
+     theme-flat.css          (B: clean modern flat     - not built yet, same variables)
+     theme-hybrid.css        (C: chunky outline + flat - not built yet, same variables)
+   layout.css (sizes, phone layout, readable text) never changes between looks. */
+@import url("theme-hearthstone.css");

@@ -1,0 +1,10 @@
+--- web-prototype/index.html (before)	2026-12-07 12:18:21.184213700 -0500
++++ web-prototype/index.html (after)	2026-12-07 12:26:50.438399400 -0500
+@@ -181,6 +181,7 @@
+   #skg .skt .sico { width:30px; height:30px; margin:0; } #skg .skt small { font-size:9px; letter-spacing:.06em; text-transform:uppercase; color:#cdbf9f; margin-top:2px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } #skg .skt b { width:auto; text-align:center; font-size:20px; line-height:1.1; color:var(--c); }
+   #skg .skt em { font-style:normal; font-size:10px; color:#cdbf9f; min-height:12px; } #skg .skt:before { content:''; position:absolute; left:0; right:0; bottom:0; height:6px; background:#3a2e1e; } #skg .skt > i { position:absolute; left:0; bottom:0; height:6px; background:var(--c); }
+ </style>
++<link rel="stylesheet" href="ui/layout.css?v=2"><link rel="stylesheet" href="ui/theme.css?v=2">
+ </head>
+ <body>
+ <canvas id="view"></canvas>

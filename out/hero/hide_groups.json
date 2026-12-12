@@ -1,0 +1,20 @@
+{
+ "note": "hide group -> mesh node in hero.glb / object in hero_rig.blend. 'face' and 'eyes' are never hidden. Group names are the worn-gear catalog's `covers` vocabulary.",
+ "groups": {
+  "hips": "body_hips",
+  "torso": "body_torso",
+  "hands": "body_hands",
+  "forearms": "body_forearms",
+  "upperarms": "body_upperarms",
+  "shins": "body_shins",
+  "thighs": "body_thighs",
+  "ankles": "body_ankles",
+  "feet": "body_feet",
+  "neck": "body_neck",
+  "face": "body_face",
+  "head_top": "body_head_top",
+  "hair": "hair_00_short",
+  "eyes": "body_eyes"
+ },
+ "hairStyles": "hair styles are nodes hair_<NN>_<name>, NN = his appearance.json hairStyles index (0 Short ... 10 Bob; 7 Bald has no node). The adapter shows the player's style and hides all of them under a head item. Group 'hair' names the default style."
+}
