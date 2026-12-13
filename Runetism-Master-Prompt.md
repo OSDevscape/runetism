@@ -193,7 +193,7 @@ Each line's parts: (1) ask a helper, 2 camp stones in Sunmeadow/Saltwind, hand i
 - **Binder:** sleeves (12) and binders (9, tint the collection); opens on Owned, rarest first; filters All/Owned/Not owned, Normal/Foil/Alt, category, rarity, **rank S–F**, Favorites, search, Sets.
 - **Selling:** pick spare cards from a panel; **Sell Single** (1 of each picked), **Sell Bulk** (all spares of picked), **Sell All**; each asks "Are you sure?". Price = rarity, then foil/alt, then grade (S ×2 … F ×0.5). You always keep one of each.
 - Admin: `tcgcoins`, `tcgpack` (free packs, offline OK) for prizes.
-- Website profile portrait: shows the 3D hero (worn armour, held weapon) and 3D pet (skill pets and monster pets) from `www/art/` via `www/gltf_art.js`; the drawn versions show first and are swapped when the models load. Only the 30 monsters used by monster pets are shipped on the site (about 24 MB of art in all).
+- Website profile portrait: shows the 3D hero (worn armour, held weapon) and 3D pet (skill pets and monster pets) from `www/art/` via `www/gltf_art.js`; the drawn versions show first and are swapped when the models load. Only the 30 monsters used by monster pets are shipped on the site (about 17 MB of art in all).
 - App icon: the Android launcher, round and splash PNGs and the site icons are normal files in git (not LFS), so a plain checkout builds with the real icon.
 - Website: collection popup (fan-of-cards icon) on public profiles; the **⚙ cog** on your own profile (Account) lets you change owned sleeve/binder after a password check by the game server.
 
