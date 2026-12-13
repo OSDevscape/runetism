@@ -1,0 +1,403 @@
+{
+ "_doc": "Humanoid monsters. One .glb per monster: a skinned mesh (golems: rigid blocks, one bone each) on the shared hero skeleton (bone names from shared/skeleton.json), clips idle/walk/run/attack/hurt/death at 30 fps in place, materials named by colour role. Authored at hero size (feet on y=0, facing +Z, 1 unit = 1 tile); scale = his SPEC scale, applied by rigMonster. heightTiles = authored height before scale.",
+ "monsters": {
+  "cinder_imp": {
+   "file": "cinder_imp.glb",
+   "status": "final",
+   "scale": 0.7,
+   "colours": {
+    "skin": "#b04020",
+    "eyes": "#ffe060",
+    "glow": "#ff7a18",
+    "bone": "#3a2418"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffe060",
+     1.2
+    ],
+    "glow": [
+     "#ff6a10",
+     0.45
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4549,
+   "tris": 2933
+  },
+  "ember_knight": {
+   "file": "ember_knight.glb",
+   "status": "final",
+   "scale": 1.15,
+   "colours": {
+    "metal": "#3a2a28",
+    "metal_trim": "#2a1e1c",
+    "leather": "#241a16",
+    "accent": "#5a2a20",
+    "gem": "#ff7a1a",
+    "glow": "#ff7a1a",
+    "skin": "#1a1412",
+    "blade": "#ff9a30",
+    "shield": "#6a2018",
+    "wood": "#3a2420"
+   },
+   "emissive": {
+    "glow": [
+     "#ff5a00",
+     2.0
+    ],
+    "gem": [
+     "#ff5a00",
+     1.2
+    ],
+    "blade": [
+     "#ff5a00",
+     1.3
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 4389
+  },
+  "dread_knight": {
+   "file": "dread_knight.glb",
+   "status": "final",
+   "scale": 1.35,
+   "colours": {
+    "metal": "#2a2a30",
+    "metal_trim": "#6a1416",
+    "leather": "#201a18",
+    "accent": "#8a1818",
+    "gem": "#ff2020",
+    "cloth": "#3a1214",
+    "glow": "#ff2020",
+    "skin": "#121214",
+    "wood": "#2a2020",
+    "horn": "#d8d0c0",
+    "blade": "#3a3a44"
+   },
+   "emissive": {
+    "glow": [
+     "#ff2020",
+     1.4
+    ],
+    "gem": [
+     "#ff2020",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.569,
+   "tris": 4615
+  },
+  "hollow_king": {
+   "file": "hollow_king.glb",
+   "status": "final",
+   "scale": 1.6,
+   "colours": {
+    "metal": "#2a2a3a",
+    "metal_trim": "#9b6cf0",
+    "leather": "#1a1622",
+    "accent": "#c8a040",
+    "gem": "#7affd0",
+    "cloth": "#4a2a7a",
+    "glow": "#7affd0",
+    "skin": "#101014",
+    "wood": "#2a2030",
+    "orb": "#9b6cf0",
+    "shield": "#3a2264"
+   },
+   "emissive": {
+    "glow": [
+     "#30ffb0",
+     1.6
+    ],
+    "gem": [
+     "#30ffb0",
+     1.0
+    ],
+    "orb": [
+     "#6a3cd0",
+     1.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5714,
+   "tris": 5084
+  },
+  "frost_banshee": {
+   "file": "frost_banshee.glb",
+   "status": "final",
+   "scale": 1.1,
+   "colours": {
+    "robe": "#86bede",
+    "trim": "#e8f6ff",
+    "metal": "#e8f6ff",
+    "metal_trim": "#b8e0f4",
+    "accent": "#ffffff",
+    "ice": "#f2ffff",
+    "skin": "#d0e8f4",
+    "socket": "#0e2230",
+    "eyes": "#ffffff",
+    "hands": "#c0dcec",
+    "hair": "#eef8ff"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffffff",
+     2.0
+    ],
+    "accent": [
+     "#c0f0ff",
+     0.6
+    ],
+    "ice": [
+     "#b0f0ff",
+     0.7
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.7233,
+   "tris": 3325
+  },
+  "eclipse_seraph": {
+   "file": "eclipse_seraph.glb",
+   "status": "final",
+   "scale": 1.6,
+   "colours": {
+    "robe": "#f0e0b0",
+    "trim": "#303040",
+    "metal": "#e8c860",
+    "metal_trim": "#303040",
+    "accent": "#303040",
+    "skin": "#f4e8c8",
+    "eyes": "#303040",
+    "socket": "#303040",
+    "hands": "#eadcb4",
+    "glow": "#fff2c0",
+    "feather": "#f2e4b8",
+    "feather2": "#3a3a4a"
+   },
+   "emissive": {
+    "glow": [
+     "#ffe8a0",
+     2.4
+    ],
+    "feather": [
+     "#ffe0a0",
+     0.2
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.7883,
+   "tris": 2657
+  },
+  "mossback_troll": {
+   "file": "mossback_troll.glb",
+   "status": "final",
+   "scale": 1.0,
+   "colours": {
+    "skin": "#6a7a4a",
+    "eyes": "#ffb030",
+    "bone": "#d8d0b0",
+    "moss": "#4a7a30",
+    "grass": "#8aa040",
+    "hide": "#3a3222",
+    "wood": "#5a4028"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffa020",
+     0.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5791,
+   "tris": 4547
+  },
+  "frost_troll": {
+   "file": "frost_troll.glb",
+   "status": "final",
+   "scale": 1.3,
+   "colours": {
+    "skin": "#9ab8d0",
+    "eyes": "#80e0ff",
+    "bone": "#e8dcb0",
+    "ice": "#e8f8ff",
+    "hide": "#5a6a7a",
+    "wood": "#c8e8f8",
+    "stone": "#e8f8ff"
+   },
+   "emissive": {
+    "eyes": [
+     "#60d8ff",
+     1.2
+    ],
+    "ice": [
+     "#a0e0ff",
+     0.25
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5457,
+   "tris": 3059
+  },
+  "obsidian_guard": {
+   "file": "obsidian_guard.glb",
+   "status": "final",
+   "scale": 1.25,
+   "colours": {
+    "skin": "#14141c",
+    "core": "#14141c",
+    "plate": "#2a2a38",
+    "plate2": "#22222e",
+    "eyes": "#ff5020",
+    "glow": "#ff5020",
+    "bone": "#3a3a4a",
+    "shield": "#2a2a38",
+    "metal": "#4a4a5a",
+    "wood": "#2a2a38",
+    "leather": "#1e1e26",
+    "stone": "#4a4a60"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff4010",
+     1.8
+    ],
+    "glow": [
+     "#ff4010",
+     1.5
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.5585,
+   "tris": 2250
+  },
+  "magma_beast": {
+   "file": "magma_beast.glb",
+   "status": "final",
+   "scale": 1.4,
+   "colours": {
+    "skin": "#8a2a10",
+    "eyes": "#ffd040",
+    "bone": "#3a1a10",
+    "glow": "#ffd040",
+    "hide": "#3a1a10"
+   },
+   "emissive": {
+    "eyes": [
+     "#ffc020",
+     1.6
+    ],
+    "glow": [
+     "#ffb020",
+     1.6
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.6373,
+   "tris": 3605
+  },
+  "bone_colossus": {
+   "file": "bone_colossus.glb",
+   "status": "final",
+   "scale": 1.6,
+   "colours": {
+    "skin": "#3a3226",
+    "core": "#3a3226",
+    "bone": "#e0d8c0",
+    "joint": "#c2b696",
+    "dark": "#2a241c",
+    "eyes": "#ff4040",
+    "horn": "#cfc6ae"
+   },
+   "emissive": {
+    "eyes": [
+     "#ff2020",
+     1.8
+    ]
+   },
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "heightTiles": 1.4679,
+   "tris": 2168
+  }
+ }
+}

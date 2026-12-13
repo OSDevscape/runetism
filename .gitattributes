@@ -13,3 +13,11 @@ tools/** -filter -diff -merge -text
 
 # The client's copy of the art kit (same files as out/): normal files, not LFS.
 02-Game_Client/web-prototype/art/** -filter -diff -merge -text
+
+# Launcher icons, splash screens, logos and site icons (43 small PNGs, ~3 MB): normal files, NOT Git LFS.
+# Why: an Android build (or a ZIP download or a clone without git-lfs) must see the real image, not a pointer text file.
+02-Game_Client/web-prototype/*.png -filter -diff -merge -text
+10-Marketing/logo/*.png -filter -diff -merge -text
+14-Website/android/**/*.png -filter -diff -merge -text
+14-Website/resources/*.png -filter -diff -merge -text
+14-Website/www/*.png -filter -diff -merge -text
