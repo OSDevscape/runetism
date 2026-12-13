@@ -9,7 +9,7 @@ import { homeTabs, calendarPage, friendsPage, accountPage } from './pages.js?v=6
 import { statsPage } from './stats.js?v=1';
 import { sotwCard, sotwBanner } from './sotw.js?v=3';
 import { comparePage } from './compare.js?v=1';
-import { makeHuman, makePet, iconUrl, resolveLook, lookFor } from './art.js?v=8';
+import { makeHuman, makePet, iconUrl, resolveLook, lookFor, artSettled, preloadHuman } from './gltf_art.js?v=3';
 const C = window.RUNETISM || {}, $ = (s) => document.querySelector(s) || {}, app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = (n) => Number(n || 0).toLocaleString();
@@ -35,18 +35,26 @@ const day = (t) => (t ? new Date(t).toLocaleDateString() : '');
 $('#sf').onsubmit = (e) => { e.preventDefault(); const q = $('#q').value.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); };
 
 // ---- portrait: redraw the character from saved look + equipment ----
-let R, scene, cam;
+let R, scene, cam, shown = null;
 function portrait(p) {
   if (!R) {
     R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(220, 290, false); scene = new THREE.Scene();
     scene.add(new THREE.HemisphereLight(0xfff4e0, 0x55603f, 1.3)); const d = new THREE.DirectionalLight(0xfff0d0, 1); d.position.set(2, 4, 3); scene.add(d);
     cam = new THREE.PerspectiveCamera(36, 220 / 290, 0.1, 50); cam.position.set(0, 1.0, 4.1); cam.lookAt(0, 0.88, 0);
   }
+  if (shown) scene.remove(shown); // a newer portrait replaces one that was still waiting for its models
   let look; try { look = p.look ? resolveLook(p.look, data.appearance) : lookFor(p.name); } catch { look = lookFor(p.name); }
-  const m = makeHuman(p.equip || {}, look); m.rotation.y = 0.35; scene.add(m);
-  let pm = null; const pid = p.equip && p.equip.pet; if (pid) { try { const pd = data.pets.find((x) => x.id === pid); pm = pd && pd.monster ? makePet(null, pd.monster) : makePet(pid); pm.position.set(0.62, 0, 0.5); pm.rotation.y = -0.5; scene.add(pm); m.position.x = -0.35; } catch {} }
-  R.render(scene, cam); if (pm) scene.remove(pm); m.position.x = 0;
-  const c = document.createElement('canvas'); c.width = 220; c.height = 290; c.getContext('2d').drawImage(R.domElement, 0, 0); scene.remove(m); return c;
+  const grp = new THREE.Group(); shown = grp; scene.add(grp);
+  const fill = () => { // the hero and the pet, built from what has loaded so far (the drawn ones until the models arrive)
+    const m = makeHuman(p.equip || {}, look); m.rotation.y = 0.35; grp.add(m);
+    const pid = p.equip && p.equip.pet; if (pid) { try { const pd = data.pets.find((x) => x.id === pid); const pm = pd && pd.monster ? makePet(null, pd.monster) : makePet(pid); pm.position.set(0.62, 0, 0.5); pm.rotation.y = -0.5; grp.add(pm); m.position.x = -0.35; } catch {} }
+  };
+  const c = document.createElement('canvas'); c.width = 220; c.height = 290; const cx = c.getContext('2d');
+  const draw = () => { R.render(scene, cam); cx.clearRect(0, 0, 220, 290); cx.drawImage(R.domElement, 0, 0); };
+  const done = () => { if (shown === grp) { scene.remove(grp); shown = null; } };
+  fill(); draw(); // the drawn hero and pet show at once; the 3D models replace them as soon as they have loaded
+  preloadHuman(p.equip).then(() => { if (shown !== grp) return; grp.clear(); fill(); return artSettled(); }).then(() => { if (shown === grp) draw(); done(); }, done);
+  return c;
 }
 
 const table = (head, rows) => `<table><tr>${head.map((h, i) => `<th class="${i && h !== 'Player' && h !== 'Monster' ? 'n' : ''}">${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i && head[i] !== 'Player' && head[i] !== 'Monster' ? 'n' : ''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;

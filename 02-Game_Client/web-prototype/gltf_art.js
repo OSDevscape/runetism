@@ -14,8 +14,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
-import * as ART from './art.js?v=50';
-export * from './art.js?v=50';
+import * as ART from './art.js?v=51';
+export * from './art.js?v=51';
 
 const CFG = { base: './art/', off: [], preload: true, extra: {}, ...(globalThis.GLTF_ART || {}) };
 const CATS = ['hero', 'held', 'worn', 'monsters', 'pets', 'npcs', 'world'];
@@ -443,7 +443,7 @@ function swapHouse(g, inst, gb) {
   const sign = g.children.find((c) => c.isMesh && c.geometry && c.geometry.type === 'PlaneGeometry'), body = g.children.find(isBoxMesh);
   for (const c of [...g.children]) if (c !== sign && c !== body) g.remove(c);
   if (body) body.visible = false; // stays in the scene: the camera-collision ray still hits it
-  if (gb.door.face === 'w') inst.rotation.y = Math.PI;
+  if (gb.door.face === 'w') inst.scale.x = -1; // west door: MIRROR the east model (turning it 180 deg would swing the off-centre door and sign to the other side of the wall)
   g.add(inst);
 }
 

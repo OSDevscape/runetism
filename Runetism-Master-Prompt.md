@@ -1,6 +1,6 @@
 # RUNETISM — MASTER PROMPT (current state of the game)
 
-Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.92.0). Where something is unverified it says so under "Known limits".
+Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.93.0). Where something is unverified it says so under "Known limits".
 
 ---
 
@@ -35,7 +35,7 @@ The game was formerly called Tessarune. The town is **Hollowmere**. The studio n
 | `12-Tools_and_Automation` | idempotent content generators (`gen_*.py`), `lore_src/` |
 | `14-Website` | Hiscores site + wiki (`www/`, `build.mjs`, `wiki_data.mjs`, Capacitor `android/` project, `serve.mjs`) |
 
-Version is kept in sync in `proto-server/package.json`, `14-Website/package.json` and `BUILD` in `client.js` (currently **0.92.0**). Every delivered zip bumps the version.
+Version is kept in sync in `proto-server/package.json`, `14-Website/package.json` and `BUILD` in `client.js` (currently **0.93.0**). Every delivered zip bumps the version.
 
 ### Run and test
 - Needs Node 20+ (22 used). `cd 03-Game_Servers/proto-server && npm install && npm start` → http://localhost:8080 (`PORT`, `SAVE_DIR`, `LOG_DIR`, `ADMIN_NAMES`, `RUNETISM_NO_QUEST_GATE=1`, `FCM_SERVICE_ACCOUNT_FILE`, `PUSH_EVERY_MS`, Supabase vars in `.env`). Windows: `05-Launcher\Install-Runetism.bat`.
@@ -171,6 +171,7 @@ Each line's parts: (1) ask a helper, 2 camp stones in Sunmeadow/Saltwind, hand i
 - **Account bar** at the top of the side panel: your name, **Remake** (looks; the server still needs Poppy nearby unless `out/web_client_patch/server_relook.py` is applied), **Log out** (revokes the saved login). After Log out the login screen lists the last 6 names used in this browser (names only, never passwords) and a "+ New" button. One character per account.
 - **Shop window:** Buy / Sell / Quests tabs, item-card grid, detail pane with price, "You own", total, quantity stepper (-, +, All) and Buy or Sell button; a red dot on Quests when a quest can start. **Quest window:** giver line with difficulty, length and state chips, two-column checklist, reward cards, Later / Close / Start.
 - **Walking that answers at once:** the client moves the player on the first frame of a key press and stops on key release (prediction at the server's pace; the server is still the authority; if it disagrees, the client drops the prediction). Click-to-move still waits for the server tick.
+- **Guild houses:** the east-door houses (Gatherers, Growers) use the model as it is; the west-door houses (Makers, Adventurers) use the same model **mirrored** (not turned around), so the off-centre door and sign sit exactly where the game's door tile and sign board are.
 - **Known layout limits:** floating info boxes sit under the side panel (the panel is on top), so opening a plugin panel can slide the side panel over a box; the pack panel scrolls inside itself on windows shorter than about 930px; the old Slayer/Guild boxes can sit over a dialog.
 
 - Login/create account, remember-me, build number shown on login and bottom-right.
@@ -192,6 +193,8 @@ Each line's parts: (1) ask a helper, 2 camp stones in Sunmeadow/Saltwind, hand i
 - **Binder:** sleeves (12) and binders (9, tint the collection); opens on Owned, rarest first; filters All/Owned/Not owned, Normal/Foil/Alt, category, rarity, **rank S–F**, Favorites, search, Sets.
 - **Selling:** pick spare cards from a panel; **Sell Single** (1 of each picked), **Sell Bulk** (all spares of picked), **Sell All**; each asks "Are you sure?". Price = rarity, then foil/alt, then grade (S ×2 … F ×0.5). You always keep one of each.
 - Admin: `tcgcoins`, `tcgpack` (free packs, offline OK) for prizes.
+- Website profile portrait: shows the 3D hero (worn armour, held weapon) and 3D pet (skill pets and monster pets) from `www/art/` via `www/gltf_art.js`; the drawn versions show first and are swapped when the models load. Only the 30 monsters used by monster pets are shipped on the site (about 17 MB of art in all).
+- App icon: the Android launcher, round and splash PNGs and the site icons are normal files in git (not LFS), so a plain checkout builds with the real icon.
 - Website: collection popup (fan-of-cards icon) on public profiles; the **⚙ cog** on your own profile (Account) lets you change owned sleeve/binder after a password check by the game server.
 
 ---

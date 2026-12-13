@@ -397,7 +397,7 @@ export function buildScene(info, scene) {
 
 // ---------------------------------------------------------------- characters
 export function lookFor(name) {
-  const h = hash(name), pick = (arr, k) => arr[(h >> k) % arr.length];
+  const h = hash(name), pick = (arr, k) => arr[(h >>> k) % arr.length];
   return { skin: pick([0xf0c8a0, 0xdeb48a, 0xc8946a, 0x9a6a46, 0x6e4a32], 3), hair: pick([0x3a2412, 0x6b4423, 0xc9a14a, 0x1c1c1c, 0xa0522d, 0xb0b0b0], 6), shirt: pick([0x3a6ea5, 0x9a3b32, 0x4c8a3a, 0x8a5aa8, 0xc9a14a, 0x2f7a7a], 9), pants: pick([0x4a3a2a, 0x2d3a52, 0x3a3a3a, 0x5a4a32], 12) };
 }
 
