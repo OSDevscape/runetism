@@ -701,6 +701,11 @@ Done: Quest helper dock panel is one row per quest (title only). Clicking a row 
 - Markers now cover every step type except kills: camp stones show a diamond; talk, hand-in and show steps show a round marker on the NPC. On the surface it points to that guild house's door; inside a house it points to the NPC, the stairs (other floor) or the way out (other house). Zephyr and other outdoor NPCs point to them directly. The quest box text says which way to walk and how far, and refreshes as you move.
 - Gaps: kill steps have no marker (any matching monster counts); markers do not show in the Underworld or Deep Halls; the map-colour choice is not yet used on the website wiki.
 
+## Build 0.94.1 - feet no longer sink into guild rugs
+
+- The rug was lifted 0.06 on top of its own 0.06 thickness, so players stood 0.12 below its top. It now sits 0.03 over the floor (`gltf_art.js`, `townRugs`).
+- Checked: server tests, guild rooms test. The rug itself was not screenshotted.
+
 ## Build 0.94.0 - guild stairs stand on the floor
 
 - Guild spiral stairs floated: the curb was flat on lumpy floor, and the steps started above it with nothing under them.

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './gltf_art.js?v=3';
+import { resolveLook, buildScene, makeHuman, makeMonster, makeGroundSprite, makeShadow, makeXMarker, lookFor, iconUrl, metalOf, makeCrop, makeFire, makeLogPile, holdTool, makePet } from './gltf_art.js?v=4';
 import { Plugins } from './plugins.js?v=11';
 import { tabIcon, TAB_NAMES, GRID } from './icons.js?v=1';
 import { skillIcon } from './skillicons.js?v=3';
@@ -26,7 +26,7 @@ window.__osd = S; // handy for debugging / automated tests
 S.fireEvent = (ev) => onEvent(ev); // lets tests replay server events
 S.unlocksFor = (s) => unlocksFor(s);
 const $ = (id) => document.getElementById(id);
-const BUILD = '0.94.0'; document.title = 'Runetism';
+const BUILD = '0.94.1'; document.title = 'Runetism';
 $('ver').textContent = 'Runetism build ' + BUILD;
 document.querySelector('#login .sub').textContent = 'OSDevscape Games · build ' + BUILD;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

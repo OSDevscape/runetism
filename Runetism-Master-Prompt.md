@@ -1,6 +1,6 @@
 # RUNETISM — MASTER PROMPT (current state of the game)
 
-Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.94.0). Where something is unverified it says so under "Known limits".
+Paste this at the start of a new chat so Claude knows exactly what Runetism is today. It describes only the game as it is now (build 0.94.1). Where something is unverified it says so under "Known limits".
 
 ---
 
@@ -193,6 +193,7 @@ Each line's parts: (1) ask a helper, 2 camp stones in Sunmeadow/Saltwind, hand i
 - **Binder:** sleeves (12) and binders (9, tint the collection); opens on Owned, rarest first; filters All/Owned/Not owned, Normal/Foil/Alt, category, rarity, **rank S–F**, Favorites, search, Sets.
 - **Selling:** pick spare cards from a panel; **Sell Single** (1 of each picked), **Sell Bulk** (all spares of picked), **Sell All**; each asks "Are you sure?". Price = rarity, then foil/alt, then grade (S ×2 … F ×0.5). You always keep one of each.
 - Admin: `tcgcoins`, `tcgpack` (free packs, offline OK) for prizes.
+- Guild rugs: the rug model sits 0.03 above the floor (it is 0.06 thick itself), so feet do not sink into it.
 - Guild spiral stairs: each stair stands on the lowest floor point under its ring (the floor is lumpy), and every step has a stone block under it down to the floor, so nothing hangs in the air (model and drawn fallback both).
 - Website profile portrait: shows the 3D hero (worn armour, held weapon) and 3D pet (skill pets and monster pets) from `www/art/` via `www/gltf_art.js`; the drawn versions show first and are swapped when the models load. Only the 30 monsters used by monster pets are shipped on the site (about 17 MB of art in all).
 - App icon: the Android launcher, round and splash PNGs and the site icons are normal files in git (not LFS), so a plain checkout builds with the real icon.
