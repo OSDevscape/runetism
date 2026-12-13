@@ -701,6 +701,12 @@ Done: Quest helper dock panel is one row per quest (title only). Clicking a row 
 - Markers now cover every step type except kills: camp stones show a diamond; talk, hand-in and show steps show a round marker on the NPC. On the surface it points to that guild house's door; inside a house it points to the NPC, the stairs (other floor) or the way out (other house). Zephyr and other outdoor NPCs point to them directly. The quest box text says which way to walk and how far, and refreshes as you move.
 - Gaps: kill steps have no marker (any matching monster counts); markers do not show in the Underworld or Deep Halls; the map-colour choice is not yet used on the website wiki.
 
+## Build 0.94.0 - guild stairs stand on the floor
+
+- Guild spiral stairs floated: the curb was flat on lumpy floor, and the steps started above it with nothing under them.
+- Now the stair sits on the lowest floor point under its ring, and each step has a stone block under it down to the floor (3D model in `gltf_art.js`, drawn fallback in `art.js`).
+- Checked: 245 server tests, guild rooms and story UI tests, screenshots of the Gatherers' stair. Not checked on a real GPU or phone.
+
 ## Build 0.93.0 - guild door fix, 3D hero and pet on the website profile, real app icons
 - **Guild houses:** west-door houses (Makers, Adventurers) now use the east house model mirrored instead of turned 180 degrees, so the door and sign line up with the game's door tile and sign board (checked in the browser: same layout as Gatherers).
 - **Website profile (Hiscores):** the portrait now uses the 3D hero (with worn armour and held weapon) and the 3D pet (skill pets and monster pets). New `www/gltf_art.js` (copy of the client wrapper plus `artSettled()` and `preloadHuman()`), `www/vendor/addons/`, and `www/art/` (hero, worn, held, pets, and only the 30 monsters that monster pets use; about 17 MB). The drawn hero shows first and is replaced when the models load. Wiki 3D previews are unchanged.

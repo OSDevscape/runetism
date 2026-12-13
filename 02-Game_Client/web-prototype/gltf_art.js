@@ -14,8 +14,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
-import * as ART from './art.js?v=51';
-export * from './art.js?v=51';
+import * as ART from './art.js?v=52';
+export * from './art.js?v=52';
 
 const CFG = { base: './art/', off: [], preload: true, extra: {}, ...(globalThis.GLTF_ART || {}) };
 const CATS = ['hero', 'held', 'worn', 'monsters', 'pets', 'npcs', 'world'];
@@ -399,7 +399,21 @@ function townUpgrade(info, scene, before, W) {
       else if (p.kind === 'stairs' && p.style === 'spiral') { const o = p.opts || {}; id = o.up && o.down ? 'stairs_spiral_both' : o.up ? 'stairs_spiral_up' : 'stairs_spiral_down'; }
       if (!id || !entry('world', id)) continue;
       const g = at.get(key(p.x, p.y)); if (!g) continue;
-      const put = (i) => { for (const c of [...g.children]) if (!(c.isMesh && c.geometry && c.geometry.type === 'PlaneGeometry')) g.remove(c); g.add(i); };
+      const stairs = p.kind === 'stairs';
+      const put = (i) => {
+        for (const c of [...g.children]) if (!(c.isMesh && c.geometry && c.geometry.type === 'PlaneGeometry')) g.remove(c); g.add(i);
+        if (stairs && W && W.terrainY) { // the floor here is lumpy terrain, and the curb is flat: stand it on the LOWEST ground under its ring so no side hangs in the air (the high side sinks into the floor)
+          let lo = Infinity; for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; lo = Math.min(lo, W.terrainY(p.x + Math.cos(a) * 1.05, p.y + Math.sin(a) * 1.05)); }
+          lo = Math.min(lo, W.terrainY(p.x, p.y)); g.position.y = lo - 0.03;
+        }
+        if (stairs && p.opts && p.opts.up) { // the steps wind up round the post: each one gets a stone block under it down to the floor, so the stair stands on the ground and does not hang from the post
+          const stone = new THREE.MeshStandardMaterial({ color: 0x6f6252, roughness: 1, flatShading: true }), stone2 = new THREE.MeshStandardMaterial({ color: 0x9a8a74, roughness: 1, flatShading: true });
+          for (let k = 0; k < 12; k++) {
+            const a = k * 0.62, top = 0.55 + k * 0.24 - 0.05, blk = new THREE.Mesh(new THREE.BoxGeometry(0.6, top + 0.1, 0.3), k % 2 ? stone : stone2);
+            blk.position.set(Math.cos(a) * 0.42, (top - 0.1) / 2, Math.sin(a) * 0.42); blk.rotation.y = -a; g.add(blk);
+          }
+        }
+      };
       useAsset('world', id, put, put);
     }
   })();
