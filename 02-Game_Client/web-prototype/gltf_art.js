@@ -504,7 +504,7 @@ function townRugs(info, fresh) {
         inst.traverse((o) => {
           if (!o.isMesh) return;
           const pos = (o.geometry = o.geometry.clone()).attributes.position;
-          for (let k = 0; k < pos.count; k++) pos.setY(k, pos.getY(k) + hAt(r.cx + pos.getX(k), r.cz + pos.getZ(k)) + 0.06);
+          for (let k = 0; k < pos.count; k++) pos.setY(k, pos.getY(k) + hAt(r.cx + pos.getX(k), r.cz + pos.getZ(k)) - 0.03); // the model is already 0.06 thick: this leaves the rug top 0.03 over the floor, so feet do not sink in
           pos.needsUpdate = true; o.geometry.computeBoundingSphere(); o.geometry.computeBoundingBox();
           const cl = (m) => { const c = m.clone(), role = roleOf(m); if (paint[role]) c.color.copy(paint[role]); return c; };
           o.material = Array.isArray(o.material) ? o.material.map(cl) : cl(o.material);

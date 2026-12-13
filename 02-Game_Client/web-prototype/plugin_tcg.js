@@ -2,7 +2,7 @@
 // This file is the game side: the dock panel, the card hub (Packs / Binder / Shop / Sets), the pack reveal. The cards themselves are drawn by tcg_ui.js.
 import { registerPlugin } from './plugins.js?v=11';
 import { cardArt } from './bestiary.js?v=7';
-import { cardArtUrl } from './gltf_art.js?v=3';
+import { cardArtUrl } from './gltf_art.js?v=4';
 import { mountCollection, cardHtml, coverHtml, backHtml, cardOf, parseKey, RARN, setSleeves, openSell, updateSell, closeSell, tierOf, gradeText } from './tcg_ui.js?v=3';
 
 let A = null, ov = null, tab = 'packs', coll = null, reveal = null; const sig = { v: '' };
